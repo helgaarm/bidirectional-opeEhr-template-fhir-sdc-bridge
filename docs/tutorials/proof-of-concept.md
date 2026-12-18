@@ -52,7 +52,7 @@ node poc/cli.mjs TEMPLATE [--preview] [--answers ANSWERS | --project QUESTIONNAI
 
 ## Process integration sketches
 
-These examples invoke the same Node experiment from the repository root. They require a trusted executable search path and fixed arguments. Java and .NET are illustrative and uncompiled here. Production callers also need execution time and output limits, safe error handling and controlled storage.
+These examples invoke the same Node experiment from the repository root. They require a trusted executable search path and fixed arguments. The Java snippet was executed through OpenJDK 21.0.13 JShell and produced the exact checked-in result. The .NET sketch remains uncompiled because the SDK is unavailable here. Production callers also need execution time and output limits, safe error handling and controlled storage.
 
 JavaScript/Node.js ES module
 

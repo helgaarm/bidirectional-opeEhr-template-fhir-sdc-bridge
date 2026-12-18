@@ -21,6 +21,7 @@ Executed 2026-12-18 on Node 24.22.3 and OpenJDK 21.0.13:
 - **8/8 local automated tests pass**, covering deterministic golden output, identity/version binding, unsupported constraints, malformed paths, answer/type/cardinality checks, quantity limits, bounded parsing, duplicate keys, precision refusal, error redaction and no source expression execution.
 - **HL7 FHIR Validator CLI 7.0.10, R4 4.0.1: four generated resources, zero errors, six warnings.** Four warnings are absent narrative (dom-6); two are unavailable offline BCP 47 language checks. Local Questionnaire-aware response checks were enabled. HTTP and terminology-server access were disabled for validation.
 - **Negative independent-validation control passed:** replacing a quantity answer with a Boolean produces the expected type error.
+- The Java process-integration snippet ran through OpenJDK 21.0.13 JShell and produced the exact golden result. The .NET sketch was not compiled because the SDK is unavailable.
 - Real public Web Template: **19 source nodes, three projected groups and one quantity question, 15 omitted nodes, 17 error-level loss records and eight warnings**. Strict conversion rejects it. The explicit preview emits a narrow form, synthetic response and value projection. These loss counts are separate from FHIR validator diagnostics.
 - Independent review found and corrected ambiguous AQL paths, conflicting localized labels, multiline answers for single-line questions and unsafe cache fallback. The source AQL path checks are deliberately narrow, not a full AQL parser.
 - Documentation check passed: local links in **33 Markdown files** and parsing of **eight JSON files**. Mermaid sources are supplied; no diagram-rendering compatibility claim is made.
@@ -34,6 +35,8 @@ All [ADRs](docs/adr/0001-linked-intermediate-models.md) remain proposed. Central
 ## Current tasks and owner decisions
 
 The next task is owner review of the [decision list](docs/architecture/owner-decisions.md), including version baseline, validation gates, initial clinical scope, mapping review authority and library-comparison scope. The review branch is not approval of any architecture or clinical mapping.
+
+GitHub delivery is blocked: pushing `milestone-0/discovery` to `helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge` returned HTTP 403, permission denied to `helgaarm`. The environment's repository-access check returned an installation-management link for selection recovery. Work is committed locally; no draft pull request was created. Update connector repository access and request a retry before another push attempt.
 
 ## Open questions and risks
 

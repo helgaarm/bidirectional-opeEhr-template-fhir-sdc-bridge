@@ -10,7 +10,7 @@ The public [EHRbase SDK body-temperature fixture](https://github.com/ehrbase/ope
 
 The [repository licence](https://github.com/ehrbase/openEHR_SDK/blob/53675f9390e9de8e2e3ea06bddf72dac54c28c91/LICENSE.md) covers software under Apache-2.0. The [associated OPT](https://github.com/ehrbase/openEHR_SDK/blob/53675f9390e9de8e2e3ea06bddf72dac54c28c91/test-data/src/main/resources/operationaltemplate/ehrbase_multi_occurrence.de.opt) has an empty Copyright detail. That leaves upstream model, text and terminology reuse rights unresolved. Neither this model nor its generated resources are redistributed here. The committed fictional fixture and all answer data were authored for this experiment.
 
-Output decisions follow the published FHIR R4 4.0.1 [Questionnaire](https://hl7.org/fhir/R4/questionnaire.html), [item definitions](https://hl7.org/fhir/R4/questionnaire-definitions.html) and [QuestionnaireResponse](https://hl7.org/fhir/R4/questionnaireresponse.html). The converter emits draft experimental resources without `meta.profile`. No SDC implementation guide, national profile or extraction behaviour was validated.
+Output decisions follow the published FHIR R4 4.0.1 [Questionnaire](https://hl7.org/fhir/R4/questionnaire.html), [item definitions](https://hl7.org/fhir/R4/questionnaire-definitions.html) and [QuestionnaireResponse](https://hl7.org/fhir/R4/questionnaireresponse.html). The converter emits a draft experimental Questionnaire and a completed synthetic QuestionnaireResponse, both without `meta.profile`. No SDC implementation guide, national profile or extraction behaviour was validated.
 
 ## Conversion observations
 
