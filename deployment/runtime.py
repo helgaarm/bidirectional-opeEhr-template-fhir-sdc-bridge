@@ -22,6 +22,10 @@ FIXTURES = {
     CASE / "model.json": "4f523d608355195ab59976f62c504eb61c5953d7cc0f01aad0ae875c2333b86f",
 }
 REQUEST = "19849bd8001d2dcbec21e4f1598b2112ae8f90b35f07fb7a7635d194edec1a43"
+NOTICES = {
+    "LICENSE": "92c7c2e1a77b25328276e5ad6a4397205a8eecab97a92fd0c8e5ecc2ef11208a",
+    "core/NOTICES.md": "e37986be5801eaac5ebe42ddc4a28b252b6b89084d4601a425bf76fee7e30ee6",
+}
 
 
 def copy(source, target, digest=None):
@@ -73,6 +77,8 @@ def stage(work):
         copy(hl7 / name, work / name, digest)
     copy(ROOT / "scripts/hl7-validator.lock.json", work / "hl7.json")
     for relative, digest in FIXTURES.items():
+        copy(ROOT / relative, work / relative, digest)
+    for relative, digest in NOTICES.items():
         copy(ROOT / relative, work / relative, digest)
 
     # Separate the previous record from the launch request without reserializing a single token.

@@ -6,6 +6,8 @@
 
 The [inventory and licence queue](../security/dependency-assessment.md) covers 299 locked components across three scopes. Three have missing declarations, two require a referenced licence file and one NuGet package has conflicting terms. Resolve notices, bundled dependencies, content and terminology rights for the exact artefacts under consideration. Keep the assessment image and dependencies local. Distribution is unapproved.
 
+The [archive review](../security/licensing-follow-up.md) records the evidence supporting each of those six findings and the [external model review](../security/model-rights.md) identifies schema and clinical content questions. The [offline demonstration](../security/image-inventory.md) includes components outside the base runtime. Its inventory needs a separate distribution decision.
+
 ## Milestone 9 Helsenorge review
 
 The [profile](../../profiles/helsenorge/) adds no runtime dependency. Keep the [package inventory](helsenorge-packages.md) separate from distributed software. The npm SDF manifest states MIT. The two context package manifests do not establish redistribution rights. Do not distribute the downloaded archives or assume a clinical terminology licence. The [public ADL 1.4 sample](norwegian-modelling.md) states CC BY-SA 4.0. Tests report only counts and identity metadata. All committed localized form examples are original synthetic material.

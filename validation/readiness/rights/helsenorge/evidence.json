@@ -1,0 +1,119 @@
+{
+  "reviewedUtc": "2026-12-18",
+  "packages": [
+    {
+      "purl": "pkg:generic/hl7.fhir.no.basis@2.2.2",
+      "role": "national-context",
+      "scope": "Norwegian R4 base profiles. Private context check only.",
+      "archiveUrl": "https://packages.fhir.org/hl7.fhir.no.basis/2.2.2",
+      "archiveSha256": "40f8a3d916c982e961adea4fc69621be38727541f4bc21d57354b9d7c054d5dc",
+      "manifestSha256": "2a25836f1b00d3398b07e6183c5aa073b34a19fca4da910687b0baf3805be077",
+      "manifestLicense": null,
+      "finding": "missing",
+      "disposition": "redistribution-blocked",
+      "review": "Obtain package terms from HL7 Norway. Confirm coverage of examples, maps, code lists including Skatteetaten copies, and third-party terminology.",
+      "archiveFacts": {
+        "jsonMembers": 72,
+        "membersWithRightsFields": 0,
+        "guides": [
+          {
+            "member": "package/ImplementationGuide.json",
+            "sha256": "493ae913790b9ae19a146c64e4128ef98cc608a84fa6363825f72fd58f66bd71",
+            "version": "2.2.0",
+            "status": "draft",
+            "license": null
+          }
+        ],
+        "completeCodeSystemsWithConcepts": 4,
+        "codeSystemsNotPresent": 0,
+        "topLevelConcepts": 25,
+        "codeSystemsCitingSkatteetaten": 3,
+        "valueSets": 7,
+        "conceptMaps": 1,
+        "membersMentioningSnomedUri": 4,
+        "snomedValueSetCodesWithDisplay": 0,
+        "snomedValueSetFilters": 0
+      },
+      "sources": [
+        {
+          "url": "https://packages.fhir.org/hl7.fhir.no.basis",
+          "sha256": "a3a9679cd02e69a4ea78abb67e051068b153d1b6024a703f3f7d2a2c896534ac",
+          "observation": "Catalogue version 2.2.2 has no license field."
+        },
+        {
+          "url": "https://packages2.fhir.org/packages/hl7.fhir.no.basis",
+          "sha256": "565a612f657b330859ca2a1fddca7883215433c328a3155644c40b2e71d052ae",
+          "observation": "Registry version 2.2.2 has no license field."
+        },
+        {
+          "url": "https://simplifier.net/packages/hl7.fhir.no.basis/2.2.2",
+          "sha256": "52d10c8159656ffccbcbf499dcd31d46f8339275ad25d4dc975c80a70a716c74",
+          "observation": "HL7 Norway no-basis release page. No package terms identified."
+        },
+        {
+          "url": "https://github.com/HL7Norway/basisprofiler-r4/blob/ae75ff9a7306f1f643f327531c7df8ca96b56d87/no-basis-fhir-ig-list.json",
+          "sha256": "eef656965d7fdff80250bd64fdbbfee54e7b7b0e5d1119f8ba7e7364a1c0355c",
+          "observation": "Lists hl7.fhir.no.basis#2.2.2 and guide edition 2.2.2. No licence field."
+        },
+        {
+          "url": "https://simplifier.net/guide/no-basis-entities-individuals?version=2.2.2",
+          "sha256": "fb935059d4c844e770b31494bd979b1c9574ae1be9b7a43e1dc4d62eca76ad4a",
+          "observation": "Introduction describes profiling and reuse. Package redistribution terms remain unconfirmed."
+        }
+      ]
+    },
+    {
+      "purl": "pkg:generic/no.nhn.fhir.helsenorge.profiles@2.5.40",
+      "role": "test-context",
+      "scope": "Helsenorge-specific R4 test profiles. Manifest describes testing only.",
+      "archiveUrl": "https://packages.fhir.org/no.nhn.fhir.helsenorge.profiles/2.5.40",
+      "archiveSha256": "a1cc3023eb967c1d0ef583846477f81a3b54c57b30d785def64cd281dbcbdaa7",
+      "manifestSha256": "bc13eed6b0a2c470237d465cf93656b5d9b2a8157ee82db490b3e3c2529caec4",
+      "manifestLicense": null,
+      "finding": "missing",
+      "disposition": "redistribution-blocked",
+      "review": "Obtain terms for 2.5.40 from NHN. Check national code lists, SNOMED CT codes and displays, profiles and examples separately.",
+      "archiveFacts": {
+        "jsonMembers": 106,
+        "membersWithRightsFields": 0,
+        "guides": [],
+        "completeCodeSystemsWithConcepts": 43,
+        "codeSystemsNotPresent": 10,
+        "topLevelConcepts": 425,
+        "codeSystemsCitingSkatteetaten": 0,
+        "valueSets": 19,
+        "conceptMaps": 0,
+        "membersMentioningSnomedUri": 2,
+        "snomedValueSetCodesWithDisplay": 3,
+        "snomedValueSetFilters": 1
+      },
+      "sources": [
+        {
+          "url": "https://packages.fhir.org/no.nhn.fhir.helsenorge.profiles",
+          "sha256": "43ac757efe2186b84e6370695f7639ba62e7e5002a5d9376d1790c1da59dac8e",
+          "observation": "Catalogue version 2.5.40 has no license field."
+        },
+        {
+          "url": "https://packages2.fhir.org/packages/no.nhn.fhir.helsenorge.profiles",
+          "sha256": "10b61a4acaa43a2bf0e2dad5003df3a455fb0a74157c7db1e8a9b2baf00876ce",
+          "observation": "Registry version 2.5.40 has no license field. Testing only."
+        },
+        {
+          "url": "https://simplifier.net/packages/no.nhn.fhir.helsenorge.profiles/2.5.40",
+          "sha256": "aafdb9afb667cc68983ecb5cb71bb00c89b854858a28046d94cf85ac163db78d",
+          "observation": "HelsenorgeProfiler release page. No package terms identified."
+        },
+        {
+          "url": "https://github.com/helsenorge/diverse_helsenorgeFhirProfiler/blob/6a845d9840aec7abec6f7a5e5a65d68a7aa4ec66/fsh-generated/resources/ImplementationGuide-no.nhn.fhir.helsenorge.profiles.json",
+          "sha256": "74786daa9efc4842ca4a48937e0faa5c1a3a06ca6e1049cfac7d79021c29ab2e",
+          "observation": "Draft guide 2.5.8-beta declares CC0-1.0. No evidence extending it to package 2.5.40."
+        },
+        {
+          "url": "https://github.com/helsenorge/diverse_helsenorgeFhirProfiler/blob/6a845d9840aec7abec6f7a5e5a65d68a7aa4ec66/package-list.json",
+          "sha256": "df0b94ee4b2dea417abff30b9e7d4dedecd9cfbfe356ddfbe7b02dbbc48ecf98",
+          "observation": "Lists 2.4.5-beta only."
+        }
+      ]
+    }
+  ]
+}

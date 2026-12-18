@@ -101,6 +101,7 @@
       "current-use-and-retained-names",
       "conflicting-history-context"
     ],
+    "inputScenarios": 13,
     "status": "independent-review-required"
   },
   "dependencies": {
@@ -111,6 +112,8 @@
       "comparison-ts": 0,
       "contracts": 0,
       "core": 0,
+      "embedded-java": 0,
+      "embedded-validator": 0,
       "instance-checks": 0,
       "readers": 0,
       "refero": 0,
@@ -119,9 +122,10 @@
       "validator": 0,
       "validator-classpath": 0,
       "web": 0,
-      "web-dev": 0
+      "web-dev": 0,
+      "wheel-crates": 0
     },
-    "currentCoordinates": 374,
+    "currentCoordinates": 421,
     "historicalControls": {
       "matchedAdvisories": 40,
       "severity": {
@@ -132,7 +136,7 @@
       "versions": 9
     },
     "matchedAdvisories": 0,
-    "osvAsOf": "2026-12-18T15:56:01+00:00",
+    "osvAsOf": "2026-12-18T16:56:12+00:00",
     "registryComponentsChecked": 280,
     "sbomCoverage": "incomplete",
     "scopeCounts": {
@@ -142,15 +146,70 @@
     },
     "severity": {}
   },
+  "distributionAuthorized": false,
+  "distributionReview": {
+    "externalModelAndSchemaFiles": 23,
+    "priorityFindings": [
+      {
+        "finding": "missing",
+        "purl": "pkg:generic/hl7.fhir.no.basis@2.2.2",
+        "requiredAction": "obtain-bundle-rights"
+      },
+      {
+        "finding": "missing",
+        "purl": "pkg:generic/no.nhn.fhir.helsenorge.profiles@2.5.40",
+        "requiredAction": "obtain-bundle-rights"
+      },
+      {
+        "finding": "missing",
+        "purl": "pkg:generic/validator_cli@7.0.10",
+        "requiredAction": "obtain-bundle-rights"
+      },
+      {
+        "finding": "file-reference",
+        "purl": "pkg:npm/%40lhncbc/ucum-lhc@7.1.10",
+        "requiredAction": "preserve-notice-and-verify-content-rights"
+      },
+      {
+        "finding": "file-reference",
+        "purl": "pkg:npm/fhirpath@5.2.3",
+        "requiredAction": "preserve-notice-and-verify-content-rights"
+      },
+      {
+        "finding": "conflict",
+        "purl": "pkg:nuget/DotnetOpenEhr.Terminology@2026.623.26-beta.0",
+        "requiredAction": "exclude-until-terms-reconciled"
+      }
+    ],
+    "registryArchiveChecks": {
+      "maven": 87,
+      "npm": 177,
+      "nuget": 9,
+      "pypi": 7
+    },
+    "status": "redistribution-blocked",
+    "syntheticImage": {
+      "componentCount": 245,
+      "coverage": "incomplete",
+      "id": "ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528",
+      "noticeSeverity": {
+        "High": 1,
+        "Medium": 3
+      },
+      "ubuntuPackages": 145,
+      "usnPackageCandidates": 5,
+      "usnThresholdCoverage": 83
+    }
+  },
   "evidenceSha256": {
     "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
     "comparison/summary.json": "408ee8fef8f9c48475c79348cbcf912c6a5cdbf859b383416fea7a15699b1d48",
     "comparison/typescript/verify.mjs": "60b76581ab40b36d485739a95f48192b85eade2716ba663f1ce4d118eb34c085",
     "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
-    "deployment/Dockerfile": "fad2ef7d6ba0c326e1c34ff25e60dbede574c29e07eebf33600764a4f0347348",
+    "deployment/Dockerfile": "3d29279989cdbf91dcab96808c7a643e20e9c5fb6bd6325e3e267203e7f65ee8",
     "deployment/compile.sh": "97c93578e2af5fbfc5e6c8179f4d53188e3e85586ac9ac4eb6e6347dbb70d814",
     "deployment/runtime.mjs": "f1737ed932f61ec12eb4bd1ec8a0271a96e4a62d8a5b95dcfe19003de04f5a0c",
-    "deployment/runtime.py": "0f2901413c79c741e1f9bd9293054a8f4be238db76a0c6130f71dbd8d9ef6ad2",
+    "deployment/runtime.py": "a856047604a288f4f7d98629a2acdf00ad8568771bf626511b6c26053399da6c",
     "docs/research/evidence/model-roundtrips.json": "4b83232a21485b335562ecf36db148fd633d99ea8add021b2f1579af628b7b8a",
     "examples/conversion/generated-measurements.json": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3",
     "scripts/comparison-java.py": "952b70a2566ac9396c61963315c2b95501d3b780b569bae54b129d49c74e9c99",
@@ -163,13 +222,37 @@
     "validation/instances/openehr/runtime.tsv": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
     "validation/instances/roundtrip.json": "2ef957531c626ecc585a05446536142e086c3e704f6585b9a9b8026229c26b26",
     "validation/readiness/advisories/baseline.json": "1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611",
-    "validation/readiness/advisories/osv.json": "2c562a6026ee4389e1fec5200daf0cf7d89d600dc2b6725c6feb773210bc92c9",
-    "validation/readiness/advisories/scan.py": "c341494a07733c918f7b59ed0f66223ee8c64dca6e09769f133e4b8a21fe4500",
+    "validation/readiness/advisories/osv.json": "cbcdaa75f9123d7e310eac53c0fb4f56a20a9629b739f02742260d20ad7a4496",
+    "validation/readiness/advisories/scan.py": "902d3b1283243e6e168d97615e62cd2eacd19dd2e281525c3e55c573ee162bd3",
     "validation/readiness/advisories/severity.tsv": "441e9c59d6582876e7cdb9e39f9c0dbddcec27ec27c6d5e09daa5e1591035e1b",
+    "validation/readiness/clinical/packet.json": "40d70dfab7c86ac90227c89f69369f60422619d15214cea19d0d1e38f518a49d",
+    "validation/readiness/clinical/packet.py": "0ff85cebe936999105239ecb16c0b4cc8763683d5abffb25ea025b4281131576",
     "validation/readiness/clinical/test_review.py": "572b4c0cc258aa9c21a69fe98151a414179a8a5c1315eb59c0da4ba25ad5e9b0",
     "validation/readiness/performance/Benchmark.java": "7fcd8f1cd03b492b592fa06641043d1c03a58a9b23fd3c4e4bd7e353e1bc230f",
     "validation/readiness/performance/evidence.json": "c1627f5193a01b6bf75327753d3140e1f46e4fd06ee8f3d2393f054b613c343f",
     "validation/readiness/rebuild-evidence.json": "a3bbfdeab7a1da77a8ee519e064851e08cefb8a616b5e8efdb4ea3e6dcc44a53",
+    "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
+    "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
+    "validation/readiness/rights/image/check.py": "34a78bf67f2d5ffebf73ce9b2c298b42cd8341b61c44f88420f83c7b33b3e202",
+    "validation/readiness/rights/image/evidence.json": "15cfd3fe1a1c27a72b2f77e2e9948ba5c2e6a3897a5eb148891fcdaaa35637fb",
+    "validation/readiness/rights/image/image.cdx.json": "93ab0ca15198a26233bab084bedd5691da7d1ef1f3496d6c7354a8275b990342",
+    "validation/readiness/rights/image/layers.py": "4ac46335d13216183240c80f7dafb6c79f2363aa797fb2e7ac58f6817fdd10b5",
+    "validation/readiness/rights/image/notices.py": "d6b0b0bf71cf410397fb8cb9040cf100018f80139efa0504029016cfde9f8646",
+    "validation/readiness/rights/image/usn.json": "7c82ff3d2d2ed14d142e7253f2b141d860c4fe05a53c7035bfda853a575dfb93",
+    "validation/readiness/rights/java/check.py": "e73d5d4af910c978dc5d3d0749ee38c990581f319c5738be1a231c1e7455c5ce",
+    "validation/readiness/rights/java/evidence.json": "2b3c431e47b5ebc2e87ffcad23e02c603b9bb42c684a0ab9b6e394c6c343e557",
+    "validation/readiness/rights/models/check.py": "3f0409f1283d2db3f0cbf024db702cd6b817b9a117125a9710ccbb49bd857567",
+    "validation/readiness/rights/models/evidence.json": "e7618f834f3395d6f03dff5a6dc7ab05360b8dce72677bdcaf271d1fbfbddcd0",
+    "validation/readiness/rights/npm/check.py": "e44cd5b571f3dc1c19742ad17634d614541d11c281626ebb316cd7c1a5a48a5e",
+    "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
+    "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
+    "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
+    "validation/readiness/rights/reconcile.py": "19bdaea0793f78d73d4805a61cd52dd1b2958484c5e6bea9486d17c3662dec10",
+    "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
+    "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
+    "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
+    "validation/readiness/rights/wheels/check.py": "a24ca7ea29795a83c8afeccf5db84644fa9ebe457ab1e3a5b3cc9896eb3250f7",
+    "validation/readiness/rights/wheels/evidence.json": "ed07993d6010ec14f679265decddea089e960dbb94344146544558d063356a03",
     "validation/readiness/security/BoundaryChecks.java": "1637c2564b95001c19eb0ac60164b4def9540f4b1d106776838a0d69d100e201",
     "validation/readiness/security/test_controls.py": "680adf237d03d1c3cf855df5ee5fe7193f9f71d84a852b9593cc8f4911a39432",
     "validation/readiness/supply/bridge.cdx.json": "26a0e41696ade44d9d622cac23990605fe94742c411824206109f28bcf915db7",
@@ -235,6 +318,7 @@
     "qualified-independent-clinical-review",
     "secure-operating-environment",
     "content-and-redistribution-rights",
+    "ubuntu-image-security-updates",
     "supported-deployment-and-capacity",
     "per-mapping-conformance-and-owner-approval"
   ],

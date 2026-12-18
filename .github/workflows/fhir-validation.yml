@@ -28,6 +28,7 @@ jobs:
         run: |
           python3 scripts/validate-questionnaires.py --fetch-only
           python3 validation/helsenorge/packages.py --fetch
+          python3 -IB validation/readiness/rights/helsenorge/check.py --cache "$POC_CACHE"
       - name: Validate draft resources and invariant negative controls offline
         run: |
           python3 scripts/validate-questionnaires.py \

@@ -24,6 +24,10 @@ flowchart LR
 
 The [local Docker run](../tutorials/runtime-assessment.md) uses in-memory storage with a fixed synthetic snapshot. This makes retrieval repeatable without credentials or a remote route. A real CDR will need a separate assessment. Builds use fixed inputs and compare output bytes within one toolchain. The [security follow-up](../security/milestone10-follow-up.md) retires execution of the older Refero harness. Its results stay in version history. The Helsenorge mapper has an independent dependency lock. Historical vulnerable package versions serve as positive OSV controls without installing them. A version present in any active scope always counts there, even when a control matches the same advisory.
 
+### Licence and distribution evidence
+
+Keep the [manifest inventory](../security/dependency-assessment.md) separate from [observed image contents](../security/image-inventory.md). A comparison-only dependency can appear in an exercise image. Validate embedded identifiers in their own scopes, reconcile the six original priority findings against their exact package versions and retain governing files in local builds. An archive digest can verify bytes but cannot establish permission to redistribute. Use separate explicit refusals for production and distribution. The [review inputs](../clinical/independent-inputs.md) omit observed results so independent reviewers can record expectations first.
+
 ## Consequences
 
 Renew evidence when the implementation, dependencies, contracts, platform or intended use change. A digest detects changes against a trusted revision. It cannot authenticate a reviewer. Consult the [assessment](../research/milestone10-readiness.md) before proposing a deployment. There is no automatic release path.

@@ -1,0 +1,2316 @@
+{
+  "archives": {
+    "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-base@9.0.1": {
+      "classes": 851,
+      "declaration": "Apache Software License 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "ca/uhn/hapi/fhir/hapi-fhir-base/9.0.1/hapi-fhir-base-9.0.1.jar",
+      "licencePom": "ca/uhn/hapi/fhir/hapi-fhir/9.0.1/hapi-fhir-9.0.1.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "HAPI storage CodeSystem": {
+          "count": 1,
+          "sha256": "b7a83ece66ea7a0c52180b74d4c7f03f0c6649d2b919a048a8aac652394afc40"
+        }
+      },
+      "members": 876,
+      "sha256": "a6961bb371a279e1283db5a85f02af4000002935bcb7e6bf9f1eb3b539597c66",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-caching-api@9.0.1": {
+      "classes": 5,
+      "declaration": "Apache Software License 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "ca/uhn/hapi/fhir/hapi-fhir-caching-api/9.0.1/hapi-fhir-caching-api-9.0.1.jar",
+      "licencePom": "ca/uhn/hapi/fhir/hapi-fhir/9.0.1/hapi-fhir-9.0.1.pom",
+      "members": 8,
+      "sha256": "2153c68ba8048fd9b78595edb80c876d3412af51efdc64037026a1e410ecd782",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-structures-r4@9.0.1": {
+      "classes": 10,
+      "declaration": "Apache Software License 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "ca/uhn/hapi/fhir/hapi-fhir-structures-r4/9.0.1/hapi-fhir-structures-r4-9.0.1.jar",
+      "licencePom": "ca/uhn/hapi/fhir/hapi-fhir/9.0.1/hapi-fhir-9.0.1.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 14,
+      "sha256": "ec90bafacbc9414d5415cadbccda5fcbf4f59560c2d921cc8e7712bb4588bcfc",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.r4@6.10.3": {
+      "classes": 3649,
+      "declaration": "Apache Software License 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "ca/uhn/hapi/fhir/org.hl7.fhir.r4/6.10.3/org.hl7.fhir.r4-6.10.3.jar",
+      "licencePom": "ca/uhn/hapi/fhir/hapi-fhir/8.10.0/hapi-fhir-8.10.0.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 3653,
+      "sha256": "f6adb256f290dcc7776f4cb16b213150a4bcc6a26c9eba9c7237c0f477800f9a",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.utilities@6.10.3": {
+      "classes": 404,
+      "declaration": "Apache Software License 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "ca/uhn/hapi/fhir/org.hl7.fhir.utilities/6.10.3/org.hl7.fhir.utilities-6.10.3.jar",
+      "licencePom": "ca/uhn/hapi/fhir/hapi-fhir/8.10.0/hapi-fhir-8.10.0.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Messages and translations": {
+          "count": 43,
+          "sha256": "319dfe2630e01d7388852d9d383cd953286d22e1159deb4806758b242b0679a0"
+        },
+        "SPDX CodeSystem, OIDs and languages": {
+          "count": 4,
+          "sha256": "37eea6f57d175112eaec32240d876409ca435efc0e58714a9a3be8723503e14b"
+        }
+      },
+      "members": 472,
+      "sha256": "d0f6d2f26182d28dfe7f9b222bdb79fc497a3d0439586ebb79016f4d6d44d91d",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.esotericsoftware.kryo/kryo5@5.6.2": {
+      "classes": 304,
+      "declaration": "3-Clause BSD License",
+      "embedded": {
+        "pkg:maven/com.esotericsoftware/kryo@5.6.2": {
+          "pomSha256": "4b5ee7b1a8bdeadffb1459a40ca262155cfc5fb49707e2c664bfc157a76e3249",
+          "propertiesSha256": "97f1192dbffe2becf7f924b259207652ae8bcdb6edefcfea86c9290734598f17"
+        },
+        "pkg:maven/com.esotericsoftware/minlog@1.3.1": {
+          "pomSha256": "a51cafc20b9914631a6bdb1c620134036649ab18c889c832f8747b4af3592c2a",
+          "propertiesSha256": "33b06fab99dc382896c06eaf6dba9f86873fcf750a44bcbc378b7ba0f86877db"
+        },
+        "pkg:maven/com.esotericsoftware/reflectasm@1.11.9": {
+          "pomSha256": "7a5d0cf984c9335cd46323ec3b81f3806f24b51ac236b74e5fb941c08de91828",
+          "propertiesSha256": "5a1301e58a43da883a2c43fb734a42feab0a2b31cf897966b534cbeafe758c0b"
+        },
+        "pkg:maven/org.objenesis/objenesis@3.4": {
+          "dependencyIn": "pkg:maven/com.esotericsoftware/kryo@5.6.2"
+        },
+        "pkg:maven/org.ow2.asm/asm@5.1": {
+          "dependencyIn": "pkg:maven/com.esotericsoftware/reflectasm@1.11.9"
+        }
+      },
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "0f1a14885224ff88990d6ddf9bc8b4da0bb33de3bab56dd749a7501c99e5d5f5"
+      },
+      "hasIdentity": true,
+      "jar": "com/esotericsoftware/kryo/kryo5/5.6.2/kryo5-5.6.2.jar",
+      "licencePom": "com/esotericsoftware/kryo-parent/5.6.2/kryo-parent-5.6.2.pom",
+      "manifest": [
+        "Bundle-License: https://opensource.org/licenses/BSD-3-Clause"
+      ],
+      "material": {
+        "pkg:maven/com.esotericsoftware/kryo@5.6.2": {
+          "count": 233,
+          "sha256": "0df46f86060d582525d897b9a88e9acf5e2227aeef0ecda884d5a203c5987e62"
+        },
+        "pkg:maven/com.esotericsoftware/minlog@1.3.1": {
+          "count": 2,
+          "sha256": "886e396fc6a522b405d127267e9df30cc872e47c9fe22eeeb7e5b081b6af5980"
+        },
+        "pkg:maven/com.esotericsoftware/reflectasm@1.11.9": {
+          "count": 5,
+          "sha256": "580886902a02c9f57769bba5508b96908624cc4ce3123e394a5c1f316356d433"
+        },
+        "pkg:maven/org.objenesis/objenesis@3.4": {
+          "count": 43,
+          "sha256": "e31b5621cccdfea0589daf1a019dae7b11d1810d93653195eb59b51241f91676"
+        },
+        "pkg:maven/org.ow2.asm/asm@5.1": {
+          "count": 21,
+          "sha256": "f64fc3df218985ad8665fe14985965be3fb7ebc2368af87b2cf48fa524045fb5"
+        }
+      },
+      "members": 315,
+      "sha256": "29bbe6bfc0b54977fab8a4fa9f15b6d23d6c16a36d15987541d2360331f1307e",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.ethlo.time/itu@1.14.0": {
+      "classes": 34,
+      "declaration": "Apache License, Version 2.0",
+      "files": {
+        "THIRD-PARTY.txt": "e5e8fe25449652f4dc49c064c0440f1a871a5df744cb38ca24496141c2c48997"
+      },
+      "hasIdentity": true,
+      "jar": "com/ethlo/time/itu/1.14.0/itu-1.14.0.jar",
+      "licencePom": "com/ethlo/time/itu/1.14.0/itu-1.14.0.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Leap seconds": {
+          "count": 1,
+          "sha256": "1c9e26bee4e96a397fdebcdf73a43e322e6dd9aee59d1a4167cb71b808d9db41"
+        }
+      },
+      "members": 39,
+      "sha256": "5cf40ab0cc77828ab2b875b1f3ecd71c8295d7721933476abc2e08fddcea164a",
+      "uses": [
+        "core"
+      ]
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22": {
+      "classes": 78,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+      },
+      "hasIdentity": true,
+      "jar": "com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+      "licencePom": "com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 83,
+      "sha256": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
+      "uses": [
+        "core",
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13": {
+      "classes": 219,
+      "declaration": "The Apache Software License, Version 2.0",
+      "embedded": {
+        "pkg:maven/ch.randelshofer/fastdoubleparser@1.0.90": {
+          "dependencyIn": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13"
+        }
+      },
+      "files": {
+        "META-INF/FastDoubleParser-LICENSE": "59067508e44346bf93dc9c5e4d673a67ecd77988c2020bb5e0f8667eb199f396",
+        "META-INF/FastDoubleParser-ThirdParty-LICENSE": "dbc36f9422a40d58d1a214080583667cfd37d61c2fae1657d981edda2a60727f",
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1",
+        "META-INF/Schubfach-LICENSE": "12d39a6615219d73202300715e365bec2b958f858d1e837c8f2dace57f905969"
+      },
+      "hasIdentity": true,
+      "jar": "com/fasterxml/jackson/core/jackson-core/2.18.13/jackson-core-2.18.13.jar",
+      "licencePom": "com/fasterxml/jackson/core/jackson-core/2.18.13/jackson-core-2.18.13.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Schubfach": {
+          "count": 3,
+          "sha256": "02db9f514ef8cf6cda79c9e4146c9307aa72225dd671295d03adaaf328bc96a4"
+        },
+        "pkg:maven/ch.randelshofer/fastdoubleparser@1.0.90": {
+          "count": 42,
+          "sha256": "003dcd89aff8ece0454de19d1b8fed81e8b344dde26904eb8966667869b5c38b"
+        }
+      },
+      "members": 228,
+      "sha256": "7bc8383608fcda9869e139d920470dd7cbf486dfb76221f7421a409e2e30d2ec",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4": {
+      "classes": 221,
+      "declaration": "The Apache Software License, Version 2.0",
+      "embedded": {
+        "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1": {
+          "dependencyIn": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4"
+        }
+      },
+      "files": {
+        "META-INF/FastDoubleParser-LICENSE": "59067508e44346bf93dc9c5e4d673a67ecd77988c2020bb5e0f8667eb199f396",
+        "META-INF/FastDoubleParser-ThirdParty-LICENSE": "dbc36f9422a40d58d1a214080583667cfd37d61c2fae1657d981edda2a60727f",
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1",
+        "META-INF/Schubfach-LICENSE": "12d39a6615219d73202300715e365bec2b958f858d1e837c8f2dace57f905969"
+      },
+      "hasIdentity": true,
+      "jar": "com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.jar",
+      "licencePom": "com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Schubfach": {
+          "count": 3,
+          "sha256": "02db9f514ef8cf6cda79c9e4146c9307aa72225dd671295d03adaaf328bc96a4"
+        },
+        "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1": {
+          "count": 44,
+          "sha256": "5e18e4ca857fcda2fc15fd4f77a922f2c11e8c00d5dec81297ee7b8b7d8b1b90"
+        }
+      },
+      "members": 230,
+      "sha256": "2d30c375cddea9657a1e1ef97547a2694b663b355facb4de53a097782b312d1a",
+      "uses": [
+        "core"
+      ]
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.13": {
+      "classes": 791,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+      },
+      "hasIdentity": true,
+      "jar": "com/fasterxml/jackson/core/jackson-databind/2.18.13/jackson-databind-2.18.13.jar",
+      "licencePom": "com/fasterxml/jackson/core/jackson-databind/2.18.13/jackson-databind-2.18.13.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 797,
+      "sha256": "86711e5ca22a07118ef281b0766232017965a6588b0eec1280fbcab9e9401219",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4": {
+      "classes": 814,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+      },
+      "hasIdentity": true,
+      "jar": "com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar",
+      "licencePom": "com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 820,
+      "sha256": "d4cbf8947087f305869826801913abdc50735a1fab2074a1993e7bc67ca974a3",
+      "uses": [
+        "core"
+      ]
+    },
+    "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.18.13": {
+      "classes": 63,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92",
+        "META-INF/NOTICE": "7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed"
+      },
+      "hasIdentity": true,
+      "jar": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.13/jackson-datatype-jsr310-2.18.13.jar",
+      "licencePom": "com/fasterxml/jackson/jackson-base/2.18.13/jackson-base-2.18.13.pom",
+      "manifest": [
+        "Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 69,
+      "sha256": "bd00ffd333039bac9752c95d3ed63042ba403d8486fa8f9e795934916b33b1f9",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.github.zafarkhaja/java-semver@0.10.2": {
+      "classes": 43,
+      "declaration": "The MIT License",
+      "files": {
+        "META-INF/LICENSE": "d21413eb5d646fbc27ba7ced5c4e8f01d721e60265018c0d56f3342e4671e043"
+      },
+      "hasIdentity": true,
+      "jar": "com/github/zafarkhaja/java-semver/0.10.2/java-semver-0.10.2.jar",
+      "licencePom": "com/github/zafarkhaja/java-semver/0.10.2/java-semver-0.10.2.pom",
+      "members": 47,
+      "sha256": "a8e32e17575d0188c1f3e2e57bb95db09793883c8853fde828b63ecb1f99a63a",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.google.code.findbugs/jsr305@3.0.2": {
+      "classes": 35,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+      "licencePom": "com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom",
+      "manifest": [
+        "Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 38,
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0": {
+      "classes": 30,
+      "declaration": "Apache 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
+      "licencePom": "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.pom",
+      "manifest": [
+        "Bundle-License: \"Apache 2.0\";link=\"http://www.apache.org/licenses/LICENSE-2.0.txt\""
+      ],
+      "members": 33,
+      "sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.google.guava/failureaccess@1.0.3": {
+      "classes": 3,
+      "declaration": "Apache License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "hasIdentity": true,
+      "jar": "com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+      "licencePom": "com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom",
+      "manifest": [
+        "Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 7,
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.google.guava/guava@33.7.2-jre": {
+      "classes": 1965,
+      "declaration": "Apache License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "hasIdentity": true,
+      "jar": "com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar",
+      "licencePom": "com/google/guava/guava-parent/33.7.2-jre/guava-parent-33.7.2-jre.pom",
+      "manifest": [
+        "Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Murmur3 and concurrency": {
+          "count": 8,
+          "sha256": "dc951dd217d58f1790694f783c3ccb2b3f0e2b30209ee6ec2cc470a8d5a03886"
+        },
+        "Public suffix patterns": {
+          "count": 4,
+          "sha256": "0f06fa2bdfaed91c818600dadef55687d7ace5449db181511db33c1be9276c57"
+        }
+      },
+      "members": 1975,
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava": {
+      "classes": 0,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "licencePom": "com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom",
+      "members": 3,
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.google.j2objc/j2objc-annotations@3.1": {
+      "classes": 25,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar",
+      "licencePom": "com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom",
+      "members": 28,
+      "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.ibm.icu/icu4j@78.1": {
+      "classes": 1670,
+      "declaration": "Unicode-3.0",
+      "embedded": {
+        "pkg:maven/com.ibm.icu/collate@78.1": {
+          "pomSha256": "08010bad8ab76e7145810d28223dfb0a1778659632905fd3d9cd84bbf106f911",
+          "propertiesSha256": "358de824aae0d169f64f6477a2bff7ca7da0a8c91514dd607b324ffa8cf9fea5"
+        },
+        "pkg:maven/com.ibm.icu/core@78.1": {
+          "pomSha256": "d00de367e2720c6c84f3f41dd28778153633850b06a6b1b12b6a5e31d55c4c3b",
+          "propertiesSha256": "31b071abd16ed32ad053d3db6ab75db2ed21088ac5bbd2418e6e4b83be093864"
+        },
+        "pkg:maven/com.ibm.icu/currdata@78.1": {
+          "pomSha256": "4c1c010fe6ffd9e90ea760b833c6d72c98ad147bbccdce2601af9e3d3bedf02c",
+          "propertiesSha256": "e6a7e5b7823ab92557a188454bb9e54dba8c3a416a8dc38bfd3e037fb7ae057b"
+        },
+        "pkg:maven/com.ibm.icu/langdata@78.1": {
+          "pomSha256": "72fb53ec8645a1f7d28102d60879404abbe978d06c8b93b0745b86b47f9149cd",
+          "propertiesSha256": "93591c70a8c0a39229f9079ca5b3f5cf30a60a8895bf90adf90368938ceb816d"
+        },
+        "pkg:maven/com.ibm.icu/regiondata@78.1": {
+          "pomSha256": "3db2c2193efed443256897c73f2a3a5120c8303028d828998c27e437d14eae7b",
+          "propertiesSha256": "3142a9cc2bb859095c45e4c9f1eb06c5776f230299dfbd0c05455836a732b08f"
+        },
+        "pkg:maven/com.ibm.icu/tools_taglets@78.1": {
+          "pomSha256": "c98c02ad5937ec4e8a4df254a09d59f128931112f60088d4271fc4b6add3d3fb",
+          "propertiesSha256": "7bf7b68b2e6cc255d93a384c6182c1b843772e7ff1aeb88717e9df47ac0a6b6e"
+        },
+        "pkg:maven/com.ibm.icu/translit@78.1": {
+          "pomSha256": "13438f0e1350aff2fce2d9e81693365795b8d28e2e3028d82cbcffc85d2d5a99",
+          "propertiesSha256": "2e0c713b8b8b4a281f566833c5fc0587f9aa6ef26f6aee86a7f1e64381e28c29"
+        }
+      },
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/ibm/icu/icu4j/78.1/icu4j-78.1.jar",
+      "licencePom": "com/ibm/icu/icu4j/78.1/icu4j-78.1.pom",
+      "manifest": [
+        "Bundle-Copyright: © 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html"
+      ],
+      "material": {
+        "pkg:maven/com.ibm.icu/collate@78.1": {
+          "count": 177,
+          "sha256": "63cd81eff24222d917d7da734868c8aea494d72b0bd2a57dd55c5607191da058"
+        },
+        "pkg:maven/com.ibm.icu/core@78.1": {
+          "count": 40,
+          "sha256": "978970a0ef88e8a7ecb3ee4fa51e3874a2d102b70ec2d468ea809d7a8e673472"
+        },
+        "pkg:maven/com.ibm.icu/currdata@78.1": {
+          "count": 618,
+          "sha256": "422f9da7daaddbd64fb8b536ab9e05b4f68824dcdfc2d589f365cca45abef964"
+        },
+        "pkg:maven/com.ibm.icu/langdata@78.1": {
+          "count": 542,
+          "sha256": "fb509bddc3c02d0b801f9c34554b2e39254ca835f6ff71e34351154b3f481b59"
+        },
+        "pkg:maven/com.ibm.icu/regiondata@78.1": {
+          "count": 544,
+          "sha256": "16b161e1c1ab02b74b2c0380fc792fcdc8999078301c6aa99959769768a2e78c"
+        },
+        "pkg:maven/com.ibm.icu/tools_taglets@78.1": {
+          "count": 15,
+          "sha256": "4a1191316b9f1fd9890311fe71742ea8e362533572529806fe0c428e7884466b"
+        },
+        "pkg:maven/com.ibm.icu/translit@78.1": {
+          "count": 3,
+          "sha256": "f5cdbf25afa9662b29024eaa82f98240289ded8f637ad8844bb6db645b33206c"
+        }
+      },
+      "members": 5824,
+      "sha256": "bbb70d3be23110d7295823eee0c2e896ac3b619b3c0f26168f65eb972df51d2a",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/aom@3.13.0": {
+      "classes": 219,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/aom/3.13.0/aom-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/aom/3.13.0/aom-3.13.0.pom",
+      "members": 220,
+      "sha256": "f6329096f62d991c8b1aa55e2f239fc1e3cbf33ef47ca4231be247b04e786ee6",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/archie-utils@3.13.0": {
+      "classes": 35,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/archie-utils/3.13.0/archie-utils-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/archie-utils/3.13.0/archie-utils-3.13.0.pom",
+      "members": 36,
+      "sha256": "6e8db968621130af147ba28f37a6b3a301668614d9128721ab5692ff331019dc",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/base@3.13.0": {
+      "classes": 26,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/base/3.13.0/base-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/base/3.13.0/base-3.13.0.pom",
+      "members": 27,
+      "sha256": "eaa71f7a1147cc3cac230337586a9ead7c6a255839258de4623f2adb97b43392",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/bmm@3.13.0": {
+      "classes": 80,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/bmm/3.13.0/bmm-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/bmm/3.13.0/bmm-3.13.0.pom",
+      "members": 81,
+      "sha256": "1f123773885f602666a8028cbef8aadc2cd32dc5edb65131b32a7434d4112751",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/grammars@3.13.0": {
+      "classes": 1258,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/grammars/3.13.0/grammars-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/grammars/3.13.0/grammars-3.13.0.pom",
+      "members": 1259,
+      "sha256": "b31a4c5ea1065800242778cb8803f65ab17be60d7a1c728dff8ef715bf0872d2",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/odin@3.13.0": {
+      "classes": 52,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/odin/3.13.0/odin-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/odin/3.13.0/odin-3.13.0.pom",
+      "members": 53,
+      "sha256": "c148ad3d7252c2c790ba0e63bc4bf69b017a219e91df3b0b20cc9eea1c308e7b",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/openehr-rm@3.13.0": {
+      "classes": 130,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/openehr-rm/3.13.0/openehr-rm-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/openehr-rm/3.13.0/openehr-rm-3.13.0.pom",
+      "members": 131,
+      "sha256": "812b80353091e23ebb5dccaead6b41d0b02011ffd1daa37b1750b604722b855d",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/openehr-terminology@3.13.0": {
+      "classes": 12,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/openehr-terminology/3.13.0/openehr-terminology-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/openehr-terminology/3.13.0/openehr-terminology-3.13.0.pom",
+      "material": {
+        "openEHR and external terminology": {
+          "count": 6,
+          "sha256": "276eb4a2d5ea9cddd91b35b3dd3485b2e634e306f770e20aad1a4cb68662f752"
+        }
+      },
+      "members": 19,
+      "sha256": "13ee4bd8efe8339a7287ffeed1a0eb3266d0b4491ec610a7389c9a15697647c9",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/path-queries@3.13.0": {
+      "classes": 3,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/path-queries/3.13.0/path-queries-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/path-queries/3.13.0/path-queries-3.13.0.pom",
+      "members": 4,
+      "sha256": "0290a5a6b3592d462f9717ad8049796550572e417309a989e3ae38495e978233",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/test-rm@3.13.0": {
+      "classes": 18,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/test-rm/3.13.0/test-rm-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/test-rm/3.13.0/test-rm-3.13.0.pom",
+      "members": 19,
+      "sha256": "042df2a021ecf6f64015b255050d7bebb36d4dc806ec53de3bcbb512788e67f7",
+      "uses": [
+        "instance-test"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/tools@3.13.0": {
+      "classes": 150,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/tools/3.13.0/tools-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/tools/3.13.0/tools-3.13.0.pom",
+      "members": 151,
+      "sha256": "9a49d9649e98b46c17816eb90149339d27067607249a3ffd1e3dec4e68ea1349",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.nedap.healthcare.archie/utils@3.13.0": {
+      "classes": 29,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/nedap/healthcare/archie/utils/3.13.0/utils-3.13.0.jar",
+      "licencePom": "com/nedap/healthcare/archie/utils/3.13.0/utils-3.13.0.pom",
+      "members": 30,
+      "sha256": "d75878d60aac6a49dc1ce0d77da8d9ab2795548e3f31ccb08e0c1196dd59c479",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.networknt/json-schema-validator@2.0.8": {
+      "classes": 315,
+      "declaration": "Apache License Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/networknt/json-schema-validator/2.0.8/json-schema-validator-2.0.8.jar",
+      "licencePom": "com/networknt/json-schema-validator/2.0.8/json-schema-validator-2.0.8.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "material": {
+        "Apache Commons Validator routines": {
+          "count": 9,
+          "sha256": "48c54813f0cc5947454f2da478be3aefe86ed2193e5c8f75087bd39d10a94835"
+        },
+        "JSON Schema drafts": {
+          "count": 19,
+          "sha256": "567e270c3fd5df32e1769153092e3646ff01eaff04411902c01bbc8fa6252f11"
+        },
+        "Unicode 15.0.0 and RFC 5892": {
+          "count": 2,
+          "sha256": "76dfe15f37a773c38d047cb36b882a5013cee3ae9b0cc7bea7364c1e54c59b38"
+        }
+      },
+      "members": 372,
+      "sha256": "26602201cca8a0bc03cd893dad5a719d5218ab3c0b7cda5a68bfbbaa55b6711a",
+      "uses": [
+        "core"
+      ]
+    },
+    "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2": {
+      "classes": 336,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar",
+      "licencePom": "com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.pom",
+      "material": {
+        "Public suffix data": {
+          "count": 1,
+          "sha256": "7076ffac0d1e484bf06468e54f9bcbe5a1775532a8f6cf381a988df58bb1b6c7"
+        },
+        "Twitter HPACK": {
+          "count": 1,
+          "sha256": "0e3a9f347465e55c8db6eb070aca5bcbcf3a959d10f6c1eaad6305dcd71f13d4"
+        }
+      },
+      "members": 343,
+      "sha256": "c771f48075b763f6c322055e21129a94b7de4c1faf3f8f58ace320b0c9517a30",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.squareup.okio/okio-jvm@3.16.4": {
+      "classes": 117,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar",
+      "licencePom": "com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.pom",
+      "members": 119,
+      "sha256": "2196b993cd34dbbd919e7e01f57a4781b58bee80f86106163e287c20343a96a7",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.squareup.okio/okio@3.16.4": {
+      "classes": 0,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "com/squareup/okio/okio/3.16.4/okio-3.16.4.jar",
+      "licencePom": "com/squareup/okio/okio/3.16.4/okio-3.16.4.pom",
+      "members": 114,
+      "sha256": "c9964f394c4cd32b79bf338afbfa2f2297221eee08311787061cea55f87dd60e",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.sun.activation/jakarta.activation@1.2.2": {
+      "classes": 43,
+      "declaration": "EDL 1.0",
+      "files": {
+        "META-INF/LICENSE.md": "87eba02f8a415f1a25de6ca3ac6b5c77eb33f33f00ae5a5f9d6ee963147f7956",
+        "META-INF/NOTICE.md": "6b9afdc018e1d0b4bf935d495ffe865437a5fbf173ad9f3d22365b1ced22e1e7"
+      },
+      "hasIdentity": true,
+      "jar": "com/sun/activation/jakarta.activation/1.2.2/jakarta.activation-1.2.2.jar",
+      "licencePom": "com/sun/activation/all/1.2.2/all-1.2.2.pom",
+      "manifest": [
+        "Bundle-License: http://www.eclipse.org/org/documents/edl-v10.php"
+      ],
+      "members": 50,
+      "sha256": "02156773e4ae9d048d14a56ad35d644bee9f1052a791d072df3ded3c656e6e1a",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.sun.xml.bind/jaxb-core@2.3.0.1": {
+      "classes": 179,
+      "declaration": "CDDL+GPL License",
+      "embedded": {
+        "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.5": {
+          "pomSha256": "fb892aff4c68f0efc4756c97112e044cdd44e73276d3641f9cc1d6ba3c1366e6",
+          "propertiesSha256": "9b7b15be7463078b15fae8338964921e028b3a89c66be64747774fbf77d730d0"
+        },
+        "pkg:maven/org.glassfish.jaxb/jaxb-core@2.3.0.1": {
+          "pomSha256": "c1a3d3fda56df5fabe6fbf9eb39b2a8ce7b53c04801498601e9e4df6d6d85166",
+          "propertiesSha256": "d16ad8b2b509e0481bee3ca7c8a38e75f46309338ac3b4cabd5e05d1df3175b5"
+        },
+        "pkg:maven/org.glassfish.jaxb/txw2@2.3.0.1": {
+          "pomSha256": "38b91b6e93dbe1b4b73464a563545bb6213cc09947fa43bffaafb397379ccbe1",
+          "propertiesSha256": "6f8e5086833f84f1dd06e2963f7ab07e7347b7c70514fd8dd295db5627d62a09"
+        }
+      },
+      "files": {},
+      "hasIdentity": true,
+      "jar": "com/sun/xml/bind/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1.jar",
+      "licencePom": "com/sun/xml/bind/mvn/jaxb-parent/2.3.0.1/jaxb-parent-2.3.0.1.pom",
+      "manifest": [
+        "Bundle-License: http://glassfish.java.net/public/CDDL+GPL_1_1.html"
+      ],
+      "material": {
+        "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.5": {
+          "count": 21,
+          "sha256": "85d093d708f4c06f217d3d92599b0038ecb754111d78ae1bac7e5a30b92e467f"
+        },
+        "pkg:maven/org.glassfish.jaxb/jaxb-core@2.3.0.1": {
+          "count": 105,
+          "sha256": "cdc2fe99c29641c1baeec147bc64e0139c8f15a5ce7de880e2f93e8604836db0"
+        },
+        "pkg:maven/org.glassfish.jaxb/txw2@2.3.0.1": {
+          "count": 53,
+          "sha256": "0843e589845841ad00580b6c76dad0679df2ebd341273fbe568e60d908f3e022"
+        }
+      },
+      "members": 218,
+      "sha256": "d2ecba63615f317a11fb55c6468f6a9480f6411c10951d9881bafd9a9a8d0467",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/com.sun.xml.bind/jaxb-impl@2.3.3": {
+      "classes": 729,
+      "declaration": "Eclipse Distribution License - v 1.0",
+      "embedded": {
+        "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.11": {
+          "pomSha256": "ae1c070432a8cc35b92960758175014e991193af982e0ad083e40885611d7e94",
+          "propertiesSha256": "5d1859b826be16cfaa9f151e063ac7800ee692b721f71004bea56191d9ae2fba"
+        },
+        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.3": {
+          "pomSha256": "92dfe5a3925a9194f0a348ca7a4d5ae7dc64fca79ceab5bcd04ef947f42f36f4",
+          "propertiesSha256": "1bb2c2b53fd57b94788d6b6cca0402245096703863ff9999c9c228dd77ae3a45"
+        },
+        "pkg:maven/org.glassfish.jaxb/txw2@2.3.3": {
+          "pomSha256": "578621ff5ae4feaf6e41c3e0575ba67db3aa57aeb70ed68611795cddfb4b577f",
+          "propertiesSha256": "6f0b00e7b9a5b8579d2c1e77bade070f0378a3dada04dbb624517ff0abaa3d7d"
+        }
+      },
+      "files": {
+        "META-INF/LICENSE.md": "c56e52168c596cb8ca8dca3a648886f19924461928eb8102f5eb31710aee9e31",
+        "META-INF/NOTICE.md": "757d97415f437b8e48ee96694425bbcf25330a2b355348272494fdf57950391a"
+      },
+      "hasIdentity": true,
+      "jar": "com/sun/xml/bind/jaxb-impl/2.3.3/jaxb-impl-2.3.3.jar",
+      "licencePom": "com/sun/xml/bind/mvn/jaxb-parent/2.3.3/jaxb-parent-2.3.3.pom",
+      "manifest": [
+        "Bundle-License: http://www.eclipse.org/org/documents/edl-v10.php"
+      ],
+      "material": {
+        "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.11": {
+          "count": 23,
+          "sha256": "a3b197d7665c898863e18791d4f6d98e70f8f36c273d716f7d46107f9bc243b0"
+        },
+        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.3": {
+          "count": 652,
+          "sha256": "4fb6d53f9ddd93d9b1f5f751426227616f5a20bf3f020b0c5464da3991be7c83"
+        },
+        "pkg:maven/org.glassfish.jaxb/txw2@2.3.3": {
+          "count": 53,
+          "sha256": "43d8de78ed1f6b80d7c47386a3be90d67167aba9dc81d5e85b180dee424c24f8"
+        }
+      },
+      "members": 866,
+      "sha256": "e5178d0c7948247f75a13c689bf36f4d5d4910a121f712aa3b20ae94377069d8",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/commons-codec/commons-codec@1.15": {
+      "classes": 106,
+      "declaration": "Apache License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE.txt": "0e529f7dd092a0c4675485e14c3f79b0c2855fc84830a5b2d79564ba89f71ee6"
+      },
+      "hasIdentity": true,
+      "jar": "commons-codec/commons-codec/1.15/commons-codec-1.15.jar",
+      "licencePom": "org/apache/apache/23/apache-23.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Beider and Morse phonetics": {
+          "count": 159,
+          "sha256": "d4fe80ddf9028130b177db670b2ca2a4b20861c21b19e4077f64b151fe9869d1"
+        }
+      },
+      "members": 239,
+      "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/commons-io/commons-io@2.18.0": {
+      "classes": 371,
+      "declaration": "Apache-2.0",
+      "files": {
+        "META-INF/LICENSE.txt": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+        "META-INF/NOTICE.txt": "67c72e54966f6545bd78b068b6f8ab1cabb5dd040d8a299e5ce00401ebdd030c"
+      },
+      "hasIdentity": true,
+      "jar": "commons-io/commons-io/2.18.0/commons-io-2.18.0.jar",
+      "licencePom": "org/apache/apache/33/apache-33.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 376,
+      "sha256": "f3ca0f8d63c40e23a56d54101c60d5edee136b42d84bfb85bc7963093109cf8b",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/io.github.classgraph/classgraph@4.8.184": {
+      "classes": 254,
+      "declaration": "The MIT License (MIT)",
+      "files": {
+        "LICENSE-ClassGraph.txt": "4107216e853eee237beca89fe7d460271baf03eb70713f796bea46226b568944"
+      },
+      "hasIdentity": true,
+      "jar": "io/github/classgraph/classgraph/4.8.184/classgraph-4.8.184.jar",
+      "licencePom": "io/github/classgraph/classgraph/4.8.184/classgraph-4.8.184.pom",
+      "manifest": [
+        "Bundle-License: http://opensource.org/licenses/MIT"
+      ],
+      "members": 259,
+      "sha256": "6e564e29cec95a392268a609f09071d56199383d906ac70e91753a7998d1a3e8",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/io.opentelemetry.instrumentation/opentelemetry-instrumentation-annotations@2.28.0": {
+      "classes": 4,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "io/opentelemetry/instrumentation/opentelemetry-instrumentation-annotations/2.28.0/opentelemetry-instrumentation-annotations-2.28.0.jar",
+      "licencePom": "io/opentelemetry/instrumentation/opentelemetry-instrumentation-annotations/2.28.0/opentelemetry-instrumentation-annotations-2.28.0.pom",
+      "members": 5,
+      "sha256": "b658258db2821c165fd3e9bc3b6afae4fb17afbd7d61aef989a572e8a367b19f",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/io.opentelemetry/opentelemetry-api@1.67.0": {
+      "classes": 170,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "io/opentelemetry/opentelemetry-api/1.67.0/opentelemetry-api-1.67.0.jar",
+      "licencePom": "io/opentelemetry/opentelemetry-api/1.67.0/opentelemetry-api-1.67.0.pom",
+      "members": 174,
+      "sha256": "538d1dff2f9a37aecbc0ef98fd17273a3affb058e734e6763a3a07a38a5fdc59",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/io.opentelemetry/opentelemetry-common@1.67.0": {
+      "classes": 4,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "io/opentelemetry/opentelemetry-common/1.67.0/opentelemetry-common-1.67.0.jar",
+      "licencePom": "io/opentelemetry/opentelemetry-common/1.67.0/opentelemetry-common-1.67.0.pom",
+      "members": 6,
+      "sha256": "da97bdb395418e16ecdcbe7ad3497f45b9e767ceda4ae7e86133e7a757ac377f",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0": {
+      "classes": 42,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "io/opentelemetry/opentelemetry-context/1.67.0/opentelemetry-context-1.67.0.jar",
+      "licencePom": "io/opentelemetry/opentelemetry-context/1.67.0/opentelemetry-context-1.67.0.pom",
+      "material": {
+        "weak-lock-free": {
+          "count": 9,
+          "sha256": "3dc4d8e3b5ee4bf7c061c4e1bff7d335168d7078ae48d0d943b18fb0a75cf330"
+        }
+      },
+      "members": 44,
+      "sha256": "40fb813fb5e27ec2691daa29c81b572b5b1541ef9b41e62490c3ee3e6407c55e",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0": {
+      "classes": 19,
+      "declaration": "EPL 2.0; GPL2 w/ CPE",
+      "files": {
+        "META-INF/LICENSE.md": "6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b",
+        "META-INF/NOTICE.md": "20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08"
+      },
+      "hasIdentity": true,
+      "jar": "jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.jar",
+      "licencePom": "jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.pom",
+      "manifest": [
+        "Bundle-License: https://www.eclipse.org/legal/epl-2.0, https://www.gnu.org/software/classpath/license.html"
+      ],
+      "members": 24,
+      "sha256": "b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/jakarta.json/jakarta.json-api@2.0.0": {
+      "classes": 35,
+      "declaration": "Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception",
+      "files": {
+        "META-INF/LICENSE.md": "6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b",
+        "META-INF/NOTICE.md": "b21a471dbc5fa314854461caf574b4003088ca5f1614ec2941f4f95901c73113"
+      },
+      "hasIdentity": true,
+      "jar": "jakarta/json/jakarta.json-api/2.0.0/jakarta.json-api-2.0.0.jar",
+      "licencePom": "jakarta/json/jakarta.json-api/2.0.0/jakarta.json-api-2.0.0.pom",
+      "manifest": [
+        "Bundle-License: https://projects.eclipse.org/license/epl-2.0, https://projects.eclipse.org/license/secondary-gpl-2.0-cp"
+      ],
+      "members": 40,
+      "sha256": "f48b744dcd97c2bd4c2bdaed026ccd0e7ad754ec9093b3e765adc84aaf736d49",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.3": {
+      "classes": 112,
+      "declaration": "Eclipse Distribution License - v 1.0",
+      "files": {
+        "META-INF/LICENSE.md": "dcbbdbb512a272b5f1e01e82225a23eba92406ec28f7b36e490057478d8d1570",
+        "META-INF/NOTICE.md": "190bb88e764baa914edd55f80952d0fe63795a4986176afb6b41705e5612c458"
+      },
+      "hasIdentity": true,
+      "jar": "jakarta/xml/bind/jakarta.xml.bind-api/2.3.3/jakarta.xml.bind-api-2.3.3.jar",
+      "licencePom": "jakarta/xml/bind/jakarta.xml.bind-api-parent/2.3.3/jakarta.xml.bind-api-parent-2.3.3.pom",
+      "manifest": [
+        "Bundle-License: http://www.eclipse.org/org/documents/edl-v10.php"
+      ],
+      "members": 120,
+      "sha256": "c04539f472e9a6dd0c7685ea82d677282269ab8e7baca2e14500e381e0c6cec5",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/javax.activation/activation@1.1.1": {
+      "classes": 38,
+      "declaration": "COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) Version 1.0",
+      "files": {
+        "META-INF/LICENSE.txt": "10f3b2b1bbdbba01667bfb3bee47ec989e7c577c244ba74846d55f31d8e2093c"
+      },
+      "hasIdentity": false,
+      "jar": "javax/activation/activation/1.1.1/activation-1.1.1.jar",
+      "licencePom": "javax/activation/activation/1.1.1/activation-1.1.1.pom",
+      "members": 42,
+      "sha256": "ae475120e9fcd99b4b00b38329bd61cdc5eb754eee03fe66c01f50e137724f99",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/javax.activation/javax.activation-api@1.2.0": {
+      "classes": 31,
+      "declaration": "CDDL/GPLv2+CE",
+      "files": {
+        "META-INF/LICENSE.txt": "a14851d626df4d0298a117ac41788bca73a9c24c2ecc2a12fa2a1101ee9fddc8"
+      },
+      "hasIdentity": true,
+      "jar": "javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0.jar",
+      "licencePom": "com/sun/activation/all/1.2.0/all-1.2.0.pom",
+      "manifest": [
+        "Bundle-License: https://github.com/javaee/activation/blob/master/LICENSE.txt"
+      ],
+      "members": 35,
+      "sha256": "43fdef0b5b6ceb31b0424b208b930c74ab58fac2ceeb7b3f6fd3aeb8b5ca4393",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/javax.cache/cache-api@1.1.1": {
+      "classes": 62,
+      "declaration": "Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "javax/cache/cache-api/1.1.1/cache-api-1.1.1.jar",
+      "licencePom": "javax/cache/cache-api/1.1.1/cache-api-1.1.1.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 65,
+      "sha256": "9f34e007edfa82a7b2a2e1b969477dcf5099ce7f4f926fb54ce7e27c4a0cd54b",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/javax.xml.bind/jaxb-api@2.3.1": {
+      "classes": 112,
+      "declaration": "CDDL 1.1; GPL2 w/ CPE",
+      "files": {
+        "META-INF/LICENSE.txt": "5c9d2d07ef2e47ae9c2af9f192c30549b148b9b57a06043ac2fd236250ef8521"
+      },
+      "hasIdentity": true,
+      "jar": "javax/xml/bind/jaxb-api/2.3.1/jaxb-api-2.3.1.jar",
+      "licencePom": "javax/xml/bind/jaxb-api-parent/2.3.1/jaxb-api-parent-2.3.1.pom",
+      "manifest": [
+        "Bundle-License: https://oss.oracle.com/licenses/CDDL+GPL-1.1, https://oss.oracle.com/licenses/CDDL+GPL-1.1"
+      ],
+      "members": 119,
+      "sha256": "88b955a0df57880a26a74708bc34f74dcaf8ebf4e78843a28b50eae945732b06",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/net.sf.saxon/Saxon-HE@13.0": {
+      "classes": 2719,
+      "declaration": "Mozilla Public License Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "net/sf/saxon/Saxon-HE/13.0/Saxon-HE-13.0.jar",
+      "licencePom": "net/sf/saxon/Saxon-HE/13.0/Saxon-HE-13.0.pom",
+      "material": {
+        "Apache regex": {
+          "count": 4,
+          "sha256": "6a7f79aa1924ec08f4bfe3eb41df2e19e358ce4b9592a9945bfac3bdb8536139"
+        },
+        "JCS": {
+          "count": 8,
+          "sha256": "d5b25b40e3789a71456cc825dcdcd98989076cec24a3670c916981b1b9c5d594"
+        },
+        "MPL headers": {
+          "count": 2,
+          "sha256": "4eec446431a2d9b0e5f7d91b9af54be4bd926ed5fd019d4a8fd1f6f1086be63a"
+        },
+        "W3C schemas": {
+          "count": 3,
+          "sha256": "a1ad27a4c7948bb3095496545ade1dd198f0d650f192f3529fa416e170d2aa11"
+        }
+      },
+      "members": 2739,
+      "sha256": "258fb4788b8e1bd986f9aed14269669412da88c7bb289b747878d4353f6168aa",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.abego.treelayout/org.abego.treelayout.core@1.0.3": {
+      "classes": 19,
+      "declaration": "BSD 3-Clause \"New\" or \"Revised\" License (BSD-3-Clause)",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/abego/treelayout/org.abego.treelayout.core/1.0.3/org.abego.treelayout.core-1.0.3.jar",
+      "licencePom": "org/abego/treelayout/org.abego.treelayout.core/1.0.3/org.abego.treelayout.core-1.0.3.pom",
+      "manifest": [
+        "Bundle-License: http://www.abego-software.de/legal/apl-v10.html"
+      ],
+      "members": 22,
+      "sha256": "fa5e31395c39c2e7d46aca0f81f72060931607b2fa41bd36038eb2cb6fb93326",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.antlr/ST4@4.3.4": {
+      "classes": 127,
+      "declaration": "The BSD License",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/antlr/ST4/4.3.4/ST4-4.3.4.jar",
+      "licencePom": "org/antlr/ST4/4.3.4/ST4-4.3.4.pom",
+      "members": 130,
+      "sha256": "f927ac384c46d749f8b5ec68972a53aed21e00313509299616edb73bfa15ff33",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.antlr/antlr-runtime@3.5.3": {
+      "classes": 117,
+      "declaration": "BSD licence",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/antlr/antlr-runtime/3.5.3/antlr-runtime-3.5.3.jar",
+      "licencePom": "org/antlr/antlr-master/3.5.3/antlr-master-3.5.3.pom",
+      "members": 120,
+      "sha256": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.antlr/antlr4-runtime@4.13.2": {
+      "classes": 215,
+      "declaration": "BSD-3-Clause",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.jar",
+      "licencePom": "org/antlr/antlr4-master/4.13.2/antlr4-master-4.13.2.pom",
+      "manifest": [
+        "Bundle-License: https://www.antlr.org/license.html"
+      ],
+      "members": 218,
+      "sha256": "dd3e8a13a2d669bf84fb8d834de35ce4875f27157698d206241ec8488aadcaf7",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.antlr/antlr4@4.13.2": {
+      "classes": 434,
+      "declaration": "BSD-3-Clause",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/antlr/antlr4/4.13.2/antlr4-4.13.2.jar",
+      "licencePom": "org/antlr/antlr4-master/4.13.2/antlr4-master-4.13.2.pom",
+      "material": {
+        "ANTLR templates": {
+          "count": 18,
+          "sha256": "eae9dffde3c24b93acc6b84ffd429398c8ee02796646c8b2ebb47dc273129609"
+        }
+      },
+      "members": 455,
+      "sha256": "e6f0b10d2ad206f338afe16867fc47148b6729d6e3a260ea28379b91f03a3657",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.apache.commons/commons-collections4@4.5.0": {
+      "classes": 615,
+      "declaration": "Apache-2.0",
+      "files": {
+        "META-INF/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE.txt": "bdd8b7d5699e3720277bf2d2b521a2d7cf265815378b6c2e095cbc72d5b0e981"
+      },
+      "hasIdentity": true,
+      "jar": "org/apache/commons/commons-collections4/4.5.0/commons-collections4-4.5.0.jar",
+      "licencePom": "org/apache/apache/33/apache-33.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 620,
+      "sha256": "00f93263c267be201b8ae521b44a7137271b16688435340bf629db1bac0a5845",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.apache.commons/commons-lang3@3.20.0": {
+      "classes": 422,
+      "declaration": "Apache-2.0",
+      "files": {
+        "META-INF/LICENSE.txt": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7",
+        "META-INF/NOTICE.txt": "64bc8696af3f6c770521412b85d3a733fa44b2ef5b0f4bd739e0c4d02eca492a"
+      },
+      "hasIdentity": true,
+      "jar": "org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar",
+      "licencePom": "org/apache/apache/35/apache-35.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 427,
+      "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.apache.commons/commons-text@1.13.0": {
+      "classes": 165,
+      "declaration": "Apache-2.0",
+      "files": {
+        "META-INF/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE.txt": "fd51c935f770c3298580cd241639cb3650d14b6645e9e352d1e61578a811aa7e"
+      },
+      "hasIdentity": true,
+      "jar": "org/apache/commons/commons-text/1.13.0/commons-text-1.13.0.jar",
+      "licencePom": "org/apache/apache/33/apache-33.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 170,
+      "sha256": "1e323a501127df78ed0987f345d69d65d0ea7fa3d4fb5b3f84aaeba3a8b20f38",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0": {
+      "classes": 1373,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {
+        "LICENSE.txt": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "NOTICE.txt": "4f939938248b5ad39480eb4026325bebb2241ae55537cfe29a0c0eb82f3393e1"
+      },
+      "hasIdentity": false,
+      "jar": "org/apache/xmlbeans/xmlbeans/3.1.0/xmlbeans-3.1.0.jar",
+      "licencePom": "org/apache/xmlbeans/xmlbeans/3.1.0/xmlbeans-3.1.0.pom",
+      "material": {
+        "Apache 1.1 headers in source": {
+          "count": 3,
+          "sha256": "025c0e76733c040ab71e937c81e7a334ac5fe7f1c8b070a8d6bceed9a758a9c7"
+        },
+        "Regex and SOAP": {
+          "count": 62,
+          "sha256": "054962cf6d5159092ccdf90926bfd437fd123aa9aff9caf97308b5360c15fd4d"
+        },
+        "Schema sources": {
+          "count": 6,
+          "sha256": "013893186217f0188d2599d58df514ebb2f1a838e47f0281ad7ca9cbf057e698"
+        }
+      },
+      "members": 1938,
+      "sha256": "a19ea1ec835a101165f7aa3c55427e81b5f2b187bfe7689a19277c51402620b0",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/aql@2.37.0": {
+      "classes": 123,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/aql/2.37.0/aql-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "members": 126,
+      "sha256": "44184fbb39dbb4bd919191c3e3ce4a7d40f0790a099ea397d49093b7f33cb319",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/generator-commons@2.37.0": {
+      "classes": 89,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/generator-commons/2.37.0/generator-commons-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "members": 92,
+      "sha256": "20a1878020a6729c3f6e0df9df71bdc81b2c7d8083bb3ed8d104dfbc8186810a",
+      "uses": [
+        "instance-test"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/opt-1.4@2.37.0": {
+      "classes": 721,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/opt-1.4/2.37.0/opt-1.4-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "material": {
+        "CompositionTemplate": {
+          "count": 1,
+          "sha256": "d7655aa021d0b1109645edc46b4f3315dc5fa5b25bc2bf2426023913628cd855"
+        },
+        "XMLBeans compiled schemas": {
+          "count": 731,
+          "sha256": "475198095a8e1cd50a6ec137da71951bdad1dfa8933913e9d4bc65ee60a1f3f0"
+        },
+        "openEHR and Ocean XSD": {
+          "count": 12,
+          "sha256": "4a6a6048e41851f0f5888c79dbc6f5aacbe1ce91e6e359b5ea1db0991c0c47af"
+        }
+      },
+      "members": 1467,
+      "sha256": "2bf20196a9b269fb2e9a8c49d0d879a97d54bd2c1b61dfcf892ee64d91566b55",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/serialisation@2.37.0": {
+      "classes": 185,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/serialisation/2.37.0/serialisation-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "material": {
+        "Encoder tables": {
+          "count": 2,
+          "sha256": "4c34f83a49153a96870f1e41d351e2c2861c9f0ccb868be5db97735f4750fff1"
+        }
+      },
+      "members": 190,
+      "sha256": "ccb5706ca0d483634514f7a9c07c74988f949a7fa4e5172898ca9857b492e029",
+      "uses": [
+        "instance-test"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/terminology@2.37.0": {
+      "classes": 10,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/terminology/2.37.0/terminology-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "members": 13,
+      "sha256": "f0acc9061263c07b7b589d9b9e304ab3539c494ced81492994eebda6de5cbf01",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/util@2.37.0": {
+      "classes": 19,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/util/2.37.0/util-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "members": 22,
+      "sha256": "92bc519a73b479d9c1c440304a5bf15b228100c4af3459d8e62917895d386891",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/validation@2.37.0": {
+      "classes": 67,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/validation/2.37.0/validation-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "members": 70,
+      "sha256": "9445413a9be78800c38a3312f9b2504d7b9f62bf73c52ffff152ad32cf4338bf",
+      "uses": [
+        "instance-test"
+      ]
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/web-template@2.37.0": {
+      "classes": 58,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/ehrbase/openehr/sdk/web-template/2.37.0/web-template-2.37.0.jar",
+      "licencePom": "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom",
+      "members": 61,
+      "sha256": "704e0b31e0f92eb06cd67627be9266bd06f1a32985aaf044abe0980c0fe09280",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.glassfish/jakarta.json@2.0.1?classifier=module": {
+      "classes": 62,
+      "declaration": "Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception",
+      "files": {
+        "META-INF/LICENSE.md": "6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b",
+        "META-INF/NOTICE.md": "b21a471dbc5fa314854461caf574b4003088ca5f1614ec2941f4f95901c73113"
+      },
+      "hasIdentity": true,
+      "jar": "org/glassfish/jakarta.json/2.0.1/jakarta.json-2.0.1-module.jar",
+      "licencePom": "org/glassfish/json/2.0.1/json-2.0.1.pom",
+      "manifest": [
+        "Bundle-License: https://projects.eclipse.org/license/epl-2.0, https://projects.eclipse.org/license/secondary-gpl-2.0-cp"
+      ],
+      "members": 69,
+      "sha256": "5693bff8f3bf6c0e970a60ba663a4a2f3088f1d361a967bb2307de76726c721d",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.javassist/javassist@3.28.0-GA": {
+      "classes": 426,
+      "declaration": "MPL 1.1; LGPL 2.1; Apache License 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.jar",
+      "licencePom": "org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.pom",
+      "manifest": [
+        "Bundle-License: http://www.mozilla.org/MPL/MPL-1.1.html, http://www.gnu.org/licenses/lgpl-2.1.html, http://www.apache.org/licenses/"
+      ],
+      "material": {
+        "Java source backups": {
+          "count": 11,
+          "sha256": "e9ac006cbe1698805fb656f9e045bbba6c0c1c5f79de5c391d3ef02a69736da8"
+        }
+      },
+      "members": 453,
+      "sha256": "57d0a9e9286f82f4eaa851125186997f811befce0e2060ff0a15a77f5a9dd9a7",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21": {
+      "classes": 974,
+      "declaration": "Apache-2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.jar",
+      "licencePom": "org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.pom",
+      "members": 986,
+      "sha256": "6558a3d233da56a20934b32159f9db5f86ed5816ef098f78a2c223dc6abb79dd",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.jspecify/jspecify@1.0.1": {
+      "classes": 5,
+      "declaration": "The Apache License, Version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+      "licencePom": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "members": 6,
+      "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.leadpony.justify/justify@3.1.0": {
+      "classes": 418,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/leadpony/justify/justify/3.1.0/justify-3.1.0.jar",
+      "licencePom": "org/leadpony/justify/justify-parent/3.1.0/justify-parent-3.1.0.pom",
+      "material": {
+        "Schema drafts": {
+          "count": 3,
+          "sha256": "743a9a0bf81d193a2afd25c4cdc0486e181f998b24d8aaf4f3b3e6cada35d33d"
+        }
+      },
+      "members": 428,
+      "sha256": "cd055efb3e7681684e1cfed5c7d027cab82e1dba98ad73d219b4e28f38277468",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.reflections/reflections@0.10.2": {
+      "classes": 74,
+      "declaration": "WTFPL; The Apache Software License, Version 2.0",
+      "files": {},
+      "hasIdentity": true,
+      "jar": "org/reflections/reflections/0.10.2/reflections-0.10.2.jar",
+      "licencePom": "org/reflections/reflections/0.10.2/reflections-0.10.2.pom",
+      "manifest": [
+        "Bundle-License: http://www.wtfpl.net/, http://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 77,
+      "sha256": "938a2d08fe54050d7610b944d8ddc3a09355710d9e6be0aac838dbc04e9a2825",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16": {
+      "classes": 9,
+      "declaration": "Apache License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE.txt": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+      },
+      "hasIdentity": true,
+      "jar": "org/slf4j/jcl-over-slf4j/2.0.16/jcl-over-slf4j-2.0.16.jar",
+      "licencePom": "org/slf4j/jcl-over-slf4j/2.0.16/jcl-over-slf4j-2.0.16.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Commons Logging": {
+          "count": 8,
+          "sha256": "11efad0abb35f6efc170fdfac04b54a81f34f25d89ac1c4a912502ce7a9eaa86"
+        }
+      },
+      "members": 14,
+      "sha256": "5744d62c5af556e839ab922c9fa3f737f0a5971e478ba68b2eb5256b2842ec78",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.slf4j/slf4j-api@2.0.17": {
+      "classes": 56,
+      "declaration": "MIT",
+      "files": {
+        "META-INF/LICENSE.txt": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+      },
+      "hasIdentity": true,
+      "jar": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+      "licencePom": "org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom",
+      "manifest": [
+        "Bundle-License: https://opensource.org/license/mit"
+      ],
+      "members": 60,
+      "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+      "uses": [
+        "core"
+      ]
+    },
+    "pkg:maven/org.slf4j/slf4j-api@2.0.18": {
+      "classes": 56,
+      "declaration": "MIT",
+      "files": {
+        "META-INF/LICENSE.txt": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+      },
+      "hasIdentity": true,
+      "jar": "org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar",
+      "licencePom": "org/slf4j/slf4j-bom/2.0.18/slf4j-bom-2.0.18.pom",
+      "manifest": [
+        "Bundle-License: https://opensource.org/license/mit"
+      ],
+      "members": 60,
+      "sha256": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.slf4j/slf4j-nop@2.0.17": {
+      "classes": 2,
+      "declaration": "MIT",
+      "files": {
+        "META-INF/LICENSE.txt": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+      },
+      "hasIdentity": true,
+      "jar": "org/slf4j/slf4j-nop/2.0.17/slf4j-nop-2.0.17.jar",
+      "licencePom": "org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom",
+      "manifest": [
+        "Bundle-License: https://opensource.org/license/mit"
+      ],
+      "members": 7,
+      "sha256": "3716f83649ec66161a2edefd4f49df34d1dd1c51cdcf941996c6987260f0a829",
+      "uses": [
+        "core"
+      ]
+    },
+    "pkg:maven/org.threeten/threeten-extra@1.8.0": {
+      "classes": 112,
+      "declaration": "BSD 3-clause",
+      "files": {
+        "META-INF/LICENSE.txt": "ff3c303a06b9007bf90c7c2c2acac3afdd2af2b504fad21e8b27c9605e1fbcd4"
+      },
+      "hasIdentity": true,
+      "jar": "org/threeten/threeten-extra/1.8.0/threeten-extra-1.8.0.jar",
+      "licencePom": "org/threeten/threeten-extra/1.8.0/threeten-extra-1.8.0.pom",
+      "manifest": [
+        "Bundle-License: https://raw.githubusercontent.com/ThreeTen/threeten-extra/main/LICENSE.txt"
+      ],
+      "material": {
+        "Leap seconds": {
+          "count": 1,
+          "sha256": "fc605c5496a9efd319c1207d57ee05ac56a84d86a13c15837cc9759673d949c6"
+        }
+      },
+      "members": 140,
+      "sha256": "51e4d21edc4e9447f7760c050e0baee75d7d973f387ba605a17abdc4d24fd6d8",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.xmlresolver/xmlresolver@6.0.23": {
+      "classes": 93,
+      "declaration": "Apache License version 2.0",
+      "files": {},
+      "hasIdentity": false,
+      "jar": "org/xmlresolver/xmlresolver/6.0.23/xmlresolver-6.0.23.jar",
+      "licencePom": "org/xmlresolver/xmlresolver/6.0.23/xmlresolver-6.0.23.pom",
+      "material": {
+        "Catalog schemas": {
+          "count": 5,
+          "sha256": "40f008904002d2c8cc281165d6d39fdec66335ce27aafd026acc13c0aa5b231c"
+        }
+      },
+      "members": 99,
+      "sha256": "8bd99540e826dada93126fa05c3a0b54f5db00701d7be98193673099307e77e2",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/org.xmlresolver/xmlresolver@6.0.23?classifier=data": {
+      "classes": 0,
+      "declaration": "Apache License version 2.0",
+      "files": {
+        "org/xmlresolver/notices/w3c-license.txt": "9a3ac27f4c5954a3e4afcf8311e36be7cd84c32a3681312de7563ce112b9cad0"
+      },
+      "hasIdentity": false,
+      "jar": "org/xmlresolver/xmlresolver/6.0.23/xmlresolver-6.0.23-data.jar",
+      "licencePom": "org/xmlresolver/xmlresolver/6.0.23/xmlresolver-6.0.23.pom",
+      "material": {
+        "Catalogs": {
+          "count": 5,
+          "sha256": "77376b76fea2b419154b5bbc432961bf4b5ec0d8ad74ab9db44aa32177837553"
+        },
+        "RDDL": {
+          "count": 33,
+          "sha256": "3d5a8cfabb007c561a0dbbd5ce0af2679a4e407ac8d47073df1c6ccfcaa75f17"
+        },
+        "W3C": {
+          "count": 326,
+          "sha256": "10550318862951e20d55b93ed7583c82f5bfd3321062163583f11a36fe233846"
+        }
+      },
+      "members": 373,
+      "sha256": "0614b78ce484ce33670dc842b75efc8961af9bd6145edb65a34865dc521629de",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/tools.jackson.core/jackson-core@3.1.8": {
+      "classes": 219,
+      "declaration": "The Apache Software License, Version 2.0",
+      "embedded": {
+        "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1": {
+          "dependencyIn": "pkg:maven/tools.jackson.core/jackson-core@3.1.8"
+        }
+      },
+      "files": {
+        "META-INF/FastDoubleParser-LICENSE": "59067508e44346bf93dc9c5e4d673a67ecd77988c2020bb5e0f8667eb199f396",
+        "META-INF/FastDoubleParser-ThirdParty-LICENSE": "dbc36f9422a40d58d1a214080583667cfd37d61c2fae1657d981edda2a60727f",
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d",
+        "META-INF/Schubfach-LICENSE": "12d39a6615219d73202300715e365bec2b958f858d1e837c8f2dace57f905969"
+      },
+      "hasIdentity": true,
+      "jar": "tools/jackson/core/jackson-core/3.1.8/jackson-core-3.1.8.jar",
+      "licencePom": "tools/jackson/core/jackson-core/3.1.8/jackson-core-3.1.8.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "material": {
+        "Schubfach": {
+          "count": 3,
+          "sha256": "c99243755b74cdf51447897a41ab889ede1c4668cdb1939bc789108c2b448e66"
+        },
+        "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1": {
+          "count": 43,
+          "sha256": "de18350d10df5f2e722e223fd4d8cee147180f226f1d08f49845e9568601df3c"
+        }
+      },
+      "members": 228,
+      "sha256": "762caa009970e8c35527fcc2cfbde50afed0d6a195ee4a7fac22d80fea72c471",
+      "uses": [
+        "reader-java"
+      ]
+    },
+    "pkg:maven/tools.jackson.core/jackson-databind@3.1.8": {
+      "classes": 907,
+      "declaration": "The Apache Software License, Version 2.0",
+      "files": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302"
+      },
+      "hasIdentity": true,
+      "jar": "tools/jackson/core/jackson-databind/3.1.8/jackson-databind-3.1.8.jar",
+      "licencePom": "tools/jackson/core/jackson-databind/3.1.8/jackson-databind-3.1.8.pom",
+      "manifest": [
+        "Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "members": 913,
+      "sha256": "2e7583c96f3eaf11591a727c75278b25a0f1227d29a7c5e8306f252f441bfb58",
+      "uses": [
+        "reader-java"
+      ]
+    }
+  },
+  "embeddedPurls": [
+    "pkg:maven/ch.randelshofer/fastdoubleparser@1.0.90",
+    "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1",
+    "pkg:maven/com.esotericsoftware/kryo@5.6.2",
+    "pkg:maven/com.esotericsoftware/minlog@1.3.1",
+    "pkg:maven/com.esotericsoftware/reflectasm@1.11.9",
+    "pkg:maven/com.ibm.icu/collate@78.1",
+    "pkg:maven/com.ibm.icu/core@78.1",
+    "pkg:maven/com.ibm.icu/currdata@78.1",
+    "pkg:maven/com.ibm.icu/langdata@78.1",
+    "pkg:maven/com.ibm.icu/regiondata@78.1",
+    "pkg:maven/com.ibm.icu/tools_taglets@78.1",
+    "pkg:maven/com.ibm.icu/translit@78.1",
+    "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.11",
+    "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.5",
+    "pkg:maven/org.glassfish.jaxb/jaxb-core@2.3.0.1",
+    "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.3",
+    "pkg:maven/org.glassfish.jaxb/txw2@2.3.0.1",
+    "pkg:maven/org.glassfish.jaxb/txw2@2.3.3",
+    "pkg:maven/org.objenesis/objenesis@3.4",
+    "pkg:maven/org.ow2.asm/asm@5.1"
+  ],
+  "fileReview": {
+    "0e529f7dd092a0c4675485e14c3f79b0c2855fc84830a5b2d79564ba89f71ee6": "Commons Codec, Kevin Atkinson test data and Beider and Morse attribution",
+    "0f1a14885224ff88990d6ddf9bc8b4da0bb33de3bab56dd749a7501c99e5d5f5": "Objenesis attribution under Apache-2.0",
+    "10f3b2b1bbdbba01667bfb3bee47ec989e7c577c244ba74846d55f31d8e2093c": "CDDL-1.0, GPLv2 and conditional Classpath exception",
+    "12d39a6615219d73202300715e365bec2b958f858d1e837c8f2dace57f905969": "Schubfach MIT",
+    "190bb88e764baa914edd55f80952d0fe63795a4986176afb6b41705e5612c458": "Jakarta XML Binding EDL-1.0, BSD-3-Clause, third-party list",
+    "20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08": "Jakarta Annotations EPL and conditional secondary terms",
+    "4107216e853eee237beca89fe7d460271baf03eb70713f796bea46226b568944": "MIT, Luke Hutchison",
+    "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc": "MIT, QOS.ch",
+    "4f939938248b5ad39480eb4026325bebb2241ae55537cfe29a0c0eb82f3393e1": "XMLBeans attribution including BEA, Xerces-J, Axis, W3C and Apache XML Commons resolver",
+    "59067508e44346bf93dc9c5e4d673a67ecd77988c2020bb5e0f8667eb199f396": "FastDoubleParser MIT, plus derivation and attribution references",
+    "5c9d2d07ef2e47ae9c2af9f192c30549b148b9b57a06043ac2fd236250ef8521": "CDDL-1.1, GPLv2 and conditional Classpath exception",
+    "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201": "Jackson attribution",
+    "64bc8696af3f6c770521412b85d3a733fa44b2ef5b0f4bd739e0c4d02eca492a": "Commons Lang attribution",
+    "66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92": "Apache-2.0 reference only",
+    "67c72e54966f6545bd78b068b6f8ab1cabb5dd040d8a299e5ce00401ebdd030c": "Commons IO attribution",
+    "6b9afdc018e1d0b4bf935d495ffe865437a5fbf173ad9f3d22365b1ced22e1e7": "Jakarta Activation EDL-1.0, BSD-3-Clause, JUnit reference",
+    "6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b": "EPL-2.0, GPLv2 and Classpath exception",
+    "7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed": "Jackson attribution",
+    "757d97415f437b8e48ee96694425bbcf25330a2b355348272494fdf57950391a": "Eclipse JAXB implementation EDL-1.0, BSD-3-Clause, third-party list including pending terms",
+    "87eba02f8a415f1a25de6ca3ac6b5c77eb33f33f00ae5a5f9d6ee963147f7956": "Oracle BSD-3-Clause text",
+    "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac": "Apache-2.0",
+    "9a3ac27f4c5954a3e4afcf8311e36be7cd84c32a3681312de7563ce112b9cad0": "W3C terms for schemas and documents",
+    "a14851d626df4d0298a117ac41788bca73a9c24c2ecc2a12fa2a1101ee9fddc8": "CDDL-1.1, GPLv2 and conditional Classpath exception",
+    "a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d": "Jackson attribution including FastDoubleParser and Schubfach",
+    "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7": "Apache-2.0",
+    "b21a471dbc5fa314854461caf574b4003088ca5f1614ec2941f4f95901c73113": "Jakarta JSON, EPL and conditional secondary terms, third-party list",
+    "bdd8b7d5699e3720277bf2d2b521a2d7cf265815378b6c2e095cbc72d5b0e981": "Commons Collections attribution",
+    "c56e52168c596cb8ca8dca3a648886f19924461928eb8102f5eb31710aee9e31": "Oracle BSD-3-Clause text",
+    "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c": "Apache-2.0",
+    "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30": "Apache-2.0",
+    "d21413eb5d646fbc27ba7ced5c4e8f01d721e60265018c0d56f3342e4671e043": "MIT, Zafar Khaja",
+    "d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302": "Jackson attribution",
+    "dbc36f9422a40d58d1a214080583667cfd37d61c2fae1657d981edda2a60727f": "fast_double_parser BSL-1.0, fast_float MIT and bigint BSD-2-Clause excerpts",
+    "dcbbdbb512a272b5f1e01e82225a23eba92406ec28f7b36e490057478d8d1570": "Oracle BSD-3-Clause text",
+    "e5e8fe25449652f4dc49c064c0440f1a871a5df744cb38ca24496141c2c48997": "Dependency statement only",
+    "e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1": "Jackson attribution including FastDoubleParser and Schubfach",
+    "fd51c935f770c3298580cd241639cb3650d14b6645e9e352d1e61578a811aa7e": "Commons Text attribution",
+    "ff3c303a06b9007bf90c7c2c2acac3afdd2af2b504fad21e8b27c9605e1fbcd4": "ThreeTen BSD-3-Clause"
+  },
+  "findings": {
+    "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-base@9.0.1": "The storage response CodeSystem explicitly names Apache-2.0. Verify all other content individually.",
+    "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.r4@6.10.3": "Review generated FHIR model and terminology classes independently of the Java library declaration.",
+    "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.utilities@6.10.3": "Distinguish SPDX CodeSystem data, OID and language tables, translations and message templates from the software licence.",
+    "pkg:maven/com.esotericsoftware.kryo/kryo5@5.6.2": "BSD-declared Kryo5 contains the Apache-2.0 files from Objenesis. Obtain the separate BSD notices for Kryo, ReflectASM, MinLog and ASM.",
+    "pkg:maven/com.ethlo.time/itu@1.14.0": "Obtain the Apache-2.0 text and verify leap-second data provenance.",
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13": "Retain Jackson notices and all three numerical licence files. Resolve exact Schubfach, fast_double_parser, fast_float and bigint revisions and preserve all copyright variants.",
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4": "Retain Jackson notices and all three numerical licence files. Resolve exact Schubfach, fast_double_parser, fast_float and bigint revisions and preserve all copyright variants.",
+    "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.18.13": "Include full Apache-2.0 terms and NOTICE.",
+    "pkg:maven/com.google.guava/guava@33.7.2-jre": "Verify public suffix data origins, version and terms separately from Guava code.",
+    "pkg:maven/com.ibm.icu/icu4j@78.1": "Reconcile Unicode-3.0 and all ICU data notices. Module identifiers may be internal to ICU4J.",
+    "pkg:maven/com.nedap.healthcare.archie/openehr-terminology@3.13.0": "Keep openEHR and translation rights separate from the Archie code licence. External code sets name ISO 3166-1, ISO 639-1 and IANA character sets and media types.",
+    "pkg:maven/com.networknt/json-schema-validator@2.0.8": "Reconcile Apache Commons Validator routines, JSON Schema drafts, Unicode DerivedJoiningType 15.0.0 and RFC 5892 data independently.",
+    "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2": "Retain upstream code credits. Verify the public suffix snapshot, version and applicable source obligations.",
+    "pkg:maven/com.sun.xml.bind/jaxb-core@2.3.0.1": "Resolve CDDL and GPL obligations separately for both JAXB modules and Istack. Check each Classpath exception designation.",
+    "pkg:maven/com.sun.xml.bind/jaxb-impl@2.3.3": "Retain EDL and BSD terms and resolve project-level third-party applicability, including wagon-http-lightweight marked pending.",
+    "pkg:maven/commons-codec/commons-codec@1.15": "Preserve Beider and Morse attribution. Check referenced test data only where distributed.",
+    "pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0": "Verify the vendored WeakConcurrentMap revision and retain Apache credits.",
+    "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0": "Check EPL conditions for secondary terms.",
+    "pkg:maven/jakarta.json/jakarta.json-api@2.0.0": "Review EPL conditions for secondary terms and the project-level third-party list.",
+    "pkg:maven/javax.activation/activation@1.1.1": "POM names only CDDL-1.0. The JAR also includes GPLv2 and a file-specific Classpath exception. Confirm the applicable terms.",
+    "pkg:maven/javax.activation/javax.activation-api@1.2.0": "Verify CDDL and GPL terms, source duties and per-file exceptions.",
+    "pkg:maven/javax.xml.bind/jaxb-api@2.3.1": "Verify CDDL and GPL terms, source duties and per-file exceptions.",
+    "pkg:maven/net.sf.saxon/Saxon-HE@13.0": "Check source availability, MPL restrictions, W3C XSD terms and all file-specific JCS, regex and legacy notices.",
+    "pkg:maven/org.antlr/antlr4@4.13.2": "Preserve BSD template headers. Review generated outputs separately.",
+    "pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0": "Preserve all NOTICE credits. Resolve the Apache 1.1 headers and verify versions and inclusion of Xerces-J, Axis, XML Commons resolver and W3C material.",
+    "pkg:maven/org.ehrbase.openehr.sdk/opt-1.4@2.37.0": "Resolve model and schema rights separately, including Ocean Informatics and the generated bindings.",
+    "pkg:maven/org.ehrbase.openehr.sdk/serialisation@2.37.0": "Check encoded path tables separately from SDK code.",
+    "pkg:maven/org.glassfish/jakarta.json@2.0.1?classifier=module": "Review EPL conditions for secondary terms and the project-level third-party list.",
+    "pkg:maven/org.javassist/javassist@3.28.0-GA": "Includes Java source backup files with MPL 1.1, LGPL 2.1 or later and Apache-2.0 alternatives. Review before any selection.",
+    "pkg:maven/org.leadpony.justify/justify@3.1.0": "Review JSON Schema drafts.",
+    "pkg:maven/org.reflections/reflections@0.10.2": "Resolve the scope of both declared terms before choosing any option.",
+    "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16": "Resolve the Apache-2.0 declaration and source headers alongside the QOS.ch MIT file.",
+    "pkg:maven/org.threeten/threeten-extra@1.8.0": "Check leap-second data independently.",
+    "pkg:maven/org.xmlresolver/xmlresolver@6.0.23": "Check XML catalog schema terms.",
+    "pkg:maven/org.xmlresolver/xmlresolver@6.0.23?classifier=data": "Preserve W3C notices and changes. Check the Jonathan Borden RDDL notice and catalog terms separately.",
+    "pkg:maven/tools.jackson.core/jackson-core@3.1.8": "Retain Jackson notices and all three numerical licence files. Resolve exact Schubfach, fast_double_parser, fast_float and bigint revisions and preserve all copyright variants."
+  },
+  "locks": {
+    "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
+    "validation/instances/openehr/runtime.tsv": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb"
+  },
+  "patterns": {
+    "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-base@9.0.1": {
+      "HAPI storage CodeSystem": "/HapiFhirStorageResponseCode[.]json$"
+    },
+    "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.utilities@6.10.3": {
+      "Messages and translations": "(?:[.]po$|^Messages.*[.]properties$)",
+      "SPDX CodeSystem, OIDs and languages": "^(?:spdx[.]json|lang[.]dat[.]txt|languages[.]csv|oidregistry[.]csv)$"
+    },
+    "pkg:maven/com.esotericsoftware.kryo/kryo5@5.6.2": {
+      "pkg:maven/com.esotericsoftware/kryo@5.6.2": "^com/esotericsoftware/kryo/kryo5/(?!minlog/|objenesis/|reflectasm/|asm/)",
+      "pkg:maven/com.esotericsoftware/minlog@1.3.1": "^com/esotericsoftware/kryo/kryo5/minlog/",
+      "pkg:maven/com.esotericsoftware/reflectasm@1.11.9": "^com/esotericsoftware/kryo/kryo5/reflectasm/",
+      "pkg:maven/org.objenesis/objenesis@3.4": "^com/esotericsoftware/kryo/kryo5/objenesis/",
+      "pkg:maven/org.ow2.asm/asm@5.1": "^com/esotericsoftware/kryo/kryo5/asm/"
+    },
+    "pkg:maven/com.ethlo.time/itu@1.14.0": {
+      "Leap seconds": "^leap_second_dates[.]csv$"
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13": {
+      "Schubfach": "/io/schubfach/.*[.]class$",
+      "pkg:maven/ch.randelshofer/fastdoubleparser@1.0.90": "/internal/shaded/fdp/.*[.]class$"
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4": {
+      "Schubfach": "/io/schubfach/.*[.]class$",
+      "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1": "/internal/shaded/fdp/.*[.]class$"
+    },
+    "pkg:maven/com.google.guava/guava@33.7.2-jre": {
+      "Murmur3 and concurrency": "/(?:Murmur3_.*|Striped|AtomicDoubleArray|MoreExecutors|SmallCharMatcher)[.]class$",
+      "Public suffix patterns": "^com/google/thirdparty/publicsuffix/"
+    },
+    "pkg:maven/com.ibm.icu/icu4j@78.1": {
+      "pkg:maven/com.ibm.icu/collate@78.1": "/icudata/coll/",
+      "pkg:maven/com.ibm.icu/core@78.1": "^com/ibm/icu/lang/",
+      "pkg:maven/com.ibm.icu/currdata@78.1": "/icudata/curr/",
+      "pkg:maven/com.ibm.icu/langdata@78.1": "/icudata/lang/",
+      "pkg:maven/com.ibm.icu/regiondata@78.1": "/icudata/region/",
+      "pkg:maven/com.ibm.icu/tools_taglets@78.1": "^com/ibm/icu/dev/tool/docs/",
+      "pkg:maven/com.ibm.icu/translit@78.1": "/icudata/translit/"
+    },
+    "pkg:maven/com.nedap.healthcare.archie/openehr-terminology@3.13.0": {
+      "openEHR and external terminology": "^openEHR_RM/"
+    },
+    "pkg:maven/com.networknt/json-schema-validator@2.0.8": {
+      "Apache Commons Validator routines": "^com/networknt/org/apache/commons/validator/.*[.]class$",
+      "JSON Schema drafts": "^draft",
+      "Unicode 15.0.0 and RFC 5892": "^ucd/"
+    },
+    "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2": {
+      "Public suffix data": "/PublicSuffixDatabase[.]list$",
+      "Twitter HPACK": "/http2/Huffman[.]class$"
+    },
+    "pkg:maven/com.sun.xml.bind/jaxb-core@2.3.0.1": {
+      "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.5": "com/sun/istack/.*[.]class$",
+      "pkg:maven/org.glassfish.jaxb/jaxb-core@2.3.0.1": "com/sun/xml/bind/.*[.]class$",
+      "pkg:maven/org.glassfish.jaxb/txw2@2.3.0.1": "com/sun/xml/txw2/.*[.]class$"
+    },
+    "pkg:maven/com.sun.xml.bind/jaxb-impl@2.3.3": {
+      "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.11": "com/sun/istack/.*[.]class$",
+      "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.3": "com/sun/xml/bind/.*[.]class$",
+      "pkg:maven/org.glassfish.jaxb/txw2@2.3.3": "com/sun/xml/txw2/.*[.]class$"
+    },
+    "pkg:maven/commons-codec/commons-codec@1.15": {
+      "Beider and Morse phonetics": "/language/bm/"
+    },
+    "pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0": {
+      "weak-lock-free": "/internal/shaded/.*[.]class$"
+    },
+    "pkg:maven/net.sf.saxon/Saxon-HE@13.0": {
+      "Apache regex": "/regex/RE(?:Compiler|Matcher|Program|SyntaxException)[.]class$",
+      "JCS": "/serialize/jcs/",
+      "MPL headers": "/(?:FunctionStreamabilityHelper|ma/trie/ImmutableList)[.]class$",
+      "W3C schemas": "/data/.*[.]xsd$"
+    },
+    "pkg:maven/org.antlr/antlr4@4.13.2": {
+      "ANTLR templates": "/templates/"
+    },
+    "pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0": {
+      "Apache 1.1 headers in source": "/(?:[JM]Invokable|JamServiceContext)[.]class$",
+      "Regex and SOAP": "/impl/(?:regex|soap)/",
+      "Schema sources": "[.]xsd$"
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/opt-1.4@2.37.0": {
+      "CompositionTemplate": "/CompositionTemplate[.]xsd$",
+      "XMLBeans compiled schemas": "[.]xsb$",
+      "openEHR and Ocean XSD": "[.]xsd$"
+    },
+    "pkg:maven/org.ehrbase.openehr.sdk/serialisation@2.37.0": {
+      "Encoder tables": "[.]csv$"
+    },
+    "pkg:maven/org.javassist/javassist@3.28.0-GA": {
+      "Java source backups": "[.]java~$"
+    },
+    "pkg:maven/org.leadpony.justify/justify@3.1.0": {
+      "Schema drafts": "[.]json$"
+    },
+    "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16": {
+      "Commons Logging": "^org/apache/commons/logging/"
+    },
+    "pkg:maven/org.threeten/threeten-extra@1.8.0": {
+      "Leap seconds": "/LeapSeconds[.]txt$"
+    },
+    "pkg:maven/org.xmlresolver/xmlresolver@6.0.23": {
+      "Catalog schemas": "/schemas/"
+    },
+    "pkg:maven/org.xmlresolver/xmlresolver@6.0.23?classifier=data": {
+      "Catalogs": "/(?:xmlcatalogs|xmlresolver)[.]org/",
+      "RDDL": "/www[.]rddl[.]org/",
+      "W3C": "/www[.]w3[.]org/"
+    },
+    "pkg:maven/tools.jackson.core/jackson-core@3.1.8": {
+      "Schubfach": "/io/schubfach/.*[.]class$",
+      "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1": "/internal/shaded/fdp/.*[.]class$"
+    }
+  },
+  "redistribution": "blocked",
+  "references": {
+    "ca/uhn/hapi/fhir/hapi-deployable-pom/8.10.0/hapi-deployable-pom-8.10.0.pom": "0a449799a4c9dbe8e1b1207e903b5a3edb3c6dd882f43428f8457936938bb6c1",
+    "ca/uhn/hapi/fhir/hapi-deployable-pom/9.0.1/hapi-deployable-pom-9.0.1.pom": "0603858b83f7c150887639fe51b96dfec885c8dc5d44a3b5456c4da0e2c16b96",
+    "ca/uhn/hapi/fhir/hapi-fhir-base/9.0.1/hapi-fhir-base-9.0.1.pom": "d079d337a6b3e202fdf363a5b36bb5f93ea317b8614f4c6ea5b4c65d4c3e6454",
+    "ca/uhn/hapi/fhir/hapi-fhir-caching-api/9.0.1/hapi-fhir-caching-api-9.0.1.pom": "c92117b5c6281b2fe5b8f13645cb387a770a0587391ce8123462f4d223af5e3a",
+    "ca/uhn/hapi/fhir/hapi-fhir-serviceloaders/9.0.1/hapi-fhir-serviceloaders-9.0.1.pom": "034d2c176543d558c0c57df2dab927c3728f89cb640a9a395155bef8dd5d17ad",
+    "ca/uhn/hapi/fhir/hapi-fhir-structures-r4/9.0.1/hapi-fhir-structures-r4-9.0.1.pom": "e9b5c713eafb2da2bc6a24c19c27f3131f5c6ae7a1a727beb5195381c88363ee",
+    "ca/uhn/hapi/fhir/hapi-fhir/8.10.0/hapi-fhir-8.10.0.pom": "11f38ef138875ce26fc66c09666f71dd416c60bdffce6a1d8830c4ab85719853",
+    "ca/uhn/hapi/fhir/hapi-fhir/9.0.1/hapi-fhir-9.0.1.pom": "105801056ef86c143c3a5fc641836e93eceb97efa707b509f26e035946ee5cad",
+    "ca/uhn/hapi/fhir/org.hl7.fhir.core/6.10.3/org.hl7.fhir.core-6.10.3.pom": "4816b26026a44276a2fa7c268d893d30653e9938c37aa1ba7e062a4cd7f0bdab",
+    "ca/uhn/hapi/fhir/org.hl7.fhir.r4/6.10.3/org.hl7.fhir.r4-6.10.3.pom": "81727b35bedf2cd37a73235d0700eedf599fc9e49f9d5450178dfc59663faf1c",
+    "ca/uhn/hapi/fhir/org.hl7.fhir.utilities/6.10.3/org.hl7.fhir.utilities-6.10.3.pom": "a3b006be507af47968c45bbe7be4882ea943f2a47e6ea523405e9209b72a12cb",
+    "com/esotericsoftware/kryo-parent/5.6.2/kryo-parent-5.6.2.pom": "17ff6e5ed01e4852fb635e1b7747b2a46164ca69e51967152757ba4c2b7df710",
+    "com/esotericsoftware/kryo/5.6.2/kryo-5.6.2-sources.jar": "acd9090539befa5421466ea1001dd808927af3f7d0ff12340ff518c15a9c5f4e",
+    "com/esotericsoftware/kryo/kryo5/5.6.2/kryo5-5.6.2.pom": "1cc881b59ca2835dcc3d0855bbc5dbb1dd256f6f12e3bf2140643b149fba34bd",
+    "com/esotericsoftware/minlog/1.3.1/minlog-1.3.1-sources.jar": "fdaf83a8c51295eff3a8109473ce7b213582738f71593e16b1efa012ff1f99b5",
+    "com/esotericsoftware/reflectasm/1.11.9/reflectasm-1.11.9-sources.jar": "8fc29f5069a1a43c38eb28b54f6850995734f31962813b13ac8a9b7a0624b45b",
+    "com/ethlo/time/itu/1.14.0/itu-1.14.0.pom": "0d5ae0bec09495529c63cc8a6c13253870686832a4e3b206c138165035ae4bc5",
+    "com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.pom": "38c3ba52a0eade3e3eacc5b13499d56e1038ccbad8ec4bb79426dc21432b46d0",
+    "com/fasterxml/jackson/core/jackson-core/2.18.13/jackson-core-2.18.13.pom": "9624041e2ab5bab42810c47c6b0e233526e4ba95669a0ea74108882afcb3015d",
+    "com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.pom": "371b6859b58c3fc1c0823fe66e1e6d6ab251ba99b26f7dce883bbb7c43906c21",
+    "com/fasterxml/jackson/core/jackson-databind/2.18.13/jackson-databind-2.18.13.pom": "78ca32c07640af1580d3aac692bca341a978a8c3076209b3e61f1ab1c63933a2",
+    "com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.pom": "81867c3c99c0e014d133554f2d30cdad78ec58cf1b56087088204e1e5eb34baa",
+    "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.13/jackson-datatype-jsr310-2.18.13.pom": "7179cf64332c0181fb3e5757f14e7e8eb4fa9955ecc6ce2c3adab8758ec4afa3",
+    "com/fasterxml/jackson/jackson-base/2.18.13/jackson-base-2.18.13.pom": "86357e9817a2331323815ef06f06a22cb4870c1c488e4dfdb02cff0083088dca",
+    "com/fasterxml/jackson/module/jackson-modules-java8/2.18.13/jackson-modules-java8-2.18.13.pom": "647f22cb1971f810a86b35dba6f4bb8a48acd5c851affa7ba2d14031930b577d",
+    "com/github/zafarkhaja/java-semver/0.10.2/java-semver-0.10.2.pom": "7f005ff3f900e86955f5a534b5a9aa8ea54bb5d60bb60ac23759550a36676835",
+    "com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom": "19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe",
+    "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.pom": "71a0680d277324bab46bec4b00f6f111c1b794a931d0d8cda79bcb9246982f92",
+    "com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom": "c54beff37f6d42d43e14722d54a522c9ad51ef97fc5b79277e62a3ebf882f3bb",
+    "com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom": "f8698ab46ca996ce889c1afc8ca4f25eb8ac6b034dc898d4583742360016cc04",
+    "com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom": "7220ede61026596fbc720ee4b93246fa2d14f328058532b59ef053de397c7d83",
+    "com/google/guava/guava-parent/33.7.2-jre/guava-parent-33.7.2-jre.pom": "a81570d53c8710355e0216a4405afa93834b17c4cdd0ed9aa8beede3a132bbbe",
+    "com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre-sources.jar": "ab6a8934d352629e6d87087a79808b827b64ed18cff6c6b551be99cd8e03244c",
+    "com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom": "5d1501a97230f90df54ea33164831a61c6714a8b2a4c6a04e90bb729581bbabc",
+    "com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom": "18d4b1db26153d4e55079ce1f76bb1fe05cdb862ef9954a88cbcc4ff38b8679b",
+    "com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom": "14570838500034fc1b47c8205ce1c9d6b255c1ccdd2d1afdcdcbf75e89b24a33",
+    "com/ibm/icu/icu4j/78.1/icu4j-78.1-sources.jar": "5aead5bad14a114be5af148b4d909c8cbbdb83b665286f8405d134204367ddb5",
+    "com/ibm/icu/icu4j/78.1/icu4j-78.1.pom": "234ba057fc6b3400274bc0e603c154f15c4be4a15a346fa973f8194ffb6e8eef",
+    "com/nedap/healthcare/archie/aom/3.13.0/aom-3.13.0.pom": "d864ff84bbfec2f609aeb98ddb7ecefdceb54d9ed7b40fb966bc90a9b3babf6f",
+    "com/nedap/healthcare/archie/archie-utils/3.13.0/archie-utils-3.13.0.pom": "e5a76c8c0e478d2727689411e39e170d807faecb6f9d53f640bfa6f2712da826",
+    "com/nedap/healthcare/archie/base/3.13.0/base-3.13.0.pom": "f829860dde9b024a0ab727e163650f0c7e4bb63e563176cb8ef2f287c9223aac",
+    "com/nedap/healthcare/archie/bmm/3.13.0/bmm-3.13.0.pom": "06720052c2c8af26dade8122afa572ec6e5d3ac719cc4f3259e8205521e2aaee",
+    "com/nedap/healthcare/archie/grammars/3.13.0/grammars-3.13.0.pom": "5c4f24ef27d82973ede7207e86073f7684aa032024ca1989d393a3ac02b8e47c",
+    "com/nedap/healthcare/archie/odin/3.13.0/odin-3.13.0.pom": "ec15fa8288f1ddd138bb6d013b4fc9b2f1759fb9aa9bdae7126b0bcb8796ae52",
+    "com/nedap/healthcare/archie/openehr-rm/3.13.0/openehr-rm-3.13.0.pom": "1c923596852def28d5eb811f9a7a418dd99e4609963725192d69d6a91c3dc2c2",
+    "com/nedap/healthcare/archie/openehr-terminology/3.13.0/openehr-terminology-3.13.0.pom": "ac9389c0ae706820915ecf5ab933d0303778ae717ba20054e74bd3c349e9e82b",
+    "com/nedap/healthcare/archie/path-queries/3.13.0/path-queries-3.13.0.pom": "83b81380e43eedc3c1276cb75d7f11d73a754bbeded7f37cb3f08286623c7924",
+    "com/nedap/healthcare/archie/test-rm/3.13.0/test-rm-3.13.0.pom": "365a23b035a0cd8894f3b017a0ea50b3c2a8aea2ead44707c441d4952fc3f632",
+    "com/nedap/healthcare/archie/tools/3.13.0/tools-3.13.0.pom": "0258267b0e715bd58aeaefd809f9f9d1919a83701f1a97f2d56547063ef66bea",
+    "com/nedap/healthcare/archie/utils/3.13.0/utils-3.13.0.pom": "b782e5eb6954f07a00069557ce0ef4243d10c9f6d2100b13973258cfe0f14ea5",
+    "com/networknt/json-schema-validator/2.0.8/json-schema-validator-2.0.8-sources.jar": "addf3c85102a685a2d9e7536a03b92c044cea01c284b844416684498f5436a53",
+    "com/networknt/json-schema-validator/2.0.8/json-schema-validator-2.0.8.pom": "f279aa8a5f19e1ba211e24a552af3b39c5c6c36b146c44d8b29a182c4208e223",
+    "com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2-sources.jar": "c44c549707d30d56084d0bc1bc00f36c7c326e30664b40c20c1ff8ab657afa5b",
+    "com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.pom": "aee87197bbfb2d7424b6241d300eb0cbffb1844c9cab0129cae5390408b33fa4",
+    "com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.pom": "66778f4d0597bce63f91ec000c575cc029b3201f7dd092cb808875155b3e86a1",
+    "com/squareup/okio/okio/3.16.4/okio-3.16.4.pom": "08fbe97e1e2e815a14caf16ff5ac8708511bef5dde739d60c0713951876da263",
+    "com/sun/activation/all/1.2.0/all-1.2.0.pom": "1d8518e3ac7532a104e4f7be77def37c982e530723c6bdb3d67708cce2b0c2c4",
+    "com/sun/activation/all/1.2.2/all-1.2.2.pom": "1973d499cc2c1264aff2d6d052a1c716ae613d018ae1c2f610dd6a4d1c24578e",
+    "com/sun/activation/jakarta.activation/1.2.2/jakarta.activation-1.2.2.pom": "a8c937450f84f637f624923ba39392bf645c2d5eb2ffc7a1821d7f2e85561028",
+    "com/sun/istack/istack-commons-runtime/3.0.11/istack-commons-runtime-3.0.11-sources.jar": "5650575de0e53cd845820332eb67fda19a8a064d324cc6cf16c6f85f957664c5",
+    "com/sun/istack/istack-commons-runtime/3.0.5/istack-commons-runtime-3.0.5-sources.jar": "92235ba19d5776456a89b469100de2033e838aaeffc69ad98044603b8e8f0ea1",
+    "com/sun/xml/bind/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1.pom": "ee7bb74f42fdc4db10e3cc9c68c0e9b5beaf8ebb36cce91d495b479b026c6aab",
+    "com/sun/xml/bind/jaxb-impl/2.3.3/jaxb-impl-2.3.3.pom": "7cf71c9532e7f4026a9b3364ba179d0c9859c316ffe604e9874bba2632230897",
+    "com/sun/xml/bind/mvn/jaxb-bundles/2.3.0.1/jaxb-bundles-2.3.0.1.pom": "9d705266c0f01695d897b67465115984b3a9b6487087aba4ece1d798a6c344f8",
+    "com/sun/xml/bind/mvn/jaxb-bundles/2.3.3/jaxb-bundles-2.3.3.pom": "53172bb8731f471f931a0451027e34c5b439fb1730a98f43f863b8da45faacc2",
+    "com/sun/xml/bind/mvn/jaxb-parent/2.3.0.1/jaxb-parent-2.3.0.1.pom": "1d366597d77b073448399cbda35d1ace25eda213c593714dd6b1e6742aa162e2",
+    "com/sun/xml/bind/mvn/jaxb-parent/2.3.3/jaxb-parent-2.3.3.pom": "44ccfeebbcf6745d38efbcc68e924cbf19907afd7e7b258c67e9895474880921",
+    "commons-codec/commons-codec/1.15/commons-codec-1.15.pom": "c86ee198a35a3715487860f419cbf642e7e4d9e8714777947dbe6a4e3a20ab58",
+    "commons-io/commons-io/2.18.0/commons-io-2.18.0.pom": "63d96941eb44df9c90d2adb2ad8c3f699c2e065e707045c5daf713fca52bcfca",
+    "io/github/classgraph/classgraph/4.8.184/classgraph-4.8.184.pom": "37b235349a80c75ae8912fa008edee9e8b8834be769a8aed08ba74c5b0af81e0",
+    "io/opentelemetry/instrumentation/opentelemetry-instrumentation-annotations/2.28.0/opentelemetry-instrumentation-annotations-2.28.0.pom": "3f4c950aaa51686e6fddd76904f83f7b30f72eb19d2c8bd181b7f9fdca0de6d6",
+    "io/opentelemetry/opentelemetry-api/1.67.0/opentelemetry-api-1.67.0.pom": "8b9700627a7ff18a2415fe2b4cfe6f5b33c27e72cf36aa332e82c4b5be016f2b",
+    "io/opentelemetry/opentelemetry-common/1.67.0/opentelemetry-common-1.67.0.pom": "7a1ced21ec6f194488f4c06a8b3d99f286e703e49cb310e1d0bbab89431a9008",
+    "io/opentelemetry/opentelemetry-context/1.67.0/opentelemetry-context-1.67.0-sources.jar": "b1ef70e590d4013db262c8284f1b0ca2df1078a17bf71805a371106d16b90a5a",
+    "io/opentelemetry/opentelemetry-context/1.67.0/opentelemetry-context-1.67.0.pom": "e2788168fd666c5ea181ed6733635b4b8ee56697482585e5725fe8a2ee5e6f39",
+    "jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.pom": "9fc66a87375df8443aba6bdcc1d4ff07f126542583785a482a9262a19bfe8eae",
+    "jakarta/json/jakarta.json-api/2.0.0/jakarta.json-api-2.0.0.pom": "5ee407d1402660777d57d24d361d847361e480fd33db3be0aa9787252bfdbb38",
+    "jakarta/xml/bind/jakarta.xml.bind-api-parent/2.3.3/jakarta.xml.bind-api-parent-2.3.3.pom": "280da531760166d4412368d0dd899ef4aebfd0a7d82bf233502e29856806ada9",
+    "jakarta/xml/bind/jakarta.xml.bind-api/2.3.3/jakarta.xml.bind-api-2.3.3.pom": "7fe2ca5dce4b14a646bbf921d13ca42caf2a2c0654da155c7563865c989396fd",
+    "javax/activation/activation/1.1.1/activation-1.1.1.pom": "238149e049fbbc4334eac8edd59cca565a7508e2839841e7d36cd2681158fff0",
+    "javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0.pom": "da2926f3c8be898643cc10acdec6de0b0351a57fb2735770fa0177b06ade71b9",
+    "javax/cache/cache-api/1.1.1/cache-api-1.1.1.pom": "832a04c9f02f1e427f1e433da63b6f74d40a2902a3c7871e1a81c3cc10021a13",
+    "javax/xml/bind/jaxb-api-parent/2.3.1/jaxb-api-parent-2.3.1.pom": "cd1beaa4560dc4dfdb826b9d809e464db22526dfb54264bae78a6ff7efb08e1f",
+    "javax/xml/bind/jaxb-api/2.3.1/jaxb-api-2.3.1.pom": "12b20cf922773445c3445c2883cbf671fa982111e9bf9f875020f9313b3814b1",
+    "net/sf/saxon/Saxon-HE/13.0/Saxon-HE-13.0-sources.jar": "cac2a8dde99425741bd5c04d1a0d2dcb3550ea24180ca73b78f83f3ac35f6feb",
+    "net/sf/saxon/Saxon-HE/13.0/Saxon-HE-13.0.pom": "3eac1e2e9a757e5c2ca97c6a65fee56c65745e0d39ee944306bda98f1c161f73",
+    "org/abego/treelayout/org.abego.treelayout.core/1.0.3/org.abego.treelayout.core-1.0.3-sources.jar": "2b87037e8a650f41b2425bf69e4cc30cc842c0615eac1ba1ca2141dd544b1dd6",
+    "org/abego/treelayout/org.abego.treelayout.core/1.0.3/org.abego.treelayout.core-1.0.3.pom": "a3b2b223794370355e792433af012fc993667c0331be2bacad84dbc09ace4a0c",
+    "org/antlr/ST4/4.3.4/ST4-4.3.4-sources.jar": "64904f5a5f451c0691abbd20aba8d703df11f9a04ab4e702b8d0ea10d3cf31fc",
+    "org/antlr/ST4/4.3.4/ST4-4.3.4.pom": "9e7c1f3e489919440e8c13089e5963729d5b7f80f70233bfbae309c649abca3e",
+    "org/antlr/antlr-master/3.5.3/antlr-master-3.5.3.pom": "ea9e37250f5c4c2e76b6538be97b57f3349bda585edf53f3ca97e207b385b895",
+    "org/antlr/antlr-runtime/3.5.3/antlr-runtime-3.5.3-sources.jar": "b4353aa5270d5ddedbc59de6fc7bb170c6d8fa6293d37533a304144a18e4b24d",
+    "org/antlr/antlr-runtime/3.5.3/antlr-runtime-3.5.3.pom": "13298e0e0aafaf414ff7d4406427cab6ec4fbfa36427f6d7103c432f32c07d25",
+    "org/antlr/antlr4-master/4.13.2/antlr4-master-4.13.2.pom": "0adda026685873f651360178bffc446ceee4833081739e3ae9d6e8f07e8d902a",
+    "org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.pom": "03ce07a2796c511b0c94dc14fd86ccdd6e3828c57967ad2383de304e0d11ba79",
+    "org/antlr/antlr4/4.13.2/antlr4-4.13.2.pom": "809ee49706dce3674988babfcad36b3c5a0e2fd5cfa0a51209103963e857261b",
+    "org/apache/apache/23/apache-23.pom": "bc10624e0623f36577fac5639ca2936d3240ed152fb6d8d533ab4d270543491c",
+    "org/apache/apache/33/apache-33.pom": "d78bd8524c5f8380a190a6525686629a95dfe512df21111383a6d8c0923a4415",
+    "org/apache/apache/35/apache-35.pom": "ea297dcd114136e8b8e8b630230d52a76c2fc69f6c5db25d672b1857000728b8",
+    "org/apache/commons/commons-collections4/4.5.0/commons-collections4-4.5.0.pom": "c700f998e1d7a6a5c0aef1d4ceeb6bac7d1702dd6d6eda73a17d67f5d6f2467d",
+    "org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.pom": "7ca83b2709c1e7a9e03b576cd41422190379489a80866e542f8c8b955411a2aa",
+    "org/apache/commons/commons-parent/52/commons-parent-52.pom": "75dbe8f34e98e4c3ff42daae4a2f9eb4cbcd3b5f1047d54460ace906dbb4502e",
+    "org/apache/commons/commons-parent/78/commons-parent-78.pom": "022d202e655edd04f2a10ecbe453d92977924d38380a4ca8c359f1817a80320e",
+    "org/apache/commons/commons-parent/81/commons-parent-81.pom": "348d4e7c131be6114c854a719ce7a44307a7c39bd366084977b24fd29ad0edb4",
+    "org/apache/commons/commons-parent/92/commons-parent-92.pom": "94f6c027b15f6402995dd1b2c7ea35bfe1ebc88b6832b3134368b41998721953",
+    "org/apache/commons/commons-text/1.13.0/commons-text-1.13.0.pom": "d46614bdca6d1195c333ba9f730cd08585c4f332a43ea7b90b6035ad804871d8",
+    "org/apache/xmlbeans/xmlbeans/3.1.0/xmlbeans-3.1.0-sources.jar": "be30967a0851a18239f504c24b85254273a6125ed5911603a9c8f897d2409e0b",
+    "org/apache/xmlbeans/xmlbeans/3.1.0/xmlbeans-3.1.0.pom": "784cbf2ed28153046c74dbc99b9296999559d77c98a169cb7fdd8921ac8438d9",
+    "org/ehrbase/openehr/sdk/aql/2.37.0/aql-2.37.0.pom": "f8102764c2cd18c1dd9ad38e55c971d8700959def95b0a881189960bbbf1af13",
+    "org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom": "44eb3c855c67c020dd1447957a2e979910b17bcf4ab204dadb2111fbd43ef124",
+    "org/ehrbase/openehr/sdk/generator-commons/2.37.0/generator-commons-2.37.0.pom": "6e526da6dc388f4a229321e65e2786b6089d680d5d0561c298eb4dec0c00741d",
+    "org/ehrbase/openehr/sdk/opt-1.4/2.37.0/opt-1.4-2.37.0.pom": "03f2726108c1b38a43d041da5ee04af6bf2216413ce71aad97cce7137f151757",
+    "org/ehrbase/openehr/sdk/sdk-parent/2.37.0/sdk-parent-2.37.0.pom": "7338dee67a94950f62dafb71b638ce014c4e5a6916e0627a87b1a8a1dedd28c0",
+    "org/ehrbase/openehr/sdk/serialisation/2.37.0/serialisation-2.37.0.pom": "2696da849a5434814fa628367952dd587525ffb74c47a3b24902284065c7962c",
+    "org/ehrbase/openehr/sdk/terminology/2.37.0/terminology-2.37.0.pom": "c09222c496d8f513babf3564221878655b2d245be35fdf2afa90d15dbda561ec",
+    "org/ehrbase/openehr/sdk/util/2.37.0/util-2.37.0.pom": "57f8285835ba208a17f28a0d0a753caee158fef774fffba58ab74031515b99b8",
+    "org/ehrbase/openehr/sdk/validation/2.37.0/validation-2.37.0.pom": "5d0ef712331b31c373bba927f14bb590e9fda09f19c1f329925c48be115bb478",
+    "org/ehrbase/openehr/sdk/web-template/2.37.0/web-template-2.37.0.pom": "935ffebb71c5ef70cbe336c774719a01a221ca8806beffd6912bec98ade59090",
+    "org/glassfish/jakarta.json/2.0.1/jakarta.json-2.0.1.pom": "420c4ea83d6675c7f10848443051fcba7f7a4fe02f6d23d75825c8560b6a273a",
+    "org/glassfish/jaxb/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar": "c3b2ac8a47dc81dbb99818283c23e83e63fc6dccb01ee3062437b46614f4e11f",
+    "org/glassfish/jaxb/jaxb-runtime/2.3.3/jaxb-runtime-2.3.3-sources.jar": "b9823638ac81797d0dfd12f5371f13b05386c254b81817ef7b4a27f0aba1863b",
+    "org/glassfish/jaxb/txw2/2.3.0.1/txw2-2.3.0.1-sources.jar": "7815dad139de674d13fa73af7ae70dfee1db3b4d631f2d2596416ff2ba883cd3",
+    "org/glassfish/jaxb/txw2/2.3.3/txw2-2.3.3-sources.jar": "1775bb2c62fdd258c1649deea3daf43ad41784a182319eeeeb70c020dd812660",
+    "org/glassfish/json/2.0.1/json-2.0.1.pom": "732eb299deff64b532eed2d890cb5da1fb40147596c083eb2d71f463e0cced76",
+    "org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.pom": "c36a7c13da3a4852aa881bdf9db60b9e4d1af146ec2afb5398f96d5983f6d5dd",
+    "org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.pom": "cf31f923196c63aedecd0a57c24269bd3702a4e47c0bf0bd64b5ada5de522272",
+    "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom": "55b38bf1a7b1d8ea518cf2f4f3ae9aaa236e61bbf0b6bd31ffb49753a059dd5e",
+    "org/leadpony/justify/justify-parent/3.1.0/justify-parent-3.1.0.pom": "7247e13a556183880faa73fb11e59027b47e7c6d46871d2c5088375b00db258d",
+    "org/leadpony/justify/justify/3.1.0/justify-3.1.0.pom": "a17aa0a2c0bcf8a19117aa920e861cc4a20421bd1a391d224c91a386c81ecda9",
+    "org/objenesis/objenesis/3.4/objenesis-3.4-sources.jar": "896fa899a262c2f0f7e661848025fad22349300a5247ac175510993a9a5eede9",
+    "org/ow2/asm/asm/5.1/asm-5.1-sources.jar": "8e4fd76cee5ea0274fee3cdc8e19f02fd644755a52d30dc1ab820dc1cdb6bdaa",
+    "org/reflections/reflections/0.10.2/reflections-0.10.2.pom": "b6caa3eb7d35bd756ed6eb0a2a81868b8d3c0f6f42244feae41760ac66306d87",
+    "org/slf4j/jcl-over-slf4j/2.0.16/jcl-over-slf4j-2.0.16-sources.jar": "da8a6883eda7077d74fa45106e9776adea3cf2a0ae56e9609223004fee94fa53",
+    "org/slf4j/jcl-over-slf4j/2.0.16/jcl-over-slf4j-2.0.16.pom": "804e82885a3bf8a19ada375b08b7ecbdfbb674b46c972dcb9970ea68339d13f3",
+    "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom": "150c40287f7cecdc21b9380caac98e928c4f33c023db6b348df1c5ac977026bf",
+    "org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.pom": "6c2c7f2c02774cc2b7b619fbd2df7873cdad29718926e44754b87f70d1eb43cb",
+    "org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom": "f78d27b642b4b886eb839fc102b5cd9fe7f30f37599ffe68185be4e1609031e9",
+    "org/slf4j/slf4j-bom/2.0.18/slf4j-bom-2.0.18.pom": "9219aab601575126c4e66e1331eb2b0c6c17a330ac4d5a07e3cd11d580a0c12d",
+    "org/slf4j/slf4j-nop/2.0.17/slf4j-nop-2.0.17.pom": "e5e548dce8c1c979138a7e96ca354510fa0ce103f0a6df53a1f5b25e9298b9b2",
+    "org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom": "95cd71e852dfdb29126e58b7b939d57ec2b2e6024391852e0b545dee082bbf3b",
+    "org/slf4j/slf4j-parent/2.0.18/slf4j-parent-2.0.18.pom": "0b3896bedad2c9ed9697edcbea1da0c54cd238a723583a81358a83bfb782e9fa",
+    "org/threeten/threeten-extra/1.8.0/threeten-extra-1.8.0.pom": "a5d8cdf2592bda1ef405965883db2da431b267c76de300d075821e20f6dc0c7d",
+    "org/xmlresolver/xmlresolver/6.0.23/xmlresolver-6.0.23.pom": "2c247d06cbd6d86c3e5c2377ea69c5bf3fb63837361f8693cb59ef7d39b0a367",
+    "tools/jackson/core/jackson-core/3.1.8/jackson-core-3.1.8.pom": "885c40a7c4dce4cdf01db37fb26c167cdbe1d484595c76e486185b265bb944d7",
+    "tools/jackson/core/jackson-databind/3.1.8/jackson-databind-3.1.8.pom": "7bd811df071f16dc84d9e6767efa69fa4d2c17feb174c3d80b8f67ab779619e6"
+  },
+  "reviewedUtc": "2026-12-18",
+  "sourceReview": {
+    "com/esotericsoftware/kryo/5.6.2/kryo-5.6.2-sources.jar": {
+      "finding": "Three-clause BSD header, Nathan Sweet.",
+      "members": {
+        "com/esotericsoftware/kryo/util/DefaultInstantiatorStrategy.java": "a261d6ad89281b04e11098b39b65d717b5da90e2a0c9d3ddb1cebcccc22bc24c"
+      },
+      "purl": "pkg:maven/com.esotericsoftware/kryo@5.6.2"
+    },
+    "com/esotericsoftware/minlog/1.3.1/minlog-1.3.1-sources.jar": {
+      "finding": "Log.java identifies its author. Obtain full terms for the BSD declaration in the embedded POM.",
+      "members": {
+        "com/esotericsoftware/minlog/Log.java": "2baa8e16ce22b7735b83fda4b57d595d20cf23a56a5ee9033ffe77a7c76a4ae4"
+      },
+      "purl": "pkg:maven/com.esotericsoftware/minlog@1.3.1"
+    },
+    "com/esotericsoftware/reflectasm/1.11.9/reflectasm-1.11.9-sources.jar": {
+      "finding": "Three-clause BSD header, Nathan Sweet.",
+      "members": {
+        "com/esotericsoftware/reflectasm/PublicConstructorAccess.java": "1f80522a9f209ef87d263d3cdf1b6d1be2c2b8e1f1fba575bb045d050819b9ea"
+      },
+      "purl": "pkg:maven/com.esotericsoftware/reflectasm@1.11.9"
+    },
+    "com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre-sources.jar": {
+      "finding": "Generated public suffix class has an Apache-2.0 header. MurmurHash3 and concurrency source notes include public-domain statements. Review originals and dataset rights.",
+      "members": {
+        "com/google/common/base/SmallCharMatcher.java": "1ad83c28b5a59722b0d669e4d91aab14eb1b561f7d30ea4f69e6f42727ce7849",
+        "com/google/common/util/concurrent/AtomicDoubleArray.java": "3690906d00c842826396059b584a627ff22c0e74b9ba05e47627b822e807c1f7",
+        "com/google/common/util/concurrent/Striped.java": "b6c7e6007bff0ea8b34bf624549f934c3f64850a715c63351056522b49e0fc0e",
+        "com/google/thirdparty/publicsuffix/PublicSuffixPatterns.java": "65421cb019cbda19e2453574663fd532f69874bc610137151ce59e35b0c3f75d"
+      },
+      "purl": "pkg:maven/com.google.guava/guava@33.7.2-jre"
+    },
+    "com/ibm/icu/icu4j/78.1/icu4j-78.1-sources.jar": {
+      "finding": "Unicode terms reference with IBM and Yahoo credits. Review each bundled data source separately.",
+      "members": {
+        "com/ibm/icu/lang/UCharacterDirection.java": "2c2b21f1567f86d89199d83e2d89888e13a233526654a3897e6da89c4e6df060",
+        "com/ibm/icu/text/SelectFormat.java": "9e1782475c7545150f1e8da486502e2ef61302d8b0293c72662e6e812293cc8a"
+      },
+      "purl": "pkg:maven/com.ibm.icu/icu4j@78.1"
+    },
+    "com/networknt/json-schema-validator/2.0.8/json-schema-validator-2.0.8-sources.jar": {
+      "finding": "Four Apache-2.0 headers. Resolve upstream version and NOTICE.",
+      "members": {
+        "com/networknt/org/apache/commons/validator/routines/DomainValidator.java": "1ba189d7092846804b3f916438e67a069dbe59857bc399ee33fef1d4e0285efd",
+        "com/networknt/org/apache/commons/validator/routines/EmailValidator.java": "738ef002e0a22a176ff996cff5b160045e867a90dc9d4f3e74653d33479b081b",
+        "com/networknt/org/apache/commons/validator/routines/InetAddressValidator.java": "95693841dc79f22facf1f7bde3193a0b1c65185e07a1007a435fd2194726630f",
+        "com/networknt/org/apache/commons/validator/routines/RegexValidator.java": "2563bf28f285bd064ef6428b92b308256ad0a2553f49bab9d361ebb0edc39f1f"
+      },
+      "purl": "pkg:maven/com.networknt/json-schema-validator@2.0.8"
+    },
+    "com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2-sources.jar": {
+      "finding": "PublicSuffixDatabase references publicsuffix.org. Apache-2.0 headers credit Square, Twitter HPACK and the Android Open Source Project. Verify data terms separately.",
+      "members": {
+        "commonJvmAndroid/okhttp3/Address.kt": "8bdfb8d7ea2fcdc891edd3ceee58c5b8011839814b7d287b0d0f5c4330b5ada6",
+        "commonJvmAndroid/okhttp3/internal/http2/Huffman.kt": "e9d5f902285314524aab4b18b982ac91a9c54aa8213b873096bae35bf86a50fe",
+        "commonJvmAndroid/okhttp3/internal/publicsuffix/PublicSuffixDatabase.kt": "91f0fc3e8cf7ab36b1cbe8e096f53855cd8c702f8172017b83145e8aef115b6b"
+      },
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2"
+    },
+    "com/sun/istack/istack-commons-runtime/3.0.11/istack-commons-runtime-3.0.11-sources.jar": {
+      "finding": "EDL-1.0 and BSD-3-Clause notices. Preserve notices and review third-party references separately.",
+      "members": {
+        "META-INF/LICENSE.md": "525447f3da8d1e96f48760714de8b27fbc5c5452b5283c9d74dfde810d95f30a",
+        "META-INF/NOTICE.md": "f0d964e3984ac60b0aedefe518860f559f1c4b63b0a0cb010f95834ee2d6dc3b"
+      },
+      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.11"
+    },
+    "com/sun/istack/istack-commons-runtime/3.0.5/istack-commons-runtime-3.0.5-sources.jar": {
+      "finding": "Sampled Oracle header includes CDDL or GPLv2 with a Classpath exception. Verify file designations, retain headers and obtain required licence files.",
+      "members": {
+        "com/sun/istack/FinalArrayList.java": "4c027f36e231d9930d441b367389745aec9c7571f7d8929d74cbf96be7fdc81f"
+      },
+      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.5"
+    },
+    "io/opentelemetry/opentelemetry-context/1.67.0/opentelemetry-context-1.67.0-sources.jar": {
+      "finding": "Apache-2.0 headers credit Rafael Winterhalter and OpenTelemetry. Both cite https://github.com/raphw/weak-lock-free/blob/ad0e5e0c04d4a31f9485bf12b89afbc9d75473b3/src/main/java/com/blogspot/mydailyjava/weaklockfree/WeakConcurrentMap.java. Check the actual changes and upstream release.",
+      "members": {
+        "io/opentelemetry/context/internal/shaded/AbstractWeakConcurrentMap.java": "45cb62ae6f85e1094af0e8a284d74270d177a5348e375d29fb6e32180e426057",
+        "io/opentelemetry/context/internal/shaded/WeakConcurrentMap.java": "275ca8453c2991ec9637325df8e5503b01b05f7f4e57be35608b0f029d40ce8b"
+      },
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0"
+    },
+    "net/sf/saxon/Saxon-HE/13.0/Saxon-HE-13.0-sources.jar": {
+      "finding": "JCS cites erdtman/java-json-canonicalization. Includes Apache-2.0 WebPKI code, BSD-style V8 portions, MPL-2.0 and Lucent terms. Apache and MPL headers occur in regex sources. Review MPL secondary licence exclusions and the older MPL boilerplate in FunctionStreamabilityHelper.",
+      "members": {
+        "net/sf/saxon/ma/trie/ImmutableList.java": "b010f9ae8acf5cd934c7c4703b09a23f5bbe8c6744c8aaedc4bc26ea282c3a87",
+        "net/sf/saxon/regex/RECompiler.java": "b7522e832d02fbca3b0964b3a0be9915faec28df077e4357bea5db1a2dc444d5",
+        "net/sf/saxon/regex/REMatcher.java": "1bea7b4805c819571dd74d2afb58293db8368e46aaf24210f71ed238e6b465c1",
+        "net/sf/saxon/regex/REProgram.java": "61b7999f76354b68145d4f91755a04c4d430ec4b413281c5590c87a99e4b1a29",
+        "net/sf/saxon/regex/RESyntaxException.java": "e2287a2d52af090d6c0ed8f2810d96f47ffdc2457158de7757698b08adf69f91",
+        "net/sf/saxon/serialize/jcs/NumberCachedPowers.java": "e99ebfb624685d14fe874fe261ab9a5712abee56c2d81382415a59b155eef36c",
+        "net/sf/saxon/serialize/jcs/NumberDToA.java": "056511252b5610c14ba88a09ef5eeca0ab1f357d116fc299050605fb456b5adb",
+        "net/sf/saxon/serialize/jcs/NumberDiyFp.java": "11caa3f549ba9ea772fe808a895dcbd1ab7a6f725901ed800d66146e0066362f",
+        "net/sf/saxon/serialize/jcs/NumberDoubleHelper.java": "6f664e66497124f8cebbb6f3613b49251fcf88b1ac0acd0dd5c34f910d023ed6",
+        "net/sf/saxon/serialize/jcs/NumberFastDtoa.java": "4ad646edebbf17e9a61a1d22dfdaa6708d9e138526223db7b22afaf8e1871e0e",
+        "net/sf/saxon/serialize/jcs/NumberFastDtoaBuilder.java": "fcbd89eb556578649e785b0665dc7876cd921810fbac3ff8fc2f884162a49b2a",
+        "net/sf/saxon/serialize/jcs/NumberToJSON.java": "cff77b6621a77c502fc29e4850246f286b4a6207d96e6fe3d3ed43cf147908aa",
+        "net/sf/saxon/serialize/jcs/package-info.java": "383c319891d7173107094cf868cd37a84bb6e8f26646f1cd38d0fcb26fb5ef0d",
+        "net/sf/saxon/trans/FunctionStreamabilityHelper.java": "8b6c24b14243df3e5ec58ef2fdbe16d636752f04a82a2a4146c32d9f4b2445eb"
+      },
+      "purl": "pkg:maven/net.sf.saxon/Saxon-HE@13.0"
+    },
+    "org/abego/treelayout/org.abego.treelayout.core/1.0.3/org.abego.treelayout.core-1.0.3-sources.jar": {
+      "finding": "Three-clause BSD file and header, abego Software. Retain the applicable text despite an ambiguous POM URL.",
+      "members": {
+        "org/abego/treelayout/TreeLayout.java": "cd7115269f39bd2ed11c39e994e43e7d137963c2a7d7c3f4672ee1f10462b557",
+        "org/abego/treelayout/doc-files/LICENSE.TXT": "b6fcaaa79c777ccd16e7493a0451eeaca22d7166782d1b962b49af410ed09e4f"
+      },
+      "purl": "pkg:maven/org.abego.treelayout/org.abego.treelayout.core@1.0.3"
+    },
+    "org/antlr/ST4/4.3.4/ST4-4.3.4-sources.jar": {
+      "finding": "Three-clause BSD header, Terence Parr.",
+      "members": {
+        "org/stringtemplate/v4/misc/STModelAdaptor.java": "0c773fb6801ff71ebc8ef2e2a4722e5beffd7fe71348bcdc7fa09e56be9d2a17"
+      },
+      "purl": "pkg:maven/org.antlr/ST4@4.3.4"
+    },
+    "org/antlr/antlr-runtime/3.5.3/antlr-runtime-3.5.3-sources.jar": {
+      "finding": "Three-clause BSD header, Terence Parr.",
+      "members": {
+        "org/antlr/runtime/DFA.java": "58970f05a3459e7de75ada2e0370d042282fe19fc315ef102d2c916b38b78482"
+      },
+      "purl": "pkg:maven/org.antlr/antlr-runtime@3.5.3"
+    },
+    "org/apache/xmlbeans/xmlbeans/3.1.0/xmlbeans-3.1.0-sources.jar": {
+      "finding": "Three JAM headers say Apache Software License 1.1. Review acknowledgement and naming limits alongside Apache-2.0. REUtil refers to Xerces.",
+      "members": {
+        "org/apache/xmlbeans/impl/jam/JInvokable.java": "d9b19c00a443aa01d3a085e5661243d0ed398c6cb716606ac6243b0b7e62fa61",
+        "org/apache/xmlbeans/impl/jam/mutable/MInvokable.java": "fef004384eb05a28131736e6672c0d6a1a844e6358182708ba06af7744d1f448",
+        "org/apache/xmlbeans/impl/jam/provider/JamServiceContext.java": "80395f0de959b7a80253cc19f41df16be6c1a005dfc28e0e93a091cf978f67f3",
+        "org/apache/xmlbeans/impl/regex/REUtil.java": "5a534d0731860c30aa66b182150f038717473274293f78797f1c24bc27981774"
+      },
+      "purl": "pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0"
+    },
+    "org/glassfish/jaxb/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar": {
+      "finding": "Sampled Oracle header includes CDDL or GPLv2 with a Classpath exception. Verify file designations, retain headers and obtain required licence files.",
+      "members": {
+        "com/sun/xml/bind/unmarshaller/DOMScanner.java": "4aa9b96583980dafc779e084e691d26c4478a9da29608d8d35cd43df9cfe8925"
+      },
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-core@2.3.0.1"
+    },
+    "org/glassfish/jaxb/jaxb-runtime/2.3.3/jaxb-runtime-2.3.3-sources.jar": {
+      "finding": "EDL-1.0 and BSD-3-Clause notices. Preserve notices and review third-party references separately.",
+      "members": {
+        "META-INF/LICENSE.md": "c56e52168c596cb8ca8dca3a648886f19924461928eb8102f5eb31710aee9e31",
+        "META-INF/NOTICE.md": "757d97415f437b8e48ee96694425bbcf25330a2b355348272494fdf57950391a"
+      },
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.3"
+    },
+    "org/glassfish/jaxb/txw2/2.3.0.1/txw2-2.3.0.1-sources.jar": {
+      "finding": "Sampled Oracle header includes CDDL or GPLv2 with a Classpath exception. Verify file designations, retain headers and obtain required licence files.",
+      "members": {
+        "com/sun/xml/txw2/TxwException.java": "ae14740d375f287503acb07a6c9b8714ece016b1c54234563a87a59faae50e18"
+      },
+      "purl": "pkg:maven/org.glassfish.jaxb/txw2@2.3.0.1"
+    },
+    "org/glassfish/jaxb/txw2/2.3.3/txw2-2.3.3-sources.jar": {
+      "finding": "EDL-1.0 and BSD-3-Clause notices. Preserve notices and review third-party references separately.",
+      "members": {
+        "META-INF/LICENSE.md": "c56e52168c596cb8ca8dca3a648886f19924461928eb8102f5eb31710aee9e31",
+        "META-INF/NOTICE.md": "757d97415f437b8e48ee96694425bbcf25330a2b355348272494fdf57950391a"
+      },
+      "purl": "pkg:maven/org.glassfish.jaxb/txw2@2.3.3"
+    },
+    "org/objenesis/objenesis/3.4/objenesis-3.4-sources.jar": {
+      "finding": "Both match the files in kryo5 exactly. Preserve the Objenesis attribution.",
+      "members": {
+        "META-INF/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "META-INF/NOTICE": "0f1a14885224ff88990d6ddf9bc8b4da0bb33de3bab56dd749a7501c99e5d5f5"
+      },
+      "purl": "pkg:maven/org.objenesis/objenesis@3.4"
+    },
+    "org/ow2/asm/asm/5.1/asm-5.1-sources.jar": {
+      "finding": "Three-clause BSD header, INRIA and France Telecom.",
+      "members": {
+        "org/objectweb/asm/AnnotationVisitor.java": "af5a9a939b139aadba45ba58e70bbd34f6aed5743b7a459b4d781e63d75adb20"
+      },
+      "purl": "pkg:maven/org.ow2.asm/asm@5.1"
+    },
+    "org/slf4j/jcl-over-slf4j/2.0.16/jcl-over-slf4j-2.0.16-sources.jar": {
+      "finding": "Apache-2.0 source headers coexist with QOS.ch MIT text. Preserve both pending scope clarification.",
+      "members": {
+        "META-INF/LICENSE.txt": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc",
+        "org/apache/commons/logging/Log.java": "74a924db61ad6982dc887f42e2acd4556ae507f77eb55cdddd7439fcc0026b46",
+        "org/apache/commons/logging/LogConfigurationException.java": "fba58216dcefeebe0466fa71a15fef744bcf3915fc37484bf5127073cb8ea99d",
+        "org/apache/commons/logging/LogFactory.java": "509a5779ad553d05b40e2adcf875af0673ba2ea504485dd0c5bdfed7a7b85e68",
+        "org/apache/commons/logging/impl/NoOpLog.java": "60c3048f3ad8aa55646e3cf2b04cf7844cb40e2359c900e2e3c7d146ddcefebc",
+        "org/apache/commons/logging/impl/SLF4JLocationAwareLog.java": "672d2718aa60de491597a5c8fec4bd42e97eb1745ae2af09db4a9dbf3a0dff7f",
+        "org/apache/commons/logging/impl/SLF4JLog.java": "fefff043627df79c49692e6abd18fa447386bfbf28c835f57e15d22f71812d9c",
+        "org/apache/commons/logging/impl/SLF4JLogFactory.java": "91bd29ab94621bc81bb68c3c43ca18d4d1e91d00f6c788b1688e959a8f69957e",
+        "org/apache/commons/logging/impl/SimpleLog.java": "161030c772f72c7379b873f6341a4bbb4c993d4f73f3baa653bc960236379ebb"
+      },
+      "purl": "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16"
+    }
+  }
+}
