@@ -25,7 +25,9 @@ jobs:
           python3 scripts/core.py --fetch build
           python3 scripts/conversion-examples.py
       - name: Acquire checksum-locked validator and packages
-        run: python3 scripts/validate-questionnaires.py --fetch-only
+        run: |
+          python3 scripts/validate-questionnaires.py --fetch-only
+          python3 validation/helsenorge/packages.py --fetch
       - name: Validate draft resources and invariant negative controls offline
         run: |
           python3 scripts/validate-questionnaires.py \
@@ -35,3 +37,10 @@ jobs:
           python3 validation/workbench/fhir/test_check.py -v
           python3 validation/workbench/fhir/check.py > "$RUNNER_TEMP/workbench-fhir.json"
           cmp "$RUNNER_TEMP/workbench-fhir.json" validation/workbench/fhir/evidence.json
+      - name: Reproduce R4 checks and known draft SDF defects separately
+        run: |
+          python3 -B validation/helsenorge/test_packages.py -v
+          python3 -B validation/helsenorge/fhir/test_check.py -v
+          python3 -B validation/helsenorge/fhir/check.py > "$RUNNER_TEMP/helsenorge-fhir.json"
+          cmp "$RUNNER_TEMP/helsenorge-fhir.json" validation/helsenorge/fhir/evidence.json
+          bash validation/helsenorge/fhir/check-extra.sh

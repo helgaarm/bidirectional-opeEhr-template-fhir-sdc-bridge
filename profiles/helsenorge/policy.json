@@ -1,0 +1,32 @@
+{
+  "id": "helsenorge-public-review",
+  "version": "1.0.0",
+  "status": "draft",
+  "release": "4.0.1",
+  "scope": "synthetic-review-only",
+  "sourcePages": {
+    "742948883": 124,
+    "743014401": 92,
+    "1008369665": 70,
+    "1758822401": 21,
+    "2045444105": 7,
+    "2051506267": 2,
+    "2051768325": 3
+  },
+  "packagesSha256": "6c3d9a28259188e3c202033575ef9ff6667c9c82e6ffda1e5528766a0533c81e",
+  "capabilities": {
+    "generateDraft": true,
+    "assertProfile": false,
+    "clinicalUse": false,
+    "submit": false,
+    "externalAccess": false,
+    "resolveTerminology": false,
+    "translateExpressions": false
+  },
+  "reviewLocales": [
+    "nb",
+    "nn",
+    "en"
+  ],
+  "clinicalEquivalence": "not-assessed"
+}

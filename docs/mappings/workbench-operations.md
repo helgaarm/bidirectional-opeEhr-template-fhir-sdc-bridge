@@ -14,6 +14,7 @@ Every request includes `op` and `source`. Provide each document as its complete 
 | `suggest` | Independent R4 Questionnaire | Same as `discover` | Local synthetic suggestions and abstentions for a fresh discovery. No target. |
 | `review` | Independent R4 Questionnaire | Same as `discover`, plus `decisions` and `pin` | Review receipt. Only a verified receipt supplies a review-only mapping. |
 | `expressions` | Complete synthetic SDC step request | `date` | Replayed calculation and enablement trace with an in-progress R4 QuestionnaireResponse. |
+| `helsenorge` | R4 Q, Web Template 2.3, Task or collection | `action`, `release` 4.0.1, `mode`, `date`. Supply `mapping` and `language` only for `project` and `localize`, or `response` only for `response`. | [Profile report](helsenorge.md) with readable explanation. Only extended `project` or `localize` can return a draft. `inspect`, `response` and `task` are diagnostic. |
 
 For `format` **wt**, select `release` **4.0.1** for the target. The [WT projection](web-template-r4.md) issues an experimental base R4 draft without inventing a canonical URL or business version. For `format` **fhir**, select the actual source release [4.0.1](questionnaire-import.md), [4.3.0 or 5.0.0](fhir-versions.md). The [OPT proposal](draft-opt.md) uses generic storage. The selection never comes from a Questionnaire business version. Inspection runs the bridge reader and model checks. Independent standards validation remains separate.
 
@@ -48,7 +49,7 @@ out=$(mktemp -d)
 classpath=".cache/core/classes:$(python3 scripts/core.py classpath)"
 java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -encoding UTF-8 \
   -source 21 -target 21 -cp "$classpath" -d "$out" \
-  web/server/Workbench.java web/server/WorkbenchTests.java
+  profiles/helsenorge/src/*.java web/server/Workbench.java web/server/WorkbenchTests.java
 java -Xmx256m -cp "$out:$classpath" org.openehr.bridge.WorkbenchTests
 ```
 

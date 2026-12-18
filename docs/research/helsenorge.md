@@ -1,5 +1,7 @@
 # Helsenorge and Norwegian FHIR forms
 
+**Milestone 9 update.** See [Norwegian modelling and metadata](norwegian-modelling.md), [package inventory](helsenorge-packages.md), [independent validator](helsenorge-validation.md), [public renderer](helsenorge-refero.md) and [implemented scope](../mappings/helsenorge.md). The original discovery observations follow.
+
 Milestone 0 public-source review, **2026-12-18 UTC**. Helsenorge documents FHIR R4 for its forms solution. Its SDF profiles and workflow rules need an explicit compatibility target separate from [HL7 SDC](fhir-sdc-ecosystem.md). No Helsenorge credentials, test or production API, real forms, renderer or message broker were used. No Helsenorge conformance claim follows.
 
 The [source ledger](evidence/fhir-helsenorge-sources.csv) gives full URLs, public page revisions, release or snapshot dates, retrieval times and hashes. The [HL7 ledger](evidence/fhir-sources.csv) covers the core R4 references. Documentation describes intended integration, npm packages describe distributed files and GitHub snapshots show implementation clues. A dependency in a public repository does not identify the version deployed by Norsk helsenett (NHN).

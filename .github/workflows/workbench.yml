@@ -47,3 +47,10 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run e2e
+
+      - name: Exercise the pinned public renderer on synthetic forms in isolation
+        run: |
+          npm ci --prefix validation/helsenorge/refero --ignore-scripts --no-audit --no-fund
+          npm audit --prefix validation/helsenorge/refero --audit-level=high
+          export BRIDGE_CHROMIUM="$(cd web && node -p "require('@playwright/test').chromium.executablePath()")"
+          npm test --prefix validation/helsenorge/refero --offline

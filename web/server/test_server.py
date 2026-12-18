@@ -91,6 +91,28 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(result.startswith(b"Workbench worker checks passed"))
 
+    def test_helsenorge_separate_review_and_identity(self):
+        request = dict(op="helsenorge", release="4.0.1", mode="extended", date="2026-12-18",
+                       action="project", language="nn", source=example("examples/helsenorge/follow-up.json"),
+                       mapping=example("examples/helsenorge/translations.json"))
+        out = self.post(request)
+        self.assertEqual(out["target"], example("examples/helsenorge/nn/questionnaire.json"))
+        self.assertIn("BILINGUAL_REVIEW_REQUIRED", out["explanation"])
+        self.assertEqual(json.loads(out["result"])["targetSha256"], sha256(out["target"].encode()).hexdigest())
+        for changes in ({"release": "5.0.0"}, {"language": " "}, {"response": "NO-ECHO"},
+                        {"endpoint": "https://example.invalid"}, {"action": "submit"}):
+            self.assertNotIn("NO-ECHO", self.post(request | changes, 422)["error"])
+        for changes in ({"mode": "strict"}, {"source": request["source"] + " "}, {"language": "nb-NO"}):
+            blocked = self.post(request | changes)
+            self.assertEqual(blocked["target"], "")
+            self.assertEqual(json.loads(blocked["result"])["status"], "blocked")
+        response = dict(op="helsenorge", release="4.0.1", mode="extended", date="2026-12-18",
+                        action="response", source=out["target"], response=example("examples/helsenorge/nn/response.json"))
+        result = self.post(response)
+        self.assertEqual(json.loads(result["result"])["responseCheck"]["answerCount"], 1)
+        self.assertEqual(result["target"], "")
+        self.assertNotIn("valueBoolean", result["result"] + result["explanation"])
+
     def test_snapshot_routes(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
         self.assertEqual(self.request("/", "GET")[:2], (200, b"<!doctype html>"))

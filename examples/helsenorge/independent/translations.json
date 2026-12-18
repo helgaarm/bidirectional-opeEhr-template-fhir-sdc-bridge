@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "id": "contact-language",
+  "version": "1.0.0",
+  "author": "Bridge synthetic examples",
+  "status": "draft",
+  "sourceSha256": "4450cbf4baf0dcf7215fd72c71562da3039f99e2b53356d421bae05dae5b5dde",
+  "variants": [
+    {
+      "id": "d61cef90-85ed-4ea2-83d5-ed888d9b9755",
+      "url": "https://example.org/form/contact-nn",
+      "name": "ContactMethodNn",
+      "version": "0.1.0",
+      "language": "nn",
+      "labels": {
+        "/title": "Oppfølging",
+        "/item/0/text": "Kontaktmåte",
+        "/item/0/answerOption/0/valueCoding/display": "Telefon",
+        "/item/0/answerOption/1/valueCoding/display": "Brev",
+        "/item/1/text": "Når kan vi ringje?"
+      }
+    }
+  ]
+}

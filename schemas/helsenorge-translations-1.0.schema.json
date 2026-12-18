@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bridge label and draft identity manifest 1.0",
+  "description": "Offline structural subset. The Java profile additionally checks hashes, full label coverage against the current model, identity uniqueness, tags and safe text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "author",
+    "status",
+    "sourceSha256",
+    "variants"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.+-]{0,95}$"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "pattern": "\\S"
+    },
+    "status": {
+      "const": "draft"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "webTemplateSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "url",
+          "language",
+          "labels"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Z][a-zA-Z0-9_]{0,254}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.+-]{0,95}$"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "^https://[^\\s#?|@]+$"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$",
+            "maxLength": 48
+          },
+          "labels": {
+            "type": "object",
+            "required": [
+              "/title"
+            ],
+            "propertyNames": {
+              "pattern": "^(/(title|description|purpose)|(/item/[0-9]+)*/code/[0-9]+/display|(/item/[0-9]+)+/(text|prefix|(answerOption|extension)/[0-9]+/valueCoding/display))$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    }
+  }
+}

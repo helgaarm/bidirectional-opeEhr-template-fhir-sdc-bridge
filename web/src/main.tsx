@@ -2,19 +2,21 @@ import { useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import {
   ArrowRightLeft, BookOpen, Braces, ChevronDown, CircleHelp, ClipboardList, Download, FileChartColumn,
-  GitCompareArrows, LibraryBig, LoaderCircle, Network, PanelsTopLeft, SlidersHorizontal, Upload, X,
+  GitCompareArrows, Languages, LibraryBig, LoaderCircle, Network, PanelsTopLeft, SlidersHorizontal, Upload, X,
 } from "lucide-react"
 import "./style.css"
 import logo from "./bridge.svg"
 import { formatsEnabled } from "./api"
-import { convert, diagnostic, sample, type Document, type Workspace } from "./workspace"
+import { convert, diagnostic, sample, today, type Document, type Workspace } from "./workspace"
 import { Files, Help, Library, ModelDialog, Report, SourceView } from "./panels"
 import { Mapping } from "./Mapping"
 import { RoundTrip } from "./compare/RoundTrip"
 import { SemanticReview } from "./review/SemanticReview"
 import { QuestionnairePreview } from "./preview/QuestionnairePreview"
+import { HelsenorgePanel } from "./helsenorge/HelsenorgePanel"
 
-const nav = [["Workbench", PanelsTopLeft], ["Model library", LibraryBig], ["Semantic review", Network]] as const
+const nav = [["Workbench", PanelsTopLeft], ["Model library", LibraryBig], ["Semantic review", Network],
+  ["Helsenorge", Languages]] as const
 const tabs = [["Mapping", GitCompareArrows], ["Form preview", ClipboardList], ["Source & target", Braces],
   ["Round trip", ArrowRightLeft], ["Report", FileChartColumn]] as const
 type Page = typeof nav[number][0]
@@ -142,6 +144,10 @@ function App() {
       </div>}
       {visited.has("Semantic review") && <div className="page" hidden={page !== "Semantic review"} key={session}>
         <SemanticReview source={w?.release === "4.0.1" ? q : undefined} template={w?.format === "wt" ? w.source : undefined} />
+      </div>}
+      {visited.has("Helsenorge") && <div className="page" hidden={page !== "Helsenorge"} key={"hn-" + session}>
+        <HelsenorgePanel source={q ?? (w?.questionnaire ? w.target : undefined)} release={w?.release}
+          mode={w?.mode} date={w?.date ?? today()} />
       </div>}
     </main>
     <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={e => { e.preventDefault(); if (!busy) show() }}>

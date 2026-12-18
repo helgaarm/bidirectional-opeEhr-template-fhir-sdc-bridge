@@ -2,7 +2,9 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 8 adds the [local conversion workbench](docs/tutorials/milestone8-workbench.md).** Inspect a synthetic vital-signs template alongside its generated Questionnaire. Select a measurement to see which constraints survived, fill in a draft response and compare a fresh return conversion. Import an independently authored Questionnaire to examine a proposed openEHR model.
+**Milestone 9 adds [Helsenorge review](docs/tutorials/milestone9-helsenorge.md).** Prepare synthetic FHIR R4 drafts in Bokmål, Nynorsk and English. Compare a response with its exact form and inspect a Task or attached variants. All operations run locally. [Published draft errors and renderer differences](docs/research/milestone9-validation.md) prevent a production compatibility claim.
+
+**Try the [local conversion workbench](docs/tutorials/milestone8-workbench.md).** Inspect a synthetic vital-signs template alongside its generated Questionnaire. Select a measurement to see which constraints survived, fill in a draft response and compare a fresh return conversion. Import an independently authored Questionnaire to examine a proposed openEHR model.
 
 [![Bridge showing the systolic pressure mapping and unenforced constraints](docs/tutorials/images/workbench.png)](docs/tutorials/milestone8-workbench.md)
 
@@ -26,6 +28,9 @@ Open **http://127.0.0.1:4173/** on the same workstation. Keep it private and use
 **Definition conversion.** Inspect selected OPT, ADL and OET models, project review drafts to FHIR R4, R4B or R5 and read independently authored forms from those releases. A separate inspector checks selected STU 3 and STU 4 SDC extensions on R4. Strict mode blocks conversion where clinical equivalence is unproved. Extended drafts can lose codes and constraints even when they pass independent validation. Use synthetic definitions only.
 
 ## Start here
+
+- [Norwegian modelling evidence](docs/research/norwegian-modelling.md), [profile rules](docs/mappings/helsenorge.md) and [validator results](docs/research/helsenorge-validation.md)
+- [Helsenorge panel](docs/mappings/helsenorge-panel.md) and [local Java, Node.js and .NET clients](examples/helsenorge-clients/)
 
 - [Project status, tests and limitations](PROJECT_STATUS.md)
 - [Discovery and review contract](docs/mappings/semantic-review.md), [ConceptMap evidence](docs/mappings/semantic-terminology.md), [optional suggestion interface](docs/mappings/semantic-advice.md), [Java, Node.js and .NET clients](examples/semantic-clients/) and [validation results](docs/research/milestone7-validation.md)
@@ -76,6 +81,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized work through Milestone 8 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
+The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized work through Milestone 9 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

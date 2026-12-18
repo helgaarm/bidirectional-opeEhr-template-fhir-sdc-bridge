@@ -1,0 +1,8 @@
+source,url,revision,revision_date,retrieved_utc,html_sha256
+SDC MaxDecimalPlaces,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051375125,1,2023-06-26T16:56:21.013Z,2026-12-18T14:06:24+00:00,68412780a4117d8cc7628d3e07e1825b3d621f6ba3485226db8b712ff18a45f5
+SDC MinValue,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051375141,2,2023-06-26T17:22:20.831Z,2026-12-18T14:06:28+00:00,f846486fca274c19ffe2c8c82b89788f6fd71f84e3e19a872be1c30cef88e9c7
+SDC MinLength,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051375157,2,2023-06-26T17:22:30.456Z,2026-12-18T14:06:29+00:00,ca89c74a80a58e112377ed3a804f268461ad2a2feace934d0aeb81c8403d0c42
+SDF Endpoint extension,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051375182,1,2023-06-26T17:19:48.559Z,2026-12-18T14:06:31+00:00,3c9817958ff9ff4d47748f04e18f8903c4658f08ed4c4cff4390102587da855a
+SDC MaxValue,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051506201,3,2023-06-26T17:22:11.238Z,2026-12-18T14:06:26+00:00,66e6939186f2ad6d51f59455eb428fec3d130c6f5c3607ccafd8183854d6e511
+SDC EntryFormat,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051702785,2,2023-06-26T17:06:14.971Z,2026-12-18T14:06:22+00:00,b1cb2e64b080788e31f5a3375c614b419ae8e0d56622e8806f4ac6565fa24872
+Meta informasjon som kan benyttes for alle FHIR ressurser,https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/743014401,92,2026-11-30T14:40:41.789Z,2026-12-18T14:06:20+00:00,080d1225387bf9f23edf0c75e510ee73237ea28f4aab5b4897b240cd2dd167a8

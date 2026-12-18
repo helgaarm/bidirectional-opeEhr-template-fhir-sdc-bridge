@@ -1,6 +1,8 @@
 # Development instructions
 
-The owner approved work through Milestone 8, the local workbench. Use Astra ultra and parallel agents for independent work. Subsequent milestones, merges, package publication and releases require explicit owner approval.
+The owner approved work through Milestone 9, Norwegian interoperability. Use Astra ultra and parallel agents for independent work. Subsequent milestones, merges, package publication and releases require explicit owner approval.
+
+Keep Helsenorge rules in `profiles/helsenorge/` and its explicit UI and CLI integration. Run [the profile and independent checks](docs/research/milestone9-validation.md). Keep application policy, distribution versions, national profile versions and form versions separate. Never add profile claims, infer access, default an unanswered Boolean, select a person's language, invoke an endpoint or submit a Task. Retain full source digests and require complete language evidence. Check source defects separately from fixture results.
 
 Keep `web/` loopback-only and synthetic. Build through `npm run build --prefix web` and run the [server and browser tests](docs/research/milestone8-validation.md). Use the existing Java conversion policies and optional offline readers. Preserve exact input and target bytes, explicit releases and all blocked reports. Clear prior exports on workspace changes. Never fetch model-supplied URLs, evaluate uploaded code, log inputs or persist answers. Keep proposals separate from executable mapping rules. Distinguish browser checks from independent standards validation.
 
