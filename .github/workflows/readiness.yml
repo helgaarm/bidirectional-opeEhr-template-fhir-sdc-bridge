@@ -35,7 +35,10 @@ jobs:
           package-manager-cache: false
       - name: Acquire locked dependencies and build
         run: |
-          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+          python3 -m pip --isolated --disable-pip-version-check download --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt --dest "$RUNNER_TEMP/wheels"
+          python3 -IB validation/readiness/rights/wheels/check.py --wheels "$RUNNER_TEMP/wheels"
+          python3 -m pip --isolated --disable-pip-version-check install --no-index --find-links "$RUNNER_TEMP/wheels" \
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           python3 scripts/core.py --fetch build
           npm ci --prefix web --ignore-scripts --no-fund --no-audit
@@ -44,10 +47,18 @@ jobs:
         run: |
           python3 -B validation/readiness/supply/test_inventory.py -v
           python3 -B validation/readiness/supply/inventory.py --check --verify-bundle
+          python3 -m venv --without-pip "$RUNNER_TEMP/probe"
+          python3 -m pip --python "$RUNNER_TEMP/probe/bin/python" --isolated --disable-pip-version-check \
+            install --no-index --find-links "$RUNNER_TEMP/wheels" --only-binary=:all: \
+            --require-hashes -r scripts/schema-requirements.txt
+          "$RUNNER_TEMP/probe/bin/python" -IB validation/readiness/supply/probe_readers.py
           python3 -IB -m unittest discover -s validation/readiness/advisories -v
+          bash scripts/check-rights.sh
       - name: Exercise local security controls and clinical counterexamples
         run: |
           python3 -B validation/readiness/security/test_controls.py -v
+          python3 -IB validation/readiness/clinical/packet.py --check
+          python3 -IB validation/readiness/clinical/test_packet.py -v
           python3 -IB validation/readiness/clinical/test_review.py -v
       - name: Check benchmark boundaries, deterministic outputs and two clean builds
         run: |
@@ -60,6 +71,9 @@ jobs:
           python3 -B validation/readiness/assess.py --check
           status=0
           python3 -B validation/readiness/assess.py --require-production || status=$?
+          test "$status" -eq 2
+          status=0
+          python3 -B validation/readiness/assess.py --require-distribution || status=$?
           test "$status" -eq 2
       - name: Optional fresh advisory check with historical positive controls
         if: github.event_name == 'workflow_dispatch' && inputs.refresh_advisories

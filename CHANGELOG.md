@@ -2,6 +2,12 @@
 
 ## Unreleased — Milestone 10
 
+Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. Four Ubuntu security notices remain open in the pinned base.
+
+Corrected the runtime classification of six Python dependencies and generated separate [workbench inventories](docs/security/dependency-assessment.md#workbench-configurations) for the base and reader-enabled configurations.
+
+Added [source-only clinical review sheets](docs/clinical/independent-inputs.md) for 13 synthetic scenarios. Independent approval remains outstanding.
+
 Added the [production readiness assessment](docs/research/milestone10-readiness.md), safety counterexamples, clinical review packet, security controls, performance sample, CycloneDX inventory, licence and advisory checks, clean rebuild comparison and an offline [Docker rehearsal](docs/tutorials/runtime-assessment.md). Updated the Java core’s Jackson parser and databind from 2.22.1 to 2.22.4 and restricted launcher diagnostics and dependency acquisition. Refresh the locked core cache with `python3 scripts/core.py --fetch build`.
 
 The [security follow-up](docs/security/milestone10-follow-up.md) updates the optional Java readers and TypeScript XML comparison, retires the Refero 24.1.2 test installation and gives the Helsenorge Structor mapper a separate lock. The launchers check cache files and JAR manifests. The workbench limits worker replies while reading them. Historical advisory controls remain in the evidence.

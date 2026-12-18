@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T15:56:01+00:00",
+  "checkedAt": "2026-12-18T16:56:12+00:00",
   "entries": {
     "actions": 7,
     "baseline": 9,
@@ -8,6 +8,8 @@
     "comparison-ts": 8,
     "contracts": 1,
     "core": 7,
+    "embedded-java": 20,
+    "embedded-validator": 11,
     "instance-checks": 4,
     "readers": 77,
     "refero": 143,
@@ -16,7 +18,8 @@
     "validator": 1,
     "validator-classpath": 111,
     "web": 6,
-    "web-dev": 51
+    "web-dev": 51,
+    "wheel-crates": 17
   },
   "matches": [
     {
@@ -36,13 +39,14 @@
     {
       "ecosystem": "Maven",
       "ids": [
-        "GHSA-xxph-c9ww-hj94"
+        "GHSA-7hhh-6rmp-j9qf",
+        "GHSA-p6pp-m3f8-5c89"
       ],
-      "name": "com.google.guava:guava",
+      "name": "com.fasterxml.jackson.core:jackson-core",
       "scopes": [
         "baseline"
       ],
-      "version": "33.4.0-jre"
+      "version": "2.22.1"
     },
     {
       "ecosystem": "Maven",
@@ -54,18 +58,6 @@
         "baseline"
       ],
       "version": "1.62.0"
-    },
-    {
-      "ecosystem": "Maven",
-      "ids": [
-        "GHSA-7hhh-6rmp-j9qf",
-        "GHSA-p6pp-m3f8-5c89"
-      ],
-      "name": "com.fasterxml.jackson.core:jackson-core",
-      "scopes": [
-        "baseline"
-      ],
-      "version": "2.22.1"
     },
     {
       "ecosystem": "Maven",
@@ -88,6 +80,21 @@
         "baseline"
       ],
       "version": "2.19.4"
+    },
+    {
+      "ecosystem": "Maven",
+      "ids": [
+        "GHSA-cxp5-3px4-pw24",
+        "GHSA-gx83-3vf8-gh7j",
+        "GHSA-q4xh-88c3-wmh7",
+        "GHSA-wjgm-6hv5-3cvf",
+        "GHSA-wv8q-qhhj-9h54"
+      ],
+      "name": "com.fasterxml.jackson.core:jackson-databind",
+      "scopes": [
+        "baseline"
+      ],
+      "version": "2.22.1"
     },
     {
       "ecosystem": "npm",
@@ -144,21 +151,17 @@
     {
       "ecosystem": "Maven",
       "ids": [
-        "GHSA-cxp5-3px4-pw24",
-        "GHSA-gx83-3vf8-gh7j",
-        "GHSA-q4xh-88c3-wmh7",
-        "GHSA-wjgm-6hv5-3cvf",
-        "GHSA-wv8q-qhhj-9h54"
+        "GHSA-xxph-c9ww-hj94"
       ],
-      "name": "com.fasterxml.jackson.core:jackson-databind",
+      "name": "com.google.guava:guava",
       "scopes": [
         "baseline"
       ],
-      "version": "2.22.1"
+      "version": "33.4.0-jre"
     }
   ],
-  "queries": 383,
-  "querySha256": "af791017ecb7b72fad2c537cb9fe74509d32379ad80cbd30d642c4f97ba60a06",
+  "queries": 430,
+  "querySha256": "b2b124b43e368ebb619e9f511ebe73393bb8a49efde9ed5ead1b539ed659ff44",
   "sha256": {
     "comparison/dotnet/packages.lock.json": "32eee0adc09b1e7f7f3a6c9792650176201b0b1f2cf096a84f32feec14f18181",
     "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
@@ -166,6 +169,8 @@
     "contracts/typescript/package-lock.json": "c333859ae094cdd678fc86c78c468db5a6c63c04f97c6f7d7efd2292ebcce178",
     "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
     "core/pom.xml": "c897081c68b1ae6cdcc009ed7d185f3057fc32d70ca0e7af933e80817550f17b",
+    "embedded-java": "f66a88d2cf4e7d6ea99ceebeabe3b9c1bb269dc0cf33ed0080e717e4d3f01749",
+    "embedded-validator": "1290c59b2d942ebc52a56de7c46678b341efc366cec4dd48fbe7409863f67bfc",
     "scripts/hl7-validator.lock.json": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
     "scripts/schema-requirements.txt": "c6bb6f12c154da6a1b7d32fa62cea3536cda20151792a1f7ade11e4bf3780ff6",
     "validation/helsenorge/refero/package-lock.json": "a81330b327512b78c6956d4efd7ab9bfd2cd544a37af255cee41f88aca47b38e",
@@ -174,6 +179,7 @@
     "validation/readiness/advisories/baseline.json": "1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611",
     "validation/readiness/advisories/validator-classpath.txt": "0cf57832008fe1c810252d77eec65d30d1a1b182fa9f50a95aad97886c0f28ac",
     "web/package-lock.json": "f9d453a1b992d2d0e3177e11814639339d3dce014da48888784aa7625fb48e31",
+    "wheel-crates": "740df0d78dae039e07fcf264b173d2734676b4a7e92744e5e474e252793e1afb",
     "workflow-pins": "2ca306504c57f04cefd97cefd0bc1ba99aedbad5b4380d6a02bef04918e6c608"
   },
   "source": "https://api.osv.dev/v1/querybatch"

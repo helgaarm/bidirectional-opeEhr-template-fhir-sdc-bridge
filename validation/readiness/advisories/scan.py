@@ -23,8 +23,9 @@ BASELINE = 'validation/readiness/advisories/baseline.json'
 BASELINE_SHA256 = '1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611'
 # Binds the ordered list of public coordinates, input digests and scope counts.
 # Review new coordinates locally before changing this.
-REVIEWED_SHA256 = 'fea8da5d0f32039ddd421d7565d8a96fe730441671a176018ec6b011fabecc17'
+REVIEWED_SHA256 = 'a673f48cc6fa62991aac11074c86fa0f1e0693920031c5afa36ac53ad3ba072e'
 RETIRED = ROOT / 'validation/helsenorge/refero/structor'
+EMBEDDED = {'embedded-java': 'java', 'embedded-validator': 'validator', 'wheel-crates': 'wheels'}
 NPM = {
     'web': 'web-dev',
     'contracts/typescript': 'contracts',
@@ -35,7 +36,7 @@ NPM = {
 REQUIRED_SCOPES = {
     'core', 'web', 'web-dev', 'readers', 'instance-checks', 'schema-checks', 'contracts',
     'comparison-ts', 'comparison-net', 'refero', 'structor-mapper', 'build', 'actions',
-    'validator', 'validator-classpath', 'baseline',
+    'validator', 'validator-classpath', 'baseline', *EMBEDDED,
 }
 # Public tags for actual workflow pins, checked against GitHub on 2026-12-18.
 ACTIONS = {
@@ -137,12 +138,28 @@ def coordinates(read):
     for jar in jars:
         yield 'validator-classpath', maven(jar)
 
+    # These identities come from the reviewed binary inspections, not the
+    # dependency resolution. Retain overlaps with every other affected scope.
+    for scope, family in EMBEDDED.items():
+        purls = json.loads(read(scope))
+        require(purls and purls == sorted(set(purls)), 'review embedded identities')
+        for purl in purls:
+            if family == 'wheels':
+                name, version = re.fullmatch(r'pkg:cargo/([\w-]+)@([\d.]+)', purl).groups()
+                yield scope, ('crates.io', name, version)
+            else:
+                group, name, version = re.fullmatch(r'pkg:maven/([\w.-]+)/([\w.-]+)@([\w.-]+)', purl).groups()
+                yield scope, ('Maven', group + ':' + name, version)
+
     for action in read('workflow-pins').splitlines():
         require(action in ACTIONS, 'unreviewed action revision')
         yield 'actions', ('GitHub Actions', action.split('@')[0], ACTIONS[action])
 
 
 def source(path):
+    if path in EMBEDDED:
+        data = (HERE.parent / 'rights' / EMBEDDED[path] / 'evidence.json').read_bytes()
+        return encode(json.loads(data, object_pairs_hook=unique)['embeddedPurls'])
     if path == 'workflow-pins':
         pins = set()
         for workflow in (ROOT / '.github/workflows').glob('*.y*ml'):

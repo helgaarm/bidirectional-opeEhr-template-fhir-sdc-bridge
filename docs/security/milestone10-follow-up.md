@@ -2,6 +2,8 @@
 
 **Keep the bridge local and synthetic.** On 18 December 2026 at 15:56 UTC, OSV returned **zero matches on 374 current public versions**. The [previous assessment](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/0038b74fb0364858ad98e4e394d8eaf59e0b0a88) reported 40 distinct advisory IDs, including ten high severity. We addressed those versions in the active dependency sets. The result covers a specific set of package coordinates at one time. Production and redistribution remain blocked.
 
+The [subsequent licensing review](licensing-follow-up.md) extends this point-in-time scan to 421 versions and adds the separate Ubuntu findings. The figures below describe [revision bcf8178](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/bcf8178de1d3e693ded3d5ff78f974423e006d20).
+
 ## Changes and checks
 
 | Exposure | Decision | Verification and limits |

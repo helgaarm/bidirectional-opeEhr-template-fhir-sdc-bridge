@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RECORD = HERE / "assessment.json"
 SCANNER = runpy.run_path(str(HERE / "advisories/scan.py"))
+RIGHTS = runpy.run_path(str(HERE / "rights/reconcile.py"))
 
 
 def require(ok):
@@ -185,6 +186,8 @@ def assessment():
                  "comparison/java/runtime.tsv", "comparison/summary.json", "comparison/typescript/verify.mjs",
                  "validation/instances/openehr/runtime.tsv", "validation/readiness/advisories/baseline.json",
                  "validation/readiness/advisories/scan.py", "web/server/test_server.py",
+                 "scripts/formats.py", "web/server/serve.py", "web/server/examples.json",
+                 "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
                  "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
                  "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",
                  "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py"):
@@ -205,6 +208,11 @@ def assessment():
     require(sdk["baseRuntimeLockSha256"] == read("reverse/evidence.json")["runtimeLockSha256"]
             == hashes["comparison/java/runtime.tsv"])
     require(sdk["extraRuntimeLockSha256"] == hashes["validation/instances/openehr/runtime.tsv"])
+    packet = local("clinical/packet.json")
+    require(Counter(case.split(".")[0] for case in packet["scenarios"]) == {"G3": 5, "G4": 4, "G5": 1, "G8": 3})
+    for source in packet["sources"].values():
+        path = ROOT / source["file"]
+        require(path.resolve().is_relative_to(ROOT / "examples") and source["sha256"] == digest(path))
     generic = {name: fhir(read(name + "/fhir/evidence.json"))
                for name in ("instances", "workbench", "sdc", "semantic")}
     hn = {"sdf": fhir(read("helsenorge/fhir/evidence.json")),
@@ -213,11 +221,14 @@ def assessment():
         "schemaVersion": 1, "asOf": "2026-12-18", "scope": "synthetic-offline-engineering",
         "selectedSourceSha256": source_digest(),
         "productionReady": False, "clinicalApproval": False, "releaseAuthorized": False,
-        "clinicalReview": {"status": "independent-review-required", "counterexamples": [
+        "distributionAuthorized": False, "distributionReview": RIGHTS["reconcile"](evidence),
+        "clinicalReview": {"status": "independent-review-required", "inputScenarios": len(packet["scenarios"]),
+                           "counterexamples": [
             "event-after-authorship", "historical-time-in-separate-provenance",
             "current-use-and-retained-names", "conflicting-history-context"]},
         "openRequirements": ["qualified-independent-clinical-review", "secure-operating-environment",
-                             "content-and-redistribution-rights", "supported-deployment-and-capacity",
+                             "content-and-redistribution-rights", "ubuntu-image-security-updates",
+                             "supported-deployment-and-capacity",
                              "per-mapping-conformance-and-owner-approval"],
         "modelTrips": [{k: m[k] for k in ("case", "direction", "sourceNodes", "aligned", "added", "dropped",
                                           "byteEqual", "semanticEquivalence")} for m in models],
@@ -236,14 +247,15 @@ def main():
     opt = parser.add_mutually_exclusive_group()
     opt.add_argument("--check", action="store_true", help="Compare recorded evidence without claiming readiness")
     opt.add_argument("--require-production", action="store_true", help="Exit 2 for this blocked assessment")
+    opt.add_argument("--require-distribution", action="store_true", help="Exit 2 for unresolved distribution rights")
     args = parser.parse_args()
     try:
         result = assessment()
         data = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
-        if args.check or args.require_production:
+        if args.check or args.require_production or args.require_distribution:
             require(RECORD.read_bytes() == data)
-            print("Engineering record reproduced. Production use and release are blocked.")
-            return 2 if args.require_production else 0
+            print("Engineering record reproduced. Distribution, production use and release are blocked.")
+            return 0 if args.check else 2
         sys.stdout.buffer.write(data)
         return 0
     except (OSError, KeyError, TypeError, ValueError, IndexError):

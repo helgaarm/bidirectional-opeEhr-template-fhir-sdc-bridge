@@ -1,0 +1,175 @@
+{
+  "reviewedUtc": "2026-12-18",
+  "purl": "pkg:generic/validator_cli@7.0.10",
+  "use": "validator",
+  "finding": "missing",
+  "bundleDeclaration": null,
+  "disposition": "redistribution-blocked",
+  "review": "Reconcile project and source notices with HL7 and the release maintainers. Obtain the complete bundle inventory, applicable texts and distribution terms for code, native libraries, test fixtures, cached terminology and other data.",
+  "release": {
+    "api": "https://api.github.com/repos/hapifhir/org.hl7.fhir.core/releases/tags/7.0.10",
+    "releaseId": 474720764,
+    "publishedUtc": "2026-12-09T05:23:04Z",
+    "tag": "7.0.10",
+    "commit": "a483447cc40ff9885e59bd722821929f173ecec9",
+    "assetId": 853932307,
+    "url": "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/7.0.10/validator_cli.jar",
+    "size": 205987178,
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/hapifhir/org.hl7.fhir.core/blob/a483447cc40ff9885e59bd722821929f173ecec9/LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "observation": "Project licence text is Apache-2.0."
+    },
+    {
+      "url": "https://github.com/hapifhir/org.hl7.fhir.core/blob/a483447cc40ff9885e59bd722821929f173ecec9/org.hl7.fhir.validation.cli/src/main/java/org/hl7/fhir/validation/cli/ValidatorCli.java",
+      "sha256": "7365adb0d412edc6b54b7b932c49b88c34906f0a9c97154de83fbc56b25d9dc3",
+      "observation": "Copyright 2011+, HL7, Inc. Three-clause BSD terms in source headers."
+    },
+    {
+      "url": "https://github.com/hapifhir/org.hl7.fhir.core/blob/a483447cc40ff9885e59bd722821929f173ecec9/org.hl7.fhir.validation.cli/pom.xml",
+      "sha256": "cf9ebc157b7ddb2f0fb66346dccccdd0cf1a9950c8f604ebf0cf04891450e26b",
+      "observation": "Matches the embedded module POM. No direct licence. Parent org.hl7.fhir.core 7.0.10. The build unpacks compile dependencies and excludes META-INF/maven/**."
+    },
+    {
+      "url": "https://github.com/hapifhir/org.hl7.fhir.core/blob/a483447cc40ff9885e59bd722821929f173ecec9/pom.xml",
+      "sha256": "9c1c74eee2a89faea0dcdf1978e2c0e9bccba5082b4d190f30e59a000a0b4444",
+      "observation": "Health Level 7 organisation. No direct licence. Parent hapi-deployable-pom 8.10.0."
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/ca/uhn/hapi/fhir/hapi-deployable-pom/8.10.0/hapi-deployable-pom-8.10.0.pom",
+      "sha256": "0a449799a4c9dbe8e1b1207e903b5a3edb3c6dd882f43428f8457936938bb6c1",
+      "observation": "No direct licence. Parent hapi-fhir 8.10.0."
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/ca/uhn/hapi/fhir/hapi-fhir/8.10.0/hapi-fhir-8.10.0.pom",
+      "sha256": "11f38ef138875ce26fc66c09666f71dd416c60bdffce6a1d8830c4ab85719853",
+      "observation": "Ancestor POM declares Apache Software License 2.0."
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-parent/1.18.8/byte-buddy-parent-1.18.8.pom",
+      "sha256": "11315ef41eb8a22f612e63097b0f6fad47e2d39f7a9eacb74af5e986eddef2bf",
+      "observation": "Sets version.asm to 9.9.1 and version.asmjdkbridge to 0.0.13."
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-dep/1.18.8/byte-buddy-dep-1.18.8.pom",
+      "sha256": "4e9b849876c50359f8c1aaaa7686ce44e55fba4e17b06d0cce40f735d8cdd3ea",
+      "observation": "Declares asm-jdk-bridge using version.asmjdkbridge."
+    },
+    {
+      "url": "https://github.com/junit-team/junit-framework/blob/r5.14.0/junit-jupiter-params/junit-jupiter-params.gradle.kts",
+      "sha256": "8a775336230ce6c96663b3ee744a174946feff66e47efb65e2b64bebd35b1703",
+      "observation": "Relocates com.univocity to org.junit.jupiter.params.shadow.com.univocity."
+    },
+    {
+      "url": "https://github.com/junit-team/junit-framework/blob/r5.14.0/gradle/libs.versions.toml",
+      "sha256": "e6d0b16e22dff7cc1c4a549e470846ad77ed341882f00c4a504de767ec008e0f",
+      "observation": "Pins the com.sonofab1rd fork at 2.10.1."
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-context/1.68.0/opentelemetry-context-1.68.0-sources.jar",
+      "sha256": "059ae24e9f81eea0258cc30ed1a073731434399036f777e356feff0d5c3d412d",
+      "observation": "Relocated WeakConcurrentMap sources cite raphw/weak-lock-free commit ad0e5e0c04d4a31f9485bf12b89afbc9d75473b3. No release assigned."
+    }
+  ],
+  "archiveFacts": {
+    "entries": 83679,
+    "classes": 62364,
+    "nativeFiles": 37,
+    "nestedArchives": 13,
+    "terminologyCacheFiles": 140,
+    "noticePaths": 18,
+    "versionProperties": 7,
+    "embeddedMavenPurls": [
+      "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.validation.cli@7.0.10"
+    ],
+    "classpathEntries": 111,
+    "classpathDistinctGavs": 101,
+    "classpathFileSha256": "0cf57832008fe1c810252d77eec65d30d1a1b182fa9f50a95aad97886c0f28ac"
+  },
+  "embeddedPurls": [
+    "pkg:maven/ch.randelshofer/fastdoubleparser@2.0.1",
+    "pkg:maven/codes.rafael.asmjdkbridge/asm-jdk-bridge@0.0.13",
+    "pkg:maven/com.github.stephenc.jcip/jcip-annotations@1.0-1",
+    "pkg:maven/com.google.code.gson/gson@2.12.1",
+    "pkg:maven/com.sonofab1rd/univocity-parsers@2.10.1",
+    "pkg:maven/org.jline/jansi-core@4.3.1",
+    "pkg:maven/org.jline/jline-native@4.3.1",
+    "pkg:maven/org.jline/jline-terminal-jni@4.3.1",
+    "pkg:maven/org.jline/jline-terminal@4.3.1",
+    "pkg:maven/org.ow2.asm/asm-commons@9.9.1",
+    "pkg:maven/org.ow2.asm/asm@9.9.1"
+  ],
+  "referenceArchives": [
+    {
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4",
+      "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.jar",
+      "size": 599548,
+      "sha256": "2d30c375cddea9657a1e1ef97547a2694b663b355facb4de53a097782b312d1a",
+      "matchedClasses": 220,
+      "matchedNative": 0,
+      "observation": "Embedded POM pins FastDoubleParser 2.0.1 and describes relocation."
+    },
+    {
+      "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.0.2",
+      "url": "https://repo.maven.apache.org/maven2/com/nimbusds/nimbus-jose-jwt/10.0.2/nimbus-jose-jwt-10.0.2.jar",
+      "size": 800610,
+      "sha256": "960b978a6cd6cbc3319648adc73959789f6742a2bf1e8dd0c843dbc91624218a",
+      "matchedClasses": 544,
+      "matchedNative": 0,
+      "observation": "Embedded POM and both relocated libraries’ pom.properties identify Gson 2.12.1 and JCIP 1.0-1."
+    },
+    {
+      "purl": "pkg:maven/net.bytebuddy/byte-buddy@1.18.8",
+      "url": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.18.8/byte-buddy-1.18.8.jar",
+      "size": 4654217,
+      "sha256": "227d3e0ad51915809143f6a744ac0f4cb21f03214dab28e52ee7007c5ad7e9d9",
+      "matchedClasses": 3073,
+      "matchedNative": 0,
+      "observation": "Embedded POM describes relocation of ASM, selected asm-commons classes and the JDK bridge. See parent properties."
+    },
+    {
+      "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-params@5.14.0",
+      "url": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.14.0/junit-jupiter-params-5.14.0.jar",
+      "size": 661726,
+      "sha256": "7fbb51837921c329604ba119dc1af0573d36230ea80f786aa3d4fd8c1dbb8a1b",
+      "matchedClasses": 397,
+      "matchedNative": 0,
+      "observation": "JUnit release build pins and relocates univocity-parsers."
+    },
+    {
+      "purl": "pkg:maven/org.jline/jansi-core@4.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jansi-core/4.3.1/jansi-core-4.3.1.jar",
+      "size": 47929,
+      "sha256": "7a4cb36e8184dd728e356c50a5efef7361f21b9fef4e11a9234925faa65feae1",
+      "matchedClasses": 24,
+      "matchedNative": 0
+    },
+    {
+      "purl": "pkg:maven/org.jline/jline-native@4.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-native/4.3.1/jline-native-4.3.1.jar",
+      "size": 192419,
+      "sha256": "ff94ab4bccc3c1549444082ce07a2760cbf1ad4dae04e43508597bd802bcb231",
+      "matchedClasses": 18,
+      "matchedNative": 15
+    },
+    {
+      "purl": "pkg:maven/org.jline/jline-terminal@4.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-terminal/4.3.1/jline-terminal-4.3.1.jar",
+      "size": 402485,
+      "sha256": "272927363471fdbf2f38710befbfe866acc1ed3472062a8ced02b16686f27bcc",
+      "matchedClasses": 153,
+      "matchedNative": 0
+    },
+    {
+      "purl": "pkg:maven/org.jline/jline-terminal-jni@4.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-terminal-jni/4.3.1/jline-terminal-jni-4.3.1.jar",
+      "size": 39504,
+      "sha256": "1c4873798f36412827087013e424199bced29da7c8421f3850cfe7f31f274c1c",
+      "matchedClasses": 16,
+      "matchedNative": 0
+    }
+  ]
+}

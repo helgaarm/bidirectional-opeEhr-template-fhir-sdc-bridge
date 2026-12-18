@@ -1,0 +1,124 @@
+{
+  "candidates": [
+    {
+      "fixed": "1.22.6ubuntu6.7",
+      "installed": "1.22.6ubuntu6.6",
+      "notices": [
+        "USN-9815-1"
+      ],
+      "package": "dpkg"
+    },
+    {
+      "fixed": "1:4.13+dfsg1-4ubuntu3.4",
+      "installed": "1:4.13+dfsg1-4ubuntu3.2",
+      "notices": [
+        "USN-9867-1"
+      ],
+      "package": "login"
+    },
+    {
+      "fixed": "1:4.13+dfsg1-4ubuntu3.4",
+      "installed": "1:4.13+dfsg1-4ubuntu3.2",
+      "notices": [
+        "USN-9867-1"
+      ],
+      "package": "passwd"
+    },
+    {
+      "fixed": "5.38.2-3.2ubuntu0.8",
+      "installed": "5.38.2-3.2ubuntu0.7",
+      "notices": [
+        "USN-9806-1"
+      ],
+      "package": "perl-base"
+    },
+    {
+      "fixed": "1.21.4-1ubuntu4.6",
+      "installed": "1.21.4-1ubuntu4.5",
+      "notices": [
+        "USN-9811-1"
+      ],
+      "package": "wget"
+    }
+  ],
+  "comparisons": 341,
+  "coverage": 83,
+  "dpkgTests": 1785,
+  "feed": "https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2",
+  "feedTimestamp": "2026-12-17T11:45:24",
+  "imageEvidenceSha256": "15cfd3fe1a1c27a72b2f77e2e9948ba5c2e6a3897a5eb148891fcdaaa35637fb",
+  "installed": 145,
+  "noticeSeverity": {
+    "USN-9806-1": "Medium",
+    "USN-9811-1": "Medium",
+    "USN-9815-1": "Medium",
+    "USN-9867-1": "High"
+  },
+  "scope": "binary-version-candidates-only",
+  "sha256": "20e1337c5f4478ec65b32a82375cf95e9fa30813519611ad45fdc9bb6727a341",
+  "testsWithThresholdAndNotice": 1785,
+  "withoutThreshold": [
+    "adduser",
+    "base-files",
+    "base-passwd",
+    "bash",
+    "dash",
+    "debconf",
+    "debianutils",
+    "e2fsprogs",
+    "findutils",
+    "fontconfig",
+    "fontconfig-config",
+    "fonts-dejavu-core",
+    "fonts-dejavu-mono",
+    "grep",
+    "hostname",
+    "init-system-helpers",
+    "libacl1",
+    "libassuan0",
+    "libaudit-common",
+    "libaudit1",
+    "libcap-ng0",
+    "libcom-err2",
+    "libcrypt1",
+    "libdb5.3t64",
+    "libdebconfclient0",
+    "libext2fs2t64",
+    "libffi8",
+    "libfontconfig1",
+    "libgmp10",
+    "libgpg-error0",
+    "libhogweed6t64",
+    "libidn2-0",
+    "libjansson4",
+    "libkeyutils1",
+    "libksba8",
+    "libldap2",
+    "liblz4-1",
+    "libmd0",
+    "libnettle8t64",
+    "libnpth0t64",
+    "libproc2-0",
+    "libpsl5t64",
+    "libreadline8t64",
+    "librtmp1",
+    "libseccomp2",
+    "libselinux1",
+    "libsemanage-common",
+    "libsemanage2",
+    "libsepol2",
+    "libss2",
+    "libunistring5",
+    "libxxhash0",
+    "logsave",
+    "mawk",
+    "pinentry-curses",
+    "procps",
+    "readline-common",
+    "sensible-utils",
+    "sysvinit-utils",
+    "tzdata",
+    "ubuntu-keyring",
+    "unminimize"
+  ]
+}

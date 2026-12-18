@@ -20,12 +20,14 @@ python3 validation/instances/openehr/validate.py --fetch-only
 python3 scripts/validate-questionnaires.py --fetch-only
 ```
 
-For Docker, also acquire the two pinned Linux amd64 images from the [Dockerfile](../../deployment/Dockerfile). The build may consult the registry if a base is missing. The exercise copies the Node executable into the Java image and uses built-in SQLite. No npm install or web server is needed.
+For Docker, also acquire the two pinned Linux amd64 images from the [Dockerfile](../../deployment/Dockerfile). The build may consult the registry if a base is missing. The exercise copies the Node executable and its licence into the Java image and uses built-in SQLite. No npm install or web server is needed.
 
 ```sh
 docker pull --platform linux/amd64 node@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 docker pull --platform linux/amd64 eclipse-temurin@sha256:a14f6874e06bff96fbb3eba067a30fdb3581cf6ec59e1666b0e32b8635242138
 ```
+
+**Keep the exercise isolated.** The [image inspection](../security/image-inventory.md) found four Ubuntu security notices across five package versions. Do not deploy or distribute this image.
 
 ## Run one check
 
@@ -43,7 +45,7 @@ The wrapper sends a temporary build context containing the selected fixtures, so
 
 On 2026-12-18 the host and Linux amd64 container passed the same [fixed exercise](../../deployment/runtime.mjs). The host used Debian OpenJDK 21.0.13 and Node 24.22.3. The container used Temurin 21.0.13.1 and Node 24.24.0. All five wrapper refusal controls passed.
 
-After the [reader update](../security/java-reader-update.md), two uncached builds of one staged context on rootless Docker 29.9.2 with BuildKit 0.34.0 produced the same local image ID, `sha256:686a9761ec18cb7b815cccf373df8042d93305ff3876793d8c63a7b850b8dae7`. Allow space for two full builds and a container. On the local VFS storage driver a first attempt with under 4 GiB free ran out of disk. The repeat with 9 GiB free succeeded. The wrapper normalizes timestamps and file modes before building. This checks repeatability on one builder. Cross-machine reproduction, registry manifests, signatures and attestation remain untested.
+The [licensing update](../security/image-inventory.md) produced the same image ID on two uncached builds and a third single build with rootless Docker 29.9.2 and BuildKit 0.34.0. The ID is `sha256:ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528`. Earlier multi-file Node copies changed the layer hash. Separate file copies reproduced. The local VFS driver exhausted disk space while starting the container after both builds with about 9 GiB initially free. After reclaiming disposable build data, the matching single build completed the exercise. Allow additional storage for VFS layers, the running container and private archives. Cross-host reproducibility and attestation remain open.
 
 1. The wrapper split the canonical Composition out of the [population request](../../examples/sdc/population/measurements/request.json) before running the test. SQLite stored the exact bytes by synthetic subject and snapshot ID. A different subject and an unknown snapshot each returned no record. The retrieved bytes reconstructed the pinned request with its original context.
 2. [Archie 3.13.0 and EHRbase SDK 2.37.0](../../validation/instances/openehr/ValidateComposition.java) reported zero RM and Web Template violations for the retrieved Composition. The SDK can normalize number spellings. Population used the original retrieved bytes.

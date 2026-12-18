@@ -8,6 +8,7 @@ import json
 import os
 from collections import Counter
 from dataclasses import dataclass, replace
+from hashlib import sha256
 from pathlib import Path
 import re
 from urllib.parse import quote
@@ -104,7 +105,7 @@ class Package:
         scope = "excluded"
         if uses & {"core", "web"}:
             scope = "required"
-        elif uses & {"reader-java", "reader-oet"}:
+        elif uses & {"reader-java", "reader-python"}:
             scope = "optional"
         kind = "data" if uses & {"fhir-data", "helsenorge-data"} else "library"
         item = {"type": "application" if "validator" in uses else kind,
@@ -236,7 +237,9 @@ def others(check):
         pkg = Package("pypi", name, version, digest, PYTHON[name])
         if check:
             verify.python(pkg)
-        yield pkg, "reader-oet" if name == "lxml" else "schema-test"
+        # scripts/formats.py loads both the XML reader and the JSON Schema validator.
+        yield pkg, "reader-python"
+        yield pkg, "schema-test"
 
     results = {(e["name"], e["version"]): e["license"]
                for e in read("comparison/results/dotnet.json")["dependencies"]}
@@ -296,6 +299,53 @@ def combine(ref, sources):
     return pkg, component
 
 
+def document(components, name="openEHR FHIR SDC bridge"):
+    # One component per line keeps lock diffs local. No clock or random serial.
+    head = {"$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+            "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
+            "metadata": {"component": {"type": "application", "name": name,
+                                       "bom-ref": "bridge", "licenses": [{"license": {"id": "MIT"}}]}},
+            "compositions": [{"aggregate": "incomplete", "assemblies": ["bridge"]}]}
+    body = ",\n".join("    " + json.dumps(c, separators=(",", ":")) for c in components)
+    return json.dumps(head, indent=2)[:-2] + ',\n  "components": [\n' + body + "\n  ]\n}\n"
+
+
+def workbench_files(readers):
+    """Include the static example table and the external XML definitions used on demand."""
+    def component(role, key, name, digest):
+        require(re.fullmatch("[0-9a-f]{64}", digest), "Invalid file digest")
+        return {"type": "file", "bom-ref": role + ":" + key, "name": name, "scope": "required",
+                "hashes": [{"alg": "SHA-256", "content": digest}],
+                "properties": [{"name": "bridge:use", "value": role}]}
+
+    for key, name in sorted(read("web/server/examples.json").items()):
+        path = ROOT / name
+        require(re.fullmatch("[a-z0-9-]+", key) and not Path(name).is_absolute() and ".." not in Path(name).parts
+                and path.resolve() == path and path.is_relative_to(ROOT)
+                and path.is_file() and 0 < path.stat().st_size <= 1024 * 1024, "Invalid example")
+        yield component("example", key, name, sha256(path.read_bytes()).hexdigest())
+    if readers:
+        assets = read("validation/readiness/rights/models/evidence.json")["assets"]
+        names = ["v1/" + x + ".xsd" for x in ("Archetype", "BaseTypes", "OpenehrProfile", "Resource", "Template")]
+        for name in [*names, "CompositionTemplate-1.0.1.xsd"]:
+            yield component("reader-xsd", name, name, assets[name]["sha256"])
+
+
+def workbench(packages, readers):
+    roles = {"core", "web"}
+    if readers:
+        roles.update(("reader-java", "reader-python"))
+    selected = []
+    for ref, sources in sorted(packages.items()):
+        uses = {role: p for role, p in sources.items() if role in roles}
+        if uses:
+            _, item = combine(ref, uses)
+            item["scope"] = "required"
+            selected.append(item)
+    selected.extend(workbench_files(readers))
+    return document(selected, "Bridge workbench " + ("with format readers" if readers else "base"))
+
+
 def render(records):
     packages = {}
     for package, role in records:
@@ -312,16 +362,10 @@ def render(records):
         components.append(component)
         findings[pkg.finding()] += 1
         rows.append("\t".join([ref, ",".join(sorted(sources)), pkg.licence or "-", pkg.finding()]))
-    # One component per line keeps lock diffs local. No clock or random serial.
-    head = {"$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
-            "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
-            "metadata": {"component": {"type": "application", "name": "openEHR FHIR SDC bridge",
-                                       "bom-ref": "bridge", "licenses": [{"license": {"id": "MIT"}}]}},
-            "compositions": [{"aggregate": "incomplete", "assemblies": ["bridge"]}]}
-    body = ",\n".join("    " + json.dumps(c, separators=(",", ":")) for c in components)
-    bom = json.dumps(head, indent=2)[:-2] + ',\n  "components": [\n' + body + "\n  ]\n}\n"
     print(f"{len(packages)} distinct components. Licence findings {dict(sorted(findings.items()))}")
-    return {"bridge.cdx.json": bom, "licences.tsv": "\n".join(rows) + "\n"}
+    return {"bridge.cdx.json": document(components), "licences.tsv": "\n".join(rows) + "\n",
+            "workbench-base.cdx.json": workbench(packages, False),
+            "workbench-formats.cdx.json": workbench(packages, True)}
 
 
 def main():
@@ -350,7 +394,9 @@ def main():
         verify.bundle(ROOT / "web", [p for p, use in records if use in {"web", "web-types"}])
     reports = render(records)
     if args.schema:
-        verify.schema(reports["bridge.cdx.json"], args.schema)
+        for filename, report in reports.items():
+            if filename.endswith(".cdx.json"):
+                verify.schema(report, args.schema)
     for name, output in reports.items():
         path = HERE / name
         if args.write:

@@ -29,6 +29,7 @@ jobs:
           python3 scripts/core.py --fetch classpath > /dev/null
           python3 validation/instances/openehr/validate.py --fetch-only
           python3 validation/instances/rmxml/check.py --fetch-only
+          BRIDGE_M2="$GITHUB_WORKSPACE/.cache/m2" python3 -IB validation/readiness/rights/java/check.py --archives
       - name: Verify mappings, execution contexts and replay boundaries
         run: |
           python3 validation/instances/test_contracts.py -v
@@ -46,6 +47,7 @@ jobs:
         run: |
           export POC_CACHE="$RUNNER_TEMP/bridge-hl7"
           python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --fetch-only
+          python3 -IB validation/readiness/rights/validator/check.py --jar "$POC_CACHE/validator_cli.jar"
           python3 -B deployment/test_runtime.py -v
           python3 -B deployment/runtime.py --docker
 

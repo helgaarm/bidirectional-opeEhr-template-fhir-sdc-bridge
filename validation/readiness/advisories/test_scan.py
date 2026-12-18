@@ -40,7 +40,7 @@ class AdvisoryTests(unittest.TestCase):
             return {'results': results}
 
         actual = scan.scan(send=replay)
-        self.assertEqual(batches, [100, 100, 100, 83])
+        self.assertEqual(batches, [100, 100, 100, 100, 30])
         self.assertEqual({**actual, 'checkedAt': self.report['checkedAt']}, self.report)
         self.assertIsNotNone(datetime.fromisoformat(self.report['checkedAt']).tzinfo)
         self.assertGreater(datetime.fromisoformat(self.report['checkedAt']),
@@ -95,9 +95,13 @@ class AdvisoryTests(unittest.TestCase):
         record, scopes, queries, controls = scan.inventory()
         self.assertEqual(set(record['entries']), scan.REQUIRED_SCOPES)
         active = {key for key, uses in scopes.items() if uses != {'baseline'}}
-        self.assertEqual(len(active), 374)
+        self.assertEqual(len(active), 421)
         self.assertEqual(Counter(eco for eco, _, _ in active),
-                         {'Maven': 174, 'npm': 177, 'NuGet': 9, 'PyPI': 7, 'GitHub Actions': 7})
+                         {'Maven': 204, 'npm': 177, 'NuGet': 9, 'PyPI': 7, 'GitHub Actions': 7, 'crates.io': 17})
+        self.assertEqual(scopes['Maven', 'ch.randelshofer:fastdoubleparser', '2.0.1'],
+                         {'embedded-java', 'embedded-validator'})
+        self.assertEqual(scopes['Maven', 'com.google.code.gson:gson', '2.12.1'], {'embedded-validator'})
+        self.assertEqual(scopes['crates.io', 'pyo3', '0.29.0'], {'wheel-crates'})
         self.assertEqual(len(queries), len(scopes))
         for query in queries:
             self.assertEqual(set(query), {'package', 'version'})
@@ -123,6 +127,9 @@ class AdvisoryTests(unittest.TestCase):
         for path, old, new in [('core/dependencies.sha256', b'jackson-core', b'private-name'),
                                ('web/package-lock.json', b'registry.npmjs.org', b'unknown.invalid'),
                                ('workflow-pins', b'actions/', b'elsewhere/'),
+                               ('embedded-java', b'1.0.90', b'1.0.91'),
+                               ('embedded-validator', b'gson', b'newname'),
+                               ('wheel-crates', b'pyo3', b'private'),
                                (scan.BASELINE, b'GHSA-', b'fake-'),
                                (scan.MANIFEST, b'ffbde7e6', b'00000000'),
                                ('contracts/typescript/package-lock.json', b'{', b' {')]:

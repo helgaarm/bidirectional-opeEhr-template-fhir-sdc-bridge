@@ -22,7 +22,7 @@ class AssessmentTests(unittest.TestCase):
 
     def test_scope(self):
         record = assess.assessment()
-        for flag in ("productionReady", "clinicalApproval", "releaseAuthorized"):
+        for flag in ("productionReady", "clinicalApproval", "releaseAuthorized", "distributionAuthorized"):
             self.assertIs(record[flag], False)
         self.assertEqual(set(record["baseAndSelectedProfiles"]), {"instances", "semantic", "workbench", "sdc"})
         service = record["optionalHelsenorge"]
@@ -31,13 +31,50 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(record["instanceTrips"]["matched"], 14)
         self.assertEqual(record["instanceTrips"]["byteIdentical"], 6)
         self.assertEqual(record["instanceTrips"]["clinicalEquivalence"], "not-assessed")
+        self.assertEqual(record["clinicalReview"]["inputScenarios"], 13)
+        self.assertEqual(record["clinicalReview"]["status"], "independent-review-required")
         deps = record["dependencies"]
         self.assertEqual(deps["matchedAdvisories"], 0)
-        self.assertEqual(deps["currentCoordinates"], 374)
+        self.assertEqual(deps["currentCoordinates"], 421)
         self.assertEqual(deps["registryComponentsChecked"], 280)
         self.assertTrue(all(value == 0 for value in deps["advisoriesByScope"].values()))
         self.assertEqual(deps["historicalControls"], {"versions": 9, "matchedAdvisories": 40,
                          "severity": {"HIGH": 10, "MODERATE": 22, "LOW": 8}})
+        review = record["distributionReview"]
+        self.assertEqual(review["status"], "redistribution-blocked")
+        self.assertEqual(review["registryArchiveChecks"], {"maven": 87, "nuget": 9, "npm": 177, "pypi": 7})
+        self.assertEqual(len(review["priorityFindings"]), 6)
+        self.assertEqual(review["syntheticImage"]["noticeSeverity"], {"High": 1, "Medium": 3})
+        self.assertEqual(review["workbenchInputs"]["base"]["packages"], 13)
+        self.assertEqual(review["workbenchInputs"]["formats"]["packages"], 96)
+
+    def test_runtime_inputs_cannot_disappear_or_change_scope(self):
+        bom = load("readiness/supply/bridge.cdx.json")
+        for mode in ("base", "formats"):
+            report = load(f"readiness/supply/workbench-{mode}.cdx.json")
+            rows = report["components"]
+            for altered in (rows[1:], rows[:-1], rows + rows[:1],
+                            [{**rows[0], "hashes": []}, *rows[1:]],
+                            [{**rows[0], "scope": "excluded"}, *rows[1:]]):
+                with self.assertRaises(ValueError):
+                    assess.RIGHTS["workbench"]({**report, "components": altered}, bom, mode == "formats")
+
+    def test_licence_and_archive_joins_fail_closed(self):
+        join = assess.RIGHTS
+        reports = {k: load(f"readiness/rights/{k}/evidence.json") for k in join["FAMILIES"]}
+        bom = load("readiness/supply/bridge.cdx.json")
+        for key, rows in (("nuget", "packages"), ("npm", "archives"), ("java", "archives"), ("wheels", "wheels")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                join["match_archives"](bom, {**reports, key: {rows: [] if key in ("nuget", "wheels") else {}}})
+        reports["nuget"]["packages"][0]["contentHash"] = "wrong"
+        with self.assertRaises(ValueError):
+            join["match_archives"](bom, reports)
+        with self.assertRaises(ValueError):
+            join["reviews"]([], reports)
+
+    def test_distribution_is_refused(self):
+        with patch.object(sys, "argv", ["assessment", "--require-distribution"]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(assess.main(), 2)
 
     def test_controls_must_be_complete_unique_and_historical(self):
         def check(osv, bom):

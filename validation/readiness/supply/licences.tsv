@@ -291,10 +291,10 @@ pkg:nuget/DotnetOpenEhr.Rm@2026.623.26-beta.0	comparison	MIT	notices
 pkg:nuget/DotnetOpenEhr.Templates.Abstractions@2026.623.26-beta.0	comparison	MIT	notices
 pkg:nuget/DotnetOpenEhr.Templates@2026.623.26-beta.0	comparison	MIT	notices
 pkg:nuget/DotnetOpenEhr.Terminology@2026.623.26-beta.0	comparison	MIT	conflict
-pkg:pypi/attrs@26.1.0	schema-test	MIT	notices
-pkg:pypi/jsonschema-specifications@2025.9.1	schema-test	MIT	notices
-pkg:pypi/jsonschema@4.26.0	schema-test	MIT	notices
-pkg:pypi/lxml@6.1.1	reader-oet	BSD-3-Clause	embedded
-pkg:pypi/referencing@0.37.0	schema-test	MIT	notices
-pkg:pypi/rpds-py@2026.6.3	schema-test	MIT	notices
-pkg:pypi/typing-extensions@4.16.0	schema-test	PSF-2.0	review-terms
+pkg:pypi/attrs@26.1.0	reader-python,schema-test	MIT	notices
+pkg:pypi/jsonschema-specifications@2025.9.1	reader-python,schema-test	MIT	notices
+pkg:pypi/jsonschema@4.26.0	reader-python,schema-test	MIT	notices
+pkg:pypi/lxml@6.1.1	reader-python,schema-test	BSD-3-Clause	embedded
+pkg:pypi/referencing@0.37.0	reader-python,schema-test	MIT	notices
+pkg:pypi/rpds-py@2026.6.3	reader-python,schema-test	MIT	notices
+pkg:pypi/typing-extensions@4.16.0	reader-python,schema-test	PSF-2.0	review-terms

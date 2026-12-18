@@ -1,0 +1,5706 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "bridge",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "openEHR FHIR SDC bridge",
+      "type": "application"
+    },
+    {
+      "bom-ref": "node",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33a44002e9325102d5c6b62ded489d780fa5de598991538bc3c83187718ce48f"
+        }
+      ],
+      "name": "Node.js",
+      "properties": [
+        {
+          "name": "bridge:noticePath",
+          "value": "/NODE-LICENSE"
+        },
+        {
+          "name": "bridge:noticeSha256",
+          "value": "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b"
+        }
+      ],
+      "type": "application",
+      "version": "24.24.0"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/adduser@3.137ubuntu1?arch=all&distro=noble",
+      "name": "adduser",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "92e5c09d4194cf3474b617d493613717c82c7f067c017bc6f1b6469124c5c731"
+        },
+        {
+          "name": "bridge:source",
+          "value": "adduser"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.137ubuntu1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/adduser@3.137ubuntu1?arch=all&distro=noble",
+      "type": "library",
+      "version": "3.137ubuntu1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/apt@2.8.4ubuntu0.1?arch=amd64&distro=noble",
+      "name": "apt",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "b4701305243d8d746f4acaafe15d94f946251b05691bd6917fef41dd15e9ee12"
+        },
+        {
+          "name": "bridge:source",
+          "value": "apt"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.8.4ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/apt@2.8.4ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.8.4ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/base-files@13ubuntu10.5?arch=amd64&distro=noble",
+      "name": "base-files",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "fd7e4aae7e7b05f217bcf2d02322825c360e66c52c4c2f1b28d784d6297a1c23"
+        },
+        {
+          "name": "bridge:source",
+          "value": "base-files"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "13ubuntu10.5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/base-files@13ubuntu10.5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "13ubuntu10.5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/base-passwd@3.6.3build1?arch=amd64&distro=noble",
+      "name": "base-passwd",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "0f1cde79bd80a75f9029ae9a8c252b642223027ef36f6989c63a8230aae576a7"
+        },
+        {
+          "name": "bridge:source",
+          "value": "base-passwd"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.6.3build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/base-passwd@3.6.3build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.6.3build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/bash@5.2.21-2ubuntu4?arch=amd64&distro=noble",
+      "name": "bash",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "06319d84c3e5ed096036f6a9310a030c7e84e50dff2b8a6792285c83ec0ada73"
+        },
+        {
+          "name": "bridge:source",
+          "value": "bash"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "5.2.21-2ubuntu4"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/bash@5.2.21-2ubuntu4?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "5.2.21-2ubuntu4"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/binutils-common@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "binutils-common",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/binutils-common@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/binutils-x86-64-linux-gnu@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "binutils-x86-64-linux-gnu",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/binutils-x86-64-linux-gnu@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/binutils@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "binutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/binutils@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/bsdutils@1%3A2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "bsdutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/bsdutils@1%3A2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?arch=all&distro=noble",
+      "name": "ca-certificates",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "20261130ubuntu0.24.04.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?arch=all&distro=noble",
+      "type": "library",
+      "version": "20261130ubuntu0.24.04.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/coreutils@9.4-3ubuntu6.3?arch=amd64&distro=noble",
+      "name": "coreutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d23a4fb17c4a2e5bc46dafe9d22192ecf3905473317e17139d210339dcf50fa9"
+        },
+        {
+          "name": "bridge:source",
+          "value": "coreutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "9.4-3ubuntu6.3"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/coreutils@9.4-3ubuntu6.3?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "9.4-3ubuntu6.3"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "name": "curl",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a7c131b21e6e73b3b085a7d9f1637b68f5f92b832cc6f462e0c978fbe7841ccb"
+        },
+        {
+          "name": "bridge:source",
+          "value": "curl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "8.5.0-2ubuntu10.16"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "8.5.0-2ubuntu10.16"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/dash@0.5.12-6ubuntu5?arch=amd64&distro=noble",
+      "name": "dash",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d98c53f281321baad38164aa9ae6e368a9253be6ec51bd26a759b5e72b326f4a"
+        },
+        {
+          "name": "bridge:source",
+          "value": "dash"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.5.12-6ubuntu5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/dash@0.5.12-6ubuntu5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.5.12-6ubuntu5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/debconf@1.5.86ubuntu1?arch=all&distro=noble",
+      "name": "debconf",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7"
+        },
+        {
+          "name": "bridge:source",
+          "value": "debconf"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.5.86ubuntu1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/debconf@1.5.86ubuntu1?arch=all&distro=noble",
+      "type": "library",
+      "version": "1.5.86ubuntu1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/debianutils@5.17build1?arch=amd64&distro=noble",
+      "name": "debianutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "aeb68ea374f488431b8963df24f05482692edfa70d7556d7e528dd06d255461c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "debianutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "5.17build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/debianutils@5.17build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "5.17build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/diffutils@1%3A3.10-1ubuntu0.1?arch=amd64&distro=noble",
+      "name": "diffutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "ac6fcf18142bab7569188ae75b204a9e1c73c050c0f9467adaf080759e516123"
+        },
+        {
+          "name": "bridge:source",
+          "value": "diffutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:3.10-1ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/diffutils@1%3A3.10-1ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:3.10-1ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/dirmngr@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "dirmngr",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/dirmngr@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.6?arch=amd64&distro=noble",
+      "name": "dpkg",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "6511e06b27f2297fde6ee8fb2e59807b7712dda61837ca00a0980da1e5df07ac"
+        },
+        {
+          "name": "bridge:source",
+          "value": "dpkg"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.22.6ubuntu6.6"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.6?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.22.6ubuntu6.6"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/e2fsprogs@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "name": "e2fsprogs",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "e2fsprogs"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.47.0-2.4~exp1ubuntu4.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/e2fsprogs@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/findutils@4.9.0-5build1?arch=amd64&distro=noble",
+      "name": "findutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "601cc227b3e22ad219beeed7c86b9e146ddf9c88c25620f78169fd5451d4f966"
+        },
+        {
+          "name": "bridge:source",
+          "value": "findutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "4.9.0-5build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/findutils@4.9.0-5build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "4.9.0-5build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/fontconfig-config@2.15.0-1.1ubuntu2?arch=amd64&distro=noble",
+      "name": "fontconfig-config",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "fontconfig"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.15.0-1.1ubuntu2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/fontconfig-config@2.15.0-1.1ubuntu2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.15.0-1.1ubuntu2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/fontconfig@2.15.0-1.1ubuntu2?arch=amd64&distro=noble",
+      "name": "fontconfig",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "fontconfig"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.15.0-1.1ubuntu2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/fontconfig@2.15.0-1.1ubuntu2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.15.0-1.1ubuntu2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/fonts-dejavu-core@2.37-8?arch=all&distro=noble",
+      "name": "fonts-dejavu-core",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+        },
+        {
+          "name": "bridge:source",
+          "value": "fonts-dejavu"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.37-8"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/fonts-dejavu-core@2.37-8?arch=all&distro=noble",
+      "type": "library",
+      "version": "2.37-8"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/fonts-dejavu-mono@2.37-8?arch=all&distro=noble",
+      "name": "fonts-dejavu-mono",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+        },
+        {
+          "name": "bridge:source",
+          "value": "fonts-dejavu"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.37-8"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/fonts-dejavu-mono@2.37-8?arch=all&distro=noble",
+      "type": "library",
+      "version": "2.37-8"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.2?arch=amd64&distro=noble",
+      "name": "gcc-14-base",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gcc-14"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "14.2.0-4ubuntu2~24.04.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gnupg-utils@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "gnupg-utils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gnupg-utils@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gnupg@2.4.4-2ubuntu17.7?arch=all&distro=noble",
+      "name": "gnupg",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gnupg@2.4.4-2ubuntu17.7?arch=all&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gpg-agent@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "gpg-agent",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gpg-agent@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gpg@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "gpg",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gpg@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gpgconf@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "gpgconf",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gpgconf@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gpgsm@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "gpgsm",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gpgsm@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gpgv@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "gpgv",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gpgv@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/grep@3.11-4build1?arch=amd64&distro=noble",
+      "name": "grep",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3"
+        },
+        {
+          "name": "bridge:source",
+          "value": "grep"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.11-4build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/grep@3.11-4build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.11-4build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gzip@1.12-1ubuntu3.2?arch=amd64&distro=noble",
+      "name": "gzip",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1ca5dd5098fe2e1c0f0d05196f5b3da8b414a807702e6ca8b536eb5fd3059130"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gzip"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.12-1ubuntu3.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gzip@1.12-1ubuntu3.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.12-1ubuntu3.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/hostname@3.23%2Bnmu2ubuntu2?arch=amd64&distro=noble",
+      "name": "hostname",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "94189fc5a9a7b7224d96e1a0cfdfe9be0df2018b04bf21d591627ab96b30cad1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "hostname"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.23+nmu2ubuntu2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/hostname@3.23%2Bnmu2ubuntu2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.23+nmu2ubuntu2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/init-system-helpers@1.66ubuntu1?arch=all&distro=noble",
+      "name": "init-system-helpers",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "7534601cc4fa513804d16490359f5831e7b6a1212da3bbf948bebdd4c8799783"
+        },
+        {
+          "name": "bridge:source",
+          "value": "init-system-helpers"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.66ubuntu1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/init-system-helpers@1.66ubuntu1?arch=all&distro=noble",
+      "type": "library",
+      "version": "1.66ubuntu1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/keyboxd@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "name": "keyboxd",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnupg2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4.4-2ubuntu17.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/keyboxd@2.4.4-2ubuntu17.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4.4-2ubuntu17.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libacl1@2.3.2-1build1.1?arch=amd64&distro=noble",
+      "name": "libacl1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2"
+        },
+        {
+          "name": "bridge:source",
+          "value": "acl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.3.2-1build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libacl1@2.3.2-1build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.3.2-1build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libapt-pkg6.0t64@2.8.4ubuntu0.1?arch=amd64&distro=noble",
+      "name": "libapt-pkg6.0t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "b4701305243d8d746f4acaafe15d94f946251b05691bd6917fef41dd15e9ee12"
+        },
+        {
+          "name": "bridge:source",
+          "value": "apt"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.8.4ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libapt-pkg6.0t64@2.8.4ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.8.4ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libassuan0@2.5.6-1build1?arch=amd64&distro=noble",
+      "name": "libassuan0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d704d521eb7ba7b9e3d82d85ac6caac4dfb4c784a4762f61a95fbb2733b05ff3"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libassuan"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.5.6-1build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libassuan0@2.5.6-1build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.5.6-1build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libattr1@1%3A2.5.2-1ubuntu0.1?arch=amd64&distro=noble",
+      "name": "libattr1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "0cbec745d85ea775450b2d54fac55277197f429e52d611f72852ed420450620e"
+        },
+        {
+          "name": "bridge:source",
+          "value": "attr"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:2.5.2-1ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libattr1@1%3A2.5.2-1ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:2.5.2-1ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libaudit-common@1%3A3.1.2-2.1ubuntu0.1?arch=all&distro=noble",
+      "name": "libaudit-common",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc"
+        },
+        {
+          "name": "bridge:source",
+          "value": "audit"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:3.1.2-2.1ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libaudit-common@1%3A3.1.2-2.1ubuntu0.1?arch=all&distro=noble",
+      "type": "library",
+      "version": "1:3.1.2-2.1ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libaudit1@1%3A3.1.2-2.1ubuntu0.1?arch=amd64&distro=noble",
+      "name": "libaudit1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc"
+        },
+        {
+          "name": "bridge:source",
+          "value": "audit"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:3.1.2-2.1ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libaudit1@1%3A3.1.2-2.1ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:3.1.2-2.1ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libbinutils@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libbinutils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libbinutils@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libblkid1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "libblkid1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libblkid1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libbrotli1@1.1.0-2ubuntu0.1?arch=amd64&distro=noble",
+      "name": "libbrotli1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "brotli"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.1.0-2ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libbrotli1@1.1.0-2ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.1.0-2ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libbz2-1.0@1.0.8-5.1ubuntu0.1?arch=amd64&distro=noble",
+      "name": "libbz2-1.0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        },
+        {
+          "name": "bridge:source",
+          "value": "bzip2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.0.8-5.1ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libbz2-1.0@1.0.8-5.1ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.0.8-5.1ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.13?arch=amd64&distro=noble",
+      "name": "libc-bin",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "name": "bridge:source",
+          "value": "glibc"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39-0ubuntu8.13"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libc-bin@2.39-0ubuntu8.13?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39-0ubuntu8.13"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.13?arch=amd64&distro=noble",
+      "name": "libc6",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "name": "bridge:source",
+          "value": "glibc"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39-0ubuntu8.13"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.13?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39-0ubuntu8.13"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libcap-ng0@0.8.4-2build2?arch=amd64&distro=noble",
+      "name": "libcap-ng0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "567997de097e3738564c90e6fe13343b2daae21a7926d6fb161df41322c1840b"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libcap-ng"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.8.4-2build2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libcap-ng0@0.8.4-2build2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.8.4-2build2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libcap2@1%3A2.66-5ubuntu2.4?arch=amd64&distro=noble",
+      "name": "libcap2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libcap2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:2.66-5ubuntu2.4"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libcap2@1%3A2.66-5ubuntu2.4?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:2.66-5ubuntu2.4"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libcom-err2@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "name": "libcom-err2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "e2fsprogs"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.47.0-2.4~exp1ubuntu4.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libcom-err2@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libcrypt1@1%3A4.4.36-4build1?arch=amd64&distro=noble",
+      "name": "libcrypt1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libxcrypt"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:4.4.36-4build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libcrypt1@1%3A4.4.36-4build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:4.4.36-4build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libctf-nobfd0@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libctf-nobfd0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libctf-nobfd0@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libctf0@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libctf0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libctf0@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "name": "libcurl4t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a7c131b21e6e73b3b085a7d9f1637b68f5f92b832cc6f462e0c978fbe7841ccb"
+        },
+        {
+          "name": "bridge:source",
+          "value": "curl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "8.5.0-2ubuntu10.16"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "8.5.0-2ubuntu10.16"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libdb5.3t64@5.3.28%2Bdfsg2-7?arch=amd64&distro=noble",
+      "name": "libdb5.3t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26"
+        },
+        {
+          "name": "bridge:source",
+          "value": "db5.3"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "5.3.28+dfsg2-7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libdb5.3t64@5.3.28%2Bdfsg2-7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "5.3.28+dfsg2-7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libdebconfclient0@0.271ubuntu3?arch=amd64&distro=noble",
+      "name": "libdebconfclient0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "cf63099896d1c0f6529c41b8d95738e6fea342ffba609187d339c4f38ce36ecc"
+        },
+        {
+          "name": "bridge:source",
+          "value": "cdebconf"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.271ubuntu3"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libdebconfclient0@0.271ubuntu3?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.271ubuntu3"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libexpat1@2.6.1-2ubuntu0.9?arch=amd64&distro=noble",
+      "name": "libexpat1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+        },
+        {
+          "name": "bridge:source",
+          "value": "expat"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.6.1-2ubuntu0.9"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libexpat1@2.6.1-2ubuntu0.9?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.6.1-2ubuntu0.9"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libext2fs2t64@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "name": "libext2fs2t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "e2fsprogs"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.47.0-2.4~exp1ubuntu4.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libext2fs2t64@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libffi8@3.4.6-1build1?arch=amd64&distro=noble",
+      "name": "libffi8",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libffi"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.4.6-1build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libffi8@3.4.6-1build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.4.6-1build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libfontconfig1@2.15.0-1.1ubuntu2?arch=amd64&distro=noble",
+      "name": "libfontconfig1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "fontconfig"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.15.0-1.1ubuntu2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libfontconfig1@2.15.0-1.1ubuntu2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.15.0-1.1ubuntu2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libfreetype6@2.13.2%2Bdfsg-1ubuntu0.2?arch=amd64&distro=noble",
+      "name": "libfreetype6",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+        },
+        {
+          "name": "bridge:source",
+          "value": "freetype"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.13.2+dfsg-1ubuntu0.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libfreetype6@2.13.2%2Bdfsg-1ubuntu0.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.13.2+dfsg-1ubuntu0.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.2?arch=amd64&distro=noble",
+      "name": "libgcc-s1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gcc-14"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "14.2.0-4ubuntu2~24.04.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgcrypt20@1.10.3-2ubuntu0.2?arch=amd64&distro=noble",
+      "name": "libgcrypt20",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "40162167dff80843a4b24aa8d0a4ffc50be5338d004ebe38f86ae3397ba9de3e"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libgcrypt20"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.10.3-2ubuntu0.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgcrypt20@1.10.3-2ubuntu0.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.10.3-2ubuntu0.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgmp10@2%3A6.3.0%2Bdfsg-2ubuntu6.1?arch=amd64&distro=noble",
+      "name": "libgmp10",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gmp"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2:6.3.0+dfsg-2ubuntu6.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgmp10@2%3A6.3.0%2Bdfsg-2ubuntu6.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgnutls30t64@3.8.3-1.1ubuntu3.6?arch=amd64&distro=noble",
+      "name": "libgnutls30t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "51da5214308b87d6a0a2fbcaea1f7dbd15510be733e5921d9548ff6b88d84dd8"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gnutls28"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.8.3-1.1ubuntu3.6"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.3-1.1ubuntu3.6?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.8.3-1.1ubuntu3.6"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgpg-error0@1.47-3build2.1?arch=amd64&distro=noble",
+      "name": "libgpg-error0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "0250e9e7cbf6c68c2bd05b6db1ea684988f91cd95da69f2936064cf302729fe5"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libgpg-error"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.47-3build2.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgpg-error0@1.47-3build2.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.47-3build2.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgprofng0@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libgprofng0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgprofng0@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libgssapi-krb5-2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+        },
+        {
+          "name": "bridge:source",
+          "value": "krb5"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.20.1-6ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.20.1-6ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libhogweed6t64@3.9.1-2.2build1.1?arch=amd64&distro=noble",
+      "name": "libhogweed6t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2cecdc7ac1913beb31299a41a8092fc936d9e6a1d00872fc3bf6e2263aecf842"
+        },
+        {
+          "name": "bridge:source",
+          "value": "nettle"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.9.1-2.2build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libhogweed6t64@3.9.1-2.2build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.9.1-2.2build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libidn2-0@2.3.7-2build1.1?arch=amd64&distro=noble",
+      "name": "libidn2-0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "41702469f28e8ff406345e3d1dd0c741f11bdfca319264f67036efd6aaa79e4b"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libidn2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.3.7-2build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libidn2-0@2.3.7-2build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.3.7-2build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libjansson4@2.14-2build2?arch=amd64&distro=noble",
+      "name": "libjansson4",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "29347e2528ab31d20e8582b09aa89cd878d306c59a273541141c9aede1903cb8"
+        },
+        {
+          "name": "bridge:source",
+          "value": "jansson"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.14-2build2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libjansson4@2.14-2build2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.14-2build2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libk5crypto3",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+        },
+        {
+          "name": "bridge:source",
+          "value": "krb5"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.20.1-6ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.20.1-6ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libkeyutils1@1.6.3-3build1?arch=amd64&distro=noble",
+      "name": "libkeyutils1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "c62fe37d22203046611112bc10a9e03a39a7f73bec1b061e7c615326166d9ff5"
+        },
+        {
+          "name": "bridge:source",
+          "value": "keyutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.6.3-3build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkeyutils1@1.6.3-3build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.6.3-3build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libkrb5-3",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+        },
+        {
+          "name": "bridge:source",
+          "value": "krb5"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.20.1-6ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.20.1-6ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libkrb5support0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816"
+        },
+        {
+          "name": "bridge:source",
+          "value": "krb5"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.20.1-6ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.20.1-6ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libksba8@1.6.6-1build1?arch=amd64&distro=noble",
+      "name": "libksba8",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "14daf4e5fc2862caf01db3321ac4a6405bde6d8d8013760dff760bee32bb9b1a"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libksba"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.6.6-1build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libksba8@1.6.6-1build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.6.6-1build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libldap2@2.6.10%2Bdfsg-0ubuntu0.24.04.1?arch=amd64&distro=noble",
+      "name": "libldap2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "b4081907f0d9a4110736fa6540dc8ca9d7d60a20878b5d78f84916cc04907bdc"
+        },
+        {
+          "name": "bridge:source",
+          "value": "openldap"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.6.10+dfsg-0ubuntu0.24.04.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libldap2@2.6.10%2Bdfsg-0ubuntu0.24.04.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.6.10+dfsg-0ubuntu0.24.04.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/liblz4-1@1.9.4-1build1.1?arch=amd64&distro=noble",
+      "name": "liblz4-1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40"
+        },
+        {
+          "name": "bridge:source",
+          "value": "lz4"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.9.4-1build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/liblz4-1@1.9.4-1build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.9.4-1build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/liblzma5@5.6.1%2Breally5.4.5-1ubuntu0.4?arch=amd64&distro=noble",
+      "name": "liblzma5",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8"
+        },
+        {
+          "name": "bridge:source",
+          "value": "xz-utils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "5.6.1+really5.4.5-1ubuntu0.4"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/liblzma5@5.6.1%2Breally5.4.5-1ubuntu0.4?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libmd0@1.1.0-2build1.1?arch=amd64&distro=noble",
+      "name": "libmd0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libmd"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.1.0-2build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libmd0@1.1.0-2build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.1.0-2build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libmount1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "libmount1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libmount1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libncursesw6@6.4%2B20240113-1ubuntu2.2?arch=amd64&distro=noble",
+      "name": "libncursesw6",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65"
+        },
+        {
+          "name": "bridge:source",
+          "value": "ncurses"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "6.4+20240113-1ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libncursesw6@6.4%2B20240113-1ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libnettle8t64@3.9.1-2.2build1.1?arch=amd64&distro=noble",
+      "name": "libnettle8t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "2cecdc7ac1913beb31299a41a8092fc936d9e6a1d00872fc3bf6e2263aecf842"
+        },
+        {
+          "name": "bridge:source",
+          "value": "nettle"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.9.1-2.2build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libnettle8t64@3.9.1-2.2build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.9.1-2.2build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libnghttp2-14@1.59.0-1ubuntu0.5?arch=amd64&distro=noble",
+      "name": "libnghttp2-14",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a34ae32a5eba61e535835a8de7c398f47e420247d339bc400a3b9c618ba29a3d"
+        },
+        {
+          "name": "bridge:source",
+          "value": "nghttp2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.59.0-1ubuntu0.5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libnghttp2-14@1.59.0-1ubuntu0.5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.59.0-1ubuntu0.5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libnpth0t64@1.6-3.1build1?arch=amd64&distro=noble",
+      "name": "libnpth0t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "df6909abb38f4e84d237d8617e948bdbb391b2004ecf573863011d54a88ccf22"
+        },
+        {
+          "name": "bridge:source",
+          "value": "npth"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.6-3.1build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libnpth0t64@1.6-3.1build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.6-3.1build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libp11-kit0@0.25.3-4ubuntu2.2?arch=amd64&distro=noble",
+      "name": "libp11-kit0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d33af1e069981d1c1b576cb22e4bc260a134ffa2fce6ddd3cbbbb5b181113f0c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "p11-kit"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.25.3-4ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libp11-kit0@0.25.3-4ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.25.3-4ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpam-modules-bin@1.5.3-5ubuntu5.7?arch=amd64&distro=noble",
+      "name": "libpam-modules-bin",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+        },
+        {
+          "name": "bridge:source",
+          "value": "pam"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.5.3-5ubuntu5.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpam-modules-bin@1.5.3-5ubuntu5.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.5.3-5ubuntu5.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpam-modules@1.5.3-5ubuntu5.7?arch=amd64&distro=noble",
+      "name": "libpam-modules",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+        },
+        {
+          "name": "bridge:source",
+          "value": "pam"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.5.3-5ubuntu5.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpam-modules@1.5.3-5ubuntu5.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.5.3-5ubuntu5.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpam-runtime@1.5.3-5ubuntu5.7?arch=all&distro=noble",
+      "name": "libpam-runtime",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+        },
+        {
+          "name": "bridge:source",
+          "value": "pam"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.5.3-5ubuntu5.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpam-runtime@1.5.3-5ubuntu5.7?arch=all&distro=noble",
+      "type": "library",
+      "version": "1.5.3-5ubuntu5.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpam0g@1.5.3-5ubuntu5.7?arch=amd64&distro=noble",
+      "name": "libpam0g",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+        },
+        {
+          "name": "bridge:source",
+          "value": "pam"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.5.3-5ubuntu5.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpam0g@1.5.3-5ubuntu5.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.5.3-5ubuntu5.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpcre2-8-0@10.42-4ubuntu2.2?arch=amd64&distro=noble",
+      "name": "libpcre2-8-0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+        },
+        {
+          "name": "bridge:source",
+          "value": "pcre2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "10.42-4ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpcre2-8-0@10.42-4ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "10.42-4ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpng16-16t64@1.6.43-5ubuntu0.7?arch=amd64&distro=noble",
+      "name": "libpng16-16t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "4620d402b97601a910946acccbbe2e15bdffac11615bf9046520990d3b00f2b9"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libpng1.6"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.6.43-5ubuntu0.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpng16-16t64@1.6.43-5ubuntu0.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.6.43-5ubuntu0.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libproc2-0@2%3A4.0.4-4ubuntu3.3?arch=amd64&distro=noble",
+      "name": "libproc2-0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "90a66617c36d83068b52bbb77cbfef1234f526bfa287156d9d05f7df4d339539"
+        },
+        {
+          "name": "bridge:source",
+          "value": "procps"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2:4.0.4-4ubuntu3.3"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libproc2-0@2%3A4.0.4-4ubuntu3.3?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2:4.0.4-4ubuntu3.3"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libpsl5t64@0.21.2-1.1build1?arch=amd64&distro=noble",
+      "name": "libpsl5t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "bbafb0cf52d34465fc69f5ffd22d724224f6a2f28402c88b045c69d88af06aaf"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libpsl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.21.2-1.1build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libpsl5t64@0.21.2-1.1build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.21.2-1.1build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libreadline8t64@8.2-4build1?arch=amd64&distro=noble",
+      "name": "libreadline8t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+        },
+        {
+          "name": "bridge:source",
+          "value": "readline"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "8.2-4build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libreadline8t64@8.2-4build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "8.2-4build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/librtmp1@2.4%2B20151223.gitfa8646d.1-2build7?arch=amd64&distro=noble",
+      "name": "librtmp1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "4302abcc1ea1b6cbe8d19c79b892acf78878030220210707c19006828866207c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "rtmpdump"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.4+20151223.gitfa8646d.1-2build7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/librtmp1@2.4%2B20151223.gitfa8646d.1-2build7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.4+20151223.gitfa8646d.1-2build7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsasl2-2@2.1.28%2Bdfsg1-5ubuntu3.2?arch=amd64&distro=noble",
+      "name": "libsasl2-2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "ddb128a81d3a140ef5b3574ae000a1a50d0cb9a2ec59917121a155f91b670166"
+        },
+        {
+          "name": "bridge:source",
+          "value": "cyrus-sasl2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.1.28+dfsg1-5ubuntu3.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsasl2-2@2.1.28%2Bdfsg1-5ubuntu3.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsasl2-modules-db@2.1.28%2Bdfsg1-5ubuntu3.2?arch=amd64&distro=noble",
+      "name": "libsasl2-modules-db",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "ddb128a81d3a140ef5b3574ae000a1a50d0cb9a2ec59917121a155f91b670166"
+        },
+        {
+          "name": "bridge:source",
+          "value": "cyrus-sasl2"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.1.28+dfsg1-5ubuntu3.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsasl2-modules-db@2.1.28%2Bdfsg1-5ubuntu3.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libseccomp2@2.5.5-1ubuntu3.1?arch=amd64&distro=noble",
+      "name": "libseccomp2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "6da0653a365b80ab31478dbfe9e7c358e80d58b6d2b52b4e16b4dbb42d7d9f5c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libseccomp"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.5.5-1ubuntu3.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libseccomp2@2.5.5-1ubuntu3.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.5.5-1ubuntu3.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libselinux1@3.5-2ubuntu2.1?arch=amd64&distro=noble",
+      "name": "libselinux1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libselinux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.5-2ubuntu2.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libselinux1@3.5-2ubuntu2.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.5-2ubuntu2.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsemanage-common@3.5-1build5?arch=all&distro=noble",
+      "name": "libsemanage-common",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "fe5876a94047cafbeb8b164fd98304912d94b6028e19415f08b7a8a2f90645fe"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libsemanage"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.5-1build5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsemanage-common@3.5-1build5?arch=all&distro=noble",
+      "type": "library",
+      "version": "3.5-1build5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsemanage2@3.5-1build5?arch=amd64&distro=noble",
+      "name": "libsemanage2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "fe5876a94047cafbeb8b164fd98304912d94b6028e19415f08b7a8a2f90645fe"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libsemanage"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.5-1build5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsemanage2@3.5-1build5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.5-1build5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsepol2@3.5-2build1?arch=amd64&distro=noble",
+      "name": "libsepol2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "78d2a34606a0302057ec499a3b3c07bcbc43ca334064ce4c80891a0f69c8f6c6"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libsepol"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.5-2build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsepol2@3.5-2build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.5-2build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsframe1@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libsframe1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "name": "bridge:source",
+          "value": "binutils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.42-4ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsframe1@2.42-4ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsmartcols1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "libsmartcols1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsmartcols1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12?arch=amd64&distro=noble",
+      "name": "libsqlite3-0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+        },
+        {
+          "name": "bridge:source",
+          "value": "sqlite3"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.45.1-1ubuntu2.12"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.45.1-1ubuntu2.12"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libss2@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "name": "libss2",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "e2fsprogs"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.47.0-2.4~exp1ubuntu4.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libss2@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libssh-4@0.10.6-2ubuntu0.6?arch=amd64&distro=noble",
+      "name": "libssh-4",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1b33ec0b1d0d521afb21d8e6b98fa4abf52b1ffb69a8461a045db9d586ce141f"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libssh"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.10.6-2ubuntu0.6"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libssh-4@0.10.6-2ubuntu0.6?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.10.6-2ubuntu0.6"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.18?arch=amd64&distro=noble",
+      "name": "libssl3t64",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+        },
+        {
+          "name": "bridge:source",
+          "value": "openssl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.0.13-0ubuntu3.18"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.18?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.0.13-0ubuntu3.18"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libstdc++6@14.2.0-4ubuntu2~24.04.2?arch=amd64&distro=noble",
+      "name": "libstdc++6",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "name": "bridge:source",
+          "value": "gcc-14"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "14.2.0-4ubuntu2~24.04.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libstdc++6@14.2.0-4ubuntu2~24.04.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libsystemd0@255.4-1ubuntu8.19?arch=amd64&distro=noble",
+      "name": "libsystemd0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3"
+        },
+        {
+          "name": "bridge:source",
+          "value": "systemd"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "255.4-1ubuntu8.19"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libsystemd0@255.4-1ubuntu8.19?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "255.4-1ubuntu8.19"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libtasn1-6@4.19.0-3ubuntu0.24.04.2?arch=amd64&distro=noble",
+      "name": "libtasn1-6",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "572ad60ad184d8f52c6dc66d83a61a68f137db560b3452ce00588c9ecf128a65"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libtasn1-6"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "4.19.0-3ubuntu0.24.04.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libtasn1-6@4.19.0-3ubuntu0.24.04.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "4.19.0-3ubuntu0.24.04.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libtinfo6@6.4%2B20240113-1ubuntu2.2?arch=amd64&distro=noble",
+      "name": "libtinfo6",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65"
+        },
+        {
+          "name": "bridge:source",
+          "value": "ncurses"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "6.4+20240113-1ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libtinfo6@6.4%2B20240113-1ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libudev1@255.4-1ubuntu8.19?arch=amd64&distro=noble",
+      "name": "libudev1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3"
+        },
+        {
+          "name": "bridge:source",
+          "value": "systemd"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "255.4-1ubuntu8.19"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libudev1@255.4-1ubuntu8.19?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "255.4-1ubuntu8.19"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libunistring5@1.1-2build1.1?arch=amd64&distro=noble",
+      "name": "libunistring5",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "dbbfee567c5eb53ad1c75ce666779e596b5f794b52be7f5834685ddd633185ea"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libunistring"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.1-2build1.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libunistring5@1.1-2build1.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.1-2build1.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libuuid1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "libuuid1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libuuid1@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libxxhash0@0.8.2-2build1?arch=amd64&distro=noble",
+      "name": "libxxhash0",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "53acfd069ef57d3a68fc03d3ecdbcb7939c8083bae3fe52851da69b0383d7ee0"
+        },
+        {
+          "name": "bridge:source",
+          "value": "xxhash"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.8.2-2build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libxxhash0@0.8.2-2build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.8.2-2build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libzstd1@1.5.5%2Bdfsg2-2ubuntu0.1?arch=amd64&distro=noble",
+      "name": "libzstd1",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49"
+        },
+        {
+          "name": "bridge:source",
+          "value": "libzstd"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.5.5+dfsg2-2ubuntu0.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libzstd1@1.5.5%2Bdfsg2-2ubuntu0.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.5.5+dfsg2-2ubuntu0.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/locales@2.39-0ubuntu8.13?arch=all&distro=noble",
+      "name": "locales",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "name": "bridge:source",
+          "value": "glibc"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39-0ubuntu8.13"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/locales@2.39-0ubuntu8.13?arch=all&distro=noble",
+      "type": "library",
+      "version": "2.39-0ubuntu8.13"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/login@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "name": "login",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5"
+        },
+        {
+          "name": "bridge:source",
+          "value": "shadow"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:4.13+dfsg1-4ubuntu3.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/login@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:4.13+dfsg1-4ubuntu3.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/logsave@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "name": "logsave",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+        },
+        {
+          "name": "bridge:source",
+          "value": "e2fsprogs"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.47.0-2.4~exp1ubuntu4.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/logsave@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/mawk@1.3.4.20240123-1build1?arch=amd64&distro=noble",
+      "name": "mawk",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "f6b94f461b09398ef192207356d89d7bf59833fe03082a14b910b3c740f2a318"
+        },
+        {
+          "name": "bridge:source",
+          "value": "mawk"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.3.4.20240123-1build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/mawk@1.3.4.20240123-1build1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.3.4.20240123-1build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/mount@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "mount",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/mount@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/ncurses-base@6.4%2B20240113-1ubuntu2.2?arch=all&distro=noble",
+      "name": "ncurses-base",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65"
+        },
+        {
+          "name": "bridge:source",
+          "value": "ncurses"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "6.4+20240113-1ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ncurses-base@6.4%2B20240113-1ubuntu2.2?arch=all&distro=noble",
+      "type": "library",
+      "version": "6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/ncurses-bin@6.4%2B20240113-1ubuntu2.2?arch=amd64&distro=noble",
+      "name": "ncurses-bin",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65"
+        },
+        {
+          "name": "bridge:source",
+          "value": "ncurses"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "6.4+20240113-1ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ncurses-bin@6.4%2B20240113-1ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "6.4+20240113-1ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.18?arch=amd64&distro=noble",
+      "name": "openssl",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+        },
+        {
+          "name": "bridge:source",
+          "value": "openssl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.0.13-0ubuntu3.18"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.18?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.0.13-0ubuntu3.18"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/p11-kit-modules@0.25.3-4ubuntu2.2?arch=amd64&distro=noble",
+      "name": "p11-kit-modules",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d33af1e069981d1c1b576cb22e4bc260a134ffa2fce6ddd3cbbbb5b181113f0c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "p11-kit"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.25.3-4ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/p11-kit-modules@0.25.3-4ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.25.3-4ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/p11-kit@0.25.3-4ubuntu2.2?arch=amd64&distro=noble",
+      "name": "p11-kit",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "d33af1e069981d1c1b576cb22e4bc260a134ffa2fce6ddd3cbbbb5b181113f0c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "p11-kit"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.25.3-4ubuntu2.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/p11-kit@0.25.3-4ubuntu2.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.25.3-4ubuntu2.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/passwd@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "name": "passwd",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5"
+        },
+        {
+          "name": "bridge:source",
+          "value": "shadow"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:4.13+dfsg1-4ubuntu3.2"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/passwd@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:4.13+dfsg1-4ubuntu3.2"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.7?arch=amd64&distro=noble",
+      "name": "perl-base",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "657ac19622868be1f2bf8ac3823a952b28c7a2a467f61353743e9c9d89291921"
+        },
+        {
+          "name": "bridge:source",
+          "value": "perl"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "5.38.2-3.2ubuntu0.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "5.38.2-3.2ubuntu0.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/pinentry-curses@1.2.1-3ubuntu5?arch=amd64&distro=noble",
+      "name": "pinentry-curses",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "77de76c8641705a00dd174939155bc26b6cfa03e3d6a2d8d41990940a59fad82"
+        },
+        {
+          "name": "bridge:source",
+          "value": "pinentry"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.2.1-3ubuntu5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/pinentry-curses@1.2.1-3ubuntu5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.2.1-3ubuntu5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/procps@2%3A4.0.4-4ubuntu3.3?arch=amd64&distro=noble",
+      "name": "procps",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "90a66617c36d83068b52bbb77cbfef1234f526bfa287156d9d05f7df4d339539"
+        },
+        {
+          "name": "bridge:source",
+          "value": "procps"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2:4.0.4-4ubuntu3.3"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/procps@2%3A4.0.4-4ubuntu3.3?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2:4.0.4-4ubuntu3.3"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/readline-common@8.2-4build1?arch=all&distro=noble",
+      "name": "readline-common",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+        },
+        {
+          "name": "bridge:source",
+          "value": "readline"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "8.2-4build1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/readline-common@8.2-4build1?arch=all&distro=noble",
+      "type": "library",
+      "version": "8.2-4build1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/sed@4.9-2ubuntu0.24.04.1?arch=amd64&distro=noble",
+      "name": "sed",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "719320e425e8e6da53a55e0fcfa2f2ed9b1332cea16abd65321bd651b2a88568"
+        },
+        {
+          "name": "bridge:source",
+          "value": "sed"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "4.9-2ubuntu0.24.04.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/sed@4.9-2ubuntu0.24.04.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "4.9-2ubuntu0.24.04.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/sensible-utils@0.0.22?arch=all&distro=noble",
+      "name": "sensible-utils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "4405a7fb92b693f790887d5f1d6b190e2fd00d824d80ef0b3d10e64cf21275dc"
+        },
+        {
+          "name": "bridge:source",
+          "value": "sensible-utils"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.0.22"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/sensible-utils@0.0.22?arch=all&distro=noble",
+      "type": "library",
+      "version": "0.0.22"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/sysvinit-utils@3.08-6ubuntu3?arch=amd64&distro=noble",
+      "name": "sysvinit-utils",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "53c7ef3839f64b24cc25a0937d11ce228517a48be0cc794f0d67b7e209b2a9ba"
+        },
+        {
+          "name": "bridge:source",
+          "value": "sysvinit"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "3.08-6ubuntu3"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/sysvinit-utils@3.08-6ubuntu3?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "3.08-6ubuntu3"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/tar@1.35%2Bdfsg-3ubuntu0.5?arch=amd64&distro=noble",
+      "name": "tar",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "a0a44d41b2a045eb5946a8952487151cfa6ff0cd080bbf4b2eec220751d23024"
+        },
+        {
+          "name": "bridge:source",
+          "value": "tar"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.35+dfsg-3ubuntu0.5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/tar@1.35%2Bdfsg-3ubuntu0.5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.35+dfsg-3ubuntu0.5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/tzdata@2026f-0ubuntu0.24.04.1?arch=all&distro=noble",
+      "name": "tzdata",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "97fad960bf4aea7cb5faf6dc8a536bf91bf85a69a7869cfa8254a0162134c1d8"
+        },
+        {
+          "name": "bridge:source",
+          "value": "tzdata"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2026f-0ubuntu0.24.04.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/tzdata@2026f-0ubuntu0.24.04.1?arch=all&distro=noble",
+      "type": "library",
+      "version": "2026f-0ubuntu0.24.04.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/ubuntu-keyring@2023.11.28.1?arch=all&distro=noble",
+      "name": "ubuntu-keyring",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "191cdb1291b2fc3b9fdcd8648b16ab7f9e4f15b74dc5b30959a9fdcfb4782b6c"
+        },
+        {
+          "name": "bridge:source",
+          "value": "ubuntu-keyring"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2023.11.28.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ubuntu-keyring@2023.11.28.1?arch=all&distro=noble",
+      "type": "library",
+      "version": "2023.11.28.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/unminimize@0.2.1?arch=amd64&distro=noble",
+      "name": "unminimize",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3d2c2c55ac1cc4a77652fa1d33aa7cb9b3f3cbc92c200c69f52b32825585085f"
+        },
+        {
+          "name": "bridge:source",
+          "value": "unminimize"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "0.2.1"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/unminimize@0.2.1?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "0.2.1"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/util-linux@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "name": "util-linux",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "name": "bridge:source",
+          "value": "util-linux"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/util-linux@2.39.3-9ubuntu6.7?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "2.39.3-9ubuntu6.7"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/wget@1.21.4-1ubuntu4.5?arch=amd64&distro=noble",
+      "name": "wget",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "c58cb5a2d94f35f0e9b0f1a038d48b73477aa12782ff17328c21d8a86f5f99d5"
+        },
+        {
+          "name": "bridge:source",
+          "value": "wget"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1.21.4-1ubuntu4.5"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/wget@1.21.4-1ubuntu4.5?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1.21.4-1ubuntu4.5"
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/zlib1g@1%3A1.3.dfsg-3.1ubuntu2.3?arch=amd64&distro=noble",
+      "name": "zlib1g",
+      "properties": [
+        {
+          "name": "bridge:copyrightSha256",
+          "value": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+        },
+        {
+          "name": "bridge:source",
+          "value": "zlib"
+        },
+        {
+          "name": "bridge:sourceVersion",
+          "value": "1:1.3.dfsg-3.1ubuntu2.3"
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/zlib1g@1%3A1.3.dfsg-3.1ubuntu2.3?arch=amd64&distro=noble",
+      "type": "library",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.fhir.r4.core@4.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.fhir.r4.core",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.fhir.r4.core.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.fhir.r4.core@4.0.1",
+      "type": "data",
+      "version": "4.0.1"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.fhir.uv.extensions.r4@5.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.fhir.uv.extensions.r4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.fhir.uv.extensions.r4.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.fhir.uv.extensions.r4@5.2.0",
+      "type": "data",
+      "version": "5.2.0"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.fhir.uv.extensions.r5@5.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.fhir.uv.extensions.r5",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.fhir.uv.extensions.r5.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.fhir.uv.extensions.r5@5.1.0",
+      "type": "data",
+      "version": "5.1.0"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.fhir.uv.extensions@5.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.fhir.uv.extensions",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.fhir.uv.extensions.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.fhir.uv.extensions@5.2.0",
+      "type": "data",
+      "version": "5.2.0"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.fhir.xver-extensions@0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.fhir.xver-extensions",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.fhir.xver-extensions.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.fhir.xver-extensions@0.1.0",
+      "type": "data",
+      "version": "0.1.0"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.terminology.r4@6.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.terminology.r4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.terminology.r4.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.terminology.r4@6.2.0",
+      "type": "data",
+      "version": "6.2.0"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.terminology.r5@6.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.terminology.r5",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.terminology.r5.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.terminology.r5@6.2.0",
+      "type": "data",
+      "version": "6.2.0"
+    },
+    {
+      "bom-ref": "pkg:generic/hl7.terminology@6.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "name": "hl7.terminology",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/hl7.terminology.tgz"
+        }
+      ],
+      "purl": "pkg:generic/hl7.terminology@6.2.0",
+      "type": "data",
+      "version": "6.2.0"
+    },
+    {
+      "bom-ref": "pkg:generic/validator_cli@7.0.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+        }
+      ],
+      "name": "validator_cli",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/validator_cli.jar"
+        }
+      ],
+      "purl": "pkg:generic/validator_cli@7.0.10",
+      "type": "application",
+      "version": "7.0.10"
+    },
+    {
+      "bom-ref": "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-base@9.0.1",
+      "group": "ca.uhn.hapi.fhir",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a6961bb371a279e1283db5a85f02af4000002935bcb7e6bf9f1eb3b539597c66"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License 2.0"
+          }
+        }
+      ],
+      "name": "hapi-fhir-base",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/hapi-fhir-base-9.0.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-base@9.0.1",
+      "type": "library",
+      "version": "9.0.1"
+    },
+    {
+      "bom-ref": "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-caching-api@9.0.1",
+      "group": "ca.uhn.hapi.fhir",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2153c68ba8048fd9b78595edb80c876d3412af51efdc64037026a1e410ecd782"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License 2.0"
+          }
+        }
+      ],
+      "name": "hapi-fhir-caching-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/hapi-fhir-caching-api-9.0.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-caching-api@9.0.1",
+      "type": "library",
+      "version": "9.0.1"
+    },
+    {
+      "bom-ref": "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-structures-r4@9.0.1",
+      "group": "ca.uhn.hapi.fhir",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec90bafacbc9414d5415cadbccda5fcbf4f59560c2d921cc8e7712bb4588bcfc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License 2.0"
+          }
+        }
+      ],
+      "name": "hapi-fhir-structures-r4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/hapi-fhir-structures-r4-9.0.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-structures-r4@9.0.1",
+      "type": "library",
+      "version": "9.0.1"
+    },
+    {
+      "bom-ref": "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.r4@6.10.3",
+      "group": "ca.uhn.hapi.fhir",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6adb256f290dcc7776f4cb16b213150a4bcc6a26c9eba9c7237c0f477800f9a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License 2.0"
+          }
+        }
+      ],
+      "name": "org.hl7.fhir.r4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/org.hl7.fhir.r4-6.10.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.r4@6.10.3",
+      "type": "library",
+      "version": "6.10.3"
+    },
+    {
+      "bom-ref": "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.utilities@6.10.3",
+      "group": "ca.uhn.hapi.fhir",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0f6d2f26182d28dfe7f9b222bdb79fc497a3d0439586ebb79016f4d6d44d91d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License 2.0"
+          }
+        }
+      ],
+      "name": "org.hl7.fhir.utilities",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/org.hl7.fhir.utilities-6.10.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.utilities@6.10.3",
+      "type": "library",
+      "version": "6.10.3"
+    },
+    {
+      "bom-ref": "pkg:maven/com.esotericsoftware.kryo/kryo5@5.6.2",
+      "group": "com.esotericsoftware.kryo",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29bbe6bfc0b54977fab8a4fa9f15b6d23d6c16a36d15987541d2360331f1307e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "3-Clause BSD License"
+          }
+        }
+      ],
+      "name": "kryo5",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/kryo5-5.6.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.esotericsoftware.kryo/kryo5@5.6.2",
+      "type": "library",
+      "version": "5.6.2"
+    },
+    {
+      "bom-ref": "pkg:maven/com.ethlo.time/itu@1.14.0",
+      "group": "com.ethlo.time",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5cf40ab0cc77828ab2b875b1f3ecd71c8295d7721933476abc2e08fddcea164a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "itu",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/itu-1.14.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.ethlo.time/itu@1.14.0",
+      "type": "library",
+      "version": "1.14.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22",
+      "group": "com.fasterxml.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "jackson-annotations",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/jackson-annotations-2.22.jar"
+        },
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jackson-annotations-2.22.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22",
+      "type": "library",
+      "version": "2.22"
+    },
+    {
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13",
+      "group": "com.fasterxml.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bc8383608fcda9869e139d920470dd7cbf486dfb76221f7421a409e2e30d2ec"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jackson-core",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jackson-core-2.18.13.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13",
+      "type": "library",
+      "version": "2.18.13"
+    },
+    {
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4",
+      "group": "com.fasterxml.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d30c375cddea9657a1e1ef97547a2694b663b355facb4de53a097782b312d1a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "jackson-core",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/jackson-core-2.22.4.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4",
+      "type": "library",
+      "version": "2.22.4"
+    },
+    {
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.13",
+      "group": "com.fasterxml.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86711e5ca22a07118ef281b0766232017965a6588b0eec1280fbcab9e9401219"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jackson-databind",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jackson-databind-2.18.13.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.13",
+      "type": "library",
+      "version": "2.18.13"
+    },
+    {
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4",
+      "group": "com.fasterxml.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4cbf8947087f305869826801913abdc50735a1fab2074a1993e7bc67ca974a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "jackson-databind",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/jackson-databind-2.22.4.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4",
+      "type": "library",
+      "version": "2.22.4"
+    },
+    {
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.18.13",
+      "group": "com.fasterxml.jackson.datatype",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd00ffd333039bac9752c95d3ed63042ba403d8486fa8f9e795934916b33b1f9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jackson-datatype-jsr310",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jackson-datatype-jsr310-2.18.13.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.18.13",
+      "type": "library",
+      "version": "2.18.13"
+    },
+    {
+      "bom-ref": "pkg:maven/com.github.zafarkhaja/java-semver@0.10.2",
+      "group": "com.github.zafarkhaja",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8e32e17575d0188c1f3e2e57bb95db09793883c8853fde828b63ecb1f99a63a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The MIT License"
+          }
+        }
+      ],
+      "name": "java-semver",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/java-semver-0.10.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.github.zafarkhaja/java-semver@0.10.2",
+      "type": "library",
+      "version": "0.10.2"
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "group": "com.google.code.findbugs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jsr305",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jsr305-3.0.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "type": "library",
+      "version": "3.0.2"
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
+      "group": "com.google.errorprone",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "name": "error_prone_annotations",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/error_prone_annotations-2.50.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
+      "type": "library",
+      "version": "2.50.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+      "group": "com.google.guava",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "failureaccess",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/failureaccess-1.0.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+      "type": "library",
+      "version": "1.0.3"
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/guava@33.7.2-jre",
+      "group": "com.google.guava",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "guava",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/guava-33.7.2-jre.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.google.guava/guava@33.7.2-jre",
+      "type": "library",
+      "version": "33.7.2-jre"
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "group": "com.google.guava",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "listenablefuture",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "type": "library",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava"
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+      "group": "com.google.j2objc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "j2objc-annotations",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/j2objc-annotations-3.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+      "type": "library",
+      "version": "3.1"
+    },
+    {
+      "bom-ref": "pkg:maven/com.ibm.icu/icu4j@78.1",
+      "group": "com.ibm.icu",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bbb70d3be23110d7295823eee0c2e896ac3b619b3c0f26168f65eb972df51d2a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Unicode-3.0"
+          }
+        }
+      ],
+      "name": "icu4j",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/icu4j-78.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.ibm.icu/icu4j@78.1",
+      "type": "library",
+      "version": "78.1"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/aom@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6329096f62d991c8b1aa55e2f239fc1e3cbf33ef47ca4231be247b04e786ee6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "aom",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/aom-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/aom@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/archie-utils@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e8db968621130af147ba28f37a6b3a301668614d9128721ab5692ff331019dc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "archie-utils",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/archie-utils-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/archie-utils@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/base@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eaa71f7a1147cc3cac230337586a9ead7c6a255839258de4623f2adb97b43392"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "base",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/base-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/base@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/bmm@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f123773885f602666a8028cbef8aadc2cd32dc5edb65131b32a7434d4112751"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "bmm",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/bmm-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/bmm@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/grammars@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b31a4c5ea1065800242778cb8803f65ab17be60d7a1c728dff8ef715bf0872d2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "grammars",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/grammars-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/grammars@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/odin@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c148ad3d7252c2c790ba0e63bc4bf69b017a219e91df3b0b20cc9eea1c308e7b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "odin",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/odin-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/odin@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/openehr-rm@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "812b80353091e23ebb5dccaead6b41d0b02011ffd1daa37b1750b604722b855d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "openehr-rm",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/openehr-rm-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/openehr-rm@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/openehr-terminology@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13ee4bd8efe8339a7287ffeed1a0eb3266d0b4491ec610a7389c9a15697647c9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "openehr-terminology",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/openehr-terminology-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/openehr-terminology@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/path-queries@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0290a5a6b3592d462f9717ad8049796550572e417309a989e3ae38495e978233"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "path-queries",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/path-queries-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/path-queries@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/test-rm@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "042df2a021ecf6f64015b255050d7bebb36d4dc806ec53de3bcbb512788e67f7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "test-rm",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/test-rm-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/test-rm@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/tools@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a49d9649e98b46c17816eb90149339d27067607249a3ffd1e3dec4e68ea1349"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "tools",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/tools-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/tools@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.nedap.healthcare.archie/utils@3.13.0",
+      "group": "com.nedap.healthcare.archie",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d75878d60aac6a49dc1ce0d77da8d9ab2795548e3f31ccb08e0c1196dd59c479"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "utils",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/utils-3.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.nedap.healthcare.archie/utils@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/com.networknt/json-schema-validator@2.0.8",
+      "group": "com.networknt",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26602201cca8a0bc03cd893dad5a719d5218ab3c0b7cda5a68bfbbaa55b6711a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "json-schema-validator",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/json-schema-validator-2.0.8.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.networknt/json-schema-validator@2.0.8",
+      "type": "library",
+      "version": "2.0.8"
+    },
+    {
+      "bom-ref": "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2",
+      "group": "com.squareup.okhttp3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c771f48075b763f6c322055e21129a94b7de4c1faf3f8f58ace320b0c9517a30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "okhttp-jvm",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/okhttp-jvm-5.3.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2",
+      "type": "library",
+      "version": "5.3.2"
+    },
+    {
+      "bom-ref": "pkg:maven/com.squareup.okio/okio-jvm@3.16.4",
+      "group": "com.squareup.okio",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2196b993cd34dbbd919e7e01f57a4781b58bee80f86106163e287c20343a96a7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "okio-jvm",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/okio-jvm-3.16.4.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.squareup.okio/okio-jvm@3.16.4",
+      "type": "library",
+      "version": "3.16.4"
+    },
+    {
+      "bom-ref": "pkg:maven/com.squareup.okio/okio@3.16.4",
+      "group": "com.squareup.okio",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9964f394c4cd32b79bf338afbfa2f2297221eee08311787061cea55f87dd60e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "okio",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/okio-3.16.4.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.squareup.okio/okio@3.16.4",
+      "type": "library",
+      "version": "3.16.4"
+    },
+    {
+      "bom-ref": "pkg:maven/com.sun.activation/jakarta.activation@1.2.2",
+      "group": "com.sun.activation",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02156773e4ae9d048d14a56ad35d644bee9f1052a791d072df3ded3c656e6e1a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "EDL 1.0"
+          }
+        }
+      ],
+      "name": "jakarta.activation",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jakarta.activation-1.2.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.sun.activation/jakarta.activation@1.2.2",
+      "type": "library",
+      "version": "1.2.2"
+    },
+    {
+      "bom-ref": "pkg:maven/com.sun.xml.bind/jaxb-core@2.3.0.1",
+      "group": "com.sun.xml.bind",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2ecba63615f317a11fb55c6468f6a9480f6411c10951d9881bafd9a9a8d0467"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "CDDL+GPL License"
+          }
+        }
+      ],
+      "name": "jaxb-core",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jaxb-core-2.3.0.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.sun.xml.bind/jaxb-core@2.3.0.1",
+      "type": "library",
+      "version": "2.3.0.1"
+    },
+    {
+      "bom-ref": "pkg:maven/com.sun.xml.bind/jaxb-impl@2.3.3",
+      "group": "com.sun.xml.bind",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5178d0c7948247f75a13c689bf36f4d5d4910a121f712aa3b20ae94377069d8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Eclipse Distribution License - v 1.0"
+          }
+        }
+      ],
+      "name": "jaxb-impl",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jaxb-impl-2.3.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/com.sun.xml.bind/jaxb-impl@2.3.3",
+      "type": "library",
+      "version": "2.3.3"
+    },
+    {
+      "bom-ref": "pkg:maven/commons-codec/commons-codec@1.15",
+      "group": "commons-codec",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "commons-codec",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/commons-codec-1.15.jar"
+        }
+      ],
+      "purl": "pkg:maven/commons-codec/commons-codec@1.15",
+      "type": "library",
+      "version": "1.15"
+    },
+    {
+      "bom-ref": "pkg:maven/commons-io/commons-io@2.18.0",
+      "group": "commons-io",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3ca0f8d63c40e23a56d54101c60d5edee136b42d84bfb85bc7963093109cf8b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "commons-io",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/commons-io-2.18.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/commons-io/commons-io@2.18.0",
+      "type": "library",
+      "version": "2.18.0"
+    },
+    {
+      "bom-ref": "pkg:maven/io.github.classgraph/classgraph@4.8.184",
+      "group": "io.github.classgraph",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e564e29cec95a392268a609f09071d56199383d906ac70e91753a7998d1a3e8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The MIT License (MIT)"
+          }
+        }
+      ],
+      "name": "classgraph",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/classgraph-4.8.184.jar"
+        }
+      ],
+      "purl": "pkg:maven/io.github.classgraph/classgraph@4.8.184",
+      "type": "library",
+      "version": "4.8.184"
+    },
+    {
+      "bom-ref": "pkg:maven/io.opentelemetry.instrumentation/opentelemetry-instrumentation-annotations@2.28.0",
+      "group": "io.opentelemetry.instrumentation",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b658258db2821c165fd3e9bc3b6afae4fb17afbd7d61aef989a572e8a367b19f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "opentelemetry-instrumentation-annotations",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/opentelemetry-instrumentation-annotations-2.28.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/io.opentelemetry.instrumentation/opentelemetry-instrumentation-annotations@2.28.0",
+      "type": "library",
+      "version": "2.28.0"
+    },
+    {
+      "bom-ref": "pkg:maven/io.opentelemetry/opentelemetry-api@1.67.0",
+      "group": "io.opentelemetry",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "538d1dff2f9a37aecbc0ef98fd17273a3affb058e734e6763a3a07a38a5fdc59"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "opentelemetry-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/opentelemetry-api-1.67.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-api@1.67.0",
+      "type": "library",
+      "version": "1.67.0"
+    },
+    {
+      "bom-ref": "pkg:maven/io.opentelemetry/opentelemetry-common@1.67.0",
+      "group": "io.opentelemetry",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da97bdb395418e16ecdcbe7ad3497f45b9e767ceda4ae7e86133e7a757ac377f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "opentelemetry-common",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/opentelemetry-common-1.67.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-common@1.67.0",
+      "type": "library",
+      "version": "1.67.0"
+    },
+    {
+      "bom-ref": "pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0",
+      "group": "io.opentelemetry",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40fb813fb5e27ec2691daa29c81b572b5b1541ef9b41e62490c3ee3e6407c55e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "opentelemetry-context",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/opentelemetry-context-1.67.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0",
+      "type": "library",
+      "version": "1.67.0"
+    },
+    {
+      "bom-ref": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0",
+      "group": "jakarta.annotation",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "EPL 2.0; GPL2 w/ CPE"
+          }
+        }
+      ],
+      "name": "jakarta.annotation-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jakarta.annotation-api-3.0.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0",
+      "type": "library",
+      "version": "3.0.0"
+    },
+    {
+      "bom-ref": "pkg:maven/jakarta.json/jakarta.json-api@2.0.0",
+      "group": "jakarta.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f48b744dcd97c2bd4c2bdaed026ccd0e7ad754ec9093b3e765adc84aaf736d49"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception"
+          }
+        }
+      ],
+      "name": "jakarta.json-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jakarta.json-api-2.0.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/jakarta.json/jakarta.json-api@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.3",
+      "group": "jakarta.xml.bind",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c04539f472e9a6dd0c7685ea82d677282269ab8e7baca2e14500e381e0c6cec5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Eclipse Distribution License - v 1.0"
+          }
+        }
+      ],
+      "name": "jakarta.xml.bind-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jakarta.xml.bind-api-2.3.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.3",
+      "type": "library",
+      "version": "2.3.3"
+    },
+    {
+      "bom-ref": "pkg:maven/javax.activation/activation@1.1.1",
+      "group": "javax.activation",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae475120e9fcd99b4b00b38329bd61cdc5eb754eee03fe66c01f50e137724f99"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) Version 1.0"
+          }
+        }
+      ],
+      "name": "activation",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/activation-1.1.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/javax.activation/activation@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:maven/javax.activation/javax.activation-api@1.2.0",
+      "group": "javax.activation",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "43fdef0b5b6ceb31b0424b208b930c74ab58fac2ceeb7b3f6fd3aeb8b5ca4393"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "CDDL/GPLv2+CE"
+          }
+        }
+      ],
+      "name": "javax.activation-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/javax.activation-api-1.2.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/javax.activation/javax.activation-api@1.2.0",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "bom-ref": "pkg:maven/javax.cache/cache-api@1.1.1",
+      "group": "javax.cache",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f34e007edfa82a7b2a2e1b969477dcf5099ce7f4f926fb54ce7e27c4a0cd54b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "cache-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/cache-api-1.1.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/javax.cache/cache-api@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:maven/javax.xml.bind/jaxb-api@2.3.1",
+      "group": "javax.xml.bind",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88b955a0df57880a26a74708bc34f74dcaf8ebf4e78843a28b50eae945732b06"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "CDDL 1.1; GPL2 w/ CPE"
+          }
+        }
+      ],
+      "name": "jaxb-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jaxb-api-2.3.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/javax.xml.bind/jaxb-api@2.3.1",
+      "type": "library",
+      "version": "2.3.1"
+    },
+    {
+      "bom-ref": "pkg:maven/net.sf.saxon/Saxon-HE@13.0",
+      "group": "net.sf.saxon",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "258fb4788b8e1bd986f9aed14269669412da88c7bb289b747878d4353f6168aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Mozilla Public License Version 2.0"
+          }
+        }
+      ],
+      "name": "Saxon-HE",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/Saxon-HE-13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/net.sf.saxon/Saxon-HE@13.0",
+      "type": "library",
+      "version": "13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.abego.treelayout/org.abego.treelayout.core@1.0.3",
+      "group": "org.abego.treelayout",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa5e31395c39c2e7d46aca0f81f72060931607b2fa41bd36038eb2cb6fb93326"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD 3-Clause \"New\" or \"Revised\" License (BSD-3-Clause)"
+          }
+        }
+      ],
+      "name": "org.abego.treelayout.core",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/org.abego.treelayout.core-1.0.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.abego.treelayout/org.abego.treelayout.core@1.0.3",
+      "type": "library",
+      "version": "1.0.3"
+    },
+    {
+      "bom-ref": "pkg:maven/org.antlr/ST4@4.3.4",
+      "group": "org.antlr",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f927ac384c46d749f8b5ec68972a53aed21e00313509299616edb73bfa15ff33"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The BSD License"
+          }
+        }
+      ],
+      "name": "ST4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/ST4-4.3.4.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.antlr/ST4@4.3.4",
+      "type": "library",
+      "version": "4.3.4"
+    },
+    {
+      "bom-ref": "pkg:maven/org.antlr/antlr-runtime@3.5.3",
+      "group": "org.antlr",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD licence"
+          }
+        }
+      ],
+      "name": "antlr-runtime",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/antlr-runtime-3.5.3.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.antlr/antlr-runtime@3.5.3",
+      "type": "library",
+      "version": "3.5.3"
+    },
+    {
+      "bom-ref": "pkg:maven/org.antlr/antlr4-runtime@4.13.2",
+      "group": "org.antlr",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd3e8a13a2d669bf84fb8d834de35ce4875f27157698d206241ec8488aadcaf7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "antlr4-runtime",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/antlr4-runtime-4.13.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.antlr/antlr4-runtime@4.13.2",
+      "type": "library",
+      "version": "4.13.2"
+    },
+    {
+      "bom-ref": "pkg:maven/org.antlr/antlr4@4.13.2",
+      "group": "org.antlr",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6f0b10d2ad206f338afe16867fc47148b6729d6e3a260ea28379b91f03a3657"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "antlr4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/antlr4-4.13.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.antlr/antlr4@4.13.2",
+      "type": "library",
+      "version": "4.13.2"
+    },
+    {
+      "bom-ref": "pkg:maven/org.apache.commons/commons-collections4@4.5.0",
+      "group": "org.apache.commons",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00f93263c267be201b8ae521b44a7137271b16688435340bf629db1bac0a5845"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "commons-collections4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/commons-collections4-4.5.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.apache.commons/commons-collections4@4.5.0",
+      "type": "library",
+      "version": "4.5.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.apache.commons/commons-lang3@3.20.0",
+      "group": "org.apache.commons",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "commons-lang3",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/commons-lang3-3.20.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.20.0",
+      "type": "library",
+      "version": "3.20.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.apache.commons/commons-text@1.13.0",
+      "group": "org.apache.commons",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e323a501127df78ed0987f345d69d65d0ea7fa3d4fb5b3f84aaeba3a8b20f38"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "commons-text",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/commons-text-1.13.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.13.0",
+      "type": "library",
+      "version": "1.13.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0",
+      "group": "org.apache.xmlbeans",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a19ea1ec835a101165f7aa3c55427e81b5f2b187bfe7689a19277c51402620b0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "xmlbeans",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/xmlbeans-3.1.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0",
+      "type": "library",
+      "version": "3.1.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/aql@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "44184fbb39dbb4bd919191c3e3ce4a7d40f0790a099ea397d49093b7f33cb319"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "aql",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/aql-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/aql@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/generator-commons@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20a1878020a6729c3f6e0df9df71bdc81b2c7d8083bb3ed8d104dfbc8186810a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "generator-commons",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/generator-commons-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/generator-commons@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/opt-1.4@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bf20196a9b269fb2e9a8c49d0d879a97d54bd2c1b61dfcf892ee64d91566b55"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "opt-1.4",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/opt-1.4-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/opt-1.4@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/serialisation@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ccb5706ca0d483634514f7a9c07c74988f949a7fa4e5172898ca9857b492e029"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "serialisation",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/serialisation-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/serialisation@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/terminology@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0acc9061263c07b7b589d9b9e304ab3539c494ced81492994eebda6de5cbf01"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "terminology",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/terminology-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/terminology@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/util@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92bc519a73b479d9c1c440304a5bf15b228100c4af3459d8e62917895d386891"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "util",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/util-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/util@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/validation@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9445413a9be78800c38a3312f9b2504d7b9f62bf73c52ffff152ad32cf4338bf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "validation",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/validation-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/validation@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.ehrbase.openehr.sdk/web-template@2.37.0",
+      "group": "org.ehrbase.openehr.sdk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "704e0b31e0f92eb06cd67627be9266bd06f1a32985aaf044abe0980c0fe09280"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "web-template",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/web-template-2.37.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.ehrbase.openehr.sdk/web-template@2.37.0",
+      "type": "library",
+      "version": "2.37.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.glassfish/jakarta.json@2.0.1?classifier=module",
+      "group": "org.glassfish",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5693bff8f3bf6c0e970a60ba663a4a2f3088f1d361a967bb2307de76726c721d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception"
+          }
+        }
+      ],
+      "name": "jakarta.json",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jakarta.json-2.0.1-module.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.glassfish/jakarta.json@2.0.1?classifier=module",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "pkg:maven/org.javassist/javassist@3.28.0-GA",
+      "group": "org.javassist",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57d0a9e9286f82f4eaa851125186997f811befce0e2060ff0a15a77f5a9dd9a7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL 1.1; LGPL 2.1; Apache License 2.0"
+          }
+        }
+      ],
+      "name": "javassist",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/javassist-3.28.0-GA.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.javassist/javassist@3.28.0-GA",
+      "type": "library",
+      "version": "3.28.0-GA"
+    },
+    {
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21",
+      "group": "org.jetbrains.kotlin",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6558a3d233da56a20934b32159f9db5f86ed5816ef098f78a2c223dc6abb79dd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "kotlin-stdlib",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/kotlin-stdlib-2.2.21.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21",
+      "type": "library",
+      "version": "2.2.21"
+    },
+    {
+      "bom-ref": "pkg:maven/org.jspecify/jspecify@1.0.1",
+      "group": "org.jspecify",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jspecify",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jspecify-1.0.1.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.jspecify/jspecify@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:maven/org.leadpony.justify/justify@3.1.0",
+      "group": "org.leadpony.justify",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd055efb3e7681684e1cfed5c7d027cab82e1dba98ad73d219b4e28f38277468"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "justify",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/justify-3.1.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.leadpony.justify/justify@3.1.0",
+      "type": "library",
+      "version": "3.1.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.reflections/reflections@0.10.2",
+      "group": "org.reflections",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "938a2d08fe54050d7610b944d8ddc3a09355710d9e6be0aac838dbc04e9a2825"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "WTFPL; The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "reflections",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/reflections-0.10.2.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.reflections/reflections@0.10.2",
+      "type": "library",
+      "version": "0.10.2"
+    },
+    {
+      "bom-ref": "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16",
+      "group": "org.slf4j",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5744d62c5af556e839ab922c9fa3f737f0a5971e478ba68b2eb5256b2842ec78"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jcl-over-slf4j",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jcl-over-slf4j-2.0.16.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16",
+      "type": "library",
+      "version": "2.0.16"
+    },
+    {
+      "bom-ref": "pkg:maven/org.slf4j/slf4j-api@2.0.17",
+      "group": "org.slf4j",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "slf4j-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/slf4j-api-2.0.17.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.17",
+      "type": "library",
+      "version": "2.0.17"
+    },
+    {
+      "bom-ref": "pkg:maven/org.slf4j/slf4j-api@2.0.18",
+      "group": "org.slf4j",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "slf4j-api",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/slf4j-api-2.0.18.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.18",
+      "type": "library",
+      "version": "2.0.18"
+    },
+    {
+      "bom-ref": "pkg:maven/org.slf4j/slf4j-nop@2.0.17",
+      "group": "org.slf4j",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3716f83649ec66161a2edefd4f49df34d1dd1c51cdcf941996c6987260f0a829"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "slf4j-nop",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/core/slf4j-nop-2.0.17.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.slf4j/slf4j-nop@2.0.17",
+      "type": "library",
+      "version": "2.0.17"
+    },
+    {
+      "bom-ref": "pkg:maven/org.threeten/threeten-extra@1.8.0",
+      "group": "org.threeten",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51e4d21edc4e9447f7760c050e0baee75d7d973f387ba605a17abdc4d24fd6d8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD 3-clause"
+          }
+        }
+      ],
+      "name": "threeten-extra",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/threeten-extra-1.8.0.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.threeten/threeten-extra@1.8.0",
+      "type": "library",
+      "version": "1.8.0"
+    },
+    {
+      "bom-ref": "pkg:maven/org.xmlresolver/xmlresolver@6.0.23",
+      "group": "org.xmlresolver",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8bd99540e826dada93126fa05c3a0b54f5db00701d7be98193673099307e77e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License version 2.0"
+          }
+        }
+      ],
+      "name": "xmlresolver",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/xmlresolver-6.0.23.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.xmlresolver/xmlresolver@6.0.23",
+      "type": "library",
+      "version": "6.0.23"
+    },
+    {
+      "bom-ref": "pkg:maven/org.xmlresolver/xmlresolver@6.0.23?classifier=data",
+      "group": "org.xmlresolver",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0614b78ce484ce33670dc842b75efc8961af9bd6145edb65a34865dc521629de"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License version 2.0"
+          }
+        }
+      ],
+      "name": "xmlresolver",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/xmlresolver-6.0.23-data.jar"
+        }
+      ],
+      "purl": "pkg:maven/org.xmlresolver/xmlresolver@6.0.23?classifier=data",
+      "type": "library",
+      "version": "6.0.23"
+    },
+    {
+      "bom-ref": "pkg:maven/tools.jackson.core/jackson-core@3.1.8",
+      "group": "tools.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "762caa009970e8c35527fcc2cfbde50afed0d6a195ee4a7fac22d80fea72c471"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jackson-core",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jackson-core-3.1.8.jar"
+        }
+      ],
+      "purl": "pkg:maven/tools.jackson.core/jackson-core@3.1.8",
+      "type": "library",
+      "version": "3.1.8"
+    },
+    {
+      "bom-ref": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8",
+      "group": "tools.jackson.core",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e7583c96f3eaf11591a727c75278b25a0f1227d29a7c5e8306f252f441bfb58"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "name": "jackson-databind",
+      "properties": [
+        {
+          "name": "bridge:image-path",
+          "value": "/demo/sdk/jackson-databind-3.1.8.jar"
+        }
+      ],
+      "purl": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8",
+      "type": "library",
+      "version": "3.1.8"
+    },
+    {
+      "bom-ref": "temurin",
+      "name": "Eclipse Temurin JDK",
+      "properties": [
+        {
+          "name": "bridge:legalDirectory",
+          "value": "/opt/java/openjdk/legal/"
+        }
+      ],
+      "type": "application",
+      "version": "21.0.13.1+2"
+    },
+    {
+      "bom-ref": "ubuntu",
+      "name": "Ubuntu",
+      "type": "operating-system",
+      "version": "24.04.5 LTS"
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "image"
+      ]
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "image",
+      "name": "bridge-synthetic-exercise",
+      "properties": [
+        {
+          "name": "bridge:platform",
+          "value": "linux/amd64"
+        }
+      ],
+      "type": "container",
+      "version": "sha256:ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528"
+    }
+  },
+  "specVersion": "1.6",
+  "version": 1
+}

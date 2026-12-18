@@ -1,0 +1,261 @@
+{
+  "archive": {
+    "archive": "ehrtslib-v0.24.tar.gz",
+    "directory": "ehrtslib-0.24",
+    "license": "Apache-2.0",
+    "name": "ehrtslib",
+    "sha256": "2e16fd6818d3743489b36bb76d9d3903383cda7cb85b2808b5bfd282707fed7f",
+    "sourceRevision": "3d75b280506523ce926076104754f9e2408a32c9",
+    "tag": "v0.24",
+    "url": "https://codeload.github.com/ErikSundvall/ehrtslib/tar.gz/refs/tags/v0.24",
+    "version": "0.24.0"
+  },
+  "assets": {
+    "Archetype.xsd": {
+      "cache": "review",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "9db5ed942fa6766b73b420759fee8062403b3daccaff193f42f3d9ae512ba81d",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-2.0.0/components/AM/Release-1.4/Archetype.xsd",
+      "use": "v2 namespace research only"
+    },
+    "CompositionTemplate-1.0.1.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "9e7241723cb72a13e2ec88e77ff39dcce05426c466ae5c253ec44cd69fdf884a",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-2.0.0/components/OET/Release-1.0.1/CompositionTemplate.xsd",
+      "use": "OET reader and validation"
+    },
+    "OpenehrProfile.xsd": {
+      "cache": "review",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "8ae2fa55861971cfaa4fdbadace56ebe0b2bf1d8fe744e1c759f0a19ddd5c4de",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-2.0.0/components/AM/Release-1.4/OpenehrProfile.xsd",
+      "use": "v2 namespace research only"
+    },
+    "Template.xsd": {
+      "cache": "review",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "348d4e8fb368f97d028284bb87888bd8b9bcba0e2839b4405fe23f145849eff1",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-2.0.0/components/AM/Release-1.4/Template.xsd",
+      "use": "v2 namespace research only"
+    },
+    "demo-old.oet": {
+      "cache": "archive",
+      "member": "ehrtslib-0.24/test_data/oet14/Demo with hide-on-form.oet",
+      "originSha256": "187226f090863e0ac2e3934bf69f4a063991d6cd53e6bbc7fcf71163291613a8",
+      "originUrl": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/local/templates/composition/Demo%20with%20hide-on-form.oet",
+      "rightsReview": "file licence absent, early mirror CC BY-SA 3.0, later mirror CC BY-SA 4.0",
+      "sha256": "6702dde7299cc890925b92fc6b4524c5a4733e52baa2ef1ab45bba968f492098",
+      "url": "https://raw.githubusercontent.com/ErikSundvall/ehrtslib/3d75b280506523ce926076104754f9e2408a32c9/test_data/oet14/Demo%20with%20hide-on-form.oet",
+      "use": "historical OET compatibility check"
+    },
+    "imaging.oet": {
+      "cache": "archive",
+      "member": "ehrtslib-0.24/test_data/oet14/Imaging.oet",
+      "originSha256": "7b296ace936125a1f8072b7baed40fed9f855fffce67701e5d320a92e888f5f3",
+      "originUrl": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/local/templates/entry/observation/Imaging.oet",
+      "rightsReview": "file licence blank, early mirror CC BY-SA 3.0, later mirror CC BY-SA 4.0",
+      "sha256": "7b296ace936125a1f8072b7baed40fed9f855fffce67701e5d320a92e888f5f3",
+      "url": "https://raw.githubusercontent.com/ErikSundvall/ehrtslib/3d75b280506523ce926076104754f9e2408a32c9/test_data/oet14/Imaging.oet",
+      "use": "historical OET compatibility check"
+    },
+    "inputs/ehrbase_multi_occurrence.de.opt": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 software and unresolved clinical content",
+      "sha256": "436908c8bd7a8d8320d55aaffe5bbb9b4bdefd22230ee211ad17c7e2bac6b681",
+      "url": "https://raw.githubusercontent.com/ehrbase/openEHR_SDK/53675f9390e9de8e2e3ea06bddf72dac54c28c91/test-data/src/main/resources/operationaltemplate/ehrbase_multi_occurrence.de.opt",
+      "use": "public OPT comparison and import"
+    },
+    "inputs/multi_occurrence.json": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 software and unresolved clinical content",
+      "sha256": "d14c4b011bdee846c5a5da173a7746e580c701a01b626af4a01866d12c690cef",
+      "url": "https://raw.githubusercontent.com/ehrbase/openEHR_SDK/53675f9390e9de8e2e3ea06bddf72dac54c28c91/test-data/src/main/resources/webtemplate/multi_occurrence.json",
+      "use": "comparison, PoC, conversion and semantic tests"
+    },
+    "itc-form.json": {
+      "cache": "review",
+      "rightsReview": "no licence found",
+      "sha256": "c339ba44c7ed65dcd8d03639e0ea2f9dbcd5af4ea8c45304187056d96c6ede2f",
+      "url": "https://raw.githubusercontent.com/ITCAdvies/sdc-oeb-examples/0748886a0337727901c52662aa597aceaa0065b9/01-publish/Questionnaire-vl-900.json",
+      "use": "reference only"
+    },
+    "itc-map.json": {
+      "cache": "review",
+      "rightsReview": "no licence found",
+      "sha256": "4236c498732a32155b5b8f9bc74f4541998aa8f6b4c13e90b240e44dd5a22a3e",
+      "url": "https://raw.githubusercontent.com/ITCAdvies/sdc-oeb-examples/0748886a0337727901c52662aa597aceaa0065b9/mapping/binding-table.json",
+      "use": "reference only"
+    },
+    "medication.adl": {
+      "cache": "review",
+      "rightsReview": "CC BY-SA 4.0 with separate SNOMED CT content",
+      "sha256": "e239b5588cf1367848288bcc095132ea601ea743363b2b5fdbda06ca8dd71f07",
+      "url": "https://raw.githubusercontent.com/openEHR/CKM-mirror/c93bac96e1176c2d63f7645e54d0ee0313d790bb/local/archetypes/entry/observation/openEHR-EHR-OBSERVATION.medication_screening.v1.adl",
+      "use": "reference only"
+    },
+    "range-previous.adl": {
+      "cache": "archive",
+      "member": "ehrtslib-0.24/test_data/adl14/openEHR-EHR-CLUSTER.range_of_motion.v1.adl",
+      "originSha256": "e26d2601ec8ce55bdaf98a398a9e438c1d9b5fc2b7b5c7762ba72158f3776608",
+      "originUrl": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/local/archetypes/cluster/openEHR-EHR-CLUSTER.range_of_motion.v1.adl",
+      "rightsReview": "file licence CC BY-SA 4.0, early mirror CC BY-SA 3.0, later mirror CC BY-SA 4.0",
+      "sha256": "e26d2601ec8ce55bdaf98a398a9e438c1d9b5fc2b7b5c7762ba72158f3776608",
+      "url": "https://raw.githubusercontent.com/ErikSundvall/ehrtslib/3d75b280506523ce926076104754f9e2408a32c9/test_data/adl14/openEHR-EHR-CLUSTER.range_of_motion.v1.adl",
+      "use": "optional Norwegian ADL probe"
+    },
+    "result.oet": {
+      "cache": "archive",
+      "member": "ehrtslib-0.24/test_data/oet14/Imaging examination result.oet",
+      "originSha256": "6bed13be034a7ff8632eaaa0db94d88dd6f4c43c5d1548583621d9dd007554c0",
+      "originUrl": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/local/templates/entry/observation/Imaging%20examination%20result.oet",
+      "rightsReview": "file licence CC BY-SA 4.0, early mirror CC BY-SA 3.0, later mirror CC BY-SA 4.0",
+      "sha256": "6bed13be034a7ff8632eaaa0db94d88dd6f4c43c5d1548583621d9dd007554c0",
+      "url": "https://raw.githubusercontent.com/ErikSundvall/ehrtslib/3d75b280506523ce926076104754f9e2408a32c9/test_data/oet14/Imaging%20examination%20result.oet",
+      "use": "historical OET compatibility check"
+    },
+    "sample_webtemplate.json": {
+      "cache": "review",
+      "rightsReview": "MIT repository, sample and translations unresolved",
+      "sha256": "c7ab2e17abee57a6d89711a036945bda4af478b3bf29c947a03b198c681040c8",
+      "url": "https://raw.githubusercontent.com/cistec-com/openEHR2FHIRquestionnaire/f801fa149005f1ac05c5ffe3ea809745510fc277/samples/sample_webtemplate.json",
+      "use": "historical Cistec comparison"
+    },
+    "symptom.oet": {
+      "cache": "archive",
+      "member": "ehrtslib-0.24/test_data/oet14/Symptom_sign screening.oet",
+      "originSha256": "66b418723165518b914582fa7ec41ddf95b26fcfed0e4868b85823f3b69048be",
+      "originUrl": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/local/templates/entry/observation/Symptom_sign%20screening.oet",
+      "rightsReview": "file licence CC BY-SA 4.0, early mirror CC BY-SA 3.0, later mirror CC BY-SA 4.0",
+      "sha256": "66b418723165518b914582fa7ec41ddf95b26fcfed0e4868b85823f3b69048be",
+      "url": "https://raw.githubusercontent.com/ErikSundvall/ehrtslib/3d75b280506523ce926076104754f9e2408a32c9/test_data/oet14/Symptom_sign%20screening.oet",
+      "use": "historical OET compatibility check"
+    },
+    "v1/Archetype.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "839727a41ba79d123c4c5e214fd05145aa71f19137aa682c68b43a2f2dd19140",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Archetype.xsd",
+      "use": "OPT reader and validation"
+    },
+    "v1/BaseTypes.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "9b9e5b2d17d987fed9810ffb060d747e2d9e2de9a8896a890fb5bdb0275a7108",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/BaseTypes.xsd",
+      "use": "OPT reader, OPT validation and Composition XML validation"
+    },
+    "v1/Composition.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "da3fc00652e2e73e8b0cfdc9df9a36918ea4046a7a97e04452faf23d9b335ba1",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Composition.xsd",
+      "use": "Composition XML validation"
+    },
+    "v1/Content.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "f60bb48180eb0811e7853a047e5f91da4e9e7d52c894805cfd5a0c6c82a50ea8",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Content.xsd",
+      "use": "Composition XML validation"
+    },
+    "v1/OpenehrProfile.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "faa8d67637e18578c62f24bb1548ab44198025a9c4fb8478c8c9246e74547355",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/OpenehrProfile.xsd",
+      "use": "OPT reader and validation"
+    },
+    "v1/Resource.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "976c4158b85d96f0c64ee8d351e6145fb7439fd3c90f7c565efc6ad24cae5520",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Resource.xsd",
+      "use": "OPT reader and validation"
+    },
+    "v1/Structure.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "e035a204187c5d00e9e0f2a7549836770ed598eb5b55ef996ea28bc7a7144020",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Structure.xsd",
+      "use": "Composition XML validation"
+    },
+    "v1/Template.xsd": {
+      "cache": "comparison",
+      "rightsReview": "Apache-2.0 repository and unversioned CC BY-SA policy",
+      "sha256": "ae34d26444693a9c02072e0f936218f758f6e3c0356e6940469a6109e6ff6510",
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Template.xsd",
+      "use": "OPT reader and validation"
+    }
+  },
+  "committedEvidenceSha256": {
+    "comparison/fixtures/manifest.json": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
+    "comparison/fixtures/validation.json": "a9ff3a4f3e230b6075d72cfda9591ec41685a50e8e9d24f6b92b52f83f7b5db9",
+    "comparison/results/dotnet.json": "b6f83e3c98161ef1ae2905e346cc806a56f6aa8b8677d9a17013a61a327a7028",
+    "comparison/results/java.json": "f2622493c1415f4181d7bac64bbe9a0ad2c993ade2f63dbdde756ae29cb16c69",
+    "comparison/results/typescript.json": "018613254cafd3e8974a234501bd54c9a88e41b9af510e008ab9df00ded522e2",
+    "docs/research/evidence/milestone2-fhir-validation.json": "4fdd66d7865c2d8a498caf7e013d2d6044d959b561fef64152181ca201a5846e",
+    "docs/research/evidence/poc-validator.json": "58f088ae03ebf1a81e3253a2ac379d3cd2dd332cc05099eae1a482e374091872",
+    "examples/poc/temperature-answers.json": "4f368b8a18e39a0d86f78c844fd22d2fccfb2e68e069a1afc1b0389c8839e2a8",
+    "examples/semantic/temperature-catalog.json": "cb0ca906660ab21c1ae799a430ca271912f2e2cc92ba8e67f6da2157fe429b60",
+    "mappings/openehr/medication-review.json": "7c39dba4c1e06c7841cddd422c376d5be783386f3577ff189975c90faf0dfe4f",
+    "mappings/openehr/reuse-temperature-questionnaire.json": "c3030486d6deae70d1aee4f27a9971f82f2c440e8014663a8437757b925f5ee3",
+    "mappings/openehr/reuse-temperature.json": "b4671f642149cfe3fccf85ffbb31223a7a7b3585d44fd52024c0c29928f63bb5"
+  },
+  "notices": {
+    "cc.html": {
+      "sha256": "9e99bdab4fd31bb2247c586f8201da927548fe664cc92edfbce41d40e92997e5",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en"
+    },
+    "cc3.html": {
+      "sha256": "f81173518830fa4b9efb09d3115ff39c9fbc9b432af01869c44637c83f874d90",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode.en"
+    },
+    "cistec.license": {
+      "sha256": "658ec9fe77e48745e41d85bad841a73ac8939097e0b4158a4dfc95869a31bd4b",
+      "url": "https://raw.githubusercontent.com/cistec-com/openEHR2FHIRquestionnaire/f801fa149005f1ac05c5ffe3ea809745510fc277/LICENSE"
+    },
+    "ckm-old.license": {
+      "sha256": "57af6f95937b451248252ebb22a129d3b65136b0c34340815b60f41b87afb6c6",
+      "url": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/LICENSE"
+    },
+    "ckm-old.md": {
+      "sha256": "4e360cfe9c3f3892ccbf89b3521ff5511ec49b1002c919a75df7df593b2d6e1b",
+      "url": "https://raw.githubusercontent.com/openEHR/CKM-mirror/00d8c6f7c3cb5d6e6cd23f0c2db87df4a9a190a5/README.md"
+    },
+    "ckm.license": {
+      "sha256": "323c591067d0e840eeac90828eb1862af612b8be24781a2c48109ac4938ee337",
+      "url": "https://raw.githubusercontent.com/openEHR/CKM-mirror/c93bac96e1176c2d63f7645e54d0ee0313d790bb/LICENSE"
+    },
+    "ckm.md": {
+      "sha256": "2c1cfe93026559dd0ae8c8784b82513b3b5fde152e1fe2c83fff693d70b795a5",
+      "url": "https://raw.githubusercontent.com/openEHR/CKM-mirror/c93bac96e1176c2d63f7645e54d0ee0313d790bb/README.md"
+    },
+    "gov.html": {
+      "sha256": "75153e13a53fc276e153c0ef2d3a2d55e5b2b206fa802a3cb0a0339297c0c216",
+      "url": "https://openehr.org/governance/"
+    },
+    "itc.md": {
+      "sha256": "d64d0f31801c78efa6dc69c1d3c9f433b6ebe1b2a0dd70a710d0426281a7e6d7",
+      "url": "https://raw.githubusercontent.com/ITCAdvies/sdc-oeb-examples/0748886a0337727901c52662aa597aceaa0065b9/README.md"
+    },
+    "its1.license": {
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "url": "https://raw.githubusercontent.com/openEHR/specifications-ITS-XML/f7a937778bf9ea43b01b0f9d8a616e47f35017c1/LICENSE"
+    },
+    "its2.license": {
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "url": "https://raw.githubusercontent.com/openEHR/specifications-ITS-XML/de8b37ba6c9a5e126623a063cafba3b58ebf1107/LICENSE"
+    },
+    "oet.adoc": {
+      "sha256": "be05657c2bb7a673bcc44a7b799fd86756e85a9e8c4d5e2098f7a64c344aa026",
+      "url": "https://raw.githubusercontent.com/openEHR/specifications-ITS-XML/de8b37ba6c9a5e126623a063cafba3b58ebf1107/components/OET/Release-1.0.1/README.adoc"
+    },
+    "sdk.license": {
+      "sha256": "980f892f3df8067587ce58df5375963e8eed6d41b20fc70cdd698aa0228fbc9b",
+      "url": "https://raw.githubusercontent.com/ehrbase/openEHR_SDK/53675f9390e9de8e2e3ea06bddf72dac54c28c91/LICENSE.md"
+    }
+  },
+  "redistribution": "blocked",
+  "reviewedUtc": "2026-12-18"
+}

@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, security follow-up to the production readiness assessment.** Local synthetic use only. The [security follow-up](docs/security/milestone10-follow-up.md) builds on [readiness draft PR #11](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/11). Independent clinical validation remains open. No merge, release, clinical approval, NHN connection or submission.
+**Current milestone — 10, licensing and inventory follow-up.** The [archive review](docs/security/licensing-follow-up.md) builds on [security draft PR #12](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/12). Keep the bridge local and synthetic. Distribution, production, clinical use and integration with real services remain blocked. No merge or release.
 
 ## Completed work
 
@@ -19,6 +19,12 @@
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
 
 ## Test results
+
+### Licensing and inventory follow-up on 2026-12-18
+
+All 280 registry archive checks matched the lock inventory. All 64 [rights and image tests](scripts/check-rights.sh), 17 inventory tests, ten readiness tests and seven [clinical input checks](docs/clinical/independent-inputs.md) passed. The six targeted licence findings retain explicit actions. We reviewed 23 model and schema files separately. The expanded OSV scan matched zero current versions out of 421. Independent review is still required for all four counterexamples. A source-only index covers 13 scenarios.
+
+The [local image](docs/security/image-inventory.md) contains 245 components. Two uncached builds matched a third single build, which passed the isolated SDK and HL7 exercise with zero errors and five warnings. All four CycloneDX inventories passed schema checks. The [two workbench configurations](docs/security/dependency-assessment.md#workbench-configurations) require 13 and 96 locked packages respectively. All 14 loopback tests passed in the isolated seven-wheel environment. Canonical published four security notices covering five installed package versions. The shadow notice is high severity. Both production and distribution gates return 2 on this reviewed snapshot.
 
 ### Security follow-up on 2026-12-18
 
@@ -63,7 +69,7 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
-[ADR 0014](docs/adr/0014-readiness-evidence.md) separates evidence from approval. The clinical review packet documents conflicting history context, medicine answers, event timing and carried-forward provenance. The package scan leaves embedded code, host and image contents, deployed reachability and independent security review open. The inventory still has three missing licence declarations, two file references and one conflict. SDK checks missed eight mutations. Retain independent checks and review all losses.
+[ADR 0014](docs/adr/0014-readiness-evidence.md) separates evidence from approval. The clinical review packet documents conflicting history context, medicine answers, event timing and carried-forward provenance. The lock and image inventories remain incomplete. Host software, reachability, residual embedded code and independent security review remain open. The inventory still has three missing licence declarations, two file references and one conflict. SDK checks missed eight mutations. Retain independent checks and review all losses.
 
 [ADR 0013](docs/adr/0013-helsenorge-review.md) isolates Structor, Refero and Helsenorge repository conventions within the selected Helsenorge profile and keeps version checks, language evidence and exact replay local. Current NHN acceptance rules, QR canonical and itemControl conflicts, published slicing defects, deployed renderer behaviour, terminology rights and bilingual review remain unresolved. Strict Helsenorge export, profile assertions, catalogue access, real submissions and automatic clinical mapping remain disabled.
 
@@ -83,4 +89,4 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.
+Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, rebuild against a reviewed patched base, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.
