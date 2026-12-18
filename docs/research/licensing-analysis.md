@@ -1,6 +1,19 @@
-# Licensing assessment for Milestone 0
+# Licensing assessment
 
 **Keep the repository's [MIT licence](../../LICENSE) unchanged.** Copyright © 2026 Armann Helgason. Preserve its copyright and permission notice in copies or substantial portions. A licence for a conversion program does not settle the rights to the models, questionnaire text, terminology, logos or examples it reads or writes.
+
+## Milestone 8 browser build
+
+Checked installed package metadata and licence files on 2026-12-18 against the [npm lock](../../web/package-lock.json). The [build](../../web/vite.config.ts) checks runtime versions and licence identifiers and embeds the applicable texts in **Help → Third-party notices**. Keep these notices and the project licence with copies.
+
+| Component | Pinned version | Licence and scope |
+|---|---|---|
+| [React and React DOM](https://github.com/facebook/react) | 19.3.1, scheduler 0.28.0 | MIT, UI runtime |
+| [Lucide React](https://lucide.dev/license) | 1.94.0 | ISC with additional MIT attribution for derived Feather icons. Preserve the complete file. |
+| [Inter](https://github.com/rsms/inter) and [IBM Plex Mono](https://github.com/IBM/plex) | Fontsource packages 5.3.2 each | SIL OFL 1.1. Bundle supplied Latin WOFF2 files without modification. Preserve copyright, licence and reserved name conditions. |
+| TypeScript, Vite, Playwright | 5.9.3, 8.4.4, 1.66.1 | Apache 2.0, MIT and Apache 2.0 respectively. Build and test tools stay out of the runtime bundle. Review transitive tooling such as MPL-2.0 Lightning CSS separately before redistributing a toolchain. |
+
+The browser code and vital-signs fixture are project work. No clinical terminology dataset, national profile, browser binary or external form renderer is bundled in the repository. The host uses Python's standard library and the existing core and optional reader dependencies under their existing conditions. A package identifier check and a production npm SBOM cover only part of distribution review.
 
 This is an engineering assessment dated 2026-12-18. The dates and links in the [repository snapshots](evidence/converters-repositories.json), [library comparison](library-comparison.md) and [standards review](fhir-sdc-ecosystem.md) identify the material inspected. The [source ledger](evidence/converters-sources.tsv) records URLs, retrieval dates and response digests for the live terms. Record the terms again for the exact distributed versions and territories. This review does not clear a product release.
 

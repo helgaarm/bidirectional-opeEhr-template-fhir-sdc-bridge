@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 7, semantic mapping.** Ready for engineering review on the [Milestone 7 branch](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/milestone-7/semantic-mapping), based on [Milestone 6 draft PR #7](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/7). No merge, publication, release, clinical approval or patient submission has occurred.
+**Current milestone — 8, local conversion workbench.** Ready for engineering review on the [Milestone 8 branch](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/milestone-8/conversion-workbench), based on [Milestone 7 draft PR #8](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/8). No merge, publication, release, clinical approval or patient submission has occurred.
 
 ## Completed work
 
@@ -14,8 +14,13 @@
 | 5 | [Local data conversion](docs/tutorials/milestone5-data.md), [versioned mappings and losses](docs/mappings/clinical-data.md), [Java, Node.js and .NET clients](examples/data-clients/) and [independent checks](docs/research/milestone5-validation.md) |
 | 6 | [SDC walkthrough](docs/tutorials/milestone6-sdc.md), [population policy](docs/mappings/sdc-population.md), [AQL capture](docs/mappings/sdc-aql.md), [typed expressions](docs/mappings/sdc-expressions.md), [Observations](docs/mappings/sdc-observations.md), [MedicationStatement and Condition](docs/mappings/sdc-statements.md), [three clients](examples/sdc-clients/) and [validation evidence](docs/research/milestone6-validation.md) |
 | 7 | [Semantic walkthrough](docs/tutorials/milestone7-semantic.md), [local archetype search](docs/mappings/semantic-index.md), [directional terminology](docs/mappings/semantic-terminology.md), [review and rule export](docs/mappings/semantic-review.md), [optional local suggestions](docs/mappings/semantic-advice.md), [three clients](examples/semantic-clients/) and [test evidence](docs/research/milestone7-validation.md) |
+| 8 | [React workbench](docs/tutorials/milestone8-workbench.md), [local server](web/server/README.md), [form preview](docs/mappings/workbench-renderer.md), [mapping decisions](docs/mappings/workbench-review.md), [model comparison](docs/mappings/workbench-comparison.md), downloads and [validation](docs/research/milestone8-validation.md) |
 
 ## Test results
+
+On 2026-12-18 the local workbench passed 25 frontend tests, 16 Chromium scenarios with native readers, 10 loopback integration tests including 144 Java worker checks and all 5,095 core checks. Three validator staging tests passed. Browser downloads reproduced the two response fixtures. [HL7 Validator 7.0.10](docs/research/workbench-fhir-validation.md) reported zero errors, six warnings and one information message across four R4 resources. Only one response could be checked against its Questionnaire. The unlinked example also accepted a deliberately unknown item ID. See [reproduction steps](docs/research/milestone8-validation.md).
+
+### Milestone 7 baseline
 
 On 2026-12-18 all 5,095 Java checks passed, including 357 new checks. Seven [schema and CLI tests](validation/semantic/test_workflow.py), one [public template check](validation/semantic/test_temperature.py) and the three client examples passed. HL7 Validator 7.0.10 reported zero errors and nine warnings across four synthetic resources. Three malformed examples produced their expected errors. Two additional ConceptMaps passed HL7 checks but the bridge withheld proposals because of relationship or version differences.
 
@@ -36,6 +41,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0012](docs/adr/0012-local-workbench.md) keeps the synthetic UI on loopback over existing converters. Review edits stay separate from generated output. Reader checks and hashes do not replace independent validation. The browser compares proposed clinical nodes on openEHR return and actual Questionnaire JSON on FHIR return. Full behavioural and clinical equivalence remain unresolved.
+
 [ADR 0011](docs/adr/0011-semantic-review.md) keeps optional ranking separate from evidence and governance. Discovery uses supplied Web Templates and asserted catalogue bindings. No CKM search, terminology server, actual AI model or reviewer authentication is configured. Production adoption needs trusted model sources, licensing, reviewer identity, revocation and clinical governance. Identical codes can still describe different contexts.
 
 [ADR 0005](docs/adr/0005-milestone1-java-contract-core.md) selects the Java library. [0006](docs/adr/0006-guarded-web-template-r4-projection.md), [0007](docs/adr/0007-reverse-draft-boundary.md) and [0008](docs/adr/0008-expanded-formats.md) cover model projection, reverse drafts and release-specific readers. [0009](docs/adr/0009-clinical-data.md) separates the ordered instance tree from definitions and binds conversion to a validated context. [0010](docs/adr/0010-sdc-runtime.md) keeps population, form behaviour, FHIR extraction and native openEHR submission separate.
@@ -44,10 +51,10 @@ The [two storage examples](examples/data/) store synthetic form answers in one d
 
 [SDC examples](examples/sdc/) use explicit context and test policies. They cover no authenticated data retrieval, general SDC operations or production semantics. Condition coding versions differ from the validator's terminology defaults. Synthetic observation codes and unresolved references need review. Keep all transaction previews offline. No label grants permission to create a clinical resource.
 
-The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary templates, multiple clinical entries or events, STRUCTURED, CDR exchange, full SDC execution, Helsenorge integration, REST and the web workbench. [Security hardening](docs/security/security.md), dependency scanning, a software bill of materials and [redistribution clearance](docs/research/licensing-analysis.md) remain future gates.
+The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary templates, multiple clinical entries or events in the storage examples, STRUCTURED, CDR exchange, full SDC execution, Helsenorge integration and a production API. [Security hardening](docs/security/security.md), system-wide dependency review, a complete software bill of materials and [redistribution clearance](docs/research/licensing-analysis.md) remain future gates.
 
 ## Current tasks and next steps
 
-Review [candidate evidence](examples/semantic/review.md), competing template choices, the [approval boundary](docs/mappings/semantic-review.md) and [validator warnings](docs/research/semantic-fhir-validation.md). Bjartur coordinates routine revisions. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
+Review [the interactive walkthrough](docs/tutorials/milestone8-workbench.md), [blocked mappings](docs/mappings/workbench-review.md), [comparison scope](docs/mappings/workbench-comparison.md) and [validation limits](docs/research/workbench-fhir-validation.md). Bjartur coordinates routine revisions. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-[Milestone 8](docs/architecture/roadmap.md) would start with a local React and TypeScript workbench for model import, hierarchy inspection, mapping review and export. It awaits authorization. Keep clinical mapping approval separate from engineering review. Merges, releases and package publication require explicit approval.
+[Milestone 9](docs/architecture/roadmap.md) awaits authorization. First identify a publicly documented Helsenorge profile and version, terminology rights and available validation evidence. The presence of Norwegian source labels confers no national conformance. Keep clinical mapping approval separate from engineering review. Merges, releases and package publication require explicit approval.

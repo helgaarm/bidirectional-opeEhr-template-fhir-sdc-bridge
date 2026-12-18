@@ -1,5 +1,18 @@
 # Security and privacy
 
+## Milestone 8 workbench
+
+Run [the synthetic workbench](../../web/server/README.md) on a trusted single-user Linux workstation. Use a private checkout, private caches and `umask 077`. Never expose the unauthenticated host through a proxy, tunnel or shared service. Any local process that can forge the HTTP headers is inside the trust boundary. Loopback is not user authentication.
+
+| Boundary | Implemented controls | Residual risk |
+|---|---|---|
+| Browser | Same-origin static assets, no remote fonts or analytics, no credentialed fetches or redirects, restrictive CSP, text rendering, no application storage, no uploaded expression execution | Browser extensions, screen capture, clipboard, downloads, session recovery and local device access remain outside the app |
+| HTTP | Exact IPv4 host and port, matching Origin on POST, request header, strict framing, no CORS grant, no request logging, fixed error codes, allowlisted files, no input-selected URLs or paths | Local interference or denial of service. Protect browser and OS accounts |
+| Workers | A single active command, 6 MiB transport bound, smaller nested document limits, per-command processes, restricted environment, private working files, 90 s default or 180 s optional timeout and process-group termination | JVM heap bounds do not limit every native allocation. No OS sandbox or forensic erasure guarantee |
+| Export | Original byte strings, separate evidence and unapproved proposals, replay before target emission, independent digest for review and no clinical submission | Editable output can be misused. Secure every original and download, including rejected decisions and reports |
+
+The opt-in R4 candidate exporter uses short-lived source and result files for its existing file-based replay. A power failure or forced process termination can leave files behind. Clean up private temporary storage after an abnormal stop. No credentials, external identity, terminology requests or provider are needed. Deny outbound runtime traffic independently at the host boundary. Package acquisition and dependency scanning need separate network access. See [validation and refusal cases](../research/milestone8-validation.md).
+
 The proof of concept is a local developer tool, not a clinical production service. Use synthetic data only. No production credentials are required. The proposed production design requires a separate security assessment.
 
 | Threat | Milestone 0 rule / future acceptance gate |

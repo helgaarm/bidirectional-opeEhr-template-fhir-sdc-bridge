@@ -1,0 +1,69 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "status": "in-progress",
+  "item": [
+    {
+      "linkId": "wt-a7afd306ca2cfe4e13169540b2a30335",
+      "text": "Vital signs",
+      "item": [
+        {
+          "linkId": "wt-5a5d852000bd0a45be6db84d419e33f5",
+          "text": "Blood pressure",
+          "item": [
+            {
+              "linkId": "wt-6cec3a60eb2b590b179ba49887bb6bee",
+              "text": "Systolic pressure",
+              "answer": [
+                {
+                  "valueQuantity": {
+                    "value": 120,
+                    "unit": "mm[Hg]"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "wt-3019d3123df969f1d9850c2129d467c8",
+              "text": "Diastolic pressure",
+              "answer": [
+                {
+                  "valueQuantity": {
+                    "value": 80,
+                    "unit": "mm[Hg]"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "wt-1bda9489f6fafc27bcb4e923db620f4c",
+          "text": "Pulse",
+          "item": [
+            {
+              "linkId": "wt-ccb27ce5e0e473dabd2d7507bf7335ea",
+              "text": "Pulse rate",
+              "answer": [
+                {
+                  "valueQuantity": {
+                    "value": 72,
+                    "unit": "/min"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "wt-6ad14a1068e248992fd172d29404cf5b",
+              "text": "Irregular pulse",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

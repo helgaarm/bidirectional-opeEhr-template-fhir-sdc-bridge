@@ -1,0 +1,128 @@
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { expect, test, type Page } from '@playwright/test'
+
+const ready = { timeout: 30_000 }
+const pin = '55708127de014bb4399a4e30cb0f75eb4f697757e06788fff95e249cadd2c12e'
+const fixture = (file: string) => fileURLToPath(new URL('../../' + file, import.meta.url))
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+
+async function saved(page: Page, label: string) {
+  const pending = page.waitForEvent('download')
+  await button(page, label).click()
+  return readFile(await (await pending).path(), 'utf8')
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+  await expect(button(page, 'Form preview')).toBeEnabled(ready)
+  await button(page, 'Semantic review').click()
+  await expect(button(page, 'Simulate advice')).toBeEnabled(ready)
+})
+
+test('simulation cannot choose a pair, and the draft records both human dispositions', async ({ page }) => {
+  await button(page, 'Simulate advice').click()
+  await expect(button(page, 'Download advice')).toBeEnabled(ready)
+  const advice = JSON.parse(await saved(page, 'Download advice'))
+  expect(advice.suggestions).toHaveLength(2)
+  await button(page, 'Review decisions').click()
+  const draft = JSON.parse(await saved(page, 'Download draft'))
+  expect(draft.decisions.map((d: { status: string }) => d.status)).toEqual(['pending', 'pending'])
+  expect(draft.discoveryId).toBe(advice.discoveryId)
+  await button(page, 'Compare').click()
+  await button(page, 'Connect').click()
+  await page.getByLabel('Rationale').fill('Synthetic choice for inspection')
+  await page.getByLabel('Evidence reference').fill('Synthetic WT node at0002')
+  await page.getByRole('button', { name: /Any comments on the inspection/ }).click()
+  await button(page, 'Reject').click()
+  await page.getByLabel('Rationale').fill('Withhold synthetic comment')
+  await page.getByLabel('Evidence reference').fill('Synthetic WT node at0003')
+  await button(page, 'Review decisions').click()
+  await page.getByLabel('Rule set ID').fill('synthetic-choices')
+  await page.getByLabel('Version', { exact: true }).fill('1.0.0')
+  await page.getByLabel('Reviewer ID').fill('fictional-reviewer')
+  await page.getByLabel('Review date').fill('2026-12-18')
+  const raw = await saved(page, 'Download decisions')
+  const choices = JSON.parse(raw)
+  expect(choices.decisions.map((d: { status: string }) => d.status)).toEqual(['approved', 'rejected'])
+  expect(choices.scope).toBe('review-only')
+  expect(choices.decisions[1].rationale).toBe('Withhold synthetic comment')
+  await button(page, 'Verify & export').click()
+  await expect(button(page, 'Verify review')).toBeDisabled()
+  await expect(button(page, 'Export mapping')).toHaveCount(0)
+  await page.getByLabel('Decision file').setInputFiles({
+    name: 'synthetic-choices.json', mimeType: 'application/json', buffer: Buffer.from(raw),
+  })
+  // Separate, fixed test vector for the deliberately rejected second candidate.
+  await page.getByLabel('Trusted SHA-256').fill('8c2f1cba54fd6548bba806e097e3d34d1eddb2cbee3e223377b149250cf9b6e9')
+  await button(page, 'Verify review').click()
+  await expect(page.getByText('UNRESOLVED_FORM', { exact: true })).toBeVisible(ready)
+  await expect(button(page, 'Export mapping')).toHaveCount(0)
+})
+
+test('only explicit Java verification exports exact mapping bytes and changing trust clears export', async ({ page }) => {
+  await button(page, 'Verify & export').click()
+  await button(page, 'Load test review').click()
+  await expect(page.getByLabel('Trusted SHA-256')).toHaveValue(pin)
+  await expect(button(page, 'Export mapping')).toHaveCount(0)
+  await button(page, 'Verify review').click()
+  await expect(button(page, 'Export mapping')).toBeVisible(ready)
+  expect(await saved(page, 'Export mapping')).toBe(
+    await readFile(fixture('mappings/openehr/semantic-equipment-test.json'), 'utf8'))
+  const receipt = JSON.parse(await saved(page, 'Download receipt'))
+  expect(receipt.clinicalApproval).toBe(false)
+  expect(receipt.reviewSha256).toBe(pin)
+  await page.getByLabel('Trusted SHA-256').fill('0'.repeat(64))
+  await expect(button(page, 'Export mapping')).toHaveCount(0)
+  await button(page, 'Verify review').click()
+  await expect(page.getByRole('alert')).toContainText('UNTRUSTED_REVIEW', ready)
+  await expect(button(page, 'Export mapping')).toHaveCount(0)
+})
+
+test('identical history labels preserve the alternative and the NO_MAP blocker on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await button(page, 'History').click()
+  await expect(page.getByRole('button', { name: /synthetic_personal_history/ })).toContainText('EXACT_CODING', ready)
+  const family = page.getByRole('button', { name: /synthetic_family_history/ })
+  await expect(family).toContainText('100/100 word overlap')
+  await family.click()
+  await expect(page.getByText('NO_MAP', { exact: true })).toBeVisible()
+  await expect(button(page, 'Connect')).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await button(page, 'Verify & export').click()
+  await expect(button(page, 'Load test review')).toHaveCount(0)
+})
+
+test('custom definitions preserve exact bytes and refuse stale decisions after removing a map', async ({ page }) => {
+  await button(page, 'Custom').click()
+  await page.getByLabel('FHIR R4 Questionnaire').setInputFiles(fixture('mappings/openehr/reuse-demo-questionnaire.json'))
+  await page.getByLabel('Web Templates').setInputFiles(fixture('examples/poc/template.json'))
+  await page.getByLabel('Semantic catalogue').setInputFiles(fixture('examples/semantic/catalog.json'))
+  await button(page, 'Discover candidates').click()
+  await expect(page.getByText('0 of 2 questions with eligible targets')).toBeVisible(ready)
+  await button(page, 'Verify & export').click()
+  await expect(button(page, 'Load test review')).toHaveCount(0)
+  await page.getByLabel('Decision file').setInputFiles(fixture('examples/semantic/fixture-review.json'))
+  const digest = page.getByLabel('Trusted SHA-256')
+  await expect(digest).toBeEnabled()
+  await expect(digest).toHaveValue('')
+  await digest.fill(pin)
+  await button(page, 'Verify review').click()
+  await expect(page.getByRole('alert')).toContainText('STALE_REVIEW', ready)
+  await expect(button(page, 'Export mapping')).toHaveCount(0)
+
+  await button(page, 'Model library').click()
+  await button(page, 'Open Equipment check').click()
+  await button(page, 'Semantic review').click(ready)
+  await button(page, 'Custom').click()
+  await page.getByLabel('Include current Web Template').check()
+  await page.getByLabel('FHIR R4 Questionnaire').setInputFiles(fixture('mappings/openehr/reuse-demo-questionnaire.json'))
+  await page.getByLabel('Semantic catalogue').setInputFiles(fixture('examples/semantic/catalog.json'))
+  await page.getByLabel('Include optional R4 ConceptMap').check()
+  await page.getByLabel('ConceptMap', { exact: true }).setInputFiles(fixture('examples/semantic/concept-map.json'))
+  await button(page, 'Discover candidates').click()
+  await expect(page.getByText('2 of 2 questions with eligible targets')).toBeVisible(ready)
+  const discovery = JSON.parse(await saved(page, 'Discovery JSON'))
+  const record = JSON.parse(await readFile(fixture('examples/semantic/fixture-review.json'), 'utf8'))
+  expect(discovery.discoveryId).toBe(record.discoveryId)
+})

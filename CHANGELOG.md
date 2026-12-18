@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — Milestone 7
+## Unreleased — Milestone 8
+
+Added a [local React and TypeScript workbench](docs/tutorials/milestone8-workbench.md) with side-by-side mappings, draft change proposals, semantic review, form preview, model comparison and exact downloads. The loopback server uses existing bridge readers and replay policies. Optional native readers also support R4 candidate archetype export. Added Chromium, defensive transport and [independent R4 checks](docs/research/milestone8-validation.md). Unlinked responses carry no evidence that the answers belong to a particular Questionnaire.
+
+## Milestone 7
 
 Added [local archetype discovery and mapping review](docs/tutorials/milestone7-semantic.md) for independent R4 forms and supplied WT 2.3 definitions. The bridge checks versioned question codes and optional ConceptMap assertions, retains alternatives and compiles complete synthetic decisions to review-only references. The existing reuse checker now refuses inconsistent data containers within one entry or event. Added an optional local ranking interface with a test provider, three client examples and [independent validation evidence](docs/research/milestone7-validation.md).
 

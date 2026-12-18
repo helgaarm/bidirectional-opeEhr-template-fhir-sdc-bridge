@@ -1,0 +1,97 @@
+import { readFile } from 'node:fs/promises'
+import { expect, test, type Page } from '@playwright/test'
+
+const ready = { timeout: 30_000 }
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const form = (page: Page) => page.getByRole('region', { name: 'Questionnaire preview' })
+const output = (page: Page) => page.getByRole('complementary', { name: 'Response preview' })
+const input = (page: Page, name: string) => form(page).getByRole('textbox', { name, exact: true })
+const radio = (page: Page, question: string, name: string) =>
+  form(page).getByRole('radiogroup', { name: question, exact: true }).getByRole('radio', { name, exact: true })
+
+async function open(page: Page, model?: string) {
+  await page.goto('/')
+  await expect(button(page, 'Form preview')).toBeEnabled(ready)
+  if (model) {
+    await button(page, 'Model library').click()
+    await button(page, 'Open ' + model).click()
+  }
+  if (model !== 'Packet request') await button(page, 'Form preview').click(ready)
+  await expect(form(page)).toBeVisible(ready)
+}
+
+async function expectDownload(page: Page, model: string) {
+  const pending = page.waitForEvent('download')
+  await output(page).getByRole('button', { name: 'Download response' }).click()
+  const download = await pending
+  expect(download.suggestedFilename()).toBe('questionnaire-response.json')
+  const expected = new URL(`../../validation/workbench/fhir/${model}-response.json`, import.meta.url)
+  expect(await readFile(await download.path(), 'utf8')).toBe(await readFile(expected, 'utf8'))
+}
+
+test('projected R4 draft keeps units and false without inventing a canonical', async ({ page }) => {
+  await open(page)
+  await expect(output(page).getByText(/Unlinked draft/)).toBeVisible()
+  for (const [name, value, unit] of [['Systolic pressure', '120', 'mm[Hg]'],
+    ['Diastolic pressure', '80', 'mm[Hg]'], ['Pulse rate', '72', '/min']]) {
+    await input(page, name).fill(value)
+    await input(page, 'Unit for ' + name).fill(unit)
+  }
+  await radio(page, 'Irregular pulse', 'No').check()
+  await expectDownload(page, 'vitals')
+})
+
+test('narrow linked R4 draft preserves decimal scale, missing answers and zero', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, 'Measurement notes')
+  await input(page, 'Height in centimetres').fill('171.20')
+  await expect(output(page).getByRole('button', { name: 'Download response' })).toBeDisabled()
+  await input(page, 'Unit for Height in centimetres').fill('cm')
+  await input(page, 'Step count').fill('0')
+  await button(page, 'Add One reading').click()
+  await expect(input(page, 'Height in centimetres').nth(1)).toHaveValue('')
+  await button(page, 'Remove One reading 2').click()
+  await output(page).getByText('View response JSON').click()
+  await expect(output(page).getByLabel('Response JSON')).toContainText('171.20')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await expectDownload(page, 'measurements')
+})
+
+test('SDC initializes once, refuses disabled answers and recalculates after correction', async ({ page }) => {
+  await open(page, 'Packet request')
+  const active = 'Is the demo record active?'
+  const combined = 'Combine packets?'
+  const total = input(page, 'Total packets')
+  const save = output(page).getByRole('button', { name: 'Download response' })
+  await expect(total).toHaveValue('2', ready)
+  await expect(total).toHaveAttribute('readonly', '')
+  await expect(radio(page, active, 'No')).toBeChecked()
+  await radio(page, combined, 'Yes').check()
+  await expect(save).toBeEnabled(ready)
+  await input(page, 'Requested packets').fill('1')
+  await expect(output(page).getByText(/expression engine stopped/)).toBeVisible(ready)
+  await expect(save).toBeDisabled()
+  await radio(page, combined, 'Unset').check()
+  await expect(total).toHaveValue('1', ready)
+  await radio(page, active, 'Yes').check()
+  await expect(save).toBeEnabled(ready)
+  await expect(radio(page, active, 'Yes')).toBeChecked()
+  await expect(form(page).getByText('Disabled by condition')).toHaveCount(2)
+  await output(page).getByText('View response JSON').click()
+  await expect(output(page).getByLabel('Response JSON')).toContainText('"valueBoolean": true')
+})
+
+test('imported choices gate siblings while unsupported rules keep export blocked', async ({ page }) => {
+  await open(page, 'Intake constraints')
+  const answer = form(page).getByRole('combobox', { name: /Did you list every medicine/ })
+  const notes = input(page, 'What do you remember about the medicines you left out?')
+  await expect(form(page).getByText(/Unsupported · Extensions/)).toHaveCount(2)
+  await expect(notes).toHaveCount(0)
+  await answer.selectOption({ label: 'No (missing)' })
+  await notes.fill('Synthetic note')
+  await answer.selectOption({ label: 'Yes (all)' })
+  await button(page, 'Clear disabled answers').click()
+  await expect(notes).toHaveCount(0)
+  await expect(output(page).getByText(/Unsupported items/)).toBeVisible()
+  await expect(output(page).getByRole('button', { name: 'Download response' })).toBeDisabled()
+})

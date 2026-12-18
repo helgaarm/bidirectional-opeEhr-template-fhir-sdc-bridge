@@ -26,7 +26,10 @@ Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-c
 | AI suggestions and approval workflow | [Local opt-in ranking interface](../mappings/semantic-advice.md), synthetic provider, checked replies and separate human decision record. No external model call. | Evaluated provider, isolation, reviewer identity and clinical sign-off |
 | Helsenorge profile | Public research only | Pinned implementation baseline and integration validation |
 | CLI | `scripts/core.py` for canonical, WT, FHIR reuse, local SDC and semantic commands. `scripts/formats.py` for additional definition formats, SDC review and replay-verified export. `scripts/data.py` for synthetic data and verified export. | Stable production interface |
-| REST/OpenAPI and web workbench | Not implemented | Approved stable core contracts |
+| [Local workbench](../tutorials/milestone8-workbench.md) | React/TypeScript, synthetic library, local file import, WT and FHIR JSON, optional native definition readers, tree and raw views, reports, change proposals, [semantic review](../mappings/workbench-review.md), downloads, optional R4 ADL2 entry export | Live repositories, generic rule authoring, shared state, profile catalogue and data submission |
+| [Questionnaire rendering](../mappings/workbench-renderer.md) | Selected controls, repeating groups, simple conditions, in-progress JSON responses and the fixed M6 SDC session. [Two example responses checked independently](../research/workbench-fhir-validation.md). | General SDC engines, arbitrary uploaded expressions, missing canonical resolution and clinical validation |
+| [Model comparison](../mappings/workbench-comparison.md) | Fresh conversion of the exact first target. Compare actual Questionnaire JSON or selected clinical graph fields from the proposed OPT. | Full XML revalidation in the browser, semantics and behavioural equivalence |
+| REST/OpenAPI | [Private loopback transport](../../web/server/README.md) for the built UI only | Public service contracts, authentication and operational security |
 | Java/Node/.NET | Executed native comparison, canonical DTOs, Java embedded conversion and Node/.NET process examples | Production SDK packaging and application integration |
 | Docker/CDR integration | Not implemented | Supported Composition path and synthetic full-stack demonstration |
 
