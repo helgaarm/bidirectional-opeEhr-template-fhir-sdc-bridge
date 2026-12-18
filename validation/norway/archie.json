@@ -1,0 +1,22 @@
+{
+  "national": {
+    "files": 349,
+    "nationalRowsCompared": 349,
+    "rawArchieExceptions": 349,
+    "rawReaderRefused": 349,
+    "warnings": 61,
+    "withWarnings": 55,
+    "withoutBomParsed": 349,
+    "withoutBomReaderRefused": 349
+  },
+  "remote": {
+    "files": 93,
+    "rawArchieExceptions": 93,
+    "rawReaderRefused": 93,
+    "warnings": 28,
+    "withWarnings": 28,
+    "withoutBomArchieExceptions": 1,
+    "withoutBomParsed": 92,
+    "withoutBomReaderRefused": 93
+  }
+}

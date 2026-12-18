@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, licensing and inventory follow-up.** The [archive review](docs/security/licensing-follow-up.md) builds on [security draft PR #12](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/12). Keep the bridge local and synthetic. Distribution, production, clinical use and integration with real services remain blocked. No merge or release.
+**Current milestone — 10, Norwegian CKM review.** The [national source review](docs/research/norwegian-ckm.md) builds on [licensing draft PR #13](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/13). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
 
 ## Completed work
 
@@ -19,6 +19,12 @@
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
 
 ## Test results
+
+### Norwegian CKM review on 2026-12-18
+
+Matched 349 national and 93 remote ADL files and 75 national OETs to catalogue records. All 250 published national archetypes include Bokmål tables. One incomplete Nynorsk dictionary needs review. All 13 [regression tests](validation/norway/test_ckm.py) passed. The [Archie comparison](validation/norway/archie.json) verified national identifiers and selected language fields after BOM removal for inspection. All direct ADL and OET conversions remain refused for this selection.
+
+Seven [Bokmål OPTs](validation/norway/validation.json) passed schema and SDK checks. Six projections were blocked. One partial R4 draft produced two questions, zero HL7 errors and five warnings. Resolve translation gaps, version conflicts and excluded constraints before considering reuse. The source indexes confer no new rights or deployment authority.
 
 ### Licensing and inventory follow-up on 2026-12-18
 

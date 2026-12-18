@@ -8,6 +8,7 @@ Research session date: **2026-12-18**, as reported by the execution environment.
 |---|---|
 | [openEHR ecosystem](openehr-ecosystem.md) | Official release maturity, format semantics and interoperability boundaries |
 | [Template authoring](template-authoring-tools.md) | Tools, formats, validation, API, licence, maintenance and integration evidence |
+| [Norwegian CKM](norwegian-ckm.md) | Public REST asset versions, national and remote records, language evidence and [replay instructions](../../validation/norway/README.md) |
 | [FHIR and SDC](fhir-sdc-ecosystem.md) | Version-specific official capabilities, extensions and validation |
 | [Existing converters](existing-converters.md) | Source inspections, reusable components and limitations |
 | [Academic research](academic-research.md) | Search strategy, screened publications and access limits |
