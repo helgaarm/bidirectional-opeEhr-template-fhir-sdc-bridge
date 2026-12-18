@@ -1,0 +1,21 @@
+{
+  "name": "bridge-structor-mapper-validation",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node replay.mjs"
+  },
+  "devDependencies": {
+    "@helsenorge/core-utils": "38.0.4",
+    "@lexical/link": "0.35.0",
+    "@lexical/list": "0.35.0",
+    "@lexical/mark": "0.35.0",
+    "@lexical/markdown": "0.35.0",
+    "@lexical/overflow": "0.35.0",
+    "@lexical/rich-text": "0.35.0",
+    "immer": "11.1.4",
+    "lexical": "0.35.0",
+    "vite": "8.4.4"
+  }
+}

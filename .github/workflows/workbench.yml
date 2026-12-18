@@ -54,3 +54,15 @@ jobs:
           npm audit --prefix validation/helsenorge/refero --audit-level=high
           export BRIDGE_CHROMIUM="$(cd web && node -p "require('@playwright/test').chromium.executablePath()")"
           npm test --prefix validation/helsenorge/refero --offline
+
+      - name: Replay the isolated Helsenorge Structor mapper without the retired renderer
+        run: |
+          umask 077
+          testdir=validation/helsenorge/structor
+          export POC_CACHE="$RUNNER_TEMP/structor-source"
+          mkdir "$POC_CACHE"
+          npm ci --prefix "$testdir" --strict-peer-deps --ignore-scripts --no-audit --no-fund
+          curl -qfsS --proto '=https' --retry 3 --max-time 45 --max-filesize 4000000 \
+            https://codeload.github.com/helsenorge/structor/tar.gz/d177a787cb1dd718094296f07e85e97526e3f55a \
+            -o "$POC_CACHE/structor-d177a78.tar.gz"
+          npm test --prefix "$testdir" --offline --ignore-scripts

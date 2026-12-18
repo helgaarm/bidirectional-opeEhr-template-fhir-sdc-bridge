@@ -4,6 +4,8 @@
 
 [Recorded results](../../comparison/results/java.json) · [source expectations](../../comparison/fixtures/manifest.json) · [independent XML and XSD checks](../../comparison/fixtures/validation.json) · [Java probe](../../comparison/java/Probe.java)
 
+The [security replay](../security/java-reader-update.md) uses the patched optional classpath, including annotations 2.22. All original per-case outcomes reproduced. The initialization and memory figures below describe the [Milestone 1 run](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/blob/0038b74fb0364858ad98e4e394d8eaf59e0b0a88/comparison/results/java.json).
+
 ## What ran
 
 OpenJDK 21.0.13, EHRbase [SDK v2.37.0](https://github.com/ehrbase/openEHR_SDK/tree/655fb6e8c0c264515b5d52405f32f5cae63fb718), its OPT 1.4 bindings and XMLBeans 3.1.0, with [SDK-managed Archie 3.13.0](https://github.com/ehrbase/openEHR_SDK/blob/655fb6e8c0c264515b5d52405f32f5cae63fb718/bom/pom.xml). Archie is a dependency. This probe did not run its ADL parser. The measured stages are separate.
@@ -28,7 +30,7 @@ The Web Template exposes an archetype identifier for the observation and copies 
 
 A separate HAPI FHIR R4 9.0.1 strict-parser test preserved `12.30` and `false` in a synthetic QuestionnaireResponse JSON serialization. The first dependency resolution selected Jackson annotations 2.19.4 and HAPI's Jackson 3.1.8 failed with a missing `JsonSerializeAs` class. Pinning annotations 2.21 per the [Jackson 3.1.8 BOM](https://repo.maven.apache.org/maven2/tools/jackson/jackson-bom/3.1.8/jackson-bom-3.1.8.pom) fixed that test. The run establishes neither profile validation nor general compatibility of the mixed Jackson versions.
 
-The recorded run spent about 692 ms on the public case including first library initialization, then 11–15 ms each on cases 02–06. Timing includes decoding, guard, parse, schema validation, observations and projection. It excludes acquisition, compilation, file reads and HAPI. The JVM reported 42,325,672 heap bytes in use after HAPI and Linux reported a process high-water mark of 172,920 KiB at sampling time. These are single-run observations affected by cache, startup and garbage collection.
+The Milestone 1 run spent about 692 ms on the public case including first library initialization, then 11–15 ms each on cases 02–06. Timing includes decoding, guard, parse, schema validation, observations and projection. It excludes acquisition, compilation, file reads and HAPI. The JVM reported 42,325,672 heap bytes in use after HAPI and Linux reported a process high-water mark of 172,920 KiB at sampling time. These are single-run observations affected by cache, startup and garbage collection.
 
 ## Reproduction
 
@@ -57,6 +59,6 @@ mvn --strict-checksums --settings comparison/java/settings.xml -f comparison/jav
   -DoutputType=json -DoutputFile="$work/tree.json" -Dmdep.outputFile="$work/classpath" \
   org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath \
   org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree
-python3 comparison/java/lock.py "$work/tree.json" "$work/m2" > "$work/runtime.tsv"
+python3 comparison/java/lock.py "$work/tree.json" "$work/m2" "$work/classpath" > "$work/runtime.tsv"
 diff -u comparison/java/runtime.tsv "$work/runtime.tsv"
 ```

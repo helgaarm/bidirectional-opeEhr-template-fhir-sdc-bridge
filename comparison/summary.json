@@ -4,7 +4,7 @@
   "runners": [
     {
       "runner": "java",
-      "resultSha256": "fca005953e95b9150444ec42246c1e2391f52c64c7d83d6bd058af8e87d5dfd8",
+      "resultSha256": "f2622493c1415f4181d7bac64bbe9a0ad2c993ade2f63dbdde756ae29cb16c69",
       "validCases": 7,
       "matchingTargetedNodes": 29,
       "invalidNativeAccepts": [
@@ -28,7 +28,7 @@
     },
     {
       "runner": "typescript",
-      "resultSha256": "a239ce94492494b478eb2211c0f9911aa55281b8d49fdb57571e2b949a8590a1",
+      "resultSha256": "018613254cafd3e8974a234501bd54c9a88e41b9af510e008ab9df00ded522e2",
       "validCases": 7,
       "matchingTargetedNodes": 29,
       "invalidNativeAccepts": [

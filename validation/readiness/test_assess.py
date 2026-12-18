@@ -31,8 +31,39 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(record["instanceTrips"]["matched"], 14)
         self.assertEqual(record["instanceTrips"]["byteIdentical"], 6)
         self.assertEqual(record["instanceTrips"]["clinicalEquivalence"], "not-assessed")
-        self.assertEqual(record["dependencies"]["matchedAdvisories"], 40)
-        self.assertEqual(record["dependencies"]["advisoriesByScope"]["core"], 0)
+        deps = record["dependencies"]
+        self.assertEqual(deps["matchedAdvisories"], 0)
+        self.assertEqual(deps["currentCoordinates"], 374)
+        self.assertEqual(deps["registryComponentsChecked"], 280)
+        self.assertTrue(all(value == 0 for value in deps["advisoriesByScope"].values()))
+        self.assertEqual(deps["historicalControls"], {"versions": 9, "matchedAdvisories": 40,
+                         "severity": {"HIGH": 10, "MODERATE": 22, "LOW": 8}})
+
+    def test_controls_must_be_complete_unique_and_historical(self):
+        def check(osv, bom):
+            severity = (assess.HERE / "advisories/severity.tsv").read_text()
+            return assess.dependency_counts(osv, severity, bom)
+        osv = load("readiness/advisories/osv.json")
+        bom = load("readiness/supply/bridge.cdx.json")
+        hit, *rest = osv["matches"]
+        for matches in (rest, [hit, *osv["matches"]], [{**hit, "ids": []}, *rest],
+                        [{**hit, "scopes": ["baseline", "core"]}, *rest]):
+            with self.assertRaises(ValueError):
+                check({**osv, "matches": matches}, bom)
+        with self.assertRaises(ValueError):
+            check({**osv, "querySha256": "0" * 64}, bom)
+        # An active package may acquire an ID already seen in a historical control.
+        match = {"ecosystem": "npm", "name": "fast-xml-parser", "version": "5.12.1",
+                 "ids": hit["ids"][:1], "scopes": ["comparison-ts"]}
+        with_active = check({**osv, "matches": [match, *osv["matches"]]}, bom)
+        self.assertEqual(with_active["matchedAdvisories"], 1)
+        self.assertEqual(with_active["advisoriesByScope"]["comparison-ts"], 1)
+        self.assertEqual(with_active["historicalControls"]["matchedAdvisories"], 40)
+        # A version present only in the historical control cannot cover the current SBOM.
+        component = next(c for c in bom["components"] if c["name"] == "fast-xml-parser")
+        component.update(version="5.11.2", purl="pkg:npm/fast-xml-parser@5.11.2")
+        with self.assertRaises(ValueError):
+            check(osv, bom)
 
     def test_validator_boundaries(self):
         case = {"kind": "fixture", "matchedExpectation": True, "messages": {"error/value": 1}}

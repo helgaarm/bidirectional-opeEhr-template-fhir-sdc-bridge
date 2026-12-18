@@ -5,7 +5,11 @@
   "sourceRevision": "3d75b280506523ce926076104754f9e2408a32c9",
   "archiveSha256": "2e16fd6818d3743489b36bb76d9d3903383cda7cb85b2808b5bfd282707fed7f",
   "license": "Apache-2.0",
-  "lockSha256": "182fea2b76972b66a9ba9e17f984520020e975619fc8b38fe696b2ef8919b852",
+  "lockSha256": "96b7692c330602d31cf0d453c1f9cb98d88bdb7573f5141c19cea6ed281ba93d",
+  "xmlParserImport": {
+    "from": "ehrtslib-0.24/parser/legacy/xml_aom_mapper.ts",
+    "to": "node_modules/fast-xml-parser/src/fxp.js"
+  },
   "runtime": "Node.js v24.22.3 linux/x64",
   "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
   "cases": [
@@ -239,7 +243,7 @@
         "Selected branches only. Native acceptance does not establish XML or XSD validity.",
         "Slot assertions counted only, without evaluating them."
       ],
-      "elapsedMs": 73.007
+      "elapsedMs": 74.508
     },
     {
       "id": "02-synthetic",
@@ -401,7 +405,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 4.237
+      "elapsedMs": 18.868
     },
     {
       "id": "03-finite",
@@ -570,7 +574,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.005
+      "elapsedMs": 12.833
     },
     {
       "id": "04-units",
@@ -757,7 +761,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.391
+      "elapsedMs": 4.437
     },
     {
       "id": "05-optional",
@@ -919,7 +923,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.423
+      "elapsedMs": 4.617
     },
     {
       "id": "06-codes",
@@ -1060,7 +1064,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 1.904
+      "elapsedMs": 5.411
     },
     {
       "id": "07-missing-id",
@@ -1222,7 +1226,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.038
+      "elapsedMs": 2.623
     },
     {
       "id": "08-wrong-namespace",
@@ -1384,7 +1388,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 1.986
+      "elapsedMs": 8.93
     },
     {
       "id": "09-malformed",
@@ -1546,7 +1550,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.765
+      "elapsedMs": 7.296
     },
     {
       "id": "10-doctype",
@@ -1565,7 +1569,7 @@
       "limitations": [
         "No native parser safety result"
       ],
-      "elapsedMs": 0.019
+      "elapsedMs": 0.022
     },
     {
       "id": "11-unknown-type",
@@ -1682,7 +1686,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.222
+      "elapsedMs": 25.89
     },
     {
       "id": "12-no-description",
@@ -1844,7 +1848,7 @@
       "limitations": [
         "Selected branches only. Native acceptance does not establish XML or XSD validity."
       ],
-      "elapsedMs": 2.553
+      "elapsedMs": 6.773
     }
   ],
   "dependencies": [
@@ -1868,9 +1872,9 @@
     },
     {
       "name": "fast-xml-parser",
-      "version": "5.11.2",
+      "version": "5.12.1",
       "license": "MIT",
-      "integrity": "sha512-R9iDuNrQYeQut46cn2r2wHKn4HYzVDvDm5J1wW+koZewykv0yuO2HChTYeZtrULyHIDM9cj9TUXloCsueCQUog=="
+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ=="
     },
     {
       "name": "is-unsafe",
@@ -1897,5 +1901,5 @@
       "integrity": "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og=="
     }
   ],
-  "processMaxRssKiB": 106500
+  "processMaxRssKiB": 123228
 }

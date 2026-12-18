@@ -1,34 +1,41 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync, readdirSync } from 'node:fs'
+import { registerHooks } from 'node:module'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { inspectModel, inspectWebTemplate } from './projection.ts'
 import pin from './source.json' with { type: 'json' }
-import lock from './package-lock.json' with { type: 'json' }
+import { verifyInstall } from './verify.mjs'
 
 type Fixture = {id: string, file: string, sha256: string}
 const here = import.meta.dirname
 const cache = resolve(process.argv[2] ?? process.env.COMPARISON_CACHE ?? join(here, '../../../bridge-comparison-cache'))
 const install = join(cache, 'typescript')
 const sha256 = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
-const digest = (file: string) => sha256(readFileSync(file))
-assert.equal(process.versions.node.split('.')[0], '24', 'Use Node.js 24')
-assert.equal(digest(join(cache, pin.archive)), pin.sha256, 'Source archive mismatch')
-const lockSha256 = digest(join(here, 'package-lock.json'))
-assert.equal(digest(join(install, 'package-lock.json')), lockSha256, 'Re-run prepare.sh')
-const dependencies = Object.entries(lock.packages).flatMap(([path, entry]) => {
-  if (!path || !('integrity' in entry)) return []
-  const installed = JSON.parse(readFileSync(join(install, path, 'package.json'), 'utf8'))
-  assert.equal(installed.version, entry.version, 'Installed version differs from lock')
-  return [{name: installed.name, version: entry.version, license: entry.license,
-    integrity: entry.integrity}]
-})
+const { lockSha256, dependencies } = verifyInstall(install)
 
-// Import only the OPT and WT entry points from the pinned, unmodified source archive.
-const library = (file: string) => pathToFileURL(join(install, pin.directory, file)).href
-const { parseOptXml } = await import(library('parser/legacy/opt_xml_parser.ts'))
-const { buildWebTemplate } = await import(library('serialization/simplified/web_template_builder.ts'))
+// Check the real ESM import from the XML mapper. CommonJS require.resolve
+// would check a different export and resolving from this checkout misses the cache.
+const entry = (file: string) => pathToFileURL(join(install, file)).href
+const mapper = join(pin.directory, 'parser/legacy/xml_aom_mapper.ts')
+const parser = 'node_modules/fast-xml-parser/src/fxp.js'
+let xmlParserImport
+const hooks = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    const result = nextResolve(specifier, context)
+    if (specifier === 'fast-xml-parser') {
+      assert.equal(context.parentURL, entry(mapper), 'Unexpected XML parser consumer')
+      assert.equal(result.url, entry(parser), 'Unexpected XML parser resolution')
+      xmlParserImport = { from: mapper, to: parser }
+    }
+    return result
+  }
+})
+const { parseOptXml } = await import(entry(join(pin.directory, 'parser/legacy/opt_xml_parser.ts')))
+const { buildWebTemplate } = await import(entry(join(pin.directory, 'serialization/simplified/web_template_builder.ts')))
+hooks.deregister()
+assert(xmlParserImport, 'Missing XML parser import')
 
 function run({id, file, sha256: expected}: Fixture) {
   assert.match(id, /^\d{2}-[a-z-]+$/)
@@ -92,7 +99,7 @@ assert.deepEqual(files, fixtures.cases.map((f: Fixture) => f.file), 'Fixture inv
 const cases = fixtures.cases.map(run)
 const report = {
   runner: 'typescript', library: pin.name, version: pin.version, sourceRevision: pin.sourceRevision,
-  archiveSha256: pin.sha256, license: pin.license, lockSha256,
+  archiveSha256: pin.sha256, license: pin.license, lockSha256, xmlParserImport,
   runtime: 'Node.js ' + process.version + ' ' + process.platform + '/' + process.arch,
   fixtureManifestSha256: sha256(manifest), cases, dependencies,
   processMaxRssKiB: process.resourceUsage().maxRSS

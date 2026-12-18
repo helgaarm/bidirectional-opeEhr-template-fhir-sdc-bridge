@@ -4,6 +4,30 @@
   <groupId>org.example.bridge</groupId>
   <artifactId>java-comparison</artifactId>
   <version>1</version>
+  <dependencyManagement>
+    <dependencies>
+      <!-- Archie 3.13.0 needs PropertyNamingStrategy.SNAKE_CASE. -->
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>2.18.13</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>33.7.2-jre</version>
+      </dependency>
+      <dependency>
+        <groupId>io.opentelemetry</groupId>
+        <artifactId>opentelemetry-bom</artifactId>
+        <version>1.67.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
     <dependency>
       <groupId>org.ehrbase.openehr.sdk</groupId>
@@ -13,13 +37,12 @@
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
-      <version>2.19.4</version>
     </dependency>
-    <!-- The shared annotations API must also support HAPI's Jackson 3.1.8. -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-annotations</artifactId>
-      <version>2.21</version>
+      <!-- HAPI's Jackson 3.1.8 also needs the newer shared annotations API. -->
+      <version>2.22</version>
     </dependency>
     <dependency>
       <groupId>ca.uhn.hapi.fhir</groupId>

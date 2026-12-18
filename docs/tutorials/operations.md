@@ -18,7 +18,7 @@ npm ci --prefix web --ignore-scripts --no-fund --no-audit
 npm run build --prefix web
 ```
 
-The optional [SDK and validator demonstration](runtime-assessment.md) needs additional caches. Only use it for the fixed test. Leave optional format readers disabled for general use. Review [current advisory matches](../security/advisory-scan.md) before running historical experiments.
+The optional [SDK and validator demonstration](runtime-assessment.md) needs additional caches. Only use it for the fixed test. Leave optional format readers disabled for general use. Follow the [cache migration steps](../security/milestone10-follow-up.md) after a lock change. Do not run the retired historical renderer.
 
 ## Verify offline
 
@@ -28,6 +28,7 @@ Deny outbound connections at the host boundary after acquisition. Run the follow
 python3 -B validation/readiness/supply/test_inventory.py -v
 python3 -B validation/readiness/supply/inventory.py --check --verify-bundle
 python3 -IB -m unittest discover -s validation/readiness/advisories -v
+python3 -B validation/reverse/test_acquisition.py -v
 python3 -B validation/readiness/security/test_controls.py -v
 python3 -IB validation/readiness/clinical/test_review.py -v
 python3 -B deployment/test_runtime.py -v
@@ -41,7 +42,7 @@ python3 -B validation/readiness/assess.py --require-production || status=$?
 test "$status" -eq 2
 ```
 
-A zero from `--check` means the selected source and recorded evidence agree. Exit **2** from the exact `--require-production` invocation above is the deliberate refusal. Exit **1** indicates unreadable, inconsistent or changed evidence. Treat any unexpected result as a stop condition. [CI](../../.github/workflows/readiness.yml) repeats the checks. Its optional online OSV job fails on current matches. See the [scan procedure](../security/advisory-scan.md) for separate connected refresh and the [inventory procedure](../security/dependency-assessment.md) for cache and official schema verification.
+A zero from `--check` means the selected source and recorded evidence agree. Exit **2** from the exact `--require-production` invocation above is the deliberate refusal. Exit **1** indicates unreadable, inconsistent or changed evidence. Treat any unexpected result as a stop condition. [CI](../../.github/workflows/readiness.yml) repeats the checks. Its optional online OSV job fails on current matches. At the follow-up revision the expected result is zero current matches across 374 versions. The nine historical versions must reproduce all 40 prior IDs. A missing control, failed scan or coverage gap leaves the review incomplete. See the [scan procedure](../security/advisory-scan.md) for separate connected refresh and the [inventory procedure](../security/dependency-assessment.md) for cache and official schema verification.
 
 For a local demonstration start `python3 web/server/serve.py` and open [the workbench](milestone8-workbench.md) at `http://127.0.0.1:4173/`. Load a bundled example, inspect the original and the loss report and compare the returned model. Keep the Helsenorge profile off unless testing [that service](milestone9-helsenorge.md). Stop with Ctrl+C. Close the tab, review the browser downloads directory and remove your own temporary files according to local retention rules. The repository retains build outputs in ignored folders. The Docker daemon can retain images and build layers after container removal.
 

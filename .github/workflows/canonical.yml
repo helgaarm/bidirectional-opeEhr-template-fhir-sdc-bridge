@@ -74,6 +74,8 @@ jobs:
       # Read committed observations. Only synthetic comparison fixtures are regenerated.
       - name: Verify comparison evidence and synthetic fixtures
         run: |
-          python3 scripts/comparison-summary.py
+          python3 comparison/java/check.py
           node comparison/typescript/check.mjs
+          python3 scripts/comparison-summary.py > "$RUNNER_TEMP/summary.json"
+          cmp "$RUNNER_TEMP/summary.json" comparison/summary.json
           python3 comparison/fixtures/test_fixtures.py -v

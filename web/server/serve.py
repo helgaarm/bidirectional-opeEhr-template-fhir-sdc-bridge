@@ -4,11 +4,13 @@ import argparse
 from contextlib import suppress
 from datetime import date
 from http.server import BaseHTTPRequestHandler
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
 import runpy
+import selectors
 import signal
 import socket
 from socketserver import TCPServer, ThreadingMixIn
@@ -17,6 +19,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import threading
+from time import monotonic
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -190,17 +193,66 @@ def formats_worker():
     sys.stdout.buffer.write(reply)
 
 
+def exchange(process, data, timeout):
+    """Drain replies while sending the request, even if both exceed pipe capacity."""
+    deadline = monotonic() + timeout
+    pending = memoryview(data)
+    output = BytesIO()
+    with selectors.DefaultSelector() as pipes:
+        os.set_blocking(process.stdin.fileno(), False)
+        os.set_blocking(process.stdout.fileno(), False)
+        pipes.register(process.stdout, selectors.EVENT_READ)
+        if pending:
+            pipes.register(process.stdin, selectors.EVENT_WRITE)
+        else:
+            process.stdin.close()
+        while pipes.get_map():
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired("worker", timeout)
+            for key, _ in pipes.select(remaining):
+                if key.fileobj is process.stdin:
+                    try:
+                        sent = os.write(key.fd, pending[:65536])
+                    except BlockingIOError:
+                        continue
+                    except BrokenPipeError:
+                        pass  # A worker may refuse without consuming the whole request.
+                    else:
+                        pending = pending[sent:]
+                        if pending:
+                            continue
+                else:
+                    # At the limit, read just one more byte to distinguish EOF from overflow.
+                    budget = LIMIT - output.tell()
+                    try:
+                        chunk = os.read(key.fd, min(65536, budget + 1))
+                    except BlockingIOError:
+                        continue
+                    if len(chunk) > budget:
+                        raise ValueError("Worker output limit")
+                    if chunk:
+                        output.write(chunk)
+                        continue
+                pipes.unregister(key.fileobj)
+                key.fileobj.close()
+    # Closing stdout does not imply the worker exited. Keep the original deadline.
+    return process.wait(timeout=max(0, deadline - monotonic())), output.getvalue()
+
+
 def invoke(argv, data, cwd, env, timeout):
-    # A timed-out optional reader may itself be waiting for a compiler or JVM.
     with subprocess.Popen(argv, cwd=cwd, env=env, start_new_session=True, umask=0o077,
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                          bufsize=0) as process:
         try:
-            output, _ = process.communicate(data, timeout=timeout)
+            return exchange(process, data, timeout)
         except BaseException:
-            with suppress(ProcessLookupError):
-                os.killpg(process.pid, signal.SIGKILL)
+            # A reader may be waiting on a nested JVM. Signal the private group before
+            # the Popen context closes pipes and waits for the direct child.
+            if process.returncode is None:
+                with suppress(ProcessLookupError):
+                    os.killpg(process.pid, signal.SIGKILL)
             raise
-        return process.returncode, output
 
 
 def run(worker, formats, data):

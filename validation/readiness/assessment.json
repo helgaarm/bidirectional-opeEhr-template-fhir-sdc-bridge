@@ -108,48 +108,63 @@
       "actions": 0,
       "build": 0,
       "comparison-net": 0,
-      "comparison-ts": 2,
+      "comparison-ts": 0,
       "contracts": 0,
       "core": 0,
       "instance-checks": 0,
-      "readers": 18,
+      "readers": 0,
       "refero": 0,
       "schema-checks": 0,
-      "structor": 20,
+      "structor-mapper": 0,
       "validator": 0,
       "validator-classpath": 0,
       "web": 0,
       "web-dev": 0
     },
-    "matchedAdvisories": 40,
-    "osvAsOf": "2026-12-18T15:17:21+00:00",
+    "currentCoordinates": 374,
+    "historicalControls": {
+      "matchedAdvisories": 40,
+      "severity": {
+        "HIGH": 10,
+        "LOW": 8,
+        "MODERATE": 22
+      },
+      "versions": 9
+    },
+    "matchedAdvisories": 0,
+    "osvAsOf": "2026-12-18T15:56:01+00:00",
+    "registryComponentsChecked": 280,
     "sbomCoverage": "incomplete",
     "scopeCounts": {
-      "excluded": 229,
-      "optional": 78,
+      "excluded": 209,
+      "optional": 77,
       "required": 13
     },
-    "severity": {
-      "HIGH": 10,
-      "LOW": 8,
-      "MODERATE": 22
-    }
+    "severity": {}
   },
   "evidenceSha256": {
+    "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "comparison/summary.json": "408ee8fef8f9c48475c79348cbcf912c6a5cdbf859b383416fea7a15699b1d48",
+    "comparison/typescript/verify.mjs": "60b76581ab40b36d485739a95f48192b85eade2716ba663f1ce4d118eb34c085",
     "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
     "deployment/Dockerfile": "fad2ef7d6ba0c326e1c34ff25e60dbede574c29e07eebf33600764a4f0347348",
     "deployment/compile.sh": "97c93578e2af5fbfc5e6c8179f4d53188e3e85586ac9ac4eb6e6347dbb70d814",
     "deployment/runtime.mjs": "f1737ed932f61ec12eb4bd1ec8a0271a96e4a62d8a5b95dcfe19003de04f5a0c",
-    "deployment/runtime.py": "f59c15f4913f9eb0cb9d8f488c92f7a8b02201d66239d327c00df1b46855ac52",
+    "deployment/runtime.py": "0f2901413c79c741e1f9bd9293054a8f4be238db76a0c6130f71dbd8d9ef6ad2",
     "docs/research/evidence/model-roundtrips.json": "4b83232a21485b335562ecf36db148fd633d99ea8add021b2f1579af628b7b8a",
     "examples/conversion/generated-measurements.json": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3",
+    "scripts/comparison-java.py": "952b70a2566ac9396c61963315c2b95501d3b780b569bae54b129d49c74e9c99",
     "scripts/hl7-validator.lock.json": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "scripts/locked_jars.py": "2698ea02eb9f9d09006f62e851248a890d6898d971471de47ad274441314df99",
     "validation/helsenorge/fhir/authoring-evidence.json": "7967494d8c22cfd36542e9972833af2c40e6a9c0b9f249f9d9b5d90e6574389e",
     "validation/helsenorge/fhir/evidence.json": "bf18f23290b7b952101d6e1f60cf09444782abb51082df1589915560b7cf1cfb",
     "validation/instances/fhir/evidence.json": "3f2738494f67adeb6e4b9aab89ce0c09070b6812114f3b5265bc256e5f4b899c",
-    "validation/instances/openehr/evidence.json": "6c791d1ffbe08ac56256db5072bec4160ee8fb240eaa40f7f380d5c936778675",
+    "validation/instances/openehr/evidence.json": "fe63ce06a2998d261e3ce4b487a8eb6167521bc439d24b4b40b5181b69acc639",
+    "validation/instances/openehr/runtime.tsv": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
     "validation/instances/roundtrip.json": "2ef957531c626ecc585a05446536142e086c3e704f6585b9a9b8026229c26b26",
-    "validation/readiness/advisories/osv.json": "1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611",
+    "validation/readiness/advisories/baseline.json": "1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611",
+    "validation/readiness/advisories/osv.json": "2c562a6026ee4389e1fec5200daf0cf7d89d600dc2b6725c6feb773210bc92c9",
+    "validation/readiness/advisories/scan.py": "c341494a07733c918f7b59ed0f66223ee8c64dca6e09769f133e4b8a21fe4500",
     "validation/readiness/advisories/severity.tsv": "441e9c59d6582876e7cdb9e39f9c0dbddcec27ec27c6d5e09daa5e1591035e1b",
     "validation/readiness/clinical/test_review.py": "572b4c0cc258aa9c21a69fe98151a414179a8a5c1315eb59c0da4ba25ad5e9b0",
     "validation/readiness/performance/Benchmark.java": "7fcd8f1cd03b492b592fa06641043d1c03a58a9b23fd3c4e4bd7e353e1bc230f",
@@ -157,12 +172,15 @@
     "validation/readiness/rebuild-evidence.json": "a3bbfdeab7a1da77a8ee519e064851e08cefb8a616b5e8efdb4ea3e6dcc44a53",
     "validation/readiness/security/BoundaryChecks.java": "1637c2564b95001c19eb0ac60164b4def9540f4b1d106776838a0d69d100e201",
     "validation/readiness/security/test_controls.py": "680adf237d03d1c3cf855df5ee5fe7193f9f71d84a852b9593cc8f4911a39432",
-    "validation/readiness/supply/bridge.cdx.json": "b2369f6b13604cb42ef6757a3053ef2fea883b5b802da139ee135775e5e0d85f",
-    "validation/readiness/supply/licences.tsv": "e34bb2445d529cae34d594d9fa34f9713e492beff8ce03b5dbf58267945dc054",
+    "validation/readiness/supply/bridge.cdx.json": "26a0e41696ade44d9d622cac23990605fe94742c411824206109f28bcf915db7",
+    "validation/readiness/supply/licences.tsv": "58a8cb65fa484845a0cc00979d224a11cce0d544859fa249b81dd44de8fae115",
+    "validation/reverse/evidence.json": "a4a6c75c1aa7be94256f8db1375a23990b9c91b85c0f3f33367fde6035174fc6",
+    "validation/reverse/test_acquisition.py": "66606e3ba95e23748dcc14b9b6724fd55f986078d7c80168b90241b7e8d2d4cc",
     "validation/sdc/expressions/evidence.json": "dfb60bb7549af3e0450688305ce3014459557fe48acb4e26a24685fec0914b63",
     "validation/sdc/fhir/evidence.json": "51ac913dc6413da803062b5666b299b600eac09323349a544ec769283d2d047c",
     "validation/semantic/fhir/evidence.json": "90f1db75505a50d555351dbe4772de4f6c9c506435d309c5eee35fa506990c72",
-    "validation/workbench/fhir/evidence.json": "8bd720dbaafe1ec57755204882276f213f99807b35991235ba42013d21fe3e7c"
+    "validation/workbench/fhir/evidence.json": "8bd720dbaafe1ec57755204882276f213f99807b35991235ba42013d21fe3e7c",
+    "web/server/test_server.py": "7cd09af286c8b54e2d143d309b4abe418ef967bdc425315c5ec7673e7b98d9aa"
   },
   "expressionChecks": 42,
   "instanceTrips": {
@@ -329,5 +347,5 @@
   "releaseAuthorized": false,
   "schemaVersion": 1,
   "scope": "synthetic-offline-engineering",
-  "selectedSourceSha256": "1cdb2e02d54953ebeee1e67e18d3f96bac59c270ea0f92f8fdb8a8fc1a3aa120"
+  "selectedSourceSha256": "c4b78bf0b4f0ad8d3a2129cc4dc638e58aa235c1fca925b5250e29e5776b66d8"
 }

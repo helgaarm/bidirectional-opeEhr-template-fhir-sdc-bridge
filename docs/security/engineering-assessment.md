@@ -31,7 +31,15 @@ The [optional Helsenorge profile](../mappings/helsenorge.md) has its own explici
 
 The [Java harness](../../validation/readiness/security/BoundaryChecks.java) installs a name resolver and a proxy selector only inside private test JVMs. They fail on use. Neither reported an attempt during the exercised operations. These hooks observe selected Java APIs. They cannot detect every socket, numeric address, native library, child process or browser request. They provide no operating-system egress control.
 
-The [Python tests](../../validation/readiness/security/test_controls.py) instrument the XML parse boundary and simulate specific worker failures. They do not test forced termination, disk recovery or secure erasure. Files can survive a crash. Per-command work directories also differ from the private compiler directory that can live as long as the server. See the separate [workbench and browser checks](../research/milestone8-validation.md), [instance checks](../research/milestone5-validation.md) and [semantic controls](../research/milestone7-validation.md) for wider coverage.
+The [Python tests](../../validation/readiness/security/test_controls.py) instrument the XML parse boundary and simulate specific worker failures. Files can survive a host crash. Per-command work directories also differ from the private compiler directory that can live as long as the server. See the separate [workbench and browser checks](../research/milestone8-validation.md), [instance checks](../research/milestone5-validation.md) and [semantic controls](../research/milestone7-validation.md) for wider coverage.
+
+### Workbench worker output
+
+The original supervisor checked the reply size only after buffering all worker output. A faulty worker could exhaust server memory before the check. The [server](../../web/server/serve.py) now feeds stdin and drains stdout concurrently using nonblocking pipes. It accepts at most 6 MiB and reads at most one extra byte to detect overflow. One monotonic deadline covers the transfer and process exit. On overflow or timeout it sends `SIGKILL` to the private process group and waits for the direct child.
+
+The [default loopback suite](../../web/server/test_server.py) passed 12 tests and skipped two optional reader tests. A second run with the patched readers enabled passed all 14 tests. A synthetic worker wrote 5 MiB before consuming 1 MiB of binary input and returned the combined 6 MiB exactly. A worker holding stdout open after one excess byte produced HTTP 500. Another closed stdout and stayed alive until the deadline, producing HTTP 504. In both cases the tests confirmed a group termination signal, a reaped direct child, an available command slot, removal of the private run directory and a fixed error without partial output or request logs.
+
+The pipe limit bounds the bytes read by the supervisor. Nested readers, decoded objects and native allocations still consume memory. These tests establish neither a system-wide memory ceiling nor recovery after an abrupt server shutdown.
 
 ### Reproduce offline
 
@@ -42,9 +50,10 @@ umask 077
 python3 scripts/core.py build
 python3 -B validation/readiness/security/test_controls.py -v
 python3 -B validation/instances/xml/test_adapter.py -v
+python3 -B web/server/test_server.py -v
 ```
 
-The focused runner compiles only its probe against the prebuilt core. Missing dependencies or a missing core build must fail the run. No cache acquisition, application server or SDK service is required.
+The focused runner compiles only its probe against the prebuilt core. Missing dependencies or a missing core build must fail the run. The separate server suite starts an ephemeral loopback listener. Neither check requires cache acquisition or an SDK service.
 
 ## Evidence required before expanding access
 

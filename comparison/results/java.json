@@ -4,7 +4,7 @@
   "sourceRevision": "655fb6e8c0c264515b5d52405f32f5cae63fb718",
   "runtime": "21.0.13+9-1-deb13u2-Debian",
   "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
-  "runtimeLockSha256": "dc9436a4d1394965307a515ec8f445ee791790c9bc7fc94cec8c00bcd18da5eb",
+  "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
   "cases": [
     {
       "id": "01-temperature",
@@ -153,7 +153,7 @@
         ]
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 692.184433
+      "elapsedMs": 3170.954599
     },
     {
       "id": "02-synthetic",
@@ -286,7 +286,7 @@
         ]
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 14.75703
+      "elapsedMs": 42.436185
     },
     {
       "id": "03-finite",
@@ -419,7 +419,7 @@
         ]
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 13.348644
+      "elapsedMs": 64.291511
     },
     {
       "id": "04-units",
@@ -568,7 +568,7 @@
         ]
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 12.708392
+      "elapsedMs": 69.495439
     },
     {
       "id": "05-optional",
@@ -701,7 +701,7 @@
         ]
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 13.085532
+      "elapsedMs": 51.832022
     },
     {
       "id": "06-codes",
@@ -843,7 +843,7 @@
         ]
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 11.447395
+      "elapsedMs": 30.030346
     },
     {
       "id": "07-missing-id",
@@ -868,7 +868,7 @@
         "status": "not-run"
       },
       "xmlBeansValidation": "invalid",
-      "elapsedMs": 11.701313
+      "elapsedMs": 67.986522
     },
     {
       "id": "08-wrong-namespace",
@@ -890,7 +890,7 @@
         "status": "not-run"
       },
       "xmlBeansValidation": "not-run",
-      "elapsedMs": 3.514741
+      "elapsedMs": 17.03575
     },
     {
       "id": "09-malformed",
@@ -912,7 +912,7 @@
         "status": "not-run"
       },
       "xmlBeansValidation": "not-run",
-      "elapsedMs": 7.656373
+      "elapsedMs": 24.333806
     },
     {
       "id": "10-doctype",
@@ -933,7 +933,7 @@
         "status": "not-run"
       },
       "xmlBeansValidation": "not-run",
-      "elapsedMs": 0.061562
+      "elapsedMs": 0.127329
     },
     {
       "id": "11-unknown-type",
@@ -957,7 +957,7 @@
         "status": "not-run"
       },
       "xmlBeansValidation": "invalid",
-      "elapsedMs": 5.183744
+      "elapsedMs": 15.323873
     },
     {
       "id": "12-no-description",
@@ -1048,15 +1048,19 @@
         "diagnostic": "NullPointerException"
       },
       "xmlBeansValidation": "valid",
-      "elapsedMs": 4.907724
+      "elapsedMs": 4.623884
     }
   ],
   "hapiR4Serialization": {
     "decimalToken12_30": true,
     "booleanFalse": true
   },
-  "heapUsedAtEndBytes": 42325672,
-  "processMaxRssKiB": 172920,
+  "heapUsedAtEndBytes": 48988344,
+  "processMaxRssKiB": 182844,
+  "readerCompatibility": {
+    "archieIsoDate": true,
+    "traceStateEqualsGuavaMap": true
+  },
   "dependencies": [
     {
       "name": "org.ehrbase.openehr.sdk:web-template",
@@ -1070,7 +1074,7 @@
     },
     {
       "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
-      "version": "2.18.2",
+      "version": "2.18.13",
       "license": "The Apache Software License, Version 2.0"
     },
     {
@@ -1180,13 +1184,13 @@
     },
     {
       "name": "com.google.guava:guava",
-      "version": "33.4.0-jre",
+      "version": "33.7.2-jre",
       "license": "Apache License, Version 2.0"
     },
     {
       "name": "com.google.guava:failureaccess",
-      "version": "1.0.2",
-      "license": "The Apache Software License, Version 2.0"
+      "version": "1.0.3",
+      "license": "Apache License, Version 2.0"
     },
     {
       "name": "com.google.guava:listenablefuture",
@@ -1194,18 +1198,18 @@
       "license": "The Apache Software License, Version 2.0"
     },
     {
-      "name": "org.checkerframework:checker-qual",
-      "version": "3.43.0",
-      "license": "The MIT License"
+      "name": "org.jspecify:jspecify",
+      "version": "1.0.1",
+      "license": "The Apache License, Version 2.0"
     },
     {
       "name": "com.google.errorprone:error_prone_annotations",
-      "version": "2.36.0",
+      "version": "2.50.0",
       "license": "Apache 2.0"
     },
     {
       "name": "com.google.j2objc:j2objc-annotations",
-      "version": "3.0.0",
+      "version": "3.1",
       "license": "Apache License, Version 2.0"
     },
     {
@@ -1315,17 +1319,17 @@
     },
     {
       "name": "com.fasterxml.jackson.core:jackson-databind",
-      "version": "2.19.4",
+      "version": "2.18.13",
       "license": "The Apache Software License, Version 2.0"
     },
     {
       "name": "com.fasterxml.jackson.core:jackson-core",
-      "version": "2.19.4",
+      "version": "2.18.13",
       "license": "The Apache Software License, Version 2.0"
     },
     {
       "name": "com.fasterxml.jackson.core:jackson-annotations",
-      "version": "2.21",
+      "version": "2.22",
       "license": "The Apache Software License, Version 2.0"
     },
     {
@@ -1365,17 +1369,17 @@
     },
     {
       "name": "io.opentelemetry:opentelemetry-api",
-      "version": "1.62.0",
+      "version": "1.67.0",
       "license": "The Apache License, Version 2.0"
     },
     {
       "name": "io.opentelemetry:opentelemetry-context",
-      "version": "1.62.0",
+      "version": "1.67.0",
       "license": "The Apache License, Version 2.0"
     },
     {
       "name": "io.opentelemetry:opentelemetry-common",
-      "version": "1.62.0",
+      "version": "1.67.0",
       "license": "The Apache License, Version 2.0"
     },
     {

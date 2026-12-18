@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-18T15:17:21+00:00",
+  "checkedAt": "2026-12-18T15:56:01+00:00",
   "entries": {
     "actions": 7,
-    "baseline": 2,
+    "baseline": 9,
     "build": 2,
     "comparison-net": 9,
     "comparison-ts": 8,
@@ -12,7 +12,7 @@
     "readers": 77,
     "refero": 143,
     "schema-checks": 7,
-    "structor": 98,
+    "structor-mapper": 60,
     "validator": 1,
     "validator-classpath": 111,
     "web": 6,
@@ -29,9 +29,31 @@
       ],
       "name": "com.fasterxml.jackson.core:jackson-core",
       "scopes": [
-        "readers"
+        "baseline"
       ],
       "version": "2.19.4"
+    },
+    {
+      "ecosystem": "Maven",
+      "ids": [
+        "GHSA-xxph-c9ww-hj94"
+      ],
+      "name": "com.google.guava:guava",
+      "scopes": [
+        "baseline"
+      ],
+      "version": "33.4.0-jre"
+    },
+    {
+      "ecosystem": "Maven",
+      "ids": [
+        "GHSA-ccrj-gw8r-854m"
+      ],
+      "name": "io.opentelemetry:opentelemetry-api",
+      "scopes": [
+        "baseline"
+      ],
+      "version": "1.62.0"
     },
     {
       "ecosystem": "Maven",
@@ -63,46 +85,9 @@
       ],
       "name": "com.fasterxml.jackson.core:jackson-databind",
       "scopes": [
-        "readers"
-      ],
-      "version": "2.19.4"
-    },
-    {
-      "ecosystem": "Maven",
-      "ids": [
-        "GHSA-cxp5-3px4-pw24",
-        "GHSA-gx83-3vf8-gh7j",
-        "GHSA-q4xh-88c3-wmh7",
-        "GHSA-wjgm-6hv5-3cvf",
-        "GHSA-wv8q-qhhj-9h54"
-      ],
-      "name": "com.fasterxml.jackson.core:jackson-databind",
-      "scopes": [
         "baseline"
       ],
-      "version": "2.22.1"
-    },
-    {
-      "ecosystem": "Maven",
-      "ids": [
-        "GHSA-xxph-c9ww-hj94"
-      ],
-      "name": "com.google.guava:guava",
-      "scopes": [
-        "readers"
-      ],
-      "version": "33.4.0-jre"
-    },
-    {
-      "ecosystem": "Maven",
-      "ids": [
-        "GHSA-ccrj-gw8r-854m"
-      ],
-      "name": "io.opentelemetry:opentelemetry-api",
-      "scopes": [
-        "readers"
-      ],
-      "version": "1.62.0"
+      "version": "2.19.4"
     },
     {
       "ecosystem": "npm",
@@ -111,7 +96,7 @@
       ],
       "name": "csv-parse",
       "scopes": [
-        "structor"
+        "baseline"
       ],
       "version": "4.16.3"
     },
@@ -140,7 +125,7 @@
       ],
       "name": "dompurify",
       "scopes": [
-        "structor"
+        "baseline"
       ],
       "version": "3.3.2"
     },
@@ -152,25 +137,41 @@
       ],
       "name": "fast-xml-parser",
       "scopes": [
-        "comparison-ts"
+        "baseline"
       ],
       "version": "5.11.2"
+    },
+    {
+      "ecosystem": "Maven",
+      "ids": [
+        "GHSA-cxp5-3px4-pw24",
+        "GHSA-gx83-3vf8-gh7j",
+        "GHSA-q4xh-88c3-wmh7",
+        "GHSA-wjgm-6hv5-3cvf",
+        "GHSA-wv8q-qhhj-9h54"
+      ],
+      "name": "com.fasterxml.jackson.core:jackson-databind",
+      "scopes": [
+        "baseline"
+      ],
+      "version": "2.22.1"
     }
   ],
-  "queries": 400,
-  "querySha256": "529cf80c29375dabaea13745871053142abaf980bc3ee49a8d7d801c07f34759",
+  "queries": 383,
+  "querySha256": "af791017ecb7b72fad2c537cb9fe74509d32379ad80cbd30d642c4f97ba60a06",
   "sha256": {
     "comparison/dotnet/packages.lock.json": "32eee0adc09b1e7f7f3a6c9792650176201b0b1f2cf096a84f32feec14f18181",
-    "comparison/java/runtime.tsv": "dc9436a4d1394965307a515ec8f445ee791790c9bc7fc94cec8c00bcd18da5eb",
-    "comparison/typescript/package-lock.json": "182fea2b76972b66a9ba9e17f984520020e975619fc8b38fe696b2ef8919b852",
+    "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "comparison/typescript/package-lock.json": "96b7692c330602d31cf0d453c1f9cb98d88bdb7573f5141c19cea6ed281ba93d",
     "contracts/typescript/package-lock.json": "c333859ae094cdd678fc86c78c468db5a6c63c04f97c6f7d7efd2292ebcce178",
     "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
     "core/pom.xml": "c897081c68b1ae6cdcc009ed7d185f3057fc32d70ca0e7af933e80817550f17b",
     "scripts/hl7-validator.lock.json": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
     "scripts/schema-requirements.txt": "c6bb6f12c154da6a1b7d32fa62cea3536cda20151792a1f7ade11e4bf3780ff6",
     "validation/helsenorge/refero/package-lock.json": "a81330b327512b78c6956d4efd7ab9bfd2cd544a37af255cee41f88aca47b38e",
-    "validation/helsenorge/refero/structor/package-lock.json": "2f59195868189bf53bdd347f1a62a37a3f695e38972069924597ac0b5fece515",
+    "validation/helsenorge/structor/package-lock.json": "00bddcb18a752c50b65299ec9af878a3405bedc17c5d55af7cb614f56ff1603c",
     "validation/instances/openehr/runtime.tsv": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
+    "validation/readiness/advisories/baseline.json": "1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611",
     "validation/readiness/advisories/validator-classpath.txt": "0cf57832008fe1c810252d77eec65d30d1a1b182fa9f50a95aad97886c0f28ac",
     "web/package-lock.json": "f9d453a1b992d2d0e3177e11814639339d3dce014da48888784aa7625fb48e31",
     "workflow-pins": "2ca306504c57f04cefd97cefd0bc1ba99aedbad5b4380d6a02bef04918e6c608"

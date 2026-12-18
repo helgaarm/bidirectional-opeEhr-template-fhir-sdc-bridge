@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build and invoke the Java reference library with a checksum-locked classpath."""
 import argparse
-import hashlib
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 from tempfile import NamedTemporaryFile
@@ -38,29 +38,43 @@ parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', '
                                        'semantic-sample', 'semantic-simulate'])
 parser.add_argument('arguments', nargs='*')
 args = parser.parse_args()
-paths = []
-for line in (ROOT / 'core/dependencies.sha256').read_text().splitlines():
-    digest, relative = line.split()
-    path = args.m2.resolve() / relative
+JARS = runpy.run_path(str(ROOT / "scripts/locked_jars.py"))
+
+
+def core_jar(cache, digest, relative):
+    path = JARS["artifact"](cache, relative)
     if not path.exists():
         if not args.fetch:
             sys.exit('Missing locked dependency; use --fetch during acquisition or supply --m2 cache')
         path.parent.mkdir(parents=True, exist_ok=True)
-        with NamedTemporaryFile(dir=path.parent, delete=False) as file:
-            temporary = Path(file.name)
+        temporary = None
         try:
-            run_bounded(['curl', '-qfsS', '--proto', '=https', '--max-filesize', '8388608',
-                            '--retry', '4', '--retry-max-time', '90', '--max-time', '120',
-                            'https://repo.maven.apache.org/maven2/' + relative,
-                            '-o', str(temporary)], check=True, timeout=215)
-            if hashlib.sha256(temporary.read_bytes()).hexdigest() != digest:
-                sys.exit('Dependency checksum mismatch')
+            with NamedTemporaryFile(dir=path.parent, delete=False) as file:
+                temporary = Path(file.name)
+                run_bounded(['curl', '-qfsS', '--proto', '=https', '--max-filesize', '8388608',
+                             '--retry', '4', '--retry-max-time', '90', '--max-time', '120',
+                             'https://repo.maven.apache.org/maven2/' + relative],
+                            stdout=file, check=True, timeout=215)
+            JARS["verify"](temporary, digest, 8 * JARS["MIB"])
             temporary.replace(path)
         finally:
-            temporary.unlink(missing_ok=True)
-    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-        sys.exit('Dependency checksum mismatch')
-    paths.append(str(path))
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+    else:
+        JARS["verify"](path, digest, 8 * JARS["MIB"])
+    return str(path)
+
+
+try:
+    cache = args.m2.resolve()
+    paths = []
+    for line in (ROOT / 'core/dependencies.sha256').read_text().splitlines():
+        digest, relative = line.split()
+        paths.append(core_jar(cache, digest, relative))
+    if not paths or len(paths) != len(set(paths)):
+        raise ValueError
+except (ValueError, RuntimeError, OSError):
+    sys.exit("Invalid locked Java dependency or cache.")
 classpath = os.pathsep.join(paths)
 if args.command == 'classpath':
     print(classpath)
