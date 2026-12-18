@@ -26,20 +26,32 @@ def obtain(folder, name, url):
     require(re.fullmatch(r'[a-z0-9][a-z0-9.-]*', name), "Invalid filename")
     require((name == ckm.ARCHIVE and url == MIRROR) or
             (url.startswith(BASE) and PATH.fullmatch(url[len(BASE):])), "Unreviewed endpoint")
+    accept = 'application/json' if name.endswith('.json') or name.endswith('-list') else '*/*'
+    _download(folder, name, url, ckm.LOCK['sources'][name]['sha256'], accept)
+
+
+def _download(folder, name, url, expected, accept, status=200, language=None, comparison=None):
+    """Receive an allowlisted request, verifying the status and bytes before linking the file."""
+    require(re.fullmatch(r'[a-z0-9][a-zA-Z0-9.-]*', name) and (url.startswith(BASE) or url == MIRROR)
+            and accept in {'*/*', 'application/json', 'application/xml', 'text/plain'}
+            and language in {None, 'nb-NO', 'en-US'} and status in {200, 400, 404},
+            "Invalid download parameters")
     target = folder / name
     if target.is_symlink() or target.exists():
-        ckm.pinned(target, name)
+        ckm.checked_bytes(target, expected, comparison=comparison)
         return
-    accept = 'application/json' if name.endswith('.json') or name.endswith('-list') else '*/*'
+    headers = ['-H', 'Accept: ' + accept]
+    if language:
+        headers.extend(['-H', 'Accept-Language: ' + language])
     with TemporaryDirectory(dir=folder) as tmp:
         pending = Path(tmp) / 'incoming'
         # No user curl configuration, redirects, service credentials or arbitrary input URLs.
-        response = subprocess.run(['curl', '-qfsS', '--proto', '=https', '--max-time', '45',
-                                   '--max-filesize', str(5 * ckm.MB), '-H', 'Accept: ' + accept,
+        response = subprocess.run(['curl', '-qsS', '--proto', '=https', '--max-time', '45',
+                                   '--max-filesize', str(5 * ckm.MB), *headers,
                                    '-w', '%{http_code}', '-o', pending, url], check=True,
                                   timeout=50, capture_output=True, stdin=subprocess.DEVNULL)
-        require(response.stdout == b'200', "Unexpected HTTP status")
-        ckm.pinned(pending, name)
+        require(response.stdout == str(status).encode('ascii'), "Unexpected HTTP status")
+        ckm.checked_bytes(pending, expected, comparison=comparison)
         os.link(pending, target)
 
 
@@ -49,6 +61,7 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--templates', action='store_true', help='Include the seven versioned OPT exports')
     selection.add_argument('--all', action='store_true', help='Include API snapshots and versioned exports')
+    selection.add_argument('--chemistry', action='store_true', help='Separate history and language checks only')
     args = parser.parse_args()
     os.umask(0o077)
     folder = args.cache
@@ -56,6 +69,16 @@ def main():
     folder.mkdir(mode=0o700, exist_ok=True)
     info = folder.stat()
     require(info.st_uid == os.getuid() and not info.st_mode & 0o077 and folder.is_dir(), "Private cache required")
+    if args.chemistry:
+        import chemistry_sources
+        for name, req in chemistry_sources.requests().items():
+            try:
+                _download(folder, name, req['url'], req['sha256'], req['accept'], req['httpStatus'],
+                          req.get('acceptLanguage'), chemistry_sources.comparison(name))
+            except (OSError, ValueError, subprocess.SubprocessError):
+                sys.exit(f'Chemistry source response changed or unavailable for {name}. Reassess separately.')
+        print('Verified the private chemistry snapshot, including expected HTTP refusals.')
+        return
     for name, source in ckm.LOCK['sources'].items():
         if args.all or name == ckm.ARCHIVE or (args.templates and name.endswith('.opt')):
             try:

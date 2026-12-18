@@ -78,6 +78,9 @@ def compare(sources, results):
     totals = {name: Counter() for name in ("national", "remote")}
     for (row, _), parsed in zip(sources, results, strict=True):
         scope = row["scope"]
+        # A template's dependency list supplies no subdomain for these historical files.
+        if scope == "dependency":
+            totals.setdefault(scope, Counter())
         stats = totals[scope]
         stats["files"] += 1
         require(parsed["sha256"] == row["sha256"], "Java input digest mismatch")
@@ -96,10 +99,10 @@ def compare(sources, results):
         stats["withoutBomParsed"] += 1
         stats["withWarnings"] += int(parsed["withoutBomWarnings"] > 0)
         stats["warnings"] += parsed["withoutBomWarnings"]
-        if scope == "national":
+        if scope in ("national", "dependency"):
             for field in FIELDS:
-                require(str(parsed[field]) == row[field], "National Archie comparison failed for " + field)
-            stats["nationalRowsCompared"] += 1
+                require(str(parsed[field]) == row[field], "Archie comparison failed for " + field)
+            stats[scope + "RowsCompared"] += 1
     return totals
 
 

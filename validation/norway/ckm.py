@@ -26,11 +26,16 @@ NS = '{openEHR/v1/Template}'
 
 
 def pinned(path, name):
+    return checked_bytes(path, LOCK['sources'][name]['sha256'])
+
+
+def checked_bytes(path, expected, *, comparison=None):
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as stream:
         info = os.fstat(stream.fileno())
         require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= 5 * MB, "Invalid cached file")
         data = stream.read(5 * MB + 1)
-    require(digest(data) == LOCK['sources'][name]['sha256'], "Changed source. Review a new snapshot separately")
+    compared = data if comparison is None else comparison(data)
+    require(digest(compared) == expected, "Changed source. Review a new snapshot separately")
     return data
 
 

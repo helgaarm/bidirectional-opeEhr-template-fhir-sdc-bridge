@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 10
 
+Traced [chemistry defaults 2 and 6](docs/research/norwegian-chemistry-defaults.md) across two CKM drafts and six archetype versions. Added offline XML and number-parsing checks for the possible tenfold discrepancy. The intended values remain unconfirmed. Conversion behaviour is unchanged.
+
 Added an [offline chemistry comparison](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) and [private R4 review package](validation/norway/README.md#verify-the-private-review-package). Two source discrepancies keep chemistry blocked. Six separate copies and four scoped dictionaries passed base R4 checks without warnings. The package traces missing sibling context for 18 questions and preserves the original results.
 
 Added [opt-review 0.1.0](docs/adr/0015-opt-review.md) for source-specific R4 drafts. Five more Bokmål templates yield partial drafts. Self-registration now shows 18 local choices. Chemistry defaults remain withheld. The default policy is unchanged.

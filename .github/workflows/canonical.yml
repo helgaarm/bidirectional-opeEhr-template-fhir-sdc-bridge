@@ -50,6 +50,9 @@ jobs:
           python3 scripts/check-conversion-schema.py -v
           python3 scripts/check-reverse.py -v
 
+      - name: Check synthetic CKM number parsing in Java, Node and .NET
+        run: python3 -IB validation/norway/locale/check.py
+
       # check-contracts.sh also runs generate-contracts.py --check before compiling.
       - name: Check generated Java, TypeScript and .NET contracts
         run: |

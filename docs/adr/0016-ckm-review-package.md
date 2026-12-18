@@ -32,6 +32,10 @@ flowchart TD
     H -->|Yes| I[Write new private directory and manifest]
 ```
 
+## Chemistry history clarification · 18 December 2026
+
+The [history investigation](../research/norwegian-chemistry-defaults.md) uses an independent request inventory. Bind its redacted findings to the previous package evidence by hash. Allow only row reordering in the two dependency lists, preserving their original bytes privately. Refuse changed input, unexpected success on a previously unavailable export and changes to selector or annotation evidence. A matching local rule can occur under a different named ancestor. Keep earlier constraints, number-parsing hypotheses and later defaults out of active mappings. Reconsider the block only with versioned steward evidence and separate clinical review.
+
 ## Consequences and sources
 
 The reserved domain deliberately has no public resolution. Software needs the exact bundled definitions. Outside the package a validator may emit only an informational message for a missing system. Source revisions require new identifiers and review. We rejected invented external terminology bindings, merged local lists, guessed global URNs, replacing coded answers with strings, and suppressing diagnostics. No Helsenorge policy, production path, clinical engine or external service selects this procedure.
