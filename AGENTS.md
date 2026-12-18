@@ -1,6 +1,8 @@
 # Development instructions
 
-The owner approved Milestone 1, starting with the Java, JavaScript/TypeScript and .NET same-fixture comparison, and requested continued Astra ultra use. Complete the comparison before selecting the implementation stack and freezing canonical contracts. Milestone 1 includes canonical model, mapping metadata, validation, classification and representative fixtures. Do not proceed to Milestone 2, merge, publish packages or create releases without explicit approval.
+The owner approved continuing after Milestone 1. Current scope is Milestone 2: guarded Web Template normalization into the canonical model, explicit FHIR R4 Questionnaire export, reports, CLI and independent validation. Continue using Astra ultra. Do not proceed beyond this milestone, merge, publish packages or create releases without explicit approval.
+
+The owner has delegated revisions and routine project decisions to Bjartur. Decisions relayed from Bjartur in this conversation may be treated as authorized within the approved scope. Do not infer an external account or send messages on the owner's behalf. Decisions materially affecting clinical meaning, security, licensing or the agreed architecture remain with the owner; routine implementation choices can be resolved autonomously and documented.
 
 - Preserve clinical meaning; never infer clinical concepts solely from labels or invent terminology mappings.
 - Keep deterministic conversion independent of AI. All AI clinical suggestions require review.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and invoke the M1 Java reference library with a checksum-locked classpath."""
+"""Build and invoke the Java reference library with a checksum-locked classpath."""
 import argparse
 import hashlib
 import os
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--m2', type=Path, default=ROOT / '.cache/m2')
 parser.add_argument('--fetch', action='store_true', help='Acquire only missing pinned Maven Central JARs')
-parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath'])
+parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath', 'inspect', 'convert', 'validate-conversion', 'explain'])
 parser.add_argument('arguments', nargs='*')
 args = parser.parse_args()
 paths = []
@@ -48,8 +48,10 @@ subprocess.run(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-source'
                 '-encoding', 'UTF-8', '-cp', classpath, '-d', str(build), *map(str, sources)],
                check=True, cwd=ROOT, timeout=90)
 if args.command != 'build':
-    main = 'org.openehr.bridge.ContractTests' if args.command == 'test' else 'org.openehr.bridge.Main'
     options = [] if args.command == 'test' else [args.command, *args.arguments]
-    run = subprocess.run(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,
-                          main, *options], cwd=ROOT, timeout=90)
-    sys.exit(run.returncode)
+    mains = ['org.openehr.bridge.ContractTests', 'org.openehr.bridge.ConversionTests'] if args.command == 'test' else ['org.openehr.bridge.Main']
+    for main in mains:
+        run = subprocess.run(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,
+                              main, *options], cwd=ROOT, timeout=90)
+        if run.returncode:
+            sys.exit(run.returncode)

@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Status: Milestone 1 approved. TECH-1 and the experimental IR-1/2/3 foundation are implemented; see [current status](../../PROJECT_STATUS.md), [comparison](../comparison/decision.md) and [canonical contract](../specifications/canonical-model-v1.md) for actual coverage. Later rows remain a backlog, not implemented features.
+Status: Milestone 2 authorized. TECH-1, the experimental IR-1/2/3 foundation and bounded FW-1/2/3 projection are implemented; see [current status](../../PROJECT_STATUS.md), [comparison](../comparison/decision.md), [canonical contract](../specifications/canonical-model-v1.md) and [conversion scope](../tutorials/milestone2-conversion.md) for actual coverage. Strict clinical conversion remains blocked by Web Template incompleteness; later rows remain backlog, not implemented features.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|

@@ -1,10 +1,10 @@
 # Support matrix
 
-Milestone 1 status: the canonical contract library and generated Java/TypeScript/.NET types are executable alongside the discovery PoC. See [canonical-model-v1.md](canonical-model-v1.md) and [the executed comparison](../comparison/decision.md). The broader conversion matrix below remains bounded to the PoC. See [PoC guide](../tutorials/proof-of-concept.md) and [validation results](../research/poc-validation.md) for its exact limits.
+Milestone 2 status: a guarded Web Template 2.3 importer normalizes into the linked canonical model, then a separate exporter produces base R4 drafts with losses. See [conversion guide](../tutorials/milestone2-conversion.md), [mapping scope](../mappings/web-template-r4.md) and [independent validation](../research/milestone2-validation.md). The earlier Node PoC remains a separate historical experiment.
 
 | Capability | Current status | Future gate |
 |---|---|---|
-| Web Template → R4 Questionnaire | Narrow preview PoC; not generic clinical equivalence | Reviewed importer/exporter and per-construct constraints |
+| Web Template → R4 Questionnaire | Java WT 2.3 subset via canonical model; extended review drafts, strict blocked, independent base R4 validation | Richer RM semantics, clinical review and constraint-preserving mappings |
 | Synthetic answers → QuestionnaireResponse | PoC subset only | Full QuestionnaireResponse/model conformance and repeat semantics |
 | QuestionnaireResponse → source-path values | PoC projection, not canonical Composition | Explicit instance mapping, execution context and OPT validation |
 | FHIR → valid openEHR template/archetype | Not implemented | Existing archetype selection or reviewed draft generation |
@@ -17,9 +17,9 @@ Milestone 1 status: the canonical contract library and generated Java/TypeScript
 | Semantic round trips | Not demonstrated | Independent comparison beyond source metadata |
 | AI suggestions and approval workflow | Proposed only | Opt-in provider and accountable clinical review |
 | Helsenorge profile | Public research only | Pinned implementation baseline and integration validation |
-| CLI | Local PoC plus Java canonical validate/assess commands | Production conversion commands |
+| CLI | Local inspect, convert, validate-conversion, explain plus canonical validate/assess | Stable production commands and broader formats |
 | REST/OpenAPI and web workbench | Not implemented | Approved stable core contracts |
-| Java/Node/.NET | Executed native comparison, Java canonical core, compiled shared DTOs in all three | Production standards adapters and native application integration |
+| Java/Node/.NET | Executed native comparison, canonical DTOs, Java embedded conversion and Node/.NET process examples | Production SDK packaging and application integration |
 | Docker/CDR integration | Not implemented | Supported Composition path and synthetic full-stack demonstration |
 
 ## Version distinctions
