@@ -6,7 +6,19 @@ import java.nio.file.Path;
 public final class Main {
     public static void main(String[] args) {
         try {
-            if (args.length > 0 && (args[0].equals("sdc") || args[0].startsWith("sdc-"))) {
+            if (args.length > 0 && args[0].startsWith("semantic-")) {
+                try {
+                    var output = SemanticCommands.run(args);
+                    System.out.write(output.bytes());
+                    if (output.blocked()) System.exit(3);
+                } catch (Exception error) {
+                    String code = error.getMessage();
+                    if (!(error instanceof IllegalArgumentException) || code == null || !code.matches("[A-Z0-9_]{3,70}"))
+                        code = "SEMANTIC_INVALID_INPUT";
+                    System.out.print("{\"status\":\"blocked\",\"code\":\"" + code + "\"}");
+                    System.exit(3);
+                }
+            } else if (args.length > 0 && (args[0].equals("sdc") || args[0].startsWith("sdc-"))) {
                 try {
                     System.out.write(SdcBridge.command(args));
                 } catch (Exception error) {

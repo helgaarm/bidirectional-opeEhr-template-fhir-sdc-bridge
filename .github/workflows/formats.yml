@@ -34,6 +34,10 @@ jobs:
           python3 scripts/formats.py prepare
           python3 scripts/comparison-fixtures.py --fetch
           bash comparison/typescript/prepare.sh
+      - name: Check the unresolved temperature candidate against the pinned public Web Template
+        run: |
+          python3 scripts/core.py build
+          python3 validation/semantic/test_temperature.py -v
       - name: Check typed OPT, ADL with second parser and OET dependency guards
         run: |
           python3 formats/opt/test_reader.py -v
@@ -105,3 +109,8 @@ jobs:
           python3 validation/sdc/fhir/test_check.py -v
           python3 validation/sdc/fhir/check.py > "$RUNNER_TEMP/sdc-fhir.json"
           cmp validation/sdc/fhir/evidence.json "$RUNNER_TEMP/sdc-fhir.json"
+      - name: Check R4 mapping evidence, malformed inputs and limits of structural validation
+        run: |
+          python3 validation/semantic/fhir/test_check.py -v
+          python3 validation/semantic/fhir/check.py > "$RUNNER_TEMP/semantic-fhir.json"
+          cmp validation/semantic/fhir/evidence.json "$RUNNER_TEMP/semantic-fhir.json"

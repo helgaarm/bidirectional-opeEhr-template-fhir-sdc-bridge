@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — Milestone 6
+## Unreleased — Milestone 7
+
+Added [local archetype discovery and mapping review](docs/tutorials/milestone7-semantic.md) for independent R4 forms and supplied WT 2.3 definitions. The bridge checks versioned question codes and optional ConceptMap assertions, retains alternatives and compiles complete synthetic decisions to review-only references. The existing reuse checker now refuses inconsistent data containers within one entry or event. Added an optional local ranking interface with a test provider, three client examples and [independent validation evidence](docs/research/milestone7-validation.md).
+
+## Milestone 6
 
 Added [six local SDC operations](docs/tutorials/milestone6-sdc.md). The bridge checks captured AQL results, prepopulates synthetic R4 responses, protects submitted answers, evaluates bounded expressions and produces separate native openEHR or FHIR extraction previews. Added replay, field-level review, Java, Node.js and .NET examples and [independent validation](docs/research/milestone6-validation.md). No network endpoint, patient identity verification, clinical approval or repository write is included.
 

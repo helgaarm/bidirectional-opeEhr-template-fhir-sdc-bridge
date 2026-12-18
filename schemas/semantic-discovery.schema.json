@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:semantic-discovery:0.1.0",
+  "description": "Output envelope for independent readers. Embedded evidence and selectors are detailed in the mapping specification. Only replay checks digests and relationships.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "engineVersion", "discoveryId", "status", "clinicalApproval", "scope",
+               "catalog", "source", "conceptMapSha256", "templates", "questions", "candidates", "coverage",
+               "losses", "reviewRequired"],
+  "properties": {
+    "schemaVersion": {"const": "0.1.0"},
+    "engineVersion": {"const": "semantic-bridge-0.1.0"},
+    "discoveryId": {"$ref": "#/$defs/hash"},
+    "status": {"$ref": "#/$defs/status"},
+    "clinicalApproval": {"const": false},
+    "scope": {"const": "review-only"},
+    "catalog": {
+      "type": "object", "required": ["id", "version", "author", "effectiveFrom", "sha256"],
+      "properties": {"sha256": {"$ref": "#/$defs/hash"}}
+    },
+    "source": {
+      "type": "object", "required": ["fhirVersion", "sha256", "modelSha256"],
+      "properties": {
+        "fhirVersion": {"const": "4.0.1"},
+        "sha256": {"$ref": "#/$defs/hash"}, "modelSha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "conceptMapSha256": {"anyOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+    "templates": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object", "required": ["templateId", "webTemplateVersion", "sha256", "modelSha256"],
+        "properties": {
+          "webTemplateVersion": {"const": "2.3"},
+          "sha256": {"$ref": "#/$defs/hash"}, "modelSha256": {"$ref": "#/$defs/hash"}
+        }
+      }
+    },
+    "questions": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object", "required": ["questionId", "source", "pointer", "status", "eligibleCount", "blockers"],
+        "properties": {
+          "questionId": {"$ref": "#/$defs/hash"}, "status": {"$ref": "#/$defs/status"},
+          "eligibleCount": {"type": "integer", "minimum": 0, "maximum": 512},
+          "source": {"type": "object", "required": ["linkId", "type", "questionnaireSha256", "required", "repeats", "groups"]}
+        }
+      }
+    },
+    "candidates": {"type": "array", "maxItems": 512, "items": {"$ref": "#/$defs/candidate"}},
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["questions", "withCompatibleStructure", "passingIndexChecks", "withCodeAndStructureEvidence",
+                   "clinicalEquivalence", "templatesCoveringAllQuestions"],
+      "properties": {
+        "questions": {"$ref": "#/$defs/count"},
+        "withCompatibleStructure": {"$ref": "#/$defs/count"},
+        "passingIndexChecks": {"$ref": "#/$defs/count"},
+        "withCodeAndStructureEvidence": {"$ref": "#/$defs/count"},
+        "clinicalEquivalence": {"const": "not-assessed"},
+        "templatesCoveringAllQuestions": {"type": "array", "maxItems": 8, "uniqueItems": true, "items": {"$ref": "#/$defs/hash"}}
+      }
+    },
+    "losses": {"type": "array", "items": {"type": "object", "required": ["document", "code", "pointer"]}},
+    "reviewRequired": {"const": ["HUMAN_DISPOSITION", "WHOLE_TEMPLATE_CHECK", "TERMINOLOGY_REVIEW", "CLINICAL_CONTEXT_REVIEW"]}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64},
+    "count": {"type": "integer", "minimum": 0, "maximum": 256},
+    "status": {"enum": ["proposed", "unresolved", "ambiguous"]},
+    "candidate": {
+      "type": "object",
+      "required": ["candidateId", "questionId", "templateSha256", "targetPointer", "shapeCompatible", "indexChecksPassed",
+                   "lexicalScore", "eligible", "target", "terminology", "blockers"],
+      "properties": {
+        "candidateId": {"$ref": "#/$defs/hash"}, "questionId": {"$ref": "#/$defs/hash"},
+        "templateSha256": {"$ref": "#/$defs/hash"},
+        "target": {"type": "object", "required": ["path", "archetypeId", "nodeId", "rmClass", "occurrences", "groups"]},
+        "lexicalScore": {"type": "integer", "minimum": 0, "maximum": 100},
+        "eligible": {"type": "boolean"}, "shapeCompatible": {"type": "boolean"}, "indexChecksPassed": {"type": "boolean"},
+        "blockers": {"type": "array", "items": {"type": "string"}},
+        "terminology": {
+          "type": "object", "required": ["kind", "reason", "trust", "direction"],
+          "properties": {
+            "kind": {"enum": ["identity", "equivalent", "related", "ambiguous", "conflict", "unresolved"]},
+            "trust": {"const": "untrusted"}, "direction": {"const": "source-to-target"}
+          }
+        }
+      },
+      "if": {"properties": {"eligible": {"const": true}}},
+      "then": {
+        "required": ["binding"],
+        "properties": {
+          "shapeCompatible": {"const": true}, "indexChecksPassed": {"const": true},
+          "blockers": {"maxItems": 0},
+          "terminology": {"properties": {"kind": {"enum": ["identity", "equivalent"]}}, "required": ["source", "target"]}
+        }
+      },
+      "else": {"properties": {"blockers": {"minItems": 1}}}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "synthetic-equipment-review",
+  "version": "1.0.0",
+  "scope": "review-only",
+  "discoveryId": "9e3a22d59640034de8d7bf3337abadd7a60157f23f5b9d0db5f34204c5ce6e3a",
+  "reviewer": "fixture-only-no-human-signoff",
+  "reviewedAt": "2026-12-18",
+  "decisions": [
+    {
+      "candidateId": "6653e4ad7af89d9a1bfee1ea43e4911829775988ee56112d1f736142194ba56a",
+      "status": "approved",
+      "rationale": "Fixture accepts only the required Boolean under the single inspection group.",
+      "evidence": "Synthetic example, first ConceptMap element and equipment WT node at0002."
+    },
+    {
+      "candidateId": "e693ac72d7859fffa1bac2c00768e2978b2f1fa026190f8aad3a20cab68b015f",
+      "status": "approved",
+      "rationale": "Fixture accepts only the optional inspection comment.",
+      "evidence": "Synthetic example, second ConceptMap element and equipment WT node at0003."
+    }
+  ]
+}

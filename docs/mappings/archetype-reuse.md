@@ -1,5 +1,7 @@
 # Reviewing references to existing archetypes
 
+Milestone 7 adds [discovery and a separate decision workflow](semantic-review.md) that produces rules for this checker. The original two unapproved proposals below still block. The checker now also refuses URI authorities carrying user information and incompatible single-valued data paths under one entry or event. For example, siblings under one EVALUATION cannot select different ITEM_TREE nodes for `data`. See [RM 1.1.0 EHR](https://specifications.openehr.org/releases/RM/Release-1.1.0/ehr.html) and the [regression tests](../../core/src/test/java/org/openehr/bridge/SemanticBridgeTests.java).
+
 Milestone 3 supports a narrow question for a modeller. Given an independently authored R4 Questionnaire and a separately supplied Web Template (WT), where does each proposed answer belong in that exact template? The [Java adapter](../../core/src/main/java/org/openehr/bridge/ArchetypeReuse.java) checks explicit, directional rules. It returns references to existing nodes. It never infers a concept from a caption, retrieves a URL, executes expressions, generates an archetype or writes answers.
 
 **Both bundled proposals are blocked.** They contain no approved mappings. A syntactically valid candidate lets a reviewer locate the two definitions and inspect the unresolved constraints. Only a complete set of separately pinned, reviewed rules can yield `status=review`. Clinical meaning remains unassessed in every result.

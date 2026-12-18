@@ -2,7 +2,9 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 6 adds local SDC workflows.** [Start with the walkthrough](docs/tutorials/milestone6-sdc.md) to prefill an R4 response from synthetic openEHR data, check edits and produce a new draft Composition. Separate forms demonstrate initial and calculated answers, enablement and review-only FHIR extraction. Keep the transaction previews offline.
+**Milestone 7 adds local semantic mapping.** [Compare two “Asthma” items](docs/tutorials/milestone7-semantic.md) from personal and family history. Both match the label and structure. Only one has the matching question code. Review the evidence, reproduce a synthetic approval and check the exported rules with the existing reuse planner. Clinical meaning still requires human assessment.
+
+**Local SDC workflows.** [Follow the walkthrough](docs/tutorials/milestone6-sdc.md) to prefill an R4 response from synthetic openEHR data, check edits and produce a new draft Composition. Separate forms demonstrate initial and calculated answers, enablement and review-only FHIR extraction. Keep the transaction previews offline.
 
 **Clinical data conversion.** Two versioned mappings connect completed FHIR R4 QuestionnaireResponses to draft openEHR Compositions. Try [the walkthrough](docs/tutorials/milestone5-data.md) to see how repeated answers, a missing value and decimal precision survive conversion. Keep the execution context with each result. These examples have no clinical approval.
 
@@ -11,6 +13,7 @@ A vendor-neutral project for explicit, traceable conversion between openEHR clin
 ## Start here
 
 - [Project status, tests and limitations](PROJECT_STATUS.md)
+- [Discovery and review contract](docs/mappings/semantic-review.md), [ConceptMap evidence](docs/mappings/semantic-terminology.md), [optional suggestion interface](docs/mappings/semantic-advice.md), [Java, Node.js and .NET clients](examples/semantic-clients/) and [validation results](docs/research/milestone7-validation.md)
 - [SDC operations](docs/adr/0010-sdc-runtime.md), [source and edit policies](docs/mappings/sdc-population.md), [expression examples](docs/mappings/sdc-expressions.md), [Java, Node.js and .NET clients](examples/sdc-clients/) and [validation results](docs/research/milestone6-validation.md)
 - [Clinical data mapping](docs/mappings/clinical-data.md), [validation and limitations](docs/research/milestone5-validation.md), [two synthetic cases](examples/data/) and [Java, Node.js and .NET clients](examples/data-clients/)
 - [Milestone 4 walkthrough](docs/tutorials/milestone4-formats.md), [mapping rules](docs/mappings/definition-forms.md), [SDC checks](docs/mappings/sdc-versions.md) and [measured results](docs/research/milestone4-validation.md)
@@ -58,6 +61,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 6 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
+There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 7 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

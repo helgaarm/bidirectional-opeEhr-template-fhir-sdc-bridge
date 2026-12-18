@@ -58,9 +58,13 @@ jobs:
           bash scripts/check-conversion-integrations.sh
           bash scripts/check-data-clients.sh
           bash scripts/check-sdc-clients.sh
+          bash scripts/check-semantic-clients.sh
 
       - name: Verify all local SDC routes, schemas, replay and refusals
         run: python3 validation/sdc/test_runtime.py -v
+
+      - name: Verify semantic discovery, decisions, optional advice and reviewed rule replay
+        run: python3 validation/semantic/test_workflow.py -v
 
       # Read committed observations. Only synthetic comparison fixtures are regenerated.
       - name: Verify comparison evidence and synthetic fixtures
