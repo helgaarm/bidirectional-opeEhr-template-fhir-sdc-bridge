@@ -1,13 +1,14 @@
 # Developer onboarding
 
-Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 7. Later milestones, merges and releases require authorization.
+Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 8. Later milestones, merges and releases require authorization.
 
-1. Check out `milestone-7/semantic-mapping` or its reviewed successor. The draft builds on the unmerged Milestone 6 work.
+1. Check out `milestone-8/conversion-workbench` or its reviewed successor. The draft builds on the Milestone 7 branch.
 2. Use Java 21, Python 3, Node 24 and .NET SDK 10.0.405 for the tested toolchain. Core acquisition also needs curl. The old PoC uses Node 22 or later.
 3. Run `python3 scripts/core.py --fetch test` once to acquire seven pinned runtime JARs. Subsequent runs omit `--fetch`. Use `--m2 PATH` for an existing verified cache. The helper invokes the JDK compiler module directly and needs no Maven installation.
 4. Follow the [canonical contract guide](../specifications/canonical-model-v1.md) to validate, assess, regenerate definitions and run independent schema and cross-language checks. Install the hash-locked Python test requirements in a Python 3.12 Linux x86-64 virtual environment; the supplied wheel hashes are platform-specific.
 5. Run `node --test tests/poc.test.mjs`, `python3 scripts/check-docs.py` and `python3 scripts/generate-contracts.py --check` before submitting changes.
 6. Follow the [comparison guide](../comparison/decision.md) and per-language instructions to reproduce parser observations. Keep public model downloads and generated derivatives in a private cache outside source control. The default canonical CI rechecks committed evidence and synthetic cases; it does not silently rerun the public clinical-model experiments.
+7. [Build the workbench and serve it on loopback](../../web/server/README.md). Use [these checks](../research/milestone8-validation.md) for Java worker, TypeScript, Chromium and independent validator changes. Restart the server after rebuilding assets. The Vite development server cannot run the bridge operations.
 
 7. Reproduce both the [forward](milestone2-conversion.md) and [reverse](milestone3-reverse.md) examples. Run `python3 scripts/check-reverse.py -v` and `bash scripts/check-conversion-integrations.sh` after building the Java classes and installing test tools.
 8. Reproduce the [independent validation workflow](../../.github/workflows/reverse-validation.yml) with a dedicated `COMPARISON_CACHE` outside the checkout. Review [differences](../research/roundtrip-results.md) before changing a golden file or lock.

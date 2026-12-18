@@ -1,6 +1,10 @@
 # Development instructions
 
-The owner approved Milestone 7 for semantic mapping. Keep discovery local to supplied definitions. Retain competing candidates and exclusions. Bind human decisions to a reproduced discovery and an independent review digest. Keep approved references in the existing review-only format. No score, terminology resource, suggestion or checksum grants clinical authority. Never send definitions or patient data to a provider. Use Astra ultra and parallel agents for independent work. Merges, package publication and releases require explicit owner approval.
+The owner approved work through Milestone 8, the local workbench. Use Astra ultra and parallel agents for independent work. Subsequent milestones, merges, package publication and releases require explicit owner approval.
+
+Keep `web/` loopback-only and synthetic. Build through `npm run build --prefix web` and run the [server and browser tests](docs/research/milestone8-validation.md). Use the existing Java conversion policies and optional offline readers. Preserve exact input and target bytes, explicit releases and all blocked reports. Clear prior exports on workspace changes. Never fetch model-supplied URLs, evaluate uploaded code, log inputs or persist answers. Keep proposals separate from executable mapping rules. Distinguish browser checks from independent standards validation.
+
+Keep discovery local to supplied definitions. Retain competing candidates and exclusions. Bind human decisions to a reproduced discovery and an independent review digest. Keep approved references in the existing review-only format. No score, terminology resource, suggestion or checksum grants clinical authority. Never send definitions or patient data to a provider.
 
 Keep the release explicit. Preserve editable and protected answers, source provenance and expression scope. Keep AQL retrieval offline, require explicit extraction rules and separate FHIR previews from native openEHR creation. No clinical write, service credentials or automatic approval. Link typed answers to exact Questionnaire and OPT versions via reviewed engineering rules. Preserve missingness, array order, scope, unit, precision, clinical timing and provenance. Never fabricate a composer, subject, event or answer. Keep real records out of logs, fixtures and services.
 

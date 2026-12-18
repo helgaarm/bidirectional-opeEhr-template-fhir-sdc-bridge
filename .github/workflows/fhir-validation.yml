@@ -7,6 +7,8 @@ jobs:
   fhir:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      POC_CACHE: .cache/hl7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,8 +25,13 @@ jobs:
           python3 scripts/core.py --fetch build
           python3 scripts/conversion-examples.py
       - name: Acquire checksum-locked validator and packages
-        run: python3 scripts/validate-questionnaires.py --cache .cache/hl7 --fetch-only
+        run: python3 scripts/validate-questionnaires.py --fetch-only
       - name: Validate draft resources and invariant negative controls offline
         run: |
-          python3 scripts/validate-questionnaires.py --cache .cache/hl7 \
+          python3 scripts/validate-questionnaires.py \
             examples/conversion/generated-simple.json examples/conversion/generated-measurements.json
+      - name: Validate the workbench projection and preview responses offline
+        run: |
+          python3 validation/workbench/fhir/test_check.py -v
+          python3 validation/workbench/fhir/check.py > "$RUNNER_TEMP/workbench-fhir.json"
+          cmp "$RUNNER_TEMP/workbench-fhir.json" validation/workbench/fhir/evidence.json

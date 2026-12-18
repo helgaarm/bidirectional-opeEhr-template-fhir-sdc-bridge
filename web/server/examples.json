@@ -1,0 +1,22 @@
+{
+  "vitals": "web/examples/vital-signs.json",
+  "bench": "examples/conversion/measurements.json",
+  "equipment": "examples/poc/template.json",
+  "medicines": "examples/reverse/inputs/medication-intake.json",
+  "measures": "examples/data/measurements/questionnaire.json",
+  "measures-data": "examples/data/measurements/response.json",
+  "expressions": "examples/sdc/expressions/request.json",
+  "constrained": "examples/reverse/inputs/intake-constraints.json",
+  "translated": "formats/adl/inspection.adls",
+  "oet": "formats/oet/inspection.oet",
+  "dependency": "formats/adl/inspection.adl",
+  "equipment-q": "mappings/openehr/reuse-demo-questionnaire.json",
+  "catalog": "examples/semantic/catalog.json",
+  "concept-map": "examples/semantic/concept-map.json",
+  "fixture-review": "examples/semantic/fixture-review.json",
+  "history-q": "examples/semantic/history/questionnaire.json",
+  "history-catalog": "examples/semantic/history/catalog.json",
+  "family": "examples/semantic/history/family.json",
+  "personal": "examples/semantic/history/personal.json",
+  "intake5": "examples/formats/fhir/intake-r5.json"
+}

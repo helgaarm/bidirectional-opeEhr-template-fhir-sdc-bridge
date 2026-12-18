@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through Milestone 7 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. SEM-1 and SEM-2 cover [local definition review](../tutorials/milestone7-semantic.md). Live terminology, clinical approval, authenticated governance and provider evaluations remain open. The Milestone 8 workbench awaits authorization.
+Work through Milestone 8 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. The [local workbench](../tutorials/milestone8-workbench.md) covers WEB-1 and WEB-2 for synthetic review. Live terminology, clinical approval, authenticated governance and provider evaluations remain open. Milestone 9 requires separate authorization.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -27,8 +27,8 @@ Work through Milestone 7 is authorized. The [current status](../../PROJECT_STATU
 | P1 SDC-3 | 6 | [Typed expression subset](../mappings/sdc-expressions.md), scoped bindings, session tests and [independent behavioural probes](../research/sdc-fhirpath-validation.md). Unsupported expressions stop the step. | FW-2 |
 | P1 SEM-1 | 7 | [Supplied WT discovery and terminology evidence](../mappings/semantic-review.md), unresolved and ambiguous alternatives, explicit decisions and replayable engineering rules | Existing reuse planner and synthetic assertions |
 | P2 SEM-2 | 7 | [Optional local ranking](../mappings/semantic-advice.md), minimized features, injection controls and [provider-independent replay](../research/milestone7-validation.md) | SEM-1 |
-| P1 WEB-1 | 8 | React/TypeScript upload, trees, source/target inspection, mapping review, reports and download; bounded local processing | Stable library/API |
-| P1 WEB-2 | 8 | SDC renderer selection after behaviour evaluation; visible unsupported features; end-to-end conversion and review tests | SDC-1/2/3 |
+| P1 WEB-1 | 8 | [Local host](../../web/server/README.md), [model and identifier inspection](../tutorials/milestone8-workbench.md), [semantic review](../mappings/workbench-review.md), reports and exact downloads | M2–M7 contracts |
+| P1 WEB-2 | 8 | [Bounded renderer](../mappings/workbench-renderer.md), [fresh return comparison](../mappings/workbench-comparison.md) and [browser and independent checks](../research/milestone8-validation.md) | SDC-1/2/3 |
 | P1 NO-1 | 9 | Isolated Helsenorge profile locked to documented packages; Bokmål/Nynorsk/English, unresolved access gaps explicit | Evidence and owner profile choice |
 | P0 PROD-1 | 10 | Security, performance, dependency and licence scans, SBOM, reproducible container builds, offline package locking | Supported feature matrix |
 | P0 PROD-2 | 10 | EHRbase/FHIR validator/renderer Docker demonstration; synthetic end-to-end store/retrieve/prepopulate, independent clinical review | DATA/SDC/WEB |

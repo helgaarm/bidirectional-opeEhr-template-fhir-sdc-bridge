@@ -2,7 +2,22 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 7 adds local semantic mapping.** [Compare two “Asthma” items](docs/tutorials/milestone7-semantic.md) from personal and family history. Both match the label and structure. Only one has the matching question code. Review the evidence, reproduce a synthetic approval and check the exported rules with the existing reuse planner. Clinical meaning still requires human assessment.
+**Milestone 8 adds the [local conversion workbench](docs/tutorials/milestone8-workbench.md).** Inspect a synthetic vital-signs template alongside its generated Questionnaire. Select a measurement to see which constraints survived, fill in a draft response and compare a fresh return conversion. Import an independently authored Questionnaire to examine a proposed openEHR model.
+
+[![Bridge showing the systolic pressure mapping and unenforced constraints](docs/tutorials/images/workbench.png)](docs/tutorials/milestone8-workbench.md)
+
+Run from a trusted Linux checkout with Java 21, Python 3.12, Node 24, npm and curl. The first two commands acquire dependencies.
+
+```sh
+python3 scripts/core.py --fetch build
+npm ci --prefix web --ignore-scripts --no-fund --no-audit
+npm run build --prefix web
+python3 web/server/serve.py
+```
+
+Open **http://127.0.0.1:4173/** on the same workstation. Keep it private and use synthetic data only. See [optional readers and local API](web/server/README.md), [design decisions](docs/adr/0012-local-workbench.md) and [browser and validator results](docs/research/milestone8-validation.md).
+
+**Local semantic mapping.** [Compare two “Asthma” items](docs/tutorials/milestone7-semantic.md) from personal and family history. Both match the label and structure. Only one has the matching question code. Review the evidence, reproduce a synthetic approval and check the exported rules with the existing reuse planner. Clinical meaning still requires human assessment.
 
 **Local SDC workflows.** [Follow the walkthrough](docs/tutorials/milestone6-sdc.md) to prefill an R4 response from synthetic openEHR data, check edits and produce a new draft Composition. Separate forms demonstrate initial and calculated answers, enablement and review-only FHIR extraction. Keep the transaction previews offline.
 
@@ -61,6 +76,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 7 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
+The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized work through Milestone 8 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

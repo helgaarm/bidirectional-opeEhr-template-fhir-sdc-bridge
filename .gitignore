@@ -9,3 +9,6 @@ __pycache__/
 **/target/
 **/bin/
 **/obj/
+web/dist/
+web/playwright-report/
+web/test-results/
