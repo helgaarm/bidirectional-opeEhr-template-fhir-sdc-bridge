@@ -12,6 +12,8 @@ The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts
 
 [ADR 0022](../adr/0022-family-history-composition.md) extends review to [complete historical evaluations](../mappings/family-composition.md) in a synthetic COMPOSITION. The execution adapter checks the supplied header against the neutral model, sample and owning subject. Independent SDK, direct OPT and linked response checks stay outside the conversion library.
 
+[ADR 0023](../adr/0023-family-validation-diagnostics.md) adds an opt-in response summary after clinical sample validation. The reverse path compares a fresh summary with the incoming text. Terminology fragments and the SDK exception probe stay in the [offline validation harness](../research/validation-diagnostics.md).
+
 ## Design boundary
 
 openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.

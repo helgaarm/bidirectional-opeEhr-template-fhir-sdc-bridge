@@ -48,10 +48,13 @@ jobs:
           python3 scripts/check-schemas.py -v
           python3 -IB validation/authoring/test_constraints.py -v
           python3 -IB validation/authoring/test_validate_scoped.py -v
+          python3 -IB validation/authoring/test_validate_scoped_terms.py -v
           python3 -IB validation/authoring/verify_scoped.py
           python3 -IB validation/authoring/test_validate_absence.py -v
           python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/test_validate_composition.py -v
+          python3 -IB validation/authoring/test_validate_dv_text.py -v
+          python3 -IB validation/authoring/test_validate_narrative.py -v
           python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/test_validate.py -v
           python3 -IB validation/authoring/verify.py

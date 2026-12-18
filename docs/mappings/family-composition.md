@@ -101,6 +101,30 @@ PY
 
 The embedded API offers [encodeRecord, decodeRecord and extractRecord](../../core/src/main/java/org/openehr/bridge/AbsenceSamples.java) and [transferRecord and extractRecord](../../core/src/main/java/org/openehr/bridge/AbsenceTransfer.java). The Python launcher `python3 -IB scripts/core.py absence` exposes the same operations as the Java CLI. Java, TypeScript with Node.js and .NET have generated execution and occurrence types. Cross-language checks cover contract transport. The conversion engine is Java.
 
+## Check a narrated response
+
+Continue in the same shell with the five unmodified staged files. The [diagnostic study](../research/validation-diagnostics.md) distinguishes the incomplete SDK verdict from a returned violation. The second command checks all six transfers and four HL7 runs, then writes only verified synthetic pairs and receipts to a new private directory. Use `--check` instead of `--stage "$work/narrated"` for evidence comparison without writing examples.
+
+```bash
+python3 -IB validation/authoring/validate_dv_text.py --check "$drafts"
+python3 -IB validation/authoring/validate_narrative.py --stage "$work/narrated" "$drafts"
+case_dir="$work/narrated/original"
+bridge_absence narrative-transfer opt extended "$day" "${record[@]}" "${header[@]}" clinical-order > "$work/with-text.json"
+bridge_absence extract-narrative-transfer "${record[@]}" "${header[@]}" "$work/with-text.json" data > "$work/qr.json"
+cmp "$work/qr.json" "$case_dir/response.json"
+cmp "$work/with-text.json" "$case_dir/to-sdc.json"
+narrated_context="$case_dir/sdc-context.json"
+with_text=("${sdc[@]}" "$work/qr.json" "$narrated_context" "$(fixture_pin "$narrated_context")")
+bridge_absence narrative-transfer sdc extended "$day" "${with_text[@]}" "${header[@]}" > "$work/returned.json"
+bridge_absence extract-narrative-transfer "${with_text[@]}" "${header[@]}" "$work/returned.json" data > "$work/returned-record.json"
+cmp "$work/returned-record.json" "$drafts/composition.json"
+cmp "$work/returned.json" "$case_dir/to-opt.json"
+```
+
+The embedded methods are `AbsenceTransfer.transferNarrative` and `extractNarrative`. The policy `absence-narrative/1.0.0` requires the exact English family-history model and checked patient interview. It labels relative entries in occurrence order, including their historical dates. Repeated entries need not be distinct people. The FHIR narrative says “No” for a false answer, “Answer withheld” for the exact reason and “Details absent” for an absent collection. The status is `additional` because the prose also uses the pinned context. It exposes dates and answers. Treat it like the structured data.
+
+The response context binds the entire new resource. The plain response still requires `record-transfer`. The narrated route requires `text`, regenerates it from the checked sample, rejects changes even with updated pins, then checks the complete native bytes. It never parses incoming XHTML for clinical values. See [ADR 0023](../adr/0023-family-validation-diagnostics.md) for refusal boundaries and the scope of the offline English fragment.
+
 ## Safety and refusal
 
 - Exit 0 returns a review or a verified part. Exit 3 withholds conversion and returns a report. Invalid CLI arguments, unreadable files and changed extraction receipts fail without a usable part. Strict mode refuses external dependencies.

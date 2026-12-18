@@ -50,6 +50,9 @@ final class ScopedReview {
             case "AUTHORED_VIEW_UNSUPPORTED" -> "This mapping cannot preserve an authored view. The original definition is unchanged.";
             case "ALTERNATIVE_COUNT" -> "Each group occurrence requires exactly one native alternative, including absent details.";
             case "MARKER_MUST_BE_TRUE" -> "Technical markers require true. Only a clinical answer may supply false.";
+            case "NARRATIVE_REQUIRED" -> "This policy requires a complete additional response narrative.";
+            case "NARRATIVE_SCOPE" -> "Only the reviewed English patient interview and its ordered relative entries are supported.";
+            case "NARRATIVE_MISMATCH" -> "The supplied text differs from the narrative derived from verified answers and context.";
             case "EXECUTION_LOCK" -> "Supply the exact separately pinned record execution context.";
             case "EXECUTION_SCHEMA", "EXECUTION_TIME" -> "Review the synthetic RM header, composer, language, setting and complete event start with offset.";
             case "EXECUTION_BINDING" -> "The execution context must name this definition, language and complete sample.";

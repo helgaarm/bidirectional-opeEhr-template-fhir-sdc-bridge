@@ -55,6 +55,7 @@ jobs:
         run: |
           python3 -IB validation/authoring/verify_scoped.py --stage "$RUNNER_TEMP/scoped-targets"
           python3 -IB validation/authoring/validate_scoped.py --check "$RUNNER_TEMP/scoped-targets"
+          python3 -IB validation/authoring/validate_scoped_terms.py --check "$RUNNER_TEMP/scoped-targets"
 
       - name: Validate family-history drafts, response and ITEM_TREE with explicit absence
         run: |
@@ -66,6 +67,11 @@ jobs:
           python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/validate_composition.py --check "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/validate_family_repeats.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Distinguish SDK exceptions and verify offline FHIR warning controls
+        run: |
+          python3 -IB validation/authoring/validate_dv_text.py --check "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_narrative.py --check "$RUNNER_TEMP/absence-targets"
 
       - name: Check independent forms and selected SDC definitions using the HL7 validator
         run: |

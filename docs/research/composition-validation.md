@@ -30,7 +30,7 @@ The same 18 input digests were used for [external validation](../../validation/a
 | 4 accepted by SDK | Changed template ID, EVALUATION archetype ID mismatch, DV_QUANTITY replacing DV_BOOLEAN, two markers in one repeat | Direct OPT identity, type and cardinality checks |
 | 7 accepted by SDK | Changed RM version, subject or event time, Boolean as a string, changed patient answer, swapped relatives, false marker | Complete header, exact scalar type, per-person context, original sample and marker truth |
 
-The SDK coerced the string Boolean. A separate exploratory DV_TEXT substitution raised an exception in the SDK probe. That experiment is inconclusive and excluded from the 18 recorded controls. The pinned type control uses DV_QUANTITY. The Java policy rejects every non-Boolean leaf. [Seventeen targeted refusals](../../validation/authoring/composition-evidence.json) additionally cover strict mode, execution inputs, sample binding, reason and Questionnaire versions, changed headers and repeat order. Some scenarios overlap the SDK controls.
+The SDK coerced the string Boolean. The exploratory DV_TEXT substitution aborted in the SDK. A [separate ten-case investigation](validation-diagnostics.md) located the exception and checked both FHIR warnings. No SDK violation count is available for the interrupted walk. These cases remain outside the original 18 controls. The pinned type control uses DV_QUANTITY. The Java policy rejects every non-Boolean leaf. [Seventeen targeted refusals](../../validation/authoring/composition-evidence.json) additionally cover strict mode, execution inputs, sample binding, reason and Questionnaire versions, changed headers and repeat order. Some scenarios overlap the SDK controls.
 
 ## Reproduce and interpret
 

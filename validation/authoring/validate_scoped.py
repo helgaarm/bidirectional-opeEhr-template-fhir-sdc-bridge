@@ -350,16 +350,21 @@ def collect(bundle, cases, profile):
 
 
 def run_hl7(folder, names, profile=False):
+    return collect(hl7_outcomes(folder, names, profile), names, profile)
+
+
+def hl7_outcomes(folder, names, profile):
     # Separate invocations so the base validation is independent of the profile and ballot definitions.
     options = ["-ig", "profiles", "-profile", PROFILE + "|" + SDC] if profile else []
     output = "profile.json" if profile else "base.json"
+    check(not (folder / output).exists(), "prior-validator-output")
     subprocess.run(["java", "-Xmx2g", f"-Duser.home={folder}", f"-Djava.io.tmpdir={folder}",
                     "-Duser.language=en", "-Duser.country=US", "-Djavax.xml.accessExternalDTD=",
                     "-Djavax.xml.accessExternalSchema=", "-jar", HL7["JAR"], "-version", R4, "-tx", "n/a",
                     "-no-http-access", "-allow-example-urls", "true", "-ig", "terms", *options,
                     "-output", output, *(name + ".json" for name in names)],
                    cwd=folder, check=True, timeout=180, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return collect(decode(read(folder / output)), names, profile)
+    return decode(read(folder / output))
 
 
 def controls(models, forms):

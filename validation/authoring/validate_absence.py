@@ -327,17 +327,26 @@ def collect(bundle, names):
 
 
 def run_hl7(folder, names, profile):
+    return collect(hl7_outcomes(folder, names, profile), names)
+
+
+def hl7_outcomes(folder, names, profile, language=None):
     # Never load an altered form sharing the positive form's canonical in the linked response run.
     options = (["-ig", "profiles", "-profile", SCOPED["PROFILE"] + "|" + SCOPED["SDC"]] if profile else
                ["-ig", "form.json", "-questionnaire", "required"])
     output = "profile.json" if profile else "linked.json"
+    if language is not None:
+        check(language in ("en", "fr"), "diagnostic-fragment")
+        options = ["-ig", "only-" + language + ".json", *options]
+        output = language + "-" + output
+    check(not (folder / output).exists(), "prior-validator-output")
     subprocess.run(["java", "-Xmx2g", f"-Duser.home={folder}", f"-Djava.io.tmpdir={folder}",
                     "-Duser.language=en", "-Duser.country=US", "-Djavax.xml.accessExternalDTD=",
                     "-Djavax.xml.accessExternalSchema=", "-jar", HL7["JAR"], "-version", SCOPED["R4"],
                     "-tx", "n/a", "-no-http-access", "-allow-example-urls", "true", "-ig", "terms", *options,
                     "-output", output, *(name + ".json" for name in names)],
                    cwd=folder, check=True, timeout=180, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return collect(decode(read(folder / output)), names)
+    return decode(read(folder / output))
 
 
 def validate_fhir(folder, structure, wanted, raw, response):

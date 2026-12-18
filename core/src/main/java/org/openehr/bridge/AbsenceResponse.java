@@ -45,7 +45,12 @@ final class AbsenceResponse {
     }
 
     static byte[] write(JsonNode facts, JsonNode rows) {
+        return write(facts, rows, null);
+    }
+
+    static byte[] write(JsonNode facts, JsonNode rows, JsonNode text) {
         var codec = new AbsenceResponse(facts);
+        if (text != null) codec.header.set("text", text);
         codec.header.set("item", codec.convert(rows, null, 1, true));
         return Conversions.compact(codec.header);
     }

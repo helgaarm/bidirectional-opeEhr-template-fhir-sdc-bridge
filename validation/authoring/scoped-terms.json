@@ -1,0 +1,213 @@
+{
+  "scope": "synthetic-scoped-terminology",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "baselineSha256": "8498e3100cab5f211f6561b7da852b3b945c9cefc239a0b2749ab1c4a6e528d1",
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "http": false,
+  "terminologyServer": false,
+  "fhir": "4.0.1",
+  "profile": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0",
+  "forms": {
+    "episode-review": "80119aea910109f5c7b4e10c55cd40fcd8d1525017f444e8a5b7a23e0a166f6b",
+    "paired-measurements": "514fecbe0c4b84a2302526c581cc195bc10d969b406e6814c5aed9d6196bab4a",
+    "activity-window": "f7e04d19fdf18c8d51da0edbea104715ee6c4da9008dc589ffc4308e21cb1dff",
+    "from-opt": "1c58ebcbced69c052520a80e338ff57f3d0b8defe146c1ea4df910c1178c0918",
+    "independent": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696"
+  },
+  "englishFragmentSha256": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+  "ucum": {
+    "system": "http://unitsofmeasure.org",
+    "version": "2.2",
+    "resource": "/ucum-essence.xml",
+    "sha256": "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61",
+    "fragmentSha256": "a5b9a01377c706594c5f1668447b8a7c56a754ede0198352a10e8bd5f5e91a83",
+    "validatedMass": [
+      {
+        "code": "g",
+        "display": "g"
+      },
+      {
+        "code": "kg",
+        "display": "kg"
+      }
+    ],
+    "canonicalUnit": "g",
+    "controls": {
+      "Kg": "invalid",
+      "s": "other-dimension",
+      "mg": "mass-outside-model"
+    }
+  },
+  "readback": {
+    "paired-measurements": {
+      "inputSha256": "514fecbe0c4b84a2302526c581cc195bc10d969b406e6814c5aed9d6196bab4a",
+      "direct": "matched",
+      "import": "matched"
+    },
+    "unit-Kg": {
+      "inputSha256": "04113358ed19c0559ddfda52c92472a747a3e0599c4c0caabbe82e266b814fbc",
+      "direct": "form-extension",
+      "import": "UNIT_KEY_MISMATCH"
+    },
+    "unit-s": {
+      "inputSha256": "6be37abdbc9454eb6fffe56090446ecdb4bb8ad136b7e5d5801ac63cfce971ba",
+      "direct": "form-extension",
+      "import": "UNIT_KEY_MISMATCH"
+    },
+    "unit-mg": {
+      "inputSha256": "fea2d20298117597ed097a0fb77cc3934fa06303cfb2a7ec277f65c0cd8c5e24",
+      "direct": "form-extension",
+      "import": "UNIT_KEY_MISMATCH"
+    },
+    "unit-version": {
+      "inputSha256": "d2b508e0cd136e5d60da756253a9edbe346de0dc66948ecb6cd98e7e2fe99ebb",
+      "direct": "form-extension",
+      "import": "MANIFEST_CONFLICT"
+    }
+  },
+  "baseR4": {
+    "episode-review": [
+      "All OK"
+    ],
+    "paired-measurements": [
+      "All OK"
+    ],
+    "activity-window": [
+      "All OK"
+    ],
+    "from-opt": [
+      "All OK"
+    ],
+    "independent": [
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "Questionnaire"
+      }
+    ],
+    "unit-Kg": [
+      {
+        "severity": "warning",
+        "id": "UNKNOWN_CODE_IN_FRAGMENT",
+        "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding).code"
+      }
+    ],
+    "unit-s": [
+      {
+        "severity": "warning",
+        "id": "UNKNOWN_CODE_IN_FRAGMENT",
+        "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding).code"
+      }
+    ],
+    "unit-mg": [
+      {
+        "severity": "warning",
+        "id": "UNKNOWN_CODE_IN_FRAGMENT",
+        "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding).code"
+      }
+    ],
+    "unit-version": [
+      {
+        "severity": "warning",
+        "id": "Error_validating_code_running_without_terminology_services",
+        "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+      }
+    ]
+  },
+  "sdcQuestionnaire": {
+    "episode-review": [
+      "All OK"
+    ],
+    "paired-measurements": [
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[0]"
+      },
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[1]"
+      }
+    ],
+    "activity-window": [
+      "All OK"
+    ],
+    "from-opt": [
+      "All OK"
+    ],
+    "unit-Kg": [
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[0]"
+      },
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[1]"
+      },
+      {
+        "severity": "warning",
+        "id": "UNKNOWN_CODE_IN_FRAGMENT",
+        "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding).code"
+      }
+    ],
+    "unit-s": [
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[0]"
+      },
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[1]"
+      },
+      {
+        "severity": "warning",
+        "id": "UNKNOWN_CODE_IN_FRAGMENT",
+        "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding).code"
+      }
+    ],
+    "unit-mg": [
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[0]"
+      },
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[1]"
+      },
+      {
+        "severity": "warning",
+        "id": "UNKNOWN_CODE_IN_FRAGMENT",
+        "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding).code"
+      }
+    ],
+    "unit-version": [
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[0]"
+      },
+      {
+        "severity": "information",
+        "id": "Details_for__matching_against_Profile_",
+        "expression": "Questionnaire.item[0].extension[1]"
+      },
+      {
+        "severity": "warning",
+        "id": "Error_validating_code_running_without_terminology_services",
+        "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "scope": "synthetic-family-history-dv-text-investigation",
+  "clinicalApproval": false,
+  "policy": "absence-record/1.0.0",
+  "inputs": {
+    "composition.json": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+    "family-history.json": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+    "response.json": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+    "family-history.opt": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+    "items.xml": "9e1df3b5642465521c79a60b6e3c4165f20b1ba16dd88e8b1905e7b57d25129d",
+    "sourceSha256": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+    "sampleSha256": "1c00e5932bd3ca43355d736b4757b39982b62140e577b6b8584cb3b3bd3e82f0",
+    "executionSha256": "bc98367f6d128f9b66b2216f800a67227bcf5cb57357be6877d38ea5c040736f"
+  },
+  "manifestSha256": "de9d4aa16445985e2fd5f5319e1316b72b245c76d7027a22fce00c0645c03d56",
+  "contextSha256": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+  "requestSha256": "a6a75a1f113e11f6b0cf2c470eba6f818db0b1e4e7ead94c445522e400156682",
+  "tools": {
+    "clinicalApproval": false,
+    "lxml": "6.1.1",
+    "libxml2": "2.14.6",
+    "schemaRelease": "ITS-XML 1.0.2",
+    "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+    "xmlbeans": "3.1.0",
+    "ehrbaseSdk": "2.37.0",
+    "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "archie": "3.13.0",
+    "extraRuntimeLockSha256": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
+    "rmSchemaLockSha256": "c9ca847151553b03f3604e44c2637730fa3728e9e75bee155eca0d5b899a5d33"
+  },
+  "original": {
+    "xsd": "valid",
+    "xmlbeans": "valid",
+    "webTemplate": "2.3",
+    "values": {
+      "at0003": {
+        "rmType": "DV_BOOLEAN",
+        "inputs": [
+          "BOOLEAN"
+        ]
+      },
+      "at0007": {
+        "rmType": "DV_BOOLEAN",
+        "inputs": [
+          "BOOLEAN"
+        ]
+      }
+    }
+  },
+  "compatible": {
+    "xsd": "valid",
+    "optSha256": "797385a40e969ddbaf6d82f170a8cc84f7905361385e471e9600087a7195a393",
+    "xmlbeans": "valid",
+    "webTemplate": "2.3",
+    "values": {
+      "at0003": {
+        "rmType": "DV_TEXT",
+        "inputs": [
+          "TEXT"
+        ]
+      },
+      "at0007": {
+        "rmType": "DV_BOOLEAN",
+        "inputs": [
+          "BOOLEAN"
+        ]
+      }
+    }
+  },
+  "cases": {
+    "boolean-before": {
+      "inputSha256": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+      "opt": "original",
+      "directOpt": "matched",
+      "xsd": "valid",
+      "xmlSha256": "9559e0faddd823d1f0c9826d58e97831833bb3f1ac4e507aed8a0c12bc67e8c4",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "completed",
+        "violations": 0
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "review",
+        "contextSha256": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+        "sample": "matched"
+      }
+    },
+    "boolean-sorted": {
+      "inputSha256": "e6f68dc13747a24e357f880d8106b8fe12a3a30ec5c38ea9db36163651152e4e",
+      "opt": "original",
+      "directOpt": "matched",
+      "xsd": "valid",
+      "xmlSha256": "9559e0faddd823d1f0c9826d58e97831833bb3f1ac4e507aed8a0c12bc67e8c4",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "completed",
+        "violations": 0
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "002e93eb25dafced5a2f505109673e45b6d4e849912302fce665d7ac2337ad93",
+        "refusal": "NATIVE_REPLAY"
+      }
+    },
+    "personal-false": {
+      "inputSha256": "96d290a3f0cf961e1304923942ff688edeae7d83533847aae5bcfc38c4289ac9",
+      "opt": "original",
+      "directOpt": "rm-type",
+      "xsd": "valid",
+      "xmlSha256": "0ca076bb9f9f5d58137f69d9414be7b8c3bd7edd4114f7977120f738a536fa2a",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "exception",
+        "violations": null,
+        "class": "java.util.NoSuchElementException",
+        "location": "WebTemplateValidationUtils.getInputWithType",
+        "caller": "DvTextValidator.validate"
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "f08fa39d85d4f444ac948344f281f915fd89c12258da293c05e1f602829c3c91",
+        "refusal": "ABSENCE_COMPOSITION_BOOLEAN"
+      }
+    },
+    "personal-native-order": {
+      "inputSha256": "d64352fb0ac6ac98c05ae2eb4cdabd1d86c4f5ae524ca6f0f372b10c1117cd06",
+      "opt": "original",
+      "directOpt": "rm-type",
+      "xsd": "valid",
+      "xmlSha256": "0ca076bb9f9f5d58137f69d9414be7b8c3bd7edd4114f7977120f738a536fa2a",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "exception",
+        "violations": null,
+        "class": "java.util.NoSuchElementException",
+        "location": "WebTemplateValidationUtils.getInputWithType",
+        "caller": "DvTextValidator.validate"
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "1dcfc8bf9e769ee99cd104d8130a2abc85011e642665a453cd6a31d6c4372724",
+        "refusal": "ABSENCE_COMPOSITION_BOOLEAN"
+      }
+    },
+    "personal-other": {
+      "inputSha256": "1d4e6d5a4e16bb7ea78fda4b3b7369524b7187e8a12aae41469621f9c6679d64",
+      "opt": "original",
+      "directOpt": "rm-type",
+      "xsd": "valid",
+      "xmlSha256": "5b30ac8e656f8de4cfb78b612ebf5930b915681189937a5f4d169936c7f19730",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "exception",
+        "violations": null,
+        "class": "java.util.NoSuchElementException",
+        "location": "WebTemplateValidationUtils.getInputWithType",
+        "caller": "DvTextValidator.validate"
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "fbf92277bd42c439a9e6d66285dd44468fe12ca3bbd85187b6fcade18de579da",
+        "refusal": "ABSENCE_COMPOSITION_BOOLEAN"
+      }
+    },
+    "marker-true": {
+      "inputSha256": "506d0ad59d43cc3a69958c063b0a2efdd54990f8cd5b6a1a9bc39fcd27c4a812",
+      "opt": "original",
+      "directOpt": "rm-type",
+      "xsd": "valid",
+      "xmlSha256": "db8d5d97939e3ab9cfddb1042f257900dc376df64d012e85af3891531d38eafe",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "exception",
+        "violations": null,
+        "class": "java.util.NoSuchElementException",
+        "location": "WebTemplateValidationUtils.getInputWithType",
+        "caller": "DvTextValidator.validate"
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "d0759841ee1badee153b7cb7931aa2d3c60f33d621432aaebaa70eb29c6fca1a",
+        "refusal": "ABSENCE_COMPOSITION_BOOLEAN"
+      }
+    },
+    "compatible-text": {
+      "inputSha256": "96d290a3f0cf961e1304923942ff688edeae7d83533847aae5bcfc38c4289ac9",
+      "opt": "compatible",
+      "directOpt": "matched",
+      "xsd": "valid",
+      "xmlSha256": "0ca076bb9f9f5d58137f69d9414be7b8c3bd7edd4114f7977120f738a536fa2a",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "completed",
+        "violations": 0
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "excluded-control-opt"
+      }
+    },
+    "duplicate-entry": {
+      "inputSha256": "18abb0d9bcff9e5c9fc5d82fb2385d76ff6a9a3792c9b44a2635347c6b06d424",
+      "opt": "original",
+      "directOpt": "cardinality",
+      "xsd": "valid",
+      "xmlSha256": "9afd29d972b54aed1d8a91be8b59eedf0b90f320a73755f259d5027683e120db",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "completed",
+        "violations": 1
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "d080d15164b6f4425aa976a4902cc34290003803d2ae11702245842506b485f3",
+        "refusal": "ABSENCE_COMPOSITION_HEADER"
+      }
+    },
+    "missing-composer": {
+      "inputSha256": "e47fba7a0fac9a5278b108f7ddc14eb5238762cccf88f179d7f82764a470365c",
+      "opt": "original",
+      "directOpt": "matched",
+      "xsd": "invalid",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 1,
+      "webTemplate": {
+        "status": "skipped-rm",
+        "violations": null
+      },
+      "xmlReadback": "skipped-xsd",
+      "xmlRmViolations": null,
+      "recordDecode": {
+        "status": "blocked",
+        "contextSha256": "1af5f8e6d385bf863cf377bdc729f2f92d93ba0a43d634cc121a6b09ed4ca8ff",
+        "refusal": "ABSENCE_COMPOSITION_HEADER"
+      }
+    },
+    "boolean-after": {
+      "inputSha256": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+      "opt": "original",
+      "directOpt": "matched",
+      "xsd": "valid",
+      "xmlSha256": "9559e0faddd823d1f0c9826d58e97831833bb3f1ac4e507aed8a0c12bc67e8c4",
+      "jsonParse": "completed",
+      "jsonReadback": "matched",
+      "rmViolations": 0,
+      "webTemplate": {
+        "status": "completed",
+        "violations": 0
+      },
+      "xmlReadback": "matched",
+      "xmlRmViolations": 0,
+      "recordDecode": {
+        "status": "review",
+        "contextSha256": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+        "sample": "matched"
+      }
+    }
+  }
+}

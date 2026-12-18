@@ -32,22 +32,29 @@ public final class AbsenceTransfer {
     }
 
     public static ObjectNode transfer(Inputs input, String format, String mode, String date, String layout) {
-        return transfer(input, format, mode, date, layout, null);
+        return transfer(input, format, mode, date, layout, null, false);
     }
 
     public static ObjectNode transferRecord(Inputs input, String format, String mode, String date, String layout,
                                             byte[] execution, String executionPin) {
-        return transfer(input, format, mode, date, layout, new AbsenceExecution(execution, executionPin));
+        return transfer(input, format, mode, date, layout, new AbsenceExecution(execution, executionPin), false);
+    }
+
+    /** Same record, with a reproducible additional narrative required on the response side. */
+    public static ObjectNode transferNarrative(Inputs input, String format, String mode, String date, String layout,
+                                              byte[] execution, String executionPin) {
+        return transfer(input, format, mode, date, layout, new AbsenceExecution(execution, executionPin), true);
     }
 
     private static ObjectNode transfer(Inputs input, String format, String mode, String date, String layout,
-                                       AbsenceExecution execution) {
+                                       AbsenceExecution execution, boolean narrated) {
         ScopedMappings.options(format, mode, date, input.definition());
         require(Set.of("authored", "clinical", "clinical-order").contains(layout), "LAYOUT");
         String target = format.equals("sdc") ? "opt" : "sdc";
         boolean record = execution != null;
+        String policy = narrated ? AbsenceSamples.NARRATIVE_POLICY : record ? AbsenceExecution.POLICY : AbsenceBranch.POLICY;
         var summary = new ScopedReview("transfer", format, mode, date, layout, input.definition(),
-                Bridge.sha256(input.manifest()), record ? AbsenceExecution.POLICY : AbsenceBranch.POLICY,
+                Bridge.sha256(input.manifest()), policy,
                 "|" + Bridge.sha256(input.data()) + "|" + Bridge.sha256(input.context())
                         + (record ? "|" + execution.hash : ""));
         if (record) execution.describe(summary);
@@ -55,16 +62,18 @@ public final class AbsenceTransfer {
                 .put("sourceDataSha256", Bridge.sha256(input.data()));
         var imported = AbsenceMappings.importModel(input.definition(), input.manifest(), input.manifestPin(), format, mode, date);
         if (!imported.has("model")) return refused(summary, "import", imported.get("report"));
-        // Only the openEHR leg needs the execution header. Leave the linked response untouched.
+        // The execution header belongs to openEHR. Narrative is an explicit FHIR policy only.
         var decoded = AbsenceSamples.decode(format, date, input.definition(), input.manifest(), input.manifestPin(),
-                input.data(), input.context(), input.contextPin(), format.equals("opt") ? execution : null);
+                input.data(), input.context(), input.contextPin(), format.equals("opt") ? execution : null,
+                narrated && format.equals("sdc"));
         if (!decoded.has("sample")) return refused(summary, "decode", decoded.get("report"));
         var model = imported.get("model");
         var sample = decoded.get("sample");
         var projection = AbsenceMappings.project(compact(model), target, mode, date, layout);
         if (!projection.has("native")) return refused(summary, "project", projection.get("report"));
         var encoding = AbsenceSamples.encode(target, date, bytes(projection.get("native")), compact(projection.get("manifest")),
-                projection.at("/report/manifestSha256").asText(), compact(sample), target.equals("opt") ? execution : null);
+                projection.at("/report/manifestSha256").asText(), compact(sample), target.equals("opt") ? execution : null,
+                narrated && target.equals("sdc"));
         if (!encoding.has("native")) return refused(summary, "encode", encoding.get("report"));
         summary.identity(model);
         if (!summary.report.get("definitionSha256").equals(projection.at("/report/definitionSha256"))
@@ -78,6 +87,7 @@ public final class AbsenceTransfer {
                 .put("targetContextSha256", encoding.at("/report/contextSha256").asText());
         if (record) {
             AbsenceExecution.explain(summary);
+            if (narrated) AbsenceSamples.explainNarrative(summary);
             summary.report.put("sourceDataType", decoded.at("/report/dataType").asText())
                     .put("targetDataType", encoding.at("/report/dataType").asText());
         } else summary.issue("SYNTHETIC_TRANSFER", "", "Both external pairs are required. Native identifiers and wrappers change. "
@@ -101,17 +111,21 @@ public final class AbsenceTransfer {
     }
 
     public static byte[] extract(Inputs input, byte[] receipt, String part) {
-        return extract(input, receipt, part, null);
+        return extract(input, receipt, part, null, false);
     }
 
     public static byte[] extractRecord(Inputs input, byte[] execution, String executionPin, byte[] receipt, String part) {
-        return extract(input, receipt, part, new AbsenceExecution(execution, executionPin));
+        return extract(input, receipt, part, new AbsenceExecution(execution, executionPin), false);
     }
 
-    private static byte[] extract(Inputs input, byte[] receipt, String part, AbsenceExecution execution) {
+    public static byte[] extractNarrative(Inputs input, byte[] execution, String executionPin, byte[] receipt, String part) {
+        return extract(input, receipt, part, new AbsenceExecution(execution, executionPin), true);
+    }
+
+    private static byte[] extract(Inputs input, byte[] receipt, String part, AbsenceExecution execution, boolean narrated) {
         var r = JsonIO.parse(receipt).path("report");
         var result = transfer(input, r.path("format").asText(), r.path("mode").asText(),
-                r.path("date").asText(), r.path("layout").asText(), execution);
+                r.path("date").asText(), r.path("layout").asText(), execution, narrated);
         require(Arrays.equals(receipt, compact(result)), "CHANGED_RESULT");
         require(result.has("model"), "BLOCKED");
         require(Set.of("model", "sample", "definition", "manifest", "data", "context").contains(part), "INVALID_PART");

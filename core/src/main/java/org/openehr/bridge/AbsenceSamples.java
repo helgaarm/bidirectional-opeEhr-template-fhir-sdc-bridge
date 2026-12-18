@@ -9,6 +9,7 @@ import static org.openehr.bridge.ScopedManifest.require;
 /** Local synthetic review only. Pin the definition pair and data pair independently. */
 public final class AbsenceSamples {
     private static final String POLICY = "absence-sample/1.0.0";
+    static final String NARRATIVE_POLICY = "absence-narrative/1.0.0";
     private AbsenceSamples() {}
 
     private static ObjectNode context(AbsenceMappings.Pair pair, ObjectNode sample, byte[] data) {
@@ -29,32 +30,46 @@ public final class AbsenceSamples {
             throw new IllegalArgumentException(report.at("/diagnostics/0/code").asText());
     }
 
-    private static byte[] write(AbsenceMappings.Pair pair, JsonNode rows, ObjectNode header) {
+    private static byte[] write(AbsenceMappings.Pair pair, JsonNode rows, ObjectNode header, JsonNode text) {
         if (header != null) return compact(AbsenceComposition.write(pair.facts(), header, rows));
-        return pair.sdc() ? AbsenceResponse.write(pair.facts(), rows) : AbsenceTree.write(pair.facts(), rows);
+        if (!pair.sdc()) return AbsenceTree.write(pair.facts(), rows);
+        return AbsenceResponse.write(pair.facts(), rows, text);
     }
 
-    private static ObjectNode read(AbsenceMappings.Pair pair, byte[] data, JsonNode context, ObjectNode header) {
+    private static ObjectNode read(AbsenceMappings.Pair pair, byte[] data, JsonNode context, ObjectNode header,
+                                   boolean narrated) {
         require(SchemaChecks.validate("absence-context", context).isEmpty(), "CONTEXT_SCHEMA");
         require(pair.format().equals(context.get("format").textValue())
                 && pair.pin().equals(context.get("manifestSha256").textValue()), "BINDING_LOCK");
         require(Bridge.sha256(data).equals(context.get("nativeSha256").textValue()), "DATA_LOCK");
+        // Never render or parse caller-supplied markup. First validate the structured answers
+        // independently, then regenerate the complete narrative and require exact equality.
+        JsonNode text = null;
+        byte[] structured = data;
+        if (narrated) {
+            var response = JsonIO.parse(data);
+            require(response.path("text").isObject(), "NARRATIVE_REQUIRED");
+            text = ((ObjectNode)response).remove("text");
+            structured = compact(response);
+        }
         var items = header != null ? AbsenceComposition.read(data, pair.facts(), header)
-                : pair.sdc() ? AbsenceResponse.read(data, pair.facts()) : AbsenceTree.read(data, pair.facts());
+                : pair.sdc() ? AbsenceResponse.read(structured, pair.facts()) : AbsenceTree.read(data, pair.facts());
         var mapping = new AbsenceOccurrences(pair);
         var sample = mapping.read(items, context);
         validate(pair, compact(sample));
         require(context.equals(context(pair, sample, data)), "SAMPLE_LOCK");
         if (header != null) AbsenceExecution.bind(header, sample);
-        // Reject even a structurally valid native edit outside this exact generated grammar.
-        require(Arrays.equals(data, write(pair, mapping.write(sample), header)), "NATIVE_REPLAY");
+        var expectedText = narrated ? FamilyNarrative.render(pair.model(), sample) : null;
+        require(!narrated || expectedText.equals(text), "NARRATIVE_MISMATCH");
+        require(Arrays.equals(data, write(pair, mapping.write(sample), header, expectedText)), "NATIVE_REPLAY");
         return sample;
     }
 
     private static ObjectNode convert(String format, String date, byte[] definition, byte[] manifest, String pin,
                                       byte[] input, byte[] identities, String expected, boolean encoding,
-                                      AbsenceExecution execution) {
+                                      AbsenceExecution execution, boolean narrated) {
         ScopedMappings.options(format, "extended", date, definition);
+        require(!narrated || execution == null && format.equals("sdc"), "NARRATIVE_SCOPE");
         require(input != null && input.length <= JsonIO.MAX_BYTES && manifest != null && manifest.length <= JsonIO.MAX_BYTES,
                 "INVALID_INPUT");
         require(encoding || identities != null && identities.length <= JsonIO.MAX_BYTES, "INVALID_INPUT");
@@ -62,7 +77,7 @@ public final class AbsenceSamples {
         boolean record = execution != null;
         String target = record ? "COMPOSITION" : format.equals("sdc") ? "QuestionnaireResponse" : "ITEM_TREE";
         var review = new ScopedReview(encoding ? "encode" : "decode", format, "extended", date, "clinical",
-                input, Bridge.sha256(manifest), record ? AbsenceExecution.POLICY : POLICY,
+                input, Bridge.sha256(manifest), narrated ? NARRATIVE_POLICY : record ? AbsenceExecution.POLICY : POLICY,
                 "|" + Bridge.sha256(definition) + "|" + contextHash + (record ? "|" + execution.hash : ""));
         if (record) execution.describe(review);
         review.report.put("standard", record ? "openEHR RM 1.1.0 COMPOSITION, canonical JSON"
@@ -79,16 +94,17 @@ public final class AbsenceSamples {
                 validate(pair, input);
                 sample = (ObjectNode)JsonIO.parse(input);
                 if (record) AbsenceExecution.bind(header, sample);
-                data = write(pair, new AbsenceOccurrences(pair).write(sample), header);
+                var text = narrated ? FamilyNarrative.render(pair.model(), sample) : null;
+                data = write(pair, new AbsenceOccurrences(pair).write(sample), header, text);
                 external = context(pair, sample, data);
                 var encoded = compact(external);
                 contextHash = Bridge.sha256(encoded);
-                require(sample.equals(read(pair, data, JsonIO.parse(encoded), header)), "SAMPLE_ORDER");
+                require(sample.equals(read(pair, data, JsonIO.parse(encoded), header, narrated)), "SAMPLE_ORDER");
             } else {
                 require(contextHash.equals(expected), "CONTEXT_LOCK");
                 external = JsonIO.parse(identities);
                 data = input;
-                sample = read(pair, data, external, header);
+                sample = read(pair, data, external, header, narrated);
             }
             review.identity(pair.model());
             review.report.put("contextSha256", contextHash).put("sampleSha256", external.get("sampleSha256").asText())
@@ -100,6 +116,7 @@ public final class AbsenceSamples {
                     : "Synthetic ITEM_TREE only. No Composition, composer, encounter or commit was generated.");
             review.issue("IDENTITY_CONTEXT", "/occurrences", "Retain both exact pairs. Occurrence identifiers, subject, event times and provenance require the pinned context in row order.");
             review.issue("EXPLICIT_STATE", "/occurrences", "Each reviewed group has exactly one selection. A true marker selects its declared state. A clinical false remains an answer.");
+            if (narrated) explainNarrative(review);
             var result = review.finish("review");
             if (encoding) {
                 result.set("native", record ? JsonIO.parse(data) : AbsenceMappings.value(format, data));
@@ -108,42 +125,48 @@ public final class AbsenceSamples {
             return ScopedMappings.bounded(result);
         } catch (IllegalArgumentException failure) {
             String reason = ScopedMappings.reason(failure);
-            String path = !record ? "/occurrences" : reason.startsWith("EXECUTION") || reason.equals("RECORD_SUBJECT")
+            String path = reason.startsWith("NARRATIVE_") ? "/text" : !record ? "/occurrences"
+                    : reason.startsWith("EXECUTION") || reason.equals("RECORD_SUBJECT")
                     ? "/execution" : reason.startsWith("ABSENCE_COMPOSITION") ? "/composition" : "/occurrences";
             return review.blocked(reason, path);
         }
     }
 
+    static void explainNarrative(ScopedReview review) {
+        review.issue("ADDITIONAL_NARRATIVE", "/text",
+                "The English summary uses the clinical model and the pinned interview context. It must regenerate exactly. Only the response carries this additional text.");
+    }
+
     public static ObjectNode encode(String format, String date, byte[] definition, byte[] manifest, String pin, byte[] sample) {
-        return encode(format, date, definition, manifest, pin, sample, null);
+        return encode(format, date, definition, manifest, pin, sample, null, false);
     }
 
     static ObjectNode encode(String format, String date, byte[] definition, byte[] manifest, String pin,
-                             byte[] sample, AbsenceExecution execution) {
-        return convert(format, date, definition, manifest, pin, sample, null, null, true, execution);
+                             byte[] sample, AbsenceExecution execution, boolean narrated) {
+        return convert(format, date, definition, manifest, pin, sample, null, null, true, execution, narrated);
     }
 
     static ObjectNode decode(String format, String date, byte[] definition, byte[] manifest, String pin,
-                             byte[] data, byte[] context, String contextPin, AbsenceExecution execution) {
-        return convert(format, date, definition, manifest, pin, data, context, contextPin, false, execution);
+                             byte[] data, byte[] context, String contextPin, AbsenceExecution execution, boolean narrated) {
+        return convert(format, date, definition, manifest, pin, data, context, contextPin, false, execution, narrated);
     }
 
     public static ObjectNode decode(String format, String date, byte[] definition, byte[] manifest, String pin,
                                     byte[] data, byte[] context, String contextPin) {
-        return decode(format, date, definition, manifest, pin, data, context, contextPin, null);
+        return decode(format, date, definition, manifest, pin, data, context, contextPin, null, false);
     }
 
     public static ObjectNode encodeRecord(String date, byte[] definition, byte[] manifest, String pin,
                                           byte[] sample, byte[] execution, String executionPin) {
         return encode("opt", date, definition, manifest, pin, sample,
-                new AbsenceExecution(execution, executionPin));
+                new AbsenceExecution(execution, executionPin), false);
     }
 
     public static ObjectNode decodeRecord(String date, byte[] definition, byte[] manifest, String pin,
                                           byte[] data, byte[] context, String contextPin,
                                           byte[] execution, String executionPin) {
         return decode("opt", date, definition, manifest, pin, data, context, contextPin,
-                new AbsenceExecution(execution, executionPin));
+                new AbsenceExecution(execution, executionPin), false);
     }
 
     public static byte[] extractRecord(byte[] definition, byte[] manifest, String pin, byte[] sample,

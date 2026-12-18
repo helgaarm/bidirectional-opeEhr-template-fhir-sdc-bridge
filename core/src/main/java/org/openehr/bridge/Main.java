@@ -14,6 +14,10 @@ public final class Main {
     }
 
     private static int absence(String[] args) throws java.io.IOException {
+        if (args.length == 12 && args[1].equals("extract-narrative-transfer")) {
+            System.out.write(AbsenceTransfer.extractNarrative(pair(args, 2), input(args[8]), args[9], input(args[10]), args[11]));
+            return 0;
+        }
         if (args.length == 12 && args[1].equals("extract-record-transfer")) {
             System.out.write(AbsenceTransfer.extractRecord(pair(args, 2), input(args[8]), args[9], input(args[10]), args[11]));
             return 0;
@@ -60,8 +64,10 @@ public final class Main {
                 yield AbsenceTransfer.transfer(pair(args, 5), args[2], args[3], args[4], layout);
             }
             case 13, 14 -> {
-                if (!args[1].equals("record-transfer")) yield null;
                 String layout = args.length == 14 ? args[13] : args[2].equals("opt") ? "authored" : "clinical";
+                if (args[1].equals("narrative-transfer"))
+                    yield AbsenceTransfer.transferNarrative(pair(args, 5), args[2], args[3], args[4], layout, input(args[11]), args[12]);
+                if (!args[1].equals("record-transfer")) yield null;
                 yield AbsenceTransfer.transferRecord(pair(args, 5), args[2], args[3], args[4], layout, input(args[11]), args[12]);
             }
             default -> null;
