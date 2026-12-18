@@ -1,0 +1,107 @@
+{
+  "templateId": "synthetic_bench.en.v1",
+  "version": "2.3",
+  "defaultLanguage": "en",
+  "languages": ["en"],
+  "tree": {
+    "id": "bench",
+    "rmType": "COMPOSITION",
+    "nodeId": "openEHR-EHR-COMPOSITION.synthetic_bench.v1",
+    "name": "Synthetic equipment checks",
+    "min": 1,
+    "max": 1,
+    "aqlPath": "",
+    "children": [{
+      "id": "trial",
+      "rmType": "EVALUATION",
+      "nodeId": "openEHR-EHR-EVALUATION.synthetic_trial.v1",
+      "name": "Trial",
+      "min": 0,
+      "max": -1,
+      "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_trial.v1]",
+      "children": [
+        {
+          "id": "connected",
+          "rmType": "DV_BOOLEAN",
+          "nodeId": "at0002",
+          "name": "Connected",
+          "min": 1,
+          "max": 1,
+          "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_trial.v1]/data[at0001]/items[at0002]/value",
+          "inputs": [{"type": "BOOLEAN"}]
+        },
+        {
+          "id": "note",
+          "rmType": "DV_TEXT",
+          "nodeId": "at0003",
+          "name": "Equipment note",
+          "min": 0,
+          "max": 3,
+          "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_trial.v1]/data[at0001]/items[at0003]/value",
+          "inputs": [{"type": "TEXT"}]
+        },
+        {
+          "id": "cycles",
+          "rmType": "DV_COUNT",
+          "nodeId": "at0004",
+          "name": "Cycles",
+          "min": 0,
+          "max": 1,
+          "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_trial.v1]/data[at0001]/items[at0004]/value",
+          "inputs": [{"type": "INTEGER"}]
+        },
+        {
+          "id": "reading",
+          "rmType": "DV_QUANTITY",
+          "nodeId": "at0005",
+          "name": "Bench reading",
+          "min": 1,
+          "max": 1,
+          "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_trial.v1]/data[at0001]/items[at0005]/value",
+          "inputs": [
+            {"suffix": "magnitude", "type": "DECIMAL"},
+            {
+              "suffix": "unit",
+              "type": "CODED_TEXT",
+              "list": [
+                {
+                  "value": "u",
+                  "label": "u",
+                  "validation": {
+                    "range": {"min": -0.0100, "minOp": ">=", "max": 1.000000000000000001, "maxOp": "<"},
+                    "precision": {"min": 2, "minOp": ">=", "max": 2, "maxOp": "<="}
+                  }
+                },
+                {
+                  "value": "v",
+                  "label": "v",
+                  "validation": {
+                    "range": {"min": 30, "minOp": ">", "max": 60, "maxOp": "<="},
+                    "precision": {"min": 0, "minOp": ">=", "max": 1, "maxOp": "<="}
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "surface",
+          "rmType": "DV_CODED_TEXT",
+          "nodeId": "at0006",
+          "name": "Bench surface",
+          "min": 1,
+          "max": 1,
+          "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_trial.v1]/data[at0001]/items[at0006]/value",
+          "inputs": [{
+            "suffix": "code",
+            "type": "CODED_TEXT",
+            "list": [
+              {"value": "at0007", "label": "Wood"},
+              {"value": "at0008", "label": "Steel"}
+            ]
+          }]
+        }
+      ]
+    }]
+  }
+}
