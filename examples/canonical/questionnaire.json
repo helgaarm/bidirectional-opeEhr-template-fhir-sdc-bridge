@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "questionnaire-example",
+  "version": "0.1.0",
+  "metadata": {
+    "title": [
+      {
+        "language": "en",
+        "text": "Form-only example with repeated labels"
+      }
+    ],
+    "language": "en",
+    "status": "draft",
+    "licence": "MIT",
+    "provenance": "Synthetic definition fragment for contract tests only."
+  },
+  "sources": [
+    {
+      "id": "source",
+      "format": "FHIR-Questionnaire",
+      "version": "4.0.1",
+      "sha256": "e6318e08291b0a4f4966a9ce1194d1c94cd0b70539f8c895fb022d4cd3f57358"
+    }
+  ],
+  "dependencies": [],
+  "clinical": {
+    "nodes": []
+  },
+  "form": {
+    "items": [
+      {
+        "id": "current",
+        "linkId": "current",
+        "kind": "question",
+        "order": 0,
+        "labels": [
+          {
+            "language": "en",
+            "text": "Symptoms"
+          }
+        ],
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/item/0",
+            "syntax": "json-pointer"
+          }
+        ],
+        "answerType": "string"
+      },
+      {
+        "id": "prior",
+        "linkId": "prior",
+        "kind": "question",
+        "order": 1,
+        "labels": [
+          {
+            "language": "en",
+            "text": "Symptoms"
+          }
+        ],
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/item/1",
+            "syntax": "json-pointer"
+          }
+        ],
+        "answerType": "string",
+        "expressionIds": [
+          "show-prior"
+        ]
+      }
+    ]
+  },
+  "bindings": [],
+  "expressions": [
+    {
+      "id": "show-prior",
+      "language": "text/fhirpath",
+      "version": "unknown",
+      "context": "Questionnaire.item",
+      "purpose": "visibility",
+      "text": "%resource.item.where(linkId = 'current').answer.value.exists()",
+      "sourceRefs": [
+        {
+          "sourceId": "source",
+          "pointer": "/item/1/extension/0/valueExpression",
+          "syntax": "json-pointer"
+        }
+      ],
+      "required": true,
+      "executable": false
+    }
+  ],
+  "constructs": [],
+  "context": []
+}

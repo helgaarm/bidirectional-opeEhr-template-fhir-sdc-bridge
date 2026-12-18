@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Offline Draft 2020-12 checks on the fixed synthetic Milestone 1 examples."""
+
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+from jsonschema import Draft202012Validator
+from referencing import Registry
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "examples"
+REGISTRY = EXAMPLES / "registry/draft.json"
+MODELS = ("boolean", "temperature", "questionnaire")
+REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
+           "questionnaire-reverse": "questionnaire"}
+CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report")
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def objects(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from objects(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from objects(child)
+
+
+def at(value, tokens):
+    for token in tokens:
+        key = token.replace("~1", "/").replace("~0", "~")
+        value = value[int(key)] if isinstance(value, list) else value[key]
+    return value
+
+
+class SchemaTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.validators = {}
+        for name in CONTRACTS:
+            schema = load(ROOT / "schemas" / f"{name}.schema.json")
+            if schema["$schema"] != Draft202012Validator.META_SCHEMA["$id"]:
+                raise ValueError("Unexpected dialect")
+            for definition in objects(schema):
+                if "$dynamicRef" in definition:
+                    raise ValueError("Unexpected dynamic reference")
+                if "$ref" in definition:
+                    target = definition["$ref"]
+                    if not target.startswith("#/$defs/") or target[8:] not in schema["$defs"]:
+                        raise ValueError("Expected a local definition")
+            Draft202012Validator.check_schema(schema)
+            # An empty registry has no external retrieval callback.
+            cls.validators[name] = Draft202012Validator(schema, registry=Registry())
+
+    def test_examples_and_local_evidence(self):
+        registry = load(REGISTRY)
+        self.validators["mapping-registry"].validate(registry)
+        for name in MODELS:
+            with self.subTest(model=name):
+                model = load(EXAMPLES / "canonical" / f"{name}.json")
+                self.validators["canonical-model"].validate(model)
+                # Filenames come from this test's manifest, never from model metadata.
+                source_path = EXAMPLES / "canonical/evidence" / f"{name}.json"
+                source = load(source_path)
+                self.assertEqual(len(model["sources"]), 1)
+                entry = model["sources"][0]
+                self.assertEqual(entry["sha256"], digest(source_path))
+                for ref in objects(model):
+                    if "pointer" not in ref:
+                        continue
+                    self.assertEqual(ref["sourceId"], entry["id"])
+                    self.assertEqual(ref["syntax"], "json-pointer")
+                    pointer = ref["pointer"]
+                    self.assertTrue(pointer == "" or pointer.startswith("/"))
+                    at(source, pointer.split("/")[1:])
+                for construct in model["constructs"]:
+                    payload = construct["payload"]
+                    self.assertEqual(construct["sha256"], hashlib.sha256(payload.encode("utf8")).hexdigest())
+                    pointer = construct["sourceRefs"][0]["pointer"]
+                    self.assertEqual(payload, at(source, pointer.split("/")[1:]))
+                if "registry" in model:
+                    self.assertEqual(model["registry"], {"id": registry["id"], "version": registry["version"],
+                                                         "sha256": digest(REGISTRY)})
+
+    def test_reports_and_locks(self):
+        for name, model in REPORTS.items():
+            with self.subTest(report=name):
+                report = load(EXAMPLES / "reports" / f"{name}.json")
+                self.validators["conversion-report"].validate(report)
+                self.assertEqual(report["modelSha256"], digest(EXAMPLES / "canonical" / f"{model}.json"))
+                self.assertEqual(report["registrySha256"], digest(REGISTRY))
+
+    def rejects(self, contract, source, mutations):
+        validator = self.validators[contract]
+        validator.validate(source)
+        for pointer, replacement in mutations:
+            with self.subTest(contract=contract, pointer=pointer, value=replacement):
+                changed = deepcopy(source)
+                parts = pointer.split("/")[1:]
+                at(changed, parts[:-1])[parts[-1]] = replacement
+                self.assertFalse(validator.is_valid(changed))
+
+    def test_invalid_model_shapes(self):
+        self.rejects("canonical-model", load(EXAMPLES / "canonical/questionnaire.json"), [
+            ("/expressions/0/executable", True),
+            ("/expressions/0/invoke", True),
+        ])
+        self.rejects("canonical-model", load(EXAMPLES / "canonical/temperature.json"), [
+            ("/schemaVersion", "1.0.0"),
+            ("/metadata/unknown", False),
+            ("/sources/0/sha256", "a" * 64 + "\n"),
+            ("/id", "id\n"),
+            ("/clinical/nodes/2/existence/max", 2),
+            ("/clinical/nodes/2/cardinality/ordered", 1),
+            ("/clinical/nodes/5/quantity/units/0/range/min/value", 10),
+            ("/clinical/nodes/5/quantity/units/0/range/min/value", "1e0"),
+            ("/clinical/nodes/5/quantity/units/0/range/min/value", "1.0\n"),
+            ("/clinical/nodes/4/semantics/terms/0/scope", "system"),
+            ("/clinical/nodes/4/semantics/terms/0/status", "verified"),
+            ("/form/items/0/answerType", "quantity"),
+        ])
+
+    def test_invalid_registry_shapes(self):
+        self.rejects("mapping-registry", load(REGISTRY), [
+            ("/rules/0/approval/status", "approved"),
+            ("/rules/0/preconditions", True),
+            ("/rules/0/approval", {"status": "approved", "reviewer": "test-only",
+                                   "reviewedAt": "2026-12-18", "evidence": ["test-only"]}),
+            ("/rules/0/approval", {"status": "approved", "reviewer": "\u00a0\u3000\ufeff",
+                                   "reviewedAt": "2026-12-18", "evidence": ["test-only"], "rationale": "test-only"}),
+            ("/rules/0/classification", "equivalent"),
+            ("/rules/0/evidence", []),
+        ])
+
+    def test_invalid_report_shapes(self):
+        self.rejects("conversion-report", load(EXAMPLES / "reports/temperature-strict.json"), [
+            ("/status", "accepted"),
+            ("/coverage/semantic/covered", 1),
+            ("/coverage/semantic/status", "assessed"),
+            ("/validation", [{"scope": "syntax", "tool": "test-only", "version": "1",
+                              "status": "passed", "evidence": []}]),
+        ])
+
+
+if __name__ == "__main__":
+    unittest.main()

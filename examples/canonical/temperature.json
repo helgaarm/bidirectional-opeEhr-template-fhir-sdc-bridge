@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "temperature-example",
+  "version": "0.1.0",
+  "metadata": {
+    "title": [
+      {
+        "language": "en",
+        "text": "Synthetic temperature series"
+      }
+    ],
+    "language": "en",
+    "status": "draft",
+    "licence": "MIT",
+    "provenance": "Synthetic definition fragment for contract tests only."
+  },
+  "sources": [
+    {
+      "id": "source",
+      "format": "synthetic-fragment",
+      "version": "1",
+      "sha256": "993c03eb2eb190a64eefe2708cb046d178a42273701ceba5e19ae804c244d26c"
+    }
+  ],
+  "dependencies": [],
+  "clinical": {
+    "nodes": [
+      {
+        "id": "measurement",
+        "rmClass": "OBSERVATION",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved"
+        },
+        "archetypeId": "openEHR-EHR-OBSERVATION.synthetic_probe.v1"
+      },
+      {
+        "id": "history",
+        "rmClass": "HISTORY",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition/data",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved"
+        },
+        "parentId": "measurement",
+        "attribute": "data"
+      },
+      {
+        "id": "event",
+        "rmClass": "POINT_EVENT",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition/data/events",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved"
+        },
+        "parentId": "history",
+        "attribute": "events",
+        "occurrences": {
+          "min": 2,
+          "max": 4
+        },
+        "existence": {
+          "min": 1,
+          "max": 1
+        },
+        "cardinality": {
+          "min": 1,
+          "max": null,
+          "ordered": true,
+          "unique": false
+        }
+      },
+      {
+        "id": "event-data",
+        "rmClass": "ITEM_TREE",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition/data/events/data",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved"
+        },
+        "parentId": "event",
+        "attribute": "data"
+      },
+      {
+        "id": "reading",
+        "rmClass": "ELEMENT",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition/data/events/data/items",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved",
+          "terms": [
+            {
+              "scope": "local",
+              "archetypeId": "openEHR-EHR-OBSERVATION.synthetic_probe.v1",
+              "code": "at0011",
+              "version": "1",
+              "language": "en",
+              "status": "unresolved",
+              "purpose": "concept"
+            }
+          ]
+        },
+        "parentId": "event-data",
+        "attribute": "items",
+        "nodeId": "at0011"
+      },
+      {
+        "id": "amount",
+        "rmClass": "DV_QUANTITY",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition/data/events/data/items/value",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved"
+        },
+        "parentId": "reading",
+        "attribute": "value",
+        "quantity": {
+          "units": [
+            {
+              "symbol": "Cel",
+              "range": {
+                "min": {
+                  "value": "10.00",
+                  "inclusive": true
+                },
+                "max": {
+                  "value": "45.00",
+                  "inclusive": false
+                }
+              },
+              "precision": {
+                "min": 2,
+                "max": 2
+              }
+            },
+            {
+              "symbol": "[degF]",
+              "range": {
+                "min": {
+                  "value": "50.0",
+                  "inclusive": true
+                },
+                "max": {
+                  "value": "120.0",
+                  "inclusive": false
+                }
+              },
+              "precision": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        "constructIds": [
+          "vendor-precision"
+        ]
+      }
+    ]
+  },
+  "form": {
+    "items": [
+      {
+        "id": "measurements",
+        "linkId": "measurements",
+        "kind": "group",
+        "order": 0,
+        "labels": [
+          {
+            "language": "en",
+            "text": "Measurements"
+          },
+          {
+            "language": "nb",
+            "text": "Målinger"
+          }
+        ],
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/form",
+            "syntax": "json-pointer"
+          }
+        ],
+        "repeats": true
+      },
+      {
+        "id": "temperature",
+        "linkId": "temperature",
+        "kind": "question",
+        "order": 0,
+        "labels": [
+          {
+            "language": "en",
+            "text": "Temperature"
+          },
+          {
+            "language": "nb",
+            "text": "Temperatur"
+          }
+        ],
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/form/question",
+            "syntax": "json-pointer"
+          }
+        ],
+        "parentId": "measurements",
+        "answerType": "quantity",
+        "required": true
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "id": "bind-measurement",
+      "direction": "forward",
+      "sourceRefs": [
+        "amount"
+      ],
+      "targetRefs": [
+        "temperature"
+      ],
+      "property": "value",
+      "classification": "conditional",
+      "approval": {
+        "status": "proposed"
+      },
+      "preconditions": [
+        "Each unit requires its own bounds and precision checks."
+      ],
+      "losses": [
+        "A quantity question alone cannot enforce the source unit limits."
+      ],
+      "reversibility": "conditional"
+    }
+  ],
+  "expressions": [],
+  "constructs": [
+    {
+      "id": "vendor-precision",
+      "namespace": "urn:example:precision",
+      "version": "1",
+      "required": true,
+      "modifier": false,
+      "preservation": "metadata",
+      "sourceRefs": [
+        {
+          "sourceId": "source",
+          "pointer": "/vendorMetadata",
+          "syntax": "json-pointer"
+        }
+      ],
+      "mediaType": "application/json",
+      "payload": "{\"preserveTrailingZeroes\":true}",
+      "sha256": "fcbece90086f8313a853ca2735178d2e5b3d336ec4dd1b124137a712ad03307e"
+    }
+  ],
+  "context": [
+    {
+      "id": "needs-subject",
+      "kind": "subject",
+      "nodeId": "measurement",
+      "required": true,
+      "status": "unresolved",
+      "sourceRefs": [
+        {
+          "sourceId": "source",
+          "pointer": "/requirements/0",
+          "syntax": "json-pointer"
+        }
+      ]
+    },
+    {
+      "id": "needs-event-time",
+      "kind": "event-time",
+      "nodeId": "event",
+      "required": true,
+      "status": "unresolved",
+      "sourceRefs": [
+        {
+          "sourceId": "source",
+          "pointer": "/requirements/1",
+          "syntax": "json-pointer"
+        }
+      ]
+    },
+    {
+      "id": "needs-occurrence",
+      "kind": "occurrence",
+      "nodeId": "event",
+      "required": true,
+      "status": "unresolved",
+      "sourceRefs": [
+        {
+          "sourceId": "source",
+          "pointer": "/requirements/2",
+          "syntax": "json-pointer"
+        }
+      ]
+    }
+  ]
+}

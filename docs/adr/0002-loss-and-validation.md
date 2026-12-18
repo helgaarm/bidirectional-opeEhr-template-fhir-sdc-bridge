@@ -1,6 +1,6 @@
 # ADR 0002 — Fail explicitly and separate equivalence dimensions
 
-Status: **Proposed — owner approval required**
+Status: **Accepted for Milestone 1 following owner approval to proceed.** See [ADR 0005](0005-milestone1-java-contract-core.md) for the executed stack decision and current implementation boundary.
 
 Proposal: each conversion produces per-construct classifications, version locks, source and target identities, validation tool evidence, manual decisions and loss reports. Strict mode rejects any relevant unsupported meaning or constraint. Extended mode names required extensions/manifests and execution requirements. Semantic mode proposes candidates but requires clinical approval where ambiguous. Reconstruction mode reports only what reconstruction proves.
 

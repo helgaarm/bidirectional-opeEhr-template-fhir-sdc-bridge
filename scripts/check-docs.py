@@ -8,7 +8,10 @@ from urllib.parse import unquote, urlsplit
 
 root = Path(__file__).resolve().parents[1]
 errors = []
-documents = list(root.glob("*.md")) + list((root / "docs").rglob("*.md"))
+documents = list(root.glob("*.md"))
+for folder in ("docs", "core", "contracts", "comparison"):
+    documents.extend(path for path in (root / folder).rglob("*.md")
+                     if not {"node_modules", "target", "bin", "obj", ".cache"}.intersection(path.relative_to(root).parts))
 for document in documents:
     body = re.sub(r"```.*?```", "", document.read_text(), flags=re.S)
     for target in re.findall(r"\[[^\]]*\]\(([^\s)]+)\)", body):
@@ -22,6 +25,9 @@ for document in documents:
 json_files = []
 for folder in ("mappings", "examples", "docs/research/evidence"):
     json_files.extend((root / folder).rglob("*.json"))
+json_files.extend((root / "schemas").glob("*.json"))
+json_files.extend((root / "comparison/results").glob("*.json"))
+json_files.extend((root / "comparison/fixtures").glob("*.json"))
 for path in json_files:
     try:
         json.loads(path.read_text())

@@ -1,6 +1,6 @@
 # Support matrix
 
-Discovery status: the research evaluates a broad target scope. Only the small local PoC is executable. See [PoC guide](../tutorials/proof-of-concept.md) and [validation results](../research/poc-validation.md) for its exact limits.
+Milestone 1 status: the canonical contract library and generated Java/TypeScript/.NET types are executable alongside the discovery PoC. See [canonical-model-v1.md](canonical-model-v1.md) and [the executed comparison](../comparison/decision.md). The broader conversion matrix below remains bounded to the PoC. See [PoC guide](../tutorials/proof-of-concept.md) and [validation results](../research/poc-validation.md) for its exact limits.
 
 | Capability | Current status | Future gate |
 |---|---|---|
@@ -17,9 +17,9 @@ Discovery status: the research evaluates a broad target scope. Only the small lo
 | Semantic round trips | Not demonstrated | Independent comparison beyond source metadata |
 | AI suggestions and approval workflow | Proposed only | Opt-in provider and accountable clinical review |
 | Helsenorge profile | Public research only | Pinned implementation baseline and integration validation |
-| CLI | Narrow local PoC command | Versioned production commands |
+| CLI | Local PoC plus Java canonical validate/assess commands | Production conversion commands |
 | REST/OpenAPI and web workbench | Not implemented | Approved stable core contracts |
-| Java/Node/.NET | Node executable PoC; Java/.NET integration examples | Native production SDK strategy after approval |
+| Java/Node/.NET | Executed native comparison, Java canonical core, compiled shared DTOs in all three | Production standards adapters and native application integration |
 | Docker/CDR integration | Not implemented | Supported Composition path and synthetic full-stack demonstration |
 
 ## Version distinctions

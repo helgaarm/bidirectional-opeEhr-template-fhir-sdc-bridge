@@ -37,3 +37,9 @@ This is an engineering assessment dated 2026-12-18. The dates and links in the [
 ## Before distributing an integration
 
 Inventory the exact package, commit or model revision, provenance, hash, owner, licence text, embedded content and transitive dependencies. Record separately what runs locally, what is redistributed and what is obtained under a service contract. Produce notices and record attribution, changes, permitted territories and expiry or reporting requirements where applicable. If a grant is unclear, exclude that material from the bundle and obtain clarification before sharing it. Recheck generated files, browser assets and example archives as well as the executable.
+
+## Milestone 1 intake update
+
+The [executed comparison](../comparison/decision.md) and per-language notices extend this historical discovery review. The implemented canonical core has a separate [seven-JAR inventory](../../core/NOTICES.md), with exact digests and nested licence notes. The standards comparison dependencies are not its runtime dependencies. Generated DTOs and synthetic examples are original project outputs. No clinical model or third-party binary is vendored.
+
+The .NET comparison identified conflicting terminology-package notices, recorded in [its notice inventory](../../comparison/dotnet/NOTICES.md). Treat redistribution of that candidate as blocked pending clarification. Successful local testing does not clear embedded data or grant a software/terminology sublicence.

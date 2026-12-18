@@ -1,6 +1,6 @@
 # ADR 0001 — Separate clinical constraints from form presentation
 
-Status: **Proposed — owner approval required**
+Status: **Accepted for Milestone 1 following owner approval to proceed.** See [ADR 0005](0005-milestone1-java-contract-core.md) for the executed stack decision and current implementation boundary.
 
 Context: openEHR entry/event/context semantics and Questionnaire presentation/behaviour are different dimensions. A generic tree cannot safely conflate occurrence constraints, form order and clinical instance repetition. See the research feature matrix and architecture overview.
 

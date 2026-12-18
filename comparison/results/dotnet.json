@@ -1,0 +1,824 @@
+{
+  "runner": "dotnet",
+  "version": "2026.623.26-beta.0",
+  "sourceRevision": "ebd243ccbd0e7a4bdde12c522d1e1ee4377e3b0b",
+  "runtime": ".NET 10.0.16",
+  "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
+  "cases": [
+    {
+      "id": "01-temperature",
+      "inputSha256": "436908c8bd7a8d8320d55aaffe5bbb9b4bdefd22230ee211ad17c7e2bac6b681",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "ehrbase_multi_occurrence.de.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0003",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "Cel",
+                "min": 0,
+                "max": 100,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              },
+              {
+                "unit": "[degF]",
+                "min": 30,
+                "max": 200,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 82.29,
+      "limitations": [
+        "empty-slot-assertion-text:6"
+      ]
+    },
+    {
+      "id": "02-synthetic",
+      "inputSha256": "9f18614bb816cfae996dfef9907bd5b7d5651a6de5f86b72d4e38d903f4c4caa",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "bridge.02-synthetic.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 1.969,
+      "limitations": []
+    },
+    {
+      "id": "03-finite",
+      "inputSha256": "7286b0fc7dcf6e179eceb3f7d95f522cc38ef75a604d5f68777ce7138b69cb4b",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "bridge.03-finite.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 2,
+            "max": 4,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 0.52,
+      "limitations": []
+    },
+    {
+      "id": "04-units",
+      "inputSha256": "93ce4fa9a55a9268c96ff23d7ce10a66c7265dfdaa5e0c9a84bbdf4aeb52cc8e",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "bridge.04-units.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": false,
+                "maxInclusive": true,
+                "precision": 2
+              },
+              {
+                "unit": "cm",
+                "min": 1,
+                "max": 950,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 0
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 0.873,
+      "limitations": []
+    },
+    {
+      "id": "05-optional",
+      "inputSha256": "96ce16f6478729742e46739e2f6dda21b198f66925ccc257b42005f409f9173b",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "bridge.05-optional.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 0,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 0.407,
+      "limitations": []
+    },
+    {
+      "id": "06-codes",
+      "inputSha256": "2d935b79aac60e60d21ecc65b373b85cba9430337961d6d78fc9d38eb2534847",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "bridge.06-codes.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_CODED_TEXT",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value/defining_code",
+            "rmType": "CODE_PHRASE",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "codes": [
+              "at0005",
+              "at0006"
+            ],
+            "terminologyId": "local"
+          }
+        ]
+      },
+      "elapsedMs": 0.458,
+      "limitations": []
+    },
+    {
+      "id": "07-missing-id",
+      "inputSha256": "87b48be89e8b9332ab5d076cad358e87ff2522f7436dd9c9ec6efe80f984dafa",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 0.307,
+      "limitations": [
+        "native-accepted-without-template-id"
+      ]
+    },
+    {
+      "id": "08-wrong-namespace",
+      "inputSha256": "e5c9a41e6b97f7ac3003e9079013c5902ce11e2324fab1b484e67769e70566c5",
+      "native": {
+        "status": "rejected",
+        "diagnostics": [
+          "Opt14ParseException:2:2"
+        ]
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "nodes": []
+      },
+      "elapsedMs": 0.936,
+      "limitations": []
+    },
+    {
+      "id": "09-malformed",
+      "inputSha256": "4fd13b76152d90a1af27bb0ee6e4cde2a18d630cd0ad9ac51058d53ceb2e2487",
+      "native": {
+        "status": "rejected",
+        "diagnostics": [
+          "XmlException:255:3"
+        ]
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "nodes": []
+      },
+      "elapsedMs": 0.827,
+      "limitations": []
+    },
+    {
+      "id": "10-doctype",
+      "inputSha256": "a7d1ea3edab89d531bdc5c31c714ebfea6f5027ff5572cd75098eca6098c5499",
+      "native": {
+        "status": "not-run",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "rejected",
+        "reason": "doctype-or-nul"
+      },
+      "observed": {
+        "nodes": []
+      },
+      "elapsedMs": 0,
+      "limitations": []
+    },
+    {
+      "id": "11-unknown-type",
+      "inputSha256": "287cc74ef2b102b2b1d4946b6edd0e9bfa069c8b07685708a38c51b8b68ee518",
+      "native": {
+        "status": "rejected",
+        "diagnostics": [
+          "Opt14ParseException:152:28"
+        ]
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "nodes": []
+      },
+      "elapsedMs": 0.325,
+      "limitations": []
+    },
+    {
+      "id": "12-no-description",
+      "inputSha256": "e0a34d266a33c4dcb9fe88736c09c636033ec24620f36d977df09a13a66e16b7",
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "guard": {
+        "status": "accepted"
+      },
+      "observed": {
+        "templateId": "bridge.12-no-description.v1",
+        "rootRmType": "COMPOSITION",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "elapsedMs": 0.293,
+      "limitations": []
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "DotnetOpenEhr.Archetypes",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Bmm.Rm",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT AND Apache-2.0"
+    },
+    {
+      "name": "DotnetOpenEhr.Bmm",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Foundation",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Odin",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Rm",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Templates.Abstractions",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Templates",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    },
+    {
+      "name": "DotnetOpenEhr.Terminology",
+      "version": "2026.623.26-beta.0",
+      "license": "MIT"
+    }
+  ],
+  "peakWorkingSetBytes": 53096448
+}

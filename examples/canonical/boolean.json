@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "boolean-example",
+  "version": "0.1.0",
+  "metadata": {
+    "title": [
+      {
+        "language": "en",
+        "text": "Equipment check"
+      }
+    ],
+    "language": "en",
+    "status": "draft",
+    "licence": "MIT",
+    "provenance": "Synthetic definition fragment for contract tests only."
+  },
+  "sources": [
+    {
+      "id": "source",
+      "format": "synthetic-fragment",
+      "version": "1",
+      "sha256": "6646bf829578164cb92ec4639d15f3d4d38ecd67b4424d7a3d95c3396a08b533"
+    }
+  ],
+  "dependencies": [],
+  "clinical": {
+    "nodes": [
+      {
+        "id": "checked",
+        "rmClass": "DV_BOOLEAN",
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/definition",
+            "syntax": "json-pointer"
+          }
+        ],
+        "semantics": {
+          "status": "unresolved"
+        },
+        "occurrences": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    ]
+  },
+  "form": {
+    "items": [
+      {
+        "id": "equipment-check",
+        "linkId": "equipment-check",
+        "kind": "question",
+        "order": 0,
+        "labels": [
+          {
+            "language": "en",
+            "text": "Equipment checked"
+          }
+        ],
+        "sourceRefs": [
+          {
+            "sourceId": "source",
+            "pointer": "/question",
+            "syntax": "json-pointer"
+          }
+        ],
+        "answerType": "boolean",
+        "required": true
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "id": "bind-value",
+      "direction": "forward",
+      "sourceRefs": [
+        "checked"
+      ],
+      "targetRefs": [
+        "equipment-check"
+      ],
+      "property": "value",
+      "classification": "exact",
+      "approval": {
+        "status": "draft"
+      },
+      "ruleId": "boolean-value",
+      "preconditions": [
+        "The value is present and has exactly two possible truth values."
+      ],
+      "losses": [
+        "No claim is made about the surrounding clinical concept or null policy."
+      ]
+    }
+  ],
+  "expressions": [],
+  "constructs": [],
+  "context": [],
+  "registry": {
+    "id": "demo-registry",
+    "version": "0.1.0",
+    "sha256": "40bb182130bcd83078532e2541d5724fd6eec23c0b8e8929699f4ff8ea59040f"
+  }
+}
