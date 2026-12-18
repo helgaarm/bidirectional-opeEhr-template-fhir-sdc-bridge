@@ -1,58 +1,59 @@
 # Project status
 
-Current milestone: **0 — discovery review package**. Stop at this boundary for owner review.
-
-Production architecture: **proposed, not approved**. No subsequent milestone, merge, release or package publication is authorized by this work.
+Current milestone: **1 — canonical contracts and executed technology comparison**. The owner approved proceeding from Milestone 0 and requested continued Astra ultra. This milestone's experimental foundation is implemented. Milestone 2, merges, package publication and releases remain outside the authorization.
 
 ## Completed work
 
-- Located and cloned the requested GitHub repository; retained its existing MIT licence and prepared a separate discovery branch.
-- Produced the nine requested research reports, additional Helsenorge findings, source/evidence ledgers, version-specific comparisons and reproducible search methods. This is bounded initial discovery, not an exhaustive inventory or certification.
-- Inspected and ran Cistec comparisons, including the same public temperature model. Documented its unit-specific constraint loss and other reuse limitations. Reviewed additional open-source, academic and commercial approaches.
-- Proposed linked clinical/form intermediate models, eleven Mermaid architecture diagrams, four proposed ADRs, a detailed bidirectional feature matrix, initial declarative mapping records and a prioritized backlog.
-- Implemented a narrow local Node.js PoC with synthetic examples, public-model fetch by immutable commit/hash, explicit loss accounting, stable IDs, strict refusal and opt-in lossy preview, and supported response-to-path projection.
-- Added Java, JavaScript/Node.js and .NET integration examples, independent FHIR validation reproduction, tests, local documentation checks and a minimal offline CI workflow.
-- Used GPT-6.3 Astra with ultra reasoning for parallel research, PoC and independent review as requested.
+- Executed the same 12 OPT XML v1 fixtures through Java EHRbase SDK 2.37.0, Ehrtslib 0.24.0 on Node and DotnetOpenEhr 2026.623.26-beta.0 on .NET 10. Independent XSD checks and 29 targeted source-node observations underpin the [comparison](docs/comparison/decision.md).
+- Selected Java for the backend direction in [ADR 0005](docs/adr/0005-milestone1-java-contract-core.md), with an isolated Java 21 canonical reference library and shared Java/TypeScript/C# contracts. No candidate's native parsing alone is trusted as validation.
+- Added version 0.1.0 JSON Schemas for linked clinical/form models, mapping registries and assessment reports; explicit metadata, units, decimal text, bounds, source provenance, context, terminology states and inert expressions.
+- Implemented schema, graph, reference, bounds, Unicode, payload-integrity and registry-conflict checks. Mapping selection requires an exact approved selector and caller-verified preconditions; it does not execute a transformation or authenticate review authority.
+- Added deterministic planning assessments with raw-byte model/registry locks, separate coverage dimensions, per-property loss records and conservative strict blocking. No target conversion or semantic success is claimed.
+- Generated and compiled 41 contract definitions for Java, TypeScript and .NET. Added synthetic temperature, independent Questionnaire and Boolean models, a draft registry, source evidence and three assessment reports.
+- Added reproducible fixture acquisition, pinned dependency locks, runtime licence inventory, independent schema tests, cross-language transport checks and CI.
+- Preserved the Milestone 0 research, evidence and bounded Node PoC. All research/implementation/review agents continued using GPT-6.3 Astra with ultra reasoning.
+
+## Comparison findings
+
+All three candidates matched the 29 selected node observations on seven valid inputs. These results do not establish full model fidelity.
+
+- Java native parsing accepted two invalid models, but its explicit XMLBeans check rejected them before projection. Its Web Template generator failed on an XSD-valid model without a description; the failure is retained as a regression.
+- TypeScript native parsing accepted all four attempted invalid non-DTD models, including malformed XML and an unknown constraint type. Generated Web Template paths differ from the paired SDK representation.
+- .NET accepted a missing template ID and exposed six empty slot assertions. Conflicting embedded-terminology licence notices remain a redistribution gate.
+- Every runner's wrapper refused the DTD sentinel before native parsing. That is wrapper evidence, not a native-library security claim.
+
+The corpus covers **ADL 1.4-era OPT XML namespace v1**, not namespace v2, arbitrary ADL/OET, clinical correctness or semantic round trips. Detailed version/digest/licence evidence is in [comparison/](comparison/) and [docs/comparison/](docs/comparison/).
 
 ## Test and validation results
 
-Executed 2026-12-18 on Node 24.22.3 and OpenJDK 21.0.13:
+Executed 2026-12-18 with Java 21.0.13, Node 24.22.3, TypeScript 5.9.3, .NET SDK 10.0.405 / runtime 10.0.16 and Python 3.12.14:
 
-- **8/8 local automated tests pass**, covering deterministic golden output, identity/version binding, unsupported constraints, malformed paths, answer/type/cardinality checks, quantity limits, bounded parsing, duplicate keys, precision refusal, error redaction and no source expression execution.
-- **HL7 FHIR Validator CLI 7.0.10, R4 4.0.1: four generated resources, zero errors, six warnings.** Four warnings are absent narrative (dom-6); two are unavailable offline BCP 47 language checks. Local Questionnaire-aware response checks were enabled. HTTP and terminology-server access were disabled for validation.
-- **Negative independent-validation control passed:** replacing a quantity answer with a Boolean produces the expected type error.
-- The Java process-integration snippet ran through OpenJDK 21.0.13 JShell and produced the exact golden result. The .NET sketch was not compiled because the SDK is unavailable.
-- Real public Web Template: **19 source nodes, three projected groups and one quantity question, 15 omitted nodes, 17 error-level loss records and eight warnings**. Strict conversion rejects it. The explicit preview emits a narrow form, synthetic response and value projection. These loss counts are separate from FHIR validator diagnostics.
-- Independent review found and corrected ambiguous AQL paths, conflicting localized labels, multiline answers for single-line questions and unsafe cache fallback. The source AQL path checks are deliberately narrow, not a full AQL parser.
-- Documentation check passed: local links in **33 Markdown files** and parsing of **eight JSON files**. Mermaid sources are supplied; no diagram-rendering compatibility claim is made.
+- **236 Java contract assertions passed**, including adversarial graph, reference, bounds, source-lock, mapping-conflict, strict-loss, coverage, input-limit, Unicode and redaction cases.
+- **Five independent Python JSON Schema tests passed**, including 24 deliberately invalid mutations, schema meta-validation, evidence hashes/pointers and seven example documents.
+- **All seven model/registry/report JSON trees were preserved** by compiled Java and .NET DTOs; TypeScript checked the same literals and Node preserved their trees. .NET contract build: zero errors and warnings.
+- **Six synthetic comparison-fixture tests passed**. Fresh and cached fixture acquisition and candidate replays matched the recorded observations apart from timing/resource metrics.
+- Verified all three recorded result manifests and 29 targeted node probes per candidate through the common summary checker.
+- A clean acquisition of the seven checksum-locked canonical-core dependencies and its test run passed. The complete CI command sequence also passed in a clean local checkout and environment; hosted CI is a separate result.
+- The original eight Node PoC tests and their earlier independent HL7 R4 results remain a separate baseline. The canonical schemas are bridge contracts, not FHIR or openEHR conformance profiles.
 
-See [validation report](docs/research/poc-validation.md) and [machine evidence](docs/research/evidence/poc-validator.json). Download hosts returned transient errors during fresh package retrieval; a later check returned HTTP 200. The checksum-verified cached validation replay passed. This is not an SDC profile, terminology, openEHR RM/OPT or clinical validation pass.
+Java shape checking uses networknt 2.0.8; independent schema checks use Python jsonschema 4.26.0. Agreement on shape does not establish clinical meaning. The existing Milestone 0 HL7 validator evidence remains four resources, zero errors and six warnings, with the wrong-answer-type negative control rejected.
 
-## Architectural decisions
+## Implementation and scope
 
-All [ADRs](docs/adr/0001-linked-intermediate-models.md) remain proposed. Central proposals: linked clinical/form models, explicit loss and equivalence dimensions, version-locked adapters, AI-independent deterministic mapping, and a common-fixture Java/.NET/TypeScript library comparison before production backend selection.
+The current wire contract is [canonical-model-v1.md](docs/specifications/canonical-model-v1.md). Unknown schema versions are rejected; no silent migration from the historical `0.1.0-draft` example or old generic mapping review records occurs. Generic review records in `mappings/generic/rules.json` remain non-executable historical material.
 
-## Current tasks and owner decisions
+`validate` establishes contract consistency. `assess` inventories selected canonical properties and emits `blocked` or `review`, with structural coverage zero and semantic coverage unassessed because no target conversion is performed. M1 rejects fabricated target, behavioural, reconstruction and clinical success claims. Approval fields record assertions; the future application must authenticate reviewers and evidence.
 
-The next task is owner review of the [decision list](docs/architecture/owner-decisions.md), including version baseline, validation gates, initial clinical scope, mapping review authority and library-comparison scope. The review branch is not approval of any architecture or clinical mapping.
+## Current tasks and next step
 
-GitHub delivery is restored: the repository-access check confirms write permission, and `milestone-0/discovery` has been pushed successfully to `helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge`. The branch is available for draft review. No merge or approval of the proposed architecture is implied.
+Review the Milestone 1 branch and comparison decision. The review is stacked on the unmerged Milestone 0 branch. No merge or release has been performed. The recommended next authorized increment is Milestone 2: guarded Web Template normalization into this canonical contract and explicit R4 export with independent validation.
 
-## Open questions and risks
+## Known limitations and risks
 
-- Who approves clinical mappings and generated draft archetypes?
-- Which initial model/profile and SDC dependency baseline should become production scope?
-- Can selected clinical artefacts and instrument translations be redistributed under their own rights?
-- Which Helsenorge computable profiles resolve the documented canonical/datatype discrepancies, and which exact deployed renderer/API versions apply?
-- How will independent openEHR validation avoid relying on the same parser/model implementation twice?
-- Which native library stack best preserves constraints on the same clinical fixtures?
-
-## Known limitations
-
-No full reverse template/archetype generation, canonical Composition conversion, semantic round-trip proof, production API, web workbench, CDR integration, XML parser, expression execution, AI mapping service or Helsenorge adapter is implemented. No clinical metadata or terminology crosswalk is invented. Source-path value projection is not a Composition. The synthetic Web Template is a test fixture, not a clinically approved archetype. Syntactically valid FHIR output can still have substantial source information loss.
-
-No real patient data or production credentials were used. Downloaded third-party models and generated derivatives remain outside source control while clinical attribution/redistribution questions remain open. New application dependencies, native Java/.NET conversion engines, SBOM, deployment containers and comprehensive production scanning are not claimed as complete.
-
-## Next recommended steps
-
-Approve or amend the Milestone 0 proposals, then run the bounded common-fixture technology spike before freezing Milestone 1 schemas and public SDK contracts. Do not proceed automatically.
+- No production converter, reverse template/archetype authoring, canonical Composition engine, SDC runtime, web workbench, API, CDR integration or Helsenorge adapter.
+- No clinical approval, terminology mapping verification or automatic expression execution. Structural agreement never counts as semantic equivalence.
+- Static generated DTOs do not replace schema and invariant checks; JSON decimals use lexical strings, counts use integer tokens.
+- Source hashes and pointers are checked on the synthetic fixture bundle; generic validation does not fetch or authenticate arbitrary sources.
+- The comparison's optional real source and generated derivatives remain outside version control because clinical attribution/redistribution questions persist.
+- Runtime inventories and hashes are not a completed vulnerability audit, release SBOM or blanket licence clearance. Native library upgrades and other platform combinations need new evidence.
+- Production registry signatures, clinical-review authority, namespaces/profile dependencies and Helsenorge discrepancies remain governance/integration work.

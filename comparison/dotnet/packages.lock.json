@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "DotnetOpenEhr.Templates": {
+        "type": "Direct",
+        "requested": "[2026.623.26-beta.0, 2026.623.26-beta.0]",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "zFuhxwfpiCxnqjo3R5LaDoPv7xIjPGxvDQGh5MruB6izUMe/rSj5EAfRIDaIJHC/uEpNZstu75B2B63lNdGA2A==",
+        "dependencies": {
+          "DotnetOpenEhr.Archetypes": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Bmm": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Bmm.Rm": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Odin": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Rm": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Templates.Abstractions": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Archetypes": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "Hj+cFJBlNYxH5aELfnSGHqYAPs9KM3mZLK8/EJhIJOpd9MAzibNR5P0wYMfn5r9Sk8kwbsXU0mRbBHkfUyNukg==",
+        "dependencies": {
+          "DotnetOpenEhr.Bmm": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Bmm.Rm": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Odin": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Terminology": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Bmm": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "9KIu6OOWU589YRHozX7JPEBAFF4eTjYSyLFx3gIzUrowOpTUKEjrAQ58GRTT52+HItpSjP2TPqafHbQzoPLOCw==",
+        "dependencies": {
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0",
+          "DotnetOpenEhr.Odin": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Bmm.Rm": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "frqNmrVbBbRFif3MteS5wVoNg5Epa8BefAaK34NQw0tIG3CIpor7d/UKeo74gBSpxAs9S3BinWGAVwv4EQEkxw==",
+        "dependencies": {
+          "DotnetOpenEhr.Bmm": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Foundation": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "+FlyXYADVgSNSA7kRPT0d/p6EdJrGCl7f5i8Q/OJtKHA0UpGoeemf26IJlWMtLDg2dT9mt3aUrR/4H6OEpcWdw=="
+      },
+      "DotnetOpenEhr.Odin": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "OG8xV5VXJwdVQQtTgYm/nTMx9BYw3nt7LYN9W6GzQRcVTV1WRbLL3ornnN4Xqxy8wb+x/lkJNhK3z6p5uChcxg==",
+        "dependencies": {
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Rm": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "UscBrt2MNqhTjeGS/oUkYfF86Oy0HTzty+VQfQv2PCZalDkqdblkw3rfNufQUP3V7RBF31x0zqbNJ1xqDAPpmg==",
+        "dependencies": {
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Templates.Abstractions": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "jYnQ4uHoXq9gM7JeQOJvuhzv0IYpyLBEnERnIvGE83WJ5CiXzVEjZmffxaih9vEM+c77FMzbMaTOs/rwRErVaA==",
+        "dependencies": {
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0"
+        }
+      },
+      "DotnetOpenEhr.Terminology": {
+        "type": "Transitive",
+        "resolved": "2026.623.26-beta.0",
+        "contentHash": "Lh7uB93bTlGrdUjLmxNbfEIXAn7cFPY7HTYBCU5LKa24vWQU+8WcHNzvr6SI/X1TmL90caSYI+KgKWib0QMBbA==",
+        "dependencies": {
+          "DotnetOpenEhr.Foundation": "2026.623.26-beta.0"
+        }
+      }
+    }
+  }
+}

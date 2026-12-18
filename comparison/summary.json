@@ -1,0 +1,67 @@
+{
+  "scope": "ADL 1.4-era OPT XML v1, not namespace v2 or full clinical conformance",
+  "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
+  "runners": [
+    {
+      "runner": "java",
+      "resultSha256": "fca005953e95b9150444ec42246c1e2391f52c64c7d83d6bd058af8e87d5dfd8",
+      "validCases": 7,
+      "matchingTargetedNodes": 29,
+      "invalidNativeAccepts": [
+        "07-missing-id",
+        "11-unknown-type"
+      ],
+      "nativeRejected": [
+        "08-wrong-namespace",
+        "09-malformed"
+      ],
+      "wrapperBlocked": [
+        "10-doctype"
+      ],
+      "schemaBlocked": [
+        "07-missing-id",
+        "11-unknown-type"
+      ],
+      "projectionErrors": [
+        "12-no-description"
+      ]
+    },
+    {
+      "runner": "typescript",
+      "resultSha256": "a239ce94492494b478eb2211c0f9911aa55281b8d49fdb57571e2b949a8590a1",
+      "validCases": 7,
+      "matchingTargetedNodes": 29,
+      "invalidNativeAccepts": [
+        "07-missing-id",
+        "08-wrong-namespace",
+        "09-malformed",
+        "11-unknown-type"
+      ],
+      "nativeRejected": [],
+      "wrapperBlocked": [
+        "10-doctype"
+      ],
+      "schemaBlocked": [],
+      "projectionErrors": []
+    },
+    {
+      "runner": "dotnet",
+      "resultSha256": "b6f83e3c98161ef1ae2905e346cc806a56f6aa8b8677d9a17013a61a327a7028",
+      "validCases": 7,
+      "matchingTargetedNodes": 29,
+      "invalidNativeAccepts": [
+        "07-missing-id"
+      ],
+      "nativeRejected": [
+        "08-wrong-namespace",
+        "09-malformed",
+        "11-unknown-type"
+      ],
+      "wrapperBlocked": [
+        "10-doctype"
+      ],
+      "schemaBlocked": [],
+      "projectionErrors": []
+    }
+  ]
+}

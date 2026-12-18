@@ -1,0 +1,11 @@
+{
+  "name": "ehrtslib",
+  "version": "0.24.0",
+  "tag": "v0.24",
+  "sourceRevision": "3d75b280506523ce926076104754f9e2408a32c9",
+  "archive": "ehrtslib-v0.24.tar.gz",
+  "directory": "ehrtslib-0.24",
+  "url": "https://codeload.github.com/ErikSundvall/ehrtslib/tar.gz/refs/tags/v0.24",
+  "sha256": "2e16fd6818d3743489b36bb76d9d3903383cda7cb85b2808b5bfd282707fed7f",
+  "license": "Apache-2.0"
+}

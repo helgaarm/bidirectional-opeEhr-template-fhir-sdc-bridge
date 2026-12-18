@@ -52,7 +52,7 @@ node poc/cli.mjs TEMPLATE [--preview] [--answers ANSWERS | --project QUESTIONNAI
 
 ## Process integration sketches
 
-These examples invoke the same Node experiment from the repository root. They require a trusted executable search path and fixed arguments. The Java snippet was executed through OpenJDK 21.0.13 JShell and produced the exact checked-in result. The .NET sketch remains uncompiled because the SDK is unavailable here. Production callers also need execution time and output limits, safe error handling and controlled storage.
+These examples invoke the same Node experiment from the repository root. They require a trusted executable search path and fixed arguments. The Java snippet was executed through OpenJDK 21.0.13 JShell and produced the exact checked-in result. During Milestone 1, the .NET sketch was compiled and executed with SDK 10.0.405 and target net10.0, producing the same JSON. The originally described net8.0 target was not tested. Production callers also need execution time and output limits, safe error handling and controlled storage.
 
 JavaScript/Node.js ES module
 

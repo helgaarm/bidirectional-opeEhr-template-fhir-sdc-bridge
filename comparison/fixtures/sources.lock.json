@@ -1,0 +1,33 @@
+{
+  "retrieved": "2026-12-18",
+  "pins": {
+    "inputs/ehrbase_multi_occurrence.de.opt": {
+      "url": "https://raw.githubusercontent.com/ehrbase/openEHR_SDK/53675f9390e9de8e2e3ea06bddf72dac54c28c91/test-data/src/main/resources/operationaltemplate/ehrbase_multi_occurrence.de.opt",
+      "sha256": "436908c8bd7a8d8320d55aaffe5bbb9b4bdefd22230ee211ad17c7e2bac6b681"
+    },
+    "inputs/multi_occurrence.json": {
+      "url": "https://raw.githubusercontent.com/ehrbase/openEHR_SDK/53675f9390e9de8e2e3ea06bddf72dac54c28c91/test-data/src/main/resources/webtemplate/multi_occurrence.json",
+      "sha256": "d14c4b011bdee846c5a5da173a7746e580c701a01b626af4a01866d12c690cef"
+    },
+    "v1/Template.xsd": {
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Template.xsd",
+      "sha256": "ae34d26444693a9c02072e0f936218f758f6e3c0356e6940469a6109e6ff6510"
+    },
+    "v1/OpenehrProfile.xsd": {
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/OpenehrProfile.xsd",
+      "sha256": "faa8d67637e18578c62f24bb1548ab44198025a9c4fb8478c8c9246e74547355"
+    },
+    "v1/Archetype.xsd": {
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Archetype.xsd",
+      "sha256": "839727a41ba79d123c4c5e214fd05145aa71f19137aa682c68b43a2f2dd19140"
+    },
+    "v1/Resource.xsd": {
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/Resource.xsd",
+      "sha256": "976c4158b85d96f0c64ee8d351e6145fb7439fd3c90f7c565efc6ad24cae5520"
+    },
+    "v1/BaseTypes.xsd": {
+      "url": "https://specifications.openehr.org/releases/ITS-XML/Release-1.0.2/components/ALL/BaseTypes.xsd",
+      "sha256": "9b9e5b2d17d987fed9810ffb060d747e2d9e2de9a8896a890fb5bdb0275a7108"
+    }
+  }
+}

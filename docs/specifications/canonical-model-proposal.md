@@ -1,6 +1,6 @@
 # Linked intermediate representation proposal
 
-Status: conceptual, version `0.1.0-draft`. This is not an implemented canonical engine or a final schema. A production schema and native Java/.NET/TypeScript definitions are Milestone 1 work after approval.
+Status: historical Milestone 0 proposal. The approved Milestone 1 experimental `0.1.0` contracts are documented in [canonical-model-v1.md](canonical-model-v1.md). This illustrative draft is not an accepted wire format and is not migrated automatically.
 
 ## Four linked parts
 

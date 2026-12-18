@@ -1,42 +1,46 @@
 # openEHR–FHIR SDC Bridge
 
-A vendor-neutral research project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
+A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 0: discovery and a bounded proof of concept.** Production architecture is proposed and requires owner approval. This repository is not a production clinical converter. openEHR and FHIR SDC are not assumed to be semantically equivalent.
+**Milestone 1: canonical contracts and an executed technology comparison.** The owner approved proceeding from discovery. Java is the selected backend direction, supported by the [same-fixture comparison](docs/comparison/decision.md). Java, JavaScript/TypeScript and .NET share generated contract definitions. This is an experimental interoperability foundation, not a production clinical converter.
 
 ## Start here
 
-- [Project status and test results](PROJECT_STATUS.md)
-- [Research reports and evidence](docs/research/references.md)
-- [Feasibility assessment](docs/research/feasibility-assessment.md)
-- [Architecture proposal and Mermaid diagrams](docs/architecture/overview.md)
-- [Canonical model proposal](docs/specifications/canonical-model-proposal.md)
-- [Bidirectional feature matrix](docs/mappings/feature-matrix.md) and [mapping specification](docs/mappings/mapping-specification.md)
-- [Technology evaluation](docs/research/library-comparison.md) and [proposed ADR](docs/adr/0003-technology-evaluation.md)
-- [Supported features and limitations](docs/specifications/support-matrix.md)
-- [Prioritized backlog](docs/architecture/roadmap.md) and [owner decisions](docs/architecture/owner-decisions.md)
+- [Project status, tests and limitations](PROJECT_STATUS.md)
+- [Executed Java/TypeScript/.NET comparison](docs/comparison/decision.md) and [ADR 0005](docs/adr/0005-milestone1-java-contract-core.md)
+- [Canonical model contract](docs/specifications/canonical-model-v1.md), [JSON Schemas](schemas/) and [generated types](contracts/)
+- [Architecture and Mermaid diagrams](docs/architecture/overview.md)
+- [Research and evidence](docs/research/references.md), [feasibility](docs/research/feasibility-assessment.md) and [mapping matrix](docs/mappings/feature-matrix.md)
+- [Supported features](docs/specifications/support-matrix.md) and [roadmap](docs/architecture/roadmap.md)
 
-## Run the local experiment
+## Run the Milestone 1 reference library
 
-Requires Node.js 22 or later. No production service, AI provider or patient credentials are needed.
+Requires Java 21, Python 3 and curl for initial acquisition. The acquisition command downloads only seven pinned runtime JARs and verifies their SHA-256 values. Later runs use the local cache without network requests.
+
+```sh
+python3 scripts/core.py --fetch test
+python3 scripts/core.py validate model examples/canonical/temperature.json
+python3 scripts/core.py validate registry examples/registry/draft.json
+python3 scripts/core.py assess examples/canonical/temperature.json examples/registry/draft.json forward strict 2026-12-18
+```
+
+The assessment exits **3** with a `blocked` report in this example. It inventories canonical properties and records missing implementation; it does not convert them. No target, semantic or behavioural success is inferred from shape validation. See the [contract guide](docs/specifications/canonical-model-v1.md) for API, exact rule selection, generated types, validation layers, dependency locks and migration policy.
+
+## Discovery experiment
+
+The original dependency-free Node.js experiment remains separate:
 
 ```sh
 node --test tests/poc.test.mjs
 node poc/cli.mjs examples/poc/template.json --answers examples/poc/answers.json
 ```
 
-See the [PoC guide](docs/tutorials/proof-of-concept.md) for the pinned public body-temperature model, synthetic answers, independent validation and Java/Node/.NET integration examples. Third-party source models are fetched out of tree to keep their provenance and redistribution questions explicit.
+See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperature model, synthetic answers and independent R4 validation. The real-model preview retains only four of nineteen nodes. It does not create an openEHR Composition, prove semantic round-trip equivalence or claim SDC conformance.
 
-The experiment supports a narrow Questionnaire preview and source-path value projection. It does **not** generate a valid openEHR Composition or template, prove semantic round-trip equivalence, or claim SDC profile conformance. Preview losses and validation boundaries must be read with its output.
+## Principles and boundaries
 
-## Direction
+Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-The proposed architecture separates clinical constraints, form behaviour and explicit versioned bindings. A deterministic core should work without AI; optional suggestions require human review before becoming approved mappings. All conversions must account for information loss, version differences and unresolved clinical semantics.
+There is no production API, web workbench, generic bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. New work stops at Milestone 1; subsequent milestones, merges, releases and package publication require authorization.
 
-The technology assessment covers Java, JavaScript/Node.js, .NET and Python. React/TypeScript is the preferred future frontend. A JVM standards-library spike is proposed; the small Node experiment does not commit the production backend.
-
-## Contributing and licence
-
-Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and the [licensing assessment](docs/research/licensing-analysis.md). Only synthetic clinical data belongs in public examples. The existing project [MIT licence](LICENSE) remains unchanged; third-party software, clinical models and terminology have separate rights.
-
-No full application, runtime CDR demo, merge, package publication or release is part of this milestone. Approval is required before proceeding to Milestone 1.
+Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

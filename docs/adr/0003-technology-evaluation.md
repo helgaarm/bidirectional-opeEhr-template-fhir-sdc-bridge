@@ -1,6 +1,6 @@
 # ADR 0003 — Evaluate a JVM standards core with cross-language contracts
 
-Status: **Proposed — owner approval required**
+Status: **Completed by the approved Milestone 1 comparison; superseded by [ADR 0005](0005-milestone1-java-contract-core.md).** The text below records the original comparison proposal.
 
 Evidence: [library comparison](../research/library-comparison.md), [prior art](../research/existing-converters.md) and [licensing](../research/licensing-analysis.md).
 

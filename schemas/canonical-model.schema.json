@@ -1,0 +1,1696 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:canonical-model:0.1.0",
+  "title": "ModelPackage",
+  "type": "object",
+  "description": "Experimental linked model for definition-level analysis. Shape validation does not check links or clinical correctness.",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "metadata",
+    "sources",
+    "dependencies",
+    "clinical",
+    "form",
+    "bindings",
+    "expressions",
+    "constructs",
+    "context"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/Id"
+    },
+    "version": {
+      "$ref": "#/$defs/Version"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 4096,
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/Dependency"
+      }
+    },
+    "clinical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/ClinicalNode"
+          }
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/FormItem"
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/Binding"
+      }
+    },
+    "expressions": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/Expression"
+      }
+    },
+    "constructs": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/SourceConstruct"
+      }
+    },
+    "context": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/ContextRequirement"
+      }
+    },
+    "registry": {
+      "$ref": "#/$defs/Dependency"
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "Version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$(?![\\s\\S])"
+    },
+    "Direction": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "reverse"
+      ]
+    },
+    "Classification": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "structural",
+        "conditional",
+        "approximate",
+        "metadata",
+        "external",
+        "human",
+        "unsupported"
+      ]
+    },
+    "Language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[A-Za-z]{2,8}(-[a-zA-Z0-9]{1,8})*$(?![\\s\\S])"
+    },
+    "Approval": {
+      "type": "object",
+      "description": "An approval record is an assertion. Its authority must be established separately.",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "proposed",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$(?![\\s\\S])"
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "reviewer",
+              "reviewedAt",
+              "evidence",
+              "rationale"
+            ]
+          }
+        }
+      ]
+    },
+    "Decimal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$(?![\\s\\S])"
+    },
+    "Bounds": {
+      "type": "object",
+      "description": "Null max denotes an explicitly unbounded upper limit.",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Existence": {
+      "type": "object",
+      "description": "Existence of an attribute, independent of its contents.",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "Cardinality": {
+      "type": "object",
+      "description": "Cardinality of the attribute collection across object alternatives.",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "ordered",
+        "unique"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "unique": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/Limit"
+        },
+        "max": {
+          "$ref": "#/$defs/Limit"
+        }
+      },
+      "minProperties": 1
+    },
+    "Limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "inclusive"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "inclusive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Unit": {
+      "type": "object",
+      "description": "Unit-specific limits. A symbol alone cannot establish system or unit equivalence.",
+      "additionalProperties": false,
+      "required": [
+        "symbol"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "range": {
+          "$ref": "#/$defs/Range"
+        },
+        "precision": {
+          "$ref": "#/$defs/Bounds"
+        }
+      }
+    },
+    "Quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "units"
+      ],
+      "properties": {
+        "units": {
+          "type": "array",
+          "maxItems": 256,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Unit"
+          }
+        }
+      }
+    },
+    "Term": {
+      "type": "object",
+      "description": "A local code remains scoped to its source artefact.",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "code",
+        "language",
+        "status"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": [
+            "local",
+            "system"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "proposed",
+            "verified",
+            "rejected"
+          ]
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "archetypeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "strength": {
+          "type": "string",
+          "enum": [
+            "required",
+            "extensible",
+            "preferred",
+            "example",
+            "unknown"
+          ]
+        },
+        "equivalence": {
+          "type": "string",
+          "enum": [
+            "relatedto",
+            "equivalent",
+            "equal",
+            "wider",
+            "subsumes",
+            "narrower",
+            "specializes",
+            "inexact",
+            "unmatched",
+            "disjoint",
+            "unknown"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "concept",
+            "answer",
+            "unit",
+            "null-flavour",
+            "statistic",
+            "mapping"
+          ]
+        },
+        "valueSet": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "valueSetVersion": {
+          "$ref": "#/$defs/Version"
+        },
+        "expansionSha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "local"
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "archetypeId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "system"
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "system"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "version",
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "Semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "proposed",
+            "verified",
+            "rejected"
+          ]
+        },
+        "terms": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Term"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "Opaque source locator. An empty pointer can identify the root document.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "pointer"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pointer": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "syntax": {
+          "type": "string",
+          "enum": [
+            "json-pointer",
+            "xml-path",
+            "aql-path",
+            "archetype-path",
+            "fhir-path",
+            "web-template-path",
+            "opaque"
+          ]
+        }
+      }
+    },
+    "Translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "text"
+      ],
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        }
+      }
+    },
+    "Dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "description": "Each digest covers the original bytes, before decoding.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "format",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "dialect": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "artifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "artifactVersion": {
+          "$ref": "#/$defs/Version"
+        }
+      }
+    },
+    "Metadata": {
+      "type": "object",
+      "description": "The package lifecycle is separate from the source artefact lifecycle.",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "language",
+        "status"
+      ],
+      "properties": {
+        "title": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Translation"
+          }
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active",
+            "retired",
+            "unknown"
+          ]
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "description": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Translation"
+          }
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "authors": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "related": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "created": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$(?![\\s\\S])"
+        }
+      }
+    },
+    "Literal": {
+      "type": "object",
+      "description": "An inert typed source literal, never implicitly coerced or evaluated.",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "lexical"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/Id"
+        },
+        "lexical": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "allowed",
+            "default",
+            "assumed",
+            "fixed",
+            "initial",
+            "candidate"
+          ]
+        },
+        "precision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "ClinicalNode": {
+      "type": "object",
+      "description": "A containment node. parentId describes containment only. Keep specialization and slots separate.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rmClass",
+        "sourceRefs",
+        "semantics"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "parentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "rmClass": {
+          "$ref": "#/$defs/Id"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "semantics": {
+          "$ref": "#/$defs/Semantics"
+        },
+        "archetypeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "attribute": {
+          "$ref": "#/$defs/Id"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "typeAlternatives": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "choiceGroup": {
+          "$ref": "#/$defs/Id"
+        },
+        "labels": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Translation"
+          }
+        },
+        "occurrences": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "existence": {
+          "$ref": "#/$defs/Existence"
+        },
+        "cardinality": {
+          "$ref": "#/$defs/Cardinality"
+        },
+        "quantity": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "range": {
+          "$ref": "#/$defs/Range"
+        },
+        "precision": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "values": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Literal"
+          }
+        },
+        "pattern": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dialect",
+            "text"
+          ],
+          "properties": {
+            "dialect": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+            },
+            "flags": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+            }
+          }
+        },
+        "nullPolicy": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "prohibited",
+            "explicit-flavour",
+            "optional"
+          ]
+        },
+        "nullFlavours": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Term"
+          }
+        },
+        "expressionIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "constructIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "specializesId": {
+          "$ref": "#/$defs/Id"
+        },
+        "slotIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      }
+    },
+    "FormItem": {
+      "type": "object",
+      "description": "Presentation hierarchy and order are independent of clinical containment.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "linkId",
+        "kind",
+        "order",
+        "labels",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "parentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "linkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "group",
+            "question",
+            "display"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "labels": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Translation"
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "help": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Translation"
+          }
+        },
+        "instructions": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Translation"
+          }
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "repeats": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "controls": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "answerType": {
+          "$ref": "#/$defs/Id"
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Term"
+          }
+        },
+        "initial": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Literal"
+          }
+        },
+        "expressionIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "constructIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "concepts": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Term"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "question"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "answerType"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "group"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "answerType": false,
+              "options": false,
+              "initial": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "display"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "answerType": false,
+              "options": false,
+              "initial": false,
+              "repeats": false
+            }
+          }
+        }
+      ]
+    },
+    "Expression": {
+      "type": "object",
+      "description": "Source text is inert even when required by the model. No evaluator is specified.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "language",
+        "version",
+        "context",
+        "purpose",
+        "text",
+        "sourceRefs",
+        "required",
+        "executable"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "enablement",
+            "visibility",
+            "calculation",
+            "population",
+            "extraction",
+            "constraint",
+            "initial",
+            "candidate",
+            "query",
+            "other"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "executable": {
+          "type": "boolean",
+          "const": false
+        },
+        "dependsOn": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "constructIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      }
+    },
+    "SourceConstruct": {
+      "type": "object",
+      "description": "Explicit source extension. SHA-256 covers the UTF-8 bytes of the decoded payload string.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "namespace",
+        "version",
+        "sourceRefs",
+        "preservation",
+        "required",
+        "modifier",
+        "mediaType",
+        "payload",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "preservation": {
+          "type": "string",
+          "enum": [
+            "metadata",
+            "reconstruction",
+            "unsupported"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "modifier": {
+          "type": "boolean"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "payload": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+        }
+      }
+    },
+    "Binding": {
+      "type": "object",
+      "description": "Here sourceRefs and targetRefs are endpoint IDs. Forward means clinical nodes to form items.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "direction",
+        "sourceRefs",
+        "targetRefs",
+        "property",
+        "classification",
+        "approval",
+        "preconditions",
+        "losses"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "targetRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "property": {
+          "$ref": "#/$defs/Id"
+        },
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "approval": {
+          "$ref": "#/$defs/Approval"
+        },
+        "preconditions": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "losses": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "ruleId": {
+          "$ref": "#/$defs/Id"
+        },
+        "constructIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "requiredExtensions": {
+          "type": "array",
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "reversibility": {
+          "type": "string",
+          "enum": [
+            "reversible",
+            "conditional",
+            "metadata-only",
+            "irreversible",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        }
+      }
+    },
+    "ContextRequirement": {
+      "type": "object",
+      "description": "Requirements for instance context. These records never carry patient values.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "status",
+        "required",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "subject",
+            "respondent",
+            "encounter",
+            "participation",
+            "author",
+            "composer",
+            "event-time",
+            "interval",
+            "statistic",
+            "protocol",
+            "state",
+            "provenance",
+            "occurrence",
+            "missingness",
+            "null-flavour",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "proposed",
+            "verified",
+            "rejected"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "nodeId": {
+          "$ref": "#/$defs/Id"
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "constructIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      }
+    }
+  }
+}

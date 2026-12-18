@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "0.1.0",
+  "engineVersion": "0.1.0",
+  "conversionId": "assessment-871af92e10ced64d4305a8cb",
+  "date": "2026-12-18",
+  "modelId": "boolean-example",
+  "modelVersion": "0.1.0",
+  "modelSha256": "3e84948b3ded00eda1eb3605bf6b7c23273ae86163fae8368a3a2cfa946b4a4a",
+  "registryId": "demo-registry",
+  "registryVersion": "0.1.0",
+  "registrySha256": "40bb182130bcd83078532e2541d5724fd6eec23c0b8e8929699f4ff8ea59040f",
+  "targetStandardVersion": "4.0.1",
+  "direction": "forward",
+  "mode": "extended",
+  "ledger": [
+    {
+      "sourceId": "checked",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "checked",
+      "property": "occurrences",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "checked",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "checked",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "checked",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    }
+  ],
+  "losses": [
+    {
+      "sourceId": "checked",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "checked",
+      "property": "occurrences",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "checked",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "checked",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "checked",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    }
+  ],
+  "coverage": {
+    "structural": {
+      "total": 5,
+      "covered": 0
+    },
+    "semantic": {
+      "status": "not-assessed",
+      "total": 5,
+      "covered": 0
+    }
+  },
+  "status": "review",
+  "validation": [
+    {
+      "scope": "target",
+      "tool": "bridge-milestone1",
+      "version": "0.1.0",
+      "status": "not-run",
+      "evidence": [],
+      "reason": "No target conversion is implemented in Milestone 1"
+    }
+  ],
+  "behaviour": "not-assessed",
+  "presentation": "not-assessed",
+  "reconstruction": "not-assessed"
+}

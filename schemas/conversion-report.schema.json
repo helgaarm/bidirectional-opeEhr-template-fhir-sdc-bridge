@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:conversion-report:0.1.0",
+  "title": "ConversionReport",
+  "type": "object",
+  "description": "Experimental assessment record. No generated target or clinical conformance is implied.",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "conversionId",
+    "date",
+    "engineVersion",
+    "modelId",
+    "modelVersion",
+    "registryId",
+    "registryVersion",
+    "targetStandardVersion",
+    "direction",
+    "mode",
+    "status",
+    "ledger",
+    "coverage",
+    "losses",
+    "validation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "conversionId": {
+      "$ref": "#/$defs/Id"
+    },
+    "date": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$(?![\\s\\S])"
+    },
+    "engineVersion": {
+      "$ref": "#/$defs/Version"
+    },
+    "modelId": {
+      "$ref": "#/$defs/Id"
+    },
+    "modelVersion": {
+      "$ref": "#/$defs/Version"
+    },
+    "modelSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "registryId": {
+      "$ref": "#/$defs/Id"
+    },
+    "registryVersion": {
+      "$ref": "#/$defs/Version"
+    },
+    "registrySha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "targetStandardVersion": {
+      "$ref": "#/$defs/Version"
+    },
+    "direction": {
+      "$ref": "#/$defs/Direction"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "strict",
+        "extended",
+        "semantic",
+        "reconstruction"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "blocked",
+        "review",
+        "accepted"
+      ]
+    },
+    "ledger": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/LedgerEntry"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural",
+        "semantic"
+      ],
+      "properties": {
+        "structural": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "semantic": {
+          "$ref": "#/$defs/SemanticCoverage"
+        }
+      }
+    },
+    "losses": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/Loss"
+      }
+    },
+    "validation": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/Validation"
+      }
+    },
+    "behaviour": {
+      "type": "string",
+      "enum": [
+        "not-assessed",
+        "verified",
+        "partial",
+        "failed"
+      ]
+    },
+    "presentation": {
+      "type": "string",
+      "enum": [
+        "not-assessed",
+        "verified",
+        "partial",
+        "failed"
+      ]
+    },
+    "reconstruction": {
+      "type": "string",
+      "enum": [
+        "not-assessed",
+        "verified",
+        "partial",
+        "failed"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ledger": {
+            "type": "array",
+            "minItems": 1
+          },
+          "losses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "warning",
+                    "info"
+                  ]
+                }
+              }
+            }
+          },
+          "validation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "unavailable",
+                    "not-run"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "Version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$(?![\\s\\S])"
+    },
+    "Direction": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "reverse"
+      ]
+    },
+    "Classification": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "structural",
+        "conditional",
+        "approximate",
+        "metadata",
+        "external",
+        "human",
+        "unsupported"
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "covered"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "covered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "SemanticCoverage": {
+      "type": "object",
+      "description": "Verified clinical meaning is counted independently of structural coverage.",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "covered",
+        "status"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "covered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not-assessed",
+            "assessed"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not-assessed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "covered": {
+                "const": 0
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "assessed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LedgerEntry": {
+      "type": "object",
+      "description": "One named source property in one direction. The two coverage flags have different meanings.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "property",
+        "classification",
+        "targetIds",
+        "required",
+        "structural",
+        "semantic"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "property": {
+          "$ref": "#/$defs/Id"
+        },
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "targetIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "structural": {
+          "type": "boolean"
+        },
+        "semantic": {
+          "type": "boolean"
+        },
+        "ruleId": {
+          "$ref": "#/$defs/Id"
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "sourcePointer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "targetPointers": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "bindingId": {
+          "$ref": "#/$defs/Id"
+        },
+        "occurrenceIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "preservation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metadata",
+            "extension",
+            "external",
+            "reconstruction"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "semantic": {
+                "const": true
+              }
+            },
+            "required": [
+              "semantic"
+            ]
+          },
+          "then": {
+            "required": [
+              "ruleId",
+              "evidence"
+            ],
+            "properties": {
+              "classification": {
+                "type": "string",
+                "enum": [
+                  "exact",
+                  "conditional"
+                ]
+              },
+              "targetIds": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structural": {
+                "const": true
+              }
+            },
+            "required": [
+              "structural"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetIds": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Loss": {
+      "type": "object",
+      "description": "Use a stable diagnostic code and sanitized detail. Never include patient data.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "property",
+        "code",
+        "severity"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "property": {
+          "$ref": "#/$defs/Id"
+        },
+        "code": {
+          "$ref": "#/$defs/Id"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "structural",
+            "semantic",
+            "behavioural",
+            "presentation",
+            "reconstruction"
+          ]
+        },
+        "sourcePointer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "targetPointer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "constructId": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "Validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "tool",
+        "version",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "unavailable",
+            "not-run"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "independent": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

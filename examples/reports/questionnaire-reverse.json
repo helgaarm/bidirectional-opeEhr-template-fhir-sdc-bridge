@@ -1,0 +1,284 @@
+{
+  "schemaVersion": "0.1.0",
+  "engineVersion": "0.1.0",
+  "conversionId": "assessment-1e9af0e665c0318c51862bd7",
+  "date": "2026-12-18",
+  "modelId": "questionnaire-example",
+  "modelVersion": "0.1.0",
+  "modelSha256": "dbcab9c9cafd1b47723e2df7bf2ceb962016f4d02a29d3e639af74b879a712c0",
+  "registryId": "demo-registry",
+  "registryVersion": "0.1.0",
+  "registrySha256": "40bb182130bcd83078532e2541d5724fd6eec23c0b8e8929699f4ff8ea59040f",
+  "targetStandardVersion": "1.1.0",
+  "direction": "reverse",
+  "mode": "strict",
+  "ledger": [
+    {
+      "sourceId": "current",
+      "property": "answerType",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "current",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "current",
+      "property": "kind",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "current",
+      "property": "labels",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "current",
+      "property": "linkId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "current",
+      "property": "order",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "current",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "answerType",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "expressionIds",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "kind",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "labels",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "linkId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "order",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "prior",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "show-prior",
+      "property": "expressions",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    }
+  ],
+  "losses": [
+    {
+      "sourceId": "current",
+      "property": "answerType",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "current",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "current",
+      "property": "kind",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "current",
+      "property": "labels",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "current",
+      "property": "linkId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "current",
+      "property": "order",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "current",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "answerType",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "expressionIds",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "kind",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "labels",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "linkId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "order",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "prior",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "show-prior",
+      "property": "expressions",
+      "code": "NOT_IMPLEMENTED",
+      "severity": "error"
+    }
+  ],
+  "coverage": {
+    "structural": {
+      "total": 16,
+      "covered": 0
+    },
+    "semantic": {
+      "status": "not-assessed",
+      "total": 16,
+      "covered": 0
+    }
+  },
+  "status": "blocked",
+  "validation": [
+    {
+      "scope": "target",
+      "tool": "bridge-milestone1",
+      "version": "0.1.0",
+      "status": "not-run",
+      "evidence": [],
+      "reason": "No target conversion is implemented in Milestone 1"
+    }
+  ],
+  "behaviour": "not-assessed",
+  "presentation": "not-assessed",
+  "reconstruction": "not-assessed"
+}

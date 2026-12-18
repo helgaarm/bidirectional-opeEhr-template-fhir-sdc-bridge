@@ -1,0 +1,27 @@
+{
+  "resourceType": "Questionnaire",
+  "status": "draft",
+  "experimental": true,
+  "language": "en",
+  "item": [
+    {
+      "linkId": "current",
+      "type": "string",
+      "text": "Symptoms"
+    },
+    {
+      "linkId": "prior",
+      "type": "string",
+      "text": "Symptoms",
+      "extension": [
+        {
+          "url": "https://example.org/fhir/StructureDefinition/show-when",
+          "valueExpression": {
+            "language": "text/fhirpath",
+            "expression": "%resource.item.where(linkId = 'current').answer.value.exists()"
+          }
+        }
+      ]
+    }
+  ]
+}

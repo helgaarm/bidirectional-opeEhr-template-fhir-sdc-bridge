@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Status: proposed. Milestone 0 delivers research and a bounded experiment; approval is required before production architecture commitments or Milestone 1. No full application is included in this milestone.
+Status: Milestone 1 approved. TECH-1 and the experimental IR-1/2/3 foundation are implemented; see [current status](../../PROJECT_STATUS.md), [comparison](../comparison/decision.md) and [canonical contract](../specifications/canonical-model-v1.md) for actual coverage. Later rows remain a backlog, not implemented features.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
