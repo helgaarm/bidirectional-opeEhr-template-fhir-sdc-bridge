@@ -3,7 +3,6 @@ package org.openehr.bridge;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import java.net.URI;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -105,14 +104,12 @@ final class HelsenorgeResponse {
         if (!completed && !"in-progress".equals(text(r, "status"))) error("QR_STATUS", "/status");
 
         String url = text(q, "url"), version = text(q, "version");
-        if (!canonical(url)) formError("QR_FORM_URL", "/url");
-        if (!version.matches("[A-Za-z0-9][A-Za-z0-9_.+-]{0,95}")) formError("QR_FORM_VERSION", "/version");
+        if (!HelsenorgeForms.canonical(url)) formError("QR_FORM_URL", "/url");
+        if (!HelsenorgeForms.version(version)) formError("QR_FORM_VERSION", "/version");
         if (!(url + "|" + version).equals(text(r, "questionnaire"))) error("QR_QUESTIONNAIRE", "/questionnaire");
         String language = text(q, "language");
         String primary = language.split("-", 2)[0].toLowerCase(Locale.ROOT);
-        if (language.length() > 48 || !language.matches("[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*")
-                || primary.equals("und") || !DefinitionQuestionnaire.language(language))
-            formError("QR_FORM_LANGUAGE", "/language");
+        if (!HelsenorgeForms.language(language)) formError("QR_FORM_LANGUAGE", "/language");
         if (!completed && !r.has("language")) warn("QR_LANGUAGE_UNAVAILABLE", "/language");
         else if (!language.equals(text(r, "language"))) error("QR_LANGUAGE", "/language");
         else if (!LANGUAGES.contains(primary)) warn("QR_LANGUAGE_REVIEW", "/language");
@@ -379,8 +376,8 @@ final class HelsenorgeResponse {
 
     private static boolean coding(JsonNode value) {
         String system = text(value, "system");
-        return only(value, CODING) && code(value.path("code"))
-                && (canonical(system) || system.length() <= 256 && system.matches("urn:oid:[0-2](\\.(0|[1-9][0-9]*))+"))
+        return only(value, CODING) && HelsenorgeForms.code(value.path("code"))
+                && HelsenorgeForms.codingSystem(system)
                 && (!value.has("version") || string(value.get("version")))
                 && (!value.has("display") || string(value.get("display")));
     }
@@ -404,22 +401,6 @@ final class HelsenorgeResponse {
         String value = node.textValue();
         return value.length() <= 4096 && FhirR4Exporter.validText(value) && value.codePoints().noneMatch(c ->
                 c >= 0xd800 && c <= 0xdfff || c >= 0x202a && c <= 0x202e || c >= 0x2066 && c <= 0x2069);
-    }
-
-    private static boolean code(JsonNode node) {
-        if (!string(node)) return false;
-        String code = node.textValue();
-        return !code.startsWith(" ") && !code.endsWith(" ") && !code.contains("  ")
-                && code.codePoints().noneMatch(c -> c != ' ' && (Character.isSpaceChar(c) || Character.isWhitespace(c)));
-    }
-
-    private static boolean canonical(String value) {
-        if (value.length() > 1024) return false;
-        try {
-            URI uri = URI.create(value);
-            return ("http".equals(uri.getScheme()) || "https".equals(uri.getScheme())) && uri.getHost() != null
-                    && uri.getUserInfo() == null && uri.getQuery() == null && uri.getFragment() == null;
-        } catch (IllegalArgumentException ex) { return false; }
     }
 
     private static boolean integer(JsonNode value) {

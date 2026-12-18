@@ -5,7 +5,7 @@
 | Check | Observed evidence |
 |---|---|
 | Java 21 generic core | 5,095 existing checks passed without including the national profile in the build. |
-| [Isolated Java profile](../../profiles/helsenorge/test/) | 1,482 checks passed across projection, locale and replay (403), typed response (990) and Task (89). All three extended projections and independent localizations reproduced the follow-up fixture bytes. The six cross-language pairs were blocked. |
+| [Isolated Java profile](../../profiles/helsenorge/test/) | 1,527 checks passed across projection, locale and replay (448), typed response (990) and Task (89). All three extended projections and independent localizations reproduced the follow-up fixture bytes. The six cross-language pairs were blocked. | A numeric digest and five invalid code whitespace patterns failed without normalization.
 | [CLI and client contracts](../../validation/helsenorge/test_profile.py) | Six tests passed. Three manifests passed Draft 2020-12 schema checks. Java, Node and .NET returned identical report bytes for each matching pair and redacted a mismatch. A stale Task focus failed before a corrected local reference located Nynorsk. |
 | [Package acquisition](helsenorge-packages.md) and [validator tests](helsenorge-validation.md) | Seven lock, archive and safety tests and three validator staging tests passed. Offline HL7 evidence matched the recorded JSON. |
 | [R4 and explicit SDF checks](helsenorge-validation.md) | Nine base resources had zero errors and 15 warnings. Six of the same resources under the explicit drafts had zero errors and eight warnings. Eight malformed controls failed. Seven probes showed gaps in the checks. |

@@ -24,8 +24,9 @@ final class HelsenorgeTranslations {
                 || !mapping.path("id").asText("").matches("[a-z][a-z0-9.-]{0,95}") || !mapping.path("id").isTextual()
                 || !version(mapping.path("version").textValue()) || !label(mapping.path("author"))
                 || !mapping.path("variants").isArray() || mapping.get("variants").isEmpty()
-                || mapping.get("variants").size() > 16 || mapping.has("webTemplateSha256") &&
-                !mapping.path("webTemplateSha256").asText("").matches("[0-9a-f]{64}")) {
+                || mapping.get("variants").size() > 16 || mapping.has("webTemplateSha256")
+                && (!mapping.get("webTemplateSha256").isTextual()
+                || !mapping.get("webTemplateSha256").textValue().matches("[0-9a-f]{64}"))) {
             review.error("mapping", "", "TRANSLATION_MANIFEST_INVALID");
             return null;
         }

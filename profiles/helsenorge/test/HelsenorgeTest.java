@@ -156,6 +156,8 @@ public final class HelsenorgeTest {
                 "TRANSLATION_SOURCE_MISMATCH");
         blocked(req("project", compact(JsonIO.parseDefinition(template)), map, "nb"), "TRANSLATION_TEMPLATE_MISMATCH");
         blocked(req("localize", source, compact(edit(map, m -> m.put("approved", true))), "nb"), "TRANSLATION_MANIFEST_INVALID");
+        var numeric = edit(map, m -> m.put("webTemplateSha256", new java.math.BigInteger("1".repeat(64))));
+        blocked(req("localize", source, compact(numeric), "nn"), "TRANSLATION_MANIFEST_INVALID");
         for (String field : List.of("language", "id", "url"))
             blocked(req("localize", source, compact(edit(map, m ->
                     at(m, "/variants/2").set(field, m.at(VARIANT + "/" + field)))), "nb"), "VARIANT_IDENTITY_COLLISION");
@@ -267,6 +269,13 @@ public final class HelsenorgeTest {
         for (String field : List.of("system", "version", "code"))
             check(original.at(path).get(field).equals(target.at(path).get(field)));
         check("Telefon".equals(target.at(path + "/display").textValue()));
+        for (String bad : List.of(" call", "call ", "call  later", "call\nlater", "call\u00a0later")) {
+            var changed = edit(source, q -> at(q, path).put("code", bad));
+            blocked(inspect(changed), "CODING_INCOMPLETE");
+            var rebound = edit(map, m -> m.put("sourceSha256", Bridge.sha256(compact(changed))));
+            blocked(req("localize", compact(changed), compact(rebound), "nn"), "CODING_INCOMPLETE");
+        }
+        check(HelsenorgeForms.code(JsonIO.MAPPER.getNodeFactory().textNode("call later")));
         var stale = edit(source, q -> at(q, "/item/1/enableWhen/0/answerCoding").put("display", "Phone"));
         var locked = edit(map, m -> m.put("sourceSha256", Bridge.sha256(compact(stale))));
         blocked(req("localize", compact(stale), compact(locked), "nn"), "LANGUAGE_DEPENDENT_RULE");

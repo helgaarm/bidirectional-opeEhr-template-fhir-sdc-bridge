@@ -19,7 +19,7 @@
 
 ## Test results
 
-On 2026-12-18 the [local profile](docs/research/milestone9-validation.md) passed 1,482 Java checks and six schema, CLI, workflow and client tests. The 5,095 generic Java checks, 25 frontend tests, 11 loopback tests and 21 Chromium scenarios passed. All three language variants reproduced the expected bytes. Client reports matched across Java, Node.js and .NET.
+On 2026-12-18 the [local profile](docs/research/milestone9-validation.md) passed 1,527 Java checks and six schema, CLI, workflow and client tests. The 5,095 generic Java checks, 25 frontend tests, 11 loopback tests and 21 Chromium scenarios passed. All three language variants reproduced the expected bytes. Client reports matched across Java, Node.js and .NET.
 
 [HL7 Validator 7.0.10](docs/research/helsenorge-validation.md) found no instance errors across nine base R4 checks (15 warnings), six repeated draft-profile checks (eight warnings) and two further base R4 drafts (two warnings). **The published definitions themselves produced 15 errors in ten of eleven files.** All 33 [Refero scenarios](docs/research/helsenorge-refero.md) reproduced expected behaviour, including lost language/version and an unsolicited false Boolean. No NHN conformance claim.
 

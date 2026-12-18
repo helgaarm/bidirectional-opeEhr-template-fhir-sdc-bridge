@@ -42,6 +42,18 @@ final class HelsenorgeForms {
         } catch (IllegalArgumentException ex) { return false; }
     }
     static boolean version(String value) { return value != null && value.matches("[A-Za-z0-9][A-Za-z0-9_.+-]{0,95}"); }
+    static boolean codingSystem(String system) {
+        return canonical(system) || system != null && system.length() <= 256
+                && system.matches("urn:oid:[0-2](\\.(0|[1-9][0-9]*))+");
+    }
+
+    // R4 code permits single internal spaces only. Trimming would change the identifier.
+    static boolean code(JsonNode node) {
+        if (!label(node)) return false;
+        String code = node.textValue();
+        return code.length() <= 4096 && !code.startsWith(" ") && !code.endsWith(" ") && !code.contains("  ")
+                && code.codePoints().noneMatch(c -> c != ' ' && (Character.isSpaceChar(c) || Character.isWhitespace(c)));
+    }
     static boolean subset(JsonNode node, Set<String> fields) {
         return node.isObject() && node.properties().stream().allMatch(p -> fields.contains(p.getKey()));
     }
@@ -198,7 +210,7 @@ final class HelsenorgeForms {
 
     private void coding(JsonNode node, String path) {
         codes++;
-        if (!subset(node, CODING) || !label(node.path("system")) || !label(node.path("code"))
+        if (!subset(node, CODING) || !label(node.path("system")) || !code(node.path("code"))
                 || (node.has("version") && !label(node.path("version")))
                 || (node.has("display") && !label(node.path("display")))
                 || (node.has("userSelected") && !node.get("userSelected").isBoolean())) {
@@ -211,8 +223,7 @@ final class HelsenorgeForms {
             warn(path, "NORWEGIAN_OID_UNVERIFIED");
         }
         if (!node.has("version")) warn(path, "TERMINOLOGY_VERSION_UNSPECIFIED");
-        if (!canonical(system) && !(system.length() <= 256 && system.matches("urn:oid:[0-2](\\.(0|[1-9][0-9]*))+")))
-            fail(path, "CODING_SYSTEM_UNSUPPORTED");
+        if (!codingSystem(system)) fail(path, "CODING_SYSTEM_UNSUPPORTED");
     }
 
     private void extensions(JsonNode node, String path, boolean item) {
