@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through Milestone 5 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. DATA-1 to DATA-3 cover [two tested agreements](../mappings/clinical-data.md). Other templates, multiple entries, clinical approval and CDR exchange remain open. SDC-1 is proposed for Milestone 6 and awaits owner approval.
+Work through Milestone 6 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. SDC-1 to SDC-3 cover the [local synthetic examples](../tutorials/milestone6-sdc.md). Clinical approval, live retrieval, general expression handling and full profile conformance remain open. SEM-1 is proposed for Milestone 7 and awaits authorization.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -22,9 +22,9 @@ Work through Milestone 5 is authorized. The [current status](../../PROJECT_STATU
 | P0 DATA-1 | 5 | [Two versioned item-to-path mappings](../mappings/clinical-data.md), ordered repeats, typed values, missing optional items and explicit rejection of nulls | IR-2, FW-2 |
 | P0 DATA-2 | 5 | [Composition ↔ QuestionnaireResponse](../tutorials/milestone5-data.md) with explicit context, [independent model checks and counterexamples](../research/milestone5-validation.md) | DATA-1, supported OPT |
 | P1 DATA-3 | 5 | Canonical JSON and guarded XML for both standards, restricted FLAT and [round trips](../../validation/instances/roundtrip.json). STRUCTURED and retrieval remain separate work. | DATA-2 |
-| P1 SDC-1 | 6 | Prepopulation policy, stale/conflicting data handling, explicit AQL data adapter; standards-compliant FHIR expressions | DATA-2 |
-| P1 SDC-2 | 6 | Extraction contracts for openEHR adapter and selected FHIR resources; SDC mechanisms tested per release, context and provenance | DATA-2 |
-| P1 SDC-3 | 6 | Small typed expression AST, scoped bindings and behavioural tests; untranslated expressions reported | FW-2 |
+| P1 SDC-1 | 6 | [Population policy](../mappings/sdc-population.md), edit checks, stale and conflicting records, [offline AQL capture](../mappings/sdc-aql.md) and explicit contexts | DATA-2 |
+| P1 SDC-2 | 6 | Native openEHR submission, [SDC 3 and 4 Observations](../mappings/sdc-observations.md), [SDC 4 MedicationStatement and unconfirmed Condition](../mappings/sdc-statements.md), provenance and checks | DATA-2 |
+| P1 SDC-3 | 6 | [Typed expression subset](../mappings/sdc-expressions.md), scoped bindings, session tests and [independent behavioural probes](../research/sdc-fhirpath-validation.md). Unsupported expressions stop the step. | FW-2 |
 | P1 SEM-1 | 7 | Archetype discovery and terminology candidate evidence; proposed/verified/unresolved states and human approval | Registry; terminology licensing |
 | P2 SEM-2 | 7 | Optional AI interface with no patient data by default; injection tests; approved mappings work without provider | SEM-1 |
 | P1 WEB-1 | 8 | React/TypeScript upload, trees, source/target inspection, mapping review, reports and download; bounded local processing | Stable library/API |

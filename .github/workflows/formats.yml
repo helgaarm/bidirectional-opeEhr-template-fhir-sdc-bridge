@@ -97,3 +97,11 @@ jobs:
               > "$RUNNER_TEMP/stu$stu.json"
             cmp "formats/validation/evidence/stu$stu.json" "$RUNNER_TEMP/stu$stu.json"
           done
+      - name: Check selected SDC runtime fixtures, Bundles and FHIRPath results offline
+        run: |
+          python3 validation/sdc/expressions/test_check.py -v
+          python3 validation/sdc/expressions/check.py > "$RUNNER_TEMP/fhirpath.json"
+          cmp validation/sdc/expressions/evidence.json "$RUNNER_TEMP/fhirpath.json"
+          python3 validation/sdc/fhir/test_check.py -v
+          python3 validation/sdc/fhir/check.py > "$RUNNER_TEMP/sdc-fhir.json"
+          cmp validation/sdc/fhir/evidence.json "$RUNNER_TEMP/sdc-fhir.json"

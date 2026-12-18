@@ -1,0 +1,771 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "packages": [
+    {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+    },
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    }
+  ],
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "formatsLockSha256": "bb7ac264788496556c0b2fe44aca055a770ae351cdf089e1c0b711026bd5ff0b",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "questionnaire": "required",
+  "runs": [
+    {
+      "sdcVersion": "3.0.0",
+      "selectedResources": [
+        {
+          "name": "hl7.fhir.uv.sdc",
+          "version": "3.0.0",
+          "sha256": "be5c3f0a7f82e072b40739e05fb68f3e58e44c9bd040cd901b1b55c62f23dca2",
+          "definitions": {
+            "StructureDefinition-sdc-questionnaire-launchContext.json": "695122e30ff9312cd07779ae9c4195879328d2f55cdadb08d36a60a139c007b2",
+            "StructureDefinition-sdc-questionnaire-initialExpression.json": "e1a3f47c9bc3dae7fff65a710632543a4336d4520b82d4c2a297390835f75979",
+            "StructureDefinition-sdc-questionnaire-calculatedExpression.json": "927dab792ac29544f459ca2ddc440133d571f73a966747f1ec4307643385f3bc",
+            "StructureDefinition-sdc-questionnaire-enableWhenExpression.json": "055a8022fac24fcd5b2c257390f46b5f7773aba01d7903ab944d7d24415f115f",
+            "StructureDefinition-sdc-questionnaire-observationExtract.json": "09b92ec3aff02c433aa692d536688a4ef85af09aa52131c13616f22f35b3dea2",
+            "CodeSystem-launchContext.json": "8a4beebacce700d1610af8d53694a580ea8e0b31ac5735247df348e1787fb99a",
+            "ValueSet-launchContext.json": "f0792cc6302fa59297d036c391d788619702dbf702aff9645e5d826a99f2f351"
+          }
+        }
+      ],
+      "fixtures": {
+        "cases": 10,
+        "fatal": 0,
+        "error": 0,
+        "warning": 25,
+        "information": 10
+      },
+      "controls": {
+        "cases": 7,
+        "fatal": 0,
+        "error": 10,
+        "warning": 7,
+        "information": 2
+      },
+      "cases": [
+        {
+          "case": "expressions-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "e036b2a4b155cd28c10e2f5f803145d2c1ce29ac9d6e84c58db2bd192da18791",
+          "containerSha256": "045fa551c0b55258e436439bfca58d0cac0637a309b725f13675b3a12e573f9f",
+          "matchedExpectation": true,
+          "messages": {
+            "information/draft": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "expressions-input",
+          "kind": "fixture",
+          "validatedBytesSha256": "102314bfc16b32335239b8e53cee00d042e146195ac1ca4782848cca0282a8ad",
+          "containerSha256": "045fa551c0b55258e436439bfca58d0cac0637a309b725f13675b3a12e573f9f",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "expressions-launch",
+          "kind": "fixture",
+          "validatedBytesSha256": "ef90c0bffd5d181a4f803ac59e726d937557bc139793ed6d1f7b5bf6f1fac930",
+          "containerSha256": "045fa551c0b55258e436439bfca58d0cac0637a309b725f13675b3a12e573f9f",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "expressions-output",
+          "kind": "fixture",
+          "validatedBytesSha256": "b6e08a036b98654cc7a794650ae8c58c68c0824a946d17084726f11a8de19bad",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "observations-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "6c6a597f35f9148c35e239045f2969d577fd55e037ad55b818025b35bb40c90a",
+          "containerSha256": "30a42e531a1bb8a2b3eb44fb2993b9b1e4958833417de45533d1997b290099c6",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "observations-input",
+          "kind": "fixture",
+          "validatedBytesSha256": "7a1d31be3d969d54b94bea65cc5ecfb5fb2be43f09a4f8dfd2af5397a900625f",
+          "containerSha256": "30a42e531a1bb8a2b3eb44fb2993b9b1e4958833417de45533d1997b290099c6",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 2
+          }
+        },
+        {
+          "case": "observations-transaction",
+          "kind": "fixture",
+          "validatedBytesSha256": "4d3df582082d62f444dec1f49f679a849811b815967871a89f412786bf6c5745",
+          "matchedExpectation": true,
+          "messages": {
+            "information/unresolved-relative-reference": 9,
+            "warning/dom-6": 3,
+            "warning/offline-code": 2,
+            "warning/unknown-code-system-version": 3
+          }
+        },
+        {
+          "case": "observations-Observation-1",
+          "kind": "fixture",
+          "validatedBytesSha256": "db236ab75990a6cd5775eafb1ed83c1c80f26b15eaa0fbb99b3f303fef2d9464",
+          "containerSha256": "4d3df582082d62f444dec1f49f679a849811b815967871a89f412786bf6c5745",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 1,
+            "warning/unknown-code-system-version": 1
+          }
+        },
+        {
+          "case": "observations-Observation-2",
+          "kind": "fixture",
+          "validatedBytesSha256": "af1bf1fddac8247b8242dd14742a8c5c931134d2232fd3f4a2061c25da99e51e",
+          "containerSha256": "4d3df582082d62f444dec1f49f679a849811b815967871a89f412786bf6c5745",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/unknown-code-system-version": 1
+          }
+        },
+        {
+          "case": "observations-Observation-3",
+          "kind": "fixture",
+          "validatedBytesSha256": "438e982618e03a9a56928aad667d3ba7524a44396bd94c46add3f829191c4496",
+          "containerSha256": "4d3df582082d62f444dec1f49f679a849811b815967871a89f412786bf6c5745",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 1,
+            "warning/unknown-code-system-version": 1
+          }
+        },
+        {
+          "case": "wrong-version",
+          "kind": "negative",
+          "validatedBytesSha256": "f0799da80d438fa900a428570e126e5513a706585e601b526f01e6c49146f470",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Q_NotFound",
+              "expression": "QuestionnaireResponse"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Q_NotFound": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-answer",
+          "kind": "negative",
+          "validatedBytesSha256": "e29d6dfec22b4c1ab40e6dcfff12f1ae5a4d55b6b651c8de5eccc56d44a044f1",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_WrongType",
+              "expression": "QuestionnaireResponse.item[0].answer[0].value.ofType(string)"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_WrongType": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "answer-before-enabled",
+          "kind": "negative",
+          "validatedBytesSha256": "81fe9ad40f703f8f2e4391e708ff31207149523234de6d8d413618f45ea28a0d",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_NotEnabled2",
+              "expression": "QuestionnaireResponse.item[2]"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_NotEnabled2": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "calculation-as-string",
+          "kind": "negative",
+          "validatedBytesSha256": "967ca41ece4016d98e66b90899a8ea58fda12dc421c1618e2951fbd3aa14aef7",
+          "expectedErrors": [
+            {
+              "id": "Extension_EXT_Type",
+              "expression": "Questionnaire.item[0].extension[0]"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Questionnaire.item[0].extension[0].value.ofType(string)"
+            },
+            {
+              "id": "http://hl7.org/fhir/StructureDefinition/Expression#exp-1",
+              "expression": "Questionnaire.item[0].extension[0].value.ofType(string)"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Extension_EXT_Type": 1,
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "error/http://hl7.org/fhir/StructureDefinition/Expression#exp-1": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "stu4-code-on-stu3",
+          "kind": "negative",
+          "validatedBytesSha256": "1e8f657bdb3e5288fd058e2b8b8beb778b8d94da6b145926c848d984445081c8",
+          "expectedErrors": [
+            {
+              "id": "Extension_EXT_Type",
+              "expression": "Questionnaire.item[0].extension[0]"
+            },
+            {
+              "id": "Type_Specific_Checks_DT_Boolean_Value",
+              "expression": "Questionnaire.item[0].extension[0].value.ofType(code)"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Extension_EXT_Type": 1,
+            "error/Type_Specific_Checks_DT_Boolean_Value": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "missing-request",
+          "kind": "negative",
+          "validatedBytesSha256": "1b84336054b6b0f27cd6462e35e2d70844b15e77ceca1f89f29f4c7e5b50e5ec",
+          "expectedErrors": [
+            {
+              "id": "http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3",
+              "expression": "Bundle"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "Observation-missing-code",
+          "kind": "negative",
+          "validatedBytesSha256": "d5748340c8160854389a16d203e6c6fbdf61feabc9a0458bac1d7af82f0124dc",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Bundle.entry[0].resource/*Observation/null*/"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "information/unresolved-relative-reference": 2,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    },
+    {
+      "sdcVersion": "4.0.0",
+      "selectedResources": [
+        {
+          "name": "hl7.fhir.uv.sdc",
+          "version": "4.0.0",
+          "sha256": "d785be8474c7ec7988e32e326430d9ca4aeb2cac4a1f195022e4d6f7dc5c5291",
+          "definitions": {
+            "StructureDefinition-sdc-questionnaire-launchContext.json": "469abee00a75c28051d0fa738175e48f988498ebfab8b13411cf80fc432868b0",
+            "StructureDefinition-sdc-questionnaire-initialExpression.json": "2e03a8f7425e0af772880d5a60a3113c8f9a6df41b2658ac053602e9d4ea0d10",
+            "StructureDefinition-sdc-questionnaire-calculatedExpression.json": "085c2b6ba9826dfc17d4bde42027e979432a2925c6080a662c01d037d31a52a1",
+            "StructureDefinition-sdc-questionnaire-enableWhenExpression.json": "fd7b3f058ca810f34a5491b2f59d9d593637c0ae070f8cff2af5b23128b89875",
+            "StructureDefinition-sdc-questionnaire-observationExtract.json": "455a0cc7927499efeca884b079e44adcb3da59e24e56c27d0766a7118886d6c9",
+            "StructureDefinition-sdc-questionnaire-definitionExtract.json": "986520fed95b48fc79fa81f1a5ce27f63c5ca6fc57ff2abf8ce905819802f8af",
+            "StructureDefinition-sdc-questionnaire-definitionExtractValue.json": "3968e7bb6c3c2988e40c018f034c54a7902ef5f98a9278e45e7afc2b84d28860",
+            "CodeSystem-launchContext.json": "5537514a8f23acbb4be7b3f09a7596c25810b6eabcf3ddf4fcc811c74cc01615",
+            "ValueSet-launchContext.json": "6663ebc71a6da70668b48cec43f12213ae4de4596458b67706fd7f23fd3f2f94",
+            "CodeSystem-observation-extract-relationship.json": "e5820a49531265dc33c32548c90c5327f875b8b79685f6ffc957424b6ed4a830",
+            "ValueSet-observation-extract-relationship.json": "bed6ec5f6a7b94983b96751fb029affdd30beaef90d16f9b766a71ac57fa99b3"
+          }
+        },
+        {
+          "name": "hl7.fhir.r5.core",
+          "version": "5.0.0",
+          "sha256": "74b27cd1bfce9e80eaceac431edf230b0945a443564fbf5512f82e5fa50a80d4",
+          "definitions": {
+            "CodeSystem-version-algorithm.json": "d3935167050c0836eeb1b40fe713d026a31a36d67de35677f164af176ce63ad3",
+            "ValueSet-version-algorithm.json": "7b2bdad8f00c3678141c8b24f76ef5d808a1c33be681112d179b793bcf80c7ac"
+          }
+        }
+      ],
+      "fixtures": {
+        "cases": 19,
+        "fatal": 0,
+        "error": 0,
+        "warning": 43,
+        "information": 23
+      },
+      "controls": {
+        "cases": 11,
+        "fatal": 0,
+        "error": 14,
+        "warning": 11,
+        "information": 3
+      },
+      "cases": [
+        {
+          "case": "expressions-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "28ad1bf163a855ac77e3bdeea80866a248d6693677c70fc4eb4fa14c355f5a33",
+          "containerSha256": "528d6049cd829557bd523d43fab4a7e75e688be7ca12df2d425bf8357eefdee8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "expressions-input",
+          "kind": "fixture",
+          "validatedBytesSha256": "102314bfc16b32335239b8e53cee00d042e146195ac1ca4782848cca0282a8ad",
+          "containerSha256": "528d6049cd829557bd523d43fab4a7e75e688be7ca12df2d425bf8357eefdee8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "expressions-launch",
+          "kind": "fixture",
+          "validatedBytesSha256": "ef90c0bffd5d181a4f803ac59e726d937557bc139793ed6d1f7b5bf6f1fac930",
+          "containerSha256": "528d6049cd829557bd523d43fab4a7e75e688be7ca12df2d425bf8357eefdee8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "expressions-output",
+          "kind": "fixture",
+          "validatedBytesSha256": "b6e08a036b98654cc7a794650ae8c58c68c0824a946d17084726f11a8de19bad",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "observations-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "1f6e32338ff3b7c208c4f9034cac0e1ea9fdc622301eb7e5a3a4014677469a2f",
+          "containerSha256": "05f693d1e49f4273e113a40204be364a39b760267549394d6d6a3a53309c19c0",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "observations-input",
+          "kind": "fixture",
+          "validatedBytesSha256": "04edccc577410019397875370afade755dbfbf73597ae9580048327f2dfaae97",
+          "containerSha256": "05f693d1e49f4273e113a40204be364a39b760267549394d6d6a3a53309c19c0",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 2
+          }
+        },
+        {
+          "case": "observations-transaction",
+          "kind": "fixture",
+          "validatedBytesSha256": "f1a475981e524445c07235da3a3cbd704b1d38e6751282952938b65fdcf41b3d",
+          "matchedExpectation": true,
+          "messages": {
+            "information/unresolved-relative-reference": 9,
+            "warning/dom-6": 3,
+            "warning/offline-code": 2,
+            "warning/unknown-code-system-version": 3
+          }
+        },
+        {
+          "case": "observations-Observation-1",
+          "kind": "fixture",
+          "validatedBytesSha256": "b99e365140d0219634ce70f700e0c69511561ffae36a856b6e2d85a05a2ae752",
+          "containerSha256": "f1a475981e524445c07235da3a3cbd704b1d38e6751282952938b65fdcf41b3d",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 1,
+            "warning/unknown-code-system-version": 1
+          }
+        },
+        {
+          "case": "observations-Observation-2",
+          "kind": "fixture",
+          "validatedBytesSha256": "1944c6e01978fe54eacac449cd8d984e430235ea2f60fff6f8f2c8f52cb1f870",
+          "containerSha256": "f1a475981e524445c07235da3a3cbd704b1d38e6751282952938b65fdcf41b3d",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/unknown-code-system-version": 1
+          }
+        },
+        {
+          "case": "observations-Observation-3",
+          "kind": "fixture",
+          "validatedBytesSha256": "fdd08029825b42e4232cc462e4baf648d3c4bf986121f4b0678f646631173b93",
+          "containerSha256": "f1a475981e524445c07235da3a3cbd704b1d38e6751282952938b65fdcf41b3d",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 1,
+            "warning/unknown-code-system-version": 1
+          }
+        },
+        {
+          "case": "statements-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "d178a10790b0f940ef36049f9410f97de44d6737217209562e762935a21cb777",
+          "containerSha256": "54e5fa4295beae0a19b69e132ad4f54554b765ebc723e48fe08b2e13768f0269",
+          "matchedExpectation": true,
+          "messages": {
+            "information/draft": 6,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "statements-input",
+          "kind": "fixture",
+          "validatedBytesSha256": "b246a50d1c2b18d2d098d77698cef83da2506f362c1eacbf480910ea33f07bcb",
+          "containerSha256": "54e5fa4295beae0a19b69e132ad4f54554b765ebc723e48fe08b2e13768f0269",
+          "matchedExpectation": true,
+          "messages": {
+            "information/draft": 3,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "statements-transaction",
+          "kind": "fixture",
+          "validatedBytesSha256": "a82bef106887d8fe5d467c298f274c37984a4ae5eba801a3a17758c057b505a5",
+          "matchedExpectation": true,
+          "messages": {
+            "information/unresolved-relative-reference": 5,
+            "warning/default-version-mismatch": 2,
+            "warning/dom-6": 2
+          }
+        },
+        {
+          "case": "statements-MedicationStatement-1",
+          "kind": "fixture",
+          "validatedBytesSha256": "66bd7001313c11b3738bc81e39f353c540b25ddcfb5b522bc7a39c14216f19d0",
+          "containerSha256": "a82bef106887d8fe5d467c298f274c37984a4ae5eba801a3a17758c057b505a5",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "statements-Condition-2",
+          "kind": "fixture",
+          "validatedBytesSha256": "9d3ab5a1e14386ca47076605a5e4feb3b0b0df759a1942335cbd268c07e67fdd",
+          "containerSha256": "a82bef106887d8fe5d467c298f274c37984a4ae5eba801a3a17758c057b505a5",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/default-version-mismatch": 2,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "medicines-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "medicines-prefilled",
+          "kind": "fixture",
+          "validatedBytesSha256": "46ad840864b05f66f95c6b6899c250dd46538405f179530ff981d5622717b21a",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "measurements-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "8bfaf4238cd722a54966fe927afa9f58a13ca57c28c1b8291a447c8c825aa307",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "measurements-prefilled",
+          "kind": "fixture",
+          "validatedBytesSha256": "4a8b536614e672618d090c03719cb20157c2318d4fee2f0b28e0171886409a7a",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/offline-code": 2
+          }
+        },
+        {
+          "case": "wrong-version",
+          "kind": "negative",
+          "validatedBytesSha256": "f0799da80d438fa900a428570e126e5513a706585e601b526f01e6c49146f470",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Q_NotFound",
+              "expression": "QuestionnaireResponse"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Q_NotFound": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-answer",
+          "kind": "negative",
+          "validatedBytesSha256": "e29d6dfec22b4c1ab40e6dcfff12f1ae5a4d55b6b651c8de5eccc56d44a044f1",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_WrongType",
+              "expression": "QuestionnaireResponse.item[0].answer[0].value.ofType(string)"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_WrongType": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "answer-before-enabled",
+          "kind": "negative",
+          "validatedBytesSha256": "81fe9ad40f703f8f2e4391e708ff31207149523234de6d8d413618f45ea28a0d",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_NotEnabled2",
+              "expression": "QuestionnaireResponse.item[2]"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_NotEnabled2": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "calculation-as-string",
+          "kind": "negative",
+          "validatedBytesSha256": "967ca41ece4016d98e66b90899a8ea58fda12dc421c1618e2951fbd3aa14aef7",
+          "expectedErrors": [
+            {
+              "id": "Extension_EXT_Type",
+              "expression": "Questionnaire.item[0].extension[0]"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Questionnaire.item[0].extension[0].value.ofType(string)"
+            },
+            {
+              "id": "http://hl7.org/fhir/StructureDefinition/Expression#exp-1",
+              "expression": "Questionnaire.item[0].extension[0].value.ofType(string)"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Extension_EXT_Type": 1,
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "error/http://hl7.org/fhir/StructureDefinition/Expression#exp-1": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "extract-as-string",
+          "kind": "negative",
+          "validatedBytesSha256": "e6dc76120f82d53c920b8c4169022890fc9c3da8b19ca9e4c0a41577fea643ab",
+          "expectedErrors": [
+            {
+              "id": "Extension_EXT_Type",
+              "expression": "Questionnaire.item[0].extension[0]"
+            },
+            {
+              "id": "Validation_VAL_Profile_NoType",
+              "expression": "Questionnaire.item[0].extension[0]"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Extension_EXT_Type": 1,
+            "error/Validation_VAL_Profile_NoType": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "definitionExtract-missing-definition",
+          "kind": "negative",
+          "validatedBytesSha256": "e40ba76e97762c7c3035ff920bf941a03fb929ddf7f9b5ce2bc6ef19675eea4a",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum_SLICE",
+              "expression": "Questionnaire.item[0].extension[0]"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum_SLICE": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "definitionExtractValue-missing-definition",
+          "kind": "negative",
+          "validatedBytesSha256": "94fe00c2682ea3552caaac3a845c80a4f980086cf4bbedc49c6f3464cd1f6cd5",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum_SLICE",
+              "expression": "Questionnaire.item[0].extension[0]"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum_SLICE": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "missing-request",
+          "kind": "negative",
+          "validatedBytesSha256": "1b84336054b6b0f27cd6462e35e2d70844b15e77ceca1f89f29f4c7e5b50e5ec",
+          "expectedErrors": [
+            {
+              "id": "http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3",
+              "expression": "Bundle"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "Observation-missing-code",
+          "kind": "negative",
+          "validatedBytesSha256": "d5748340c8160854389a16d203e6c6fbdf61feabc9a0458bac1d7af82f0124dc",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Bundle.entry[0].resource/*Observation/null*/"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "information/unresolved-relative-reference": 2,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "Condition-missing-subject",
+          "kind": "negative",
+          "validatedBytesSha256": "d39088e5a7518e96f3290ee0c7d9985d3803ec6923214749e2e3791776576d30",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Bundle.entry[0].resource/*Condition/null*/"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "MedicationStatement-missing-medication",
+          "kind": "negative",
+          "validatedBytesSha256": "3f146a4e409d62456b03ec8850c80142ac5f7f0a336441382c27abfe4c3dff8a",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Bundle.entry[0].resource/*MedicationStatement/null*/"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "information/unresolved-relative-reference": 1,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    }
+  ]
+}

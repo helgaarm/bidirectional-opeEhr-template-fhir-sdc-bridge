@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — Milestone 5
+## Unreleased — Milestone 6
+
+Added [six local SDC operations](docs/tutorials/milestone6-sdc.md). The bridge checks captured AQL results, prepopulates synthetic R4 responses, protects submitted answers, evaluates bounded expressions and produces separate native openEHR or FHIR extraction previews. Added replay, field-level review, Java, Node.js and .NET examples and [independent validation](docs/research/milestone6-validation.md). No network endpoint, patient identity verification, clinical approval or repository write is included.
+
+## Milestone 5
 
 Added [two synthetic instance mappings](docs/mappings/clinical-data.md), FHIR R4 QuestionnaireResponse JSON and XML, openEHR Composition JSON and XML, restricted FLAT, explicit context, occurrence traces, replay checks and Java, Node.js and .NET integration examples. [Fourteen round trips](docs/research/milestone5-validation.md) matched the tested values and structure. Independent validators accepted some intentionally altered records, so the bridge also checks the exact model, units and numeric representation. Clinical approval remains open.
 

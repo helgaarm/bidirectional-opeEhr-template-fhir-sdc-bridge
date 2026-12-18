@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:sdc-result:0.1.0",
+  "title": "Milestone 6 synthetic SDC operation envelope",
+  "description": "Validates the common result and operation-specific target. Original request replay verifies all service-specific evidence and exact values.",
+  "type": "object",
+  "required": ["report", "resource", "trace", "warnings"],
+  "properties": {
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "operation", "date", "engineVersion", "fhirVersion", "sdcVersion", "status", "mode", "clinicalApproval", "clinicalEquivalence", "independentValidation", "persisted", "sourceSha256", "targetSha256", "target", "traceEntries"],
+      "properties": {
+        "id": {"type":"string", "pattern":"^sdc-[0-9a-f]{32}$"},
+        "operation": {"enum":["populate","compose","expressions","observations","statements","aql"]},
+        "engineVersion": {"const":"sdc-0.1.0"},
+        "fhirVersion": {"const":"4.0.1"},
+        "sdcVersion": {"enum":["3.0.0","4.0.0"]},
+        "rmVersion": {"const":"1.1.0"},
+        "date": {"type":"string","format":"date"},
+        "status": {"const":"review"},
+        "mode": {"const":"synthetic-only"},
+        "clinicalApproval": {"const":false},
+        "clinicalEquivalence": {"const":"not-assessed"},
+        "independentValidation": {"const":"not-run"},
+        "persisted": {"const":false},
+        "sourceSha256": {"$ref":"#/$defs/hash"},
+        "targetSha256": {"$ref":"#/$defs/hash"},
+        "formSha256": {"$ref":"#/$defs/hash"},
+        "responseSha256": {"$ref":"#/$defs/hash"},
+        "contextSha256": {"$ref":"#/$defs/hash"},
+        "questionnaire": {"type":"string","pattern":"^https://example\\.org/fhir/Questionnaire/[A-Za-z0-9.-]+\\|[0-9.]+$"},
+        "templateId": {"type":"string","pattern":"^bridge-draft-[0-9a-f]{16}\\.v0$"},
+        "target": {"enum":["QuestionnaireResponse","Bundle","COMPOSITION","candidates"]},
+        "traceEntries": {"type":"integer","minimum":0,"maximum":1024}
+      }
+    },
+    "resource": {"type":"object","minProperties":1},
+    "trace": {"type":"array","maxItems":1024,"items":{"type":"object","minProperties":1}},
+    "warnings": {"type":"array","minItems":1,"items":{"type":"string","pattern":"^[A-Z0-9_]{3,80}$"}},
+    "populationId": {"type":"string","pattern":"^prefill-[0-9a-f]{64}$"},
+    "sources": {"type":"array","maxItems":8,"items":{
+      "type":"object","additionalProperties":false,
+      "required":["id","decision","contextSha256","compositionSha256","ageSeconds"],
+      "properties":{
+        "id":{"type":"string","pattern":"^snapshot-[1-9][0-9]?$"},
+        "decision":{"enum":["older","selected","excluded-stale"]},
+        "contextSha256":{"$ref":"#/$defs/hash"},
+        "compositionSha256":{"$ref":"#/$defs/hash"},
+        "ageSeconds":{"type":"integer","minimum":0}
+      }
+    }}
+  },
+  "$defs":{
+    "hash":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+  },
+  "oneOf":[
+    {"properties":{
+      "report":{"properties":{"operation":{"enum":["populate","expressions"]},"target":{"const":"QuestionnaireResponse"}}},
+      "resource":{"required":["resourceType","status","questionnaire","subject","authored"],
+        "properties":{"resourceType":{"const":"QuestionnaireResponse"},"status":{"const":"in-progress"}}}
+    }},
+    {"properties":{
+      "report":{"properties":{"operation":{"enum":["observations","statements"]},"target":{"const":"Bundle"}}},
+      "resource":{"required":["resourceType","type","entry"],
+        "properties":{"resourceType":{"const":"Bundle"},"type":{"const":"transaction"},
+          "entry":{"type":"array","minItems":1,"items":{"type":"object","required":["resource","request","fullUrl"],
+            "properties":{"request":{"type":"object","required":["method","url"],"properties":{
+              "method":{"const":"POST"},"url":{"enum":["Observation","MedicationStatement","Condition"]}
+            }}}}}}}
+    }},
+    {"required":["populationId","sources","edits","conversion"],"properties":{
+      "report":{"required":["rmVersion"],"properties":{"operation":{"const":"compose"},"target":{"const":"COMPOSITION"}}},
+      "resource":{"required":["_type","content","context"],"properties":{"_type":{"const":"COMPOSITION"}}}
+    }},
+    {"required":["provenance"],"properties":{
+      "report":{"required":["rmVersion"],"properties":{"operation":{"const":"aql"},"target":{"const":"candidates"}}},
+      "resource":{"required":["sources"],"properties":{"sources":{"type":"array","maxItems":8}}}
+    }}
+  ],
+  "allOf":[
+    {"if":{"properties":{"report":{"properties":{"operation":{"enum":["aql","populate","compose"]}}}}},
+     "then":{"properties":{"report":{"required":["templateId","rmVersion"]}}}},
+    {"if":{"properties":{"report":{"properties":{"operation":{"enum":["expressions","observations","statements"]}}}}},
+     "then":{"properties":{"report":{"required":["formSha256","responseSha256","questionnaire"]}}}},
+    {"if":{"properties":{"report":{"properties":{"operation":{"const":"populate"}}}}},
+     "then":{"required":["populationId","sources","mappingId","mappingVersion","mappingSha256","templateId","optSha256","questionnaireSha256","fieldPolicies","sourceKind"],"properties":{"report":{"required":["rmVersion"]}}}},
+    {"if":{"properties":{"report":{"properties":{"operation":{"enum":["statements","aql"]}}}}},
+     "then":{"properties":{"report":{"properties":{"sdcVersion":{"const":"4.0.0"}}}}}}
+  ]
+}

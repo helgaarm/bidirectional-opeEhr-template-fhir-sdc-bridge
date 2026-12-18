@@ -1,6 +1,6 @@
 # Support matrix
 
-Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-conversion.md), [R4 reverse](../tutorials/milestone3-reverse.md), [expanded formats](../tutorials/milestone4-formats.md) and [data conversion](../tutorials/milestone5-data.md) guides. The Node PoC remains a separate historical experiment.
+Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-conversion.md), [R4 reverse](../tutorials/milestone3-reverse.md), [expanded formats](../tutorials/milestone4-formats.md), [data conversion](../tutorials/milestone5-data.md) and [SDC](../tutorials/milestone6-sdc.md) guides. The Node PoC remains a separate historical experiment.
 
 | Capability | Current status | Future gate |
 |---|---|---|
@@ -16,21 +16,22 @@ Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-c
 | OET authoring → clinical graph and draft form | [OET 1.0.1](../mappings/oet-import.md) dependency inventory. One explicit ADL 1.4 entry and constrained narrowing. | Other dialects, verified editor round trips and general compilation |
 | Translation, terminology and constraints | [Definition projection](../mappings/definition-forms.md) uses available label translations, local coded options and guarded occurrence extensions. English, Bokmål and Nynorsk tested. | External terminology validation, full unit/range enforcement and clinical approval |
 | R4B/R5 JSON → draft OPT XML v1 | [Explicit releases](../mappings/fhir-versions.md), native coding differences and guarded reverse policy. Complex answers excluded. | Profile conformance, broader expression and answer support, ADL2 candidate export beyond R4 |
-| R4 SDC 3.0.0 and 4.0.0 | [Static inspection](../mappings/sdc-versions.md) plus [three selected validator definitions per release](../research/fhir-versions-validation.md). No SDC conformance claim. | Complete dependency closure, profiles, operations and behavioural tests |
+| R4 SDC 3.0.0 and 4.0.0 | [Static inspection](../mappings/sdc-versions.md) and [validation with selected definitions](../research/sdc-runtime-fhir-validation.md). Explicit guide on each request. | Complete dependency closure, profiles, general operations and server interoperability |
 | openEHR RM 1.1.0 Composition | [Canonical JSON](../mappings/instance-composition.md), [v1 XML](../mappings/instance-composition-xml.md) and [restricted FLAT](../mappings/instance-flat.md). SDK 2.37.0, ITS-XML 1.0.2. | STRUCTURED, other templates, independent FLAT implementation and CDR testing |
-| Clinical resource extraction | Research only | Resource-specific clinical mappings and profiles |
-| Prepopulation, calculations, conditions | Architecture only | Safe runtime and behaviour equivalence evidence |
+| FHIR extraction | R4 [Observations](../mappings/sdc-observations.md) on SDC 3 and 4, [MedicationStatement and unconfirmed Condition](../mappings/sdc-statements.md) on SDC 4. Separate annotated forms. Local transaction previews only. | Other models, full definition, StructureMap or template extraction, clinical review and storage |
+| Direct population and native extraction | [Synthetic R4 responses and draft submission](../mappings/sdc-population.md) with context, policy and [AQL capture](../mappings/sdc-aql.md) for the 4.0.0 route | Authenticated data access, persistent identity, consent, EHR and form server integration |
+| Form behaviour | [Typed FHIRPath subset](../mappings/sdc-expressions.md), launch Patient, root variables, initial values, read-only calculations and conditional enablement for flat Boolean and integer items on both editions | Other types, nesting, renderer, general FHIRPath, CQL, queries and expression translation |
 | Model round trips | [Three earlier trips](../research/roundtrip-results.md) and [three direct OPT readbacks](../research/milestone4-validation.md) show structural and semantic losses | No equivalence established. Clinical and behavioural verification needed. |
 | AI suggestions and approval workflow | Proposed only | Opt-in provider and accountable clinical review |
 | Helsenorge profile | Public research only | Pinned implementation baseline and integration validation |
-| CLI | `scripts/core.py` for canonical, WT, FHIR and reuse commands. `scripts/formats.py` for additional definition formats, SDC review and replay-verified export. `scripts/data.py` for synthetic data and verified export. | Stable production interface |
+| CLI | `scripts/core.py` for canonical, WT, FHIR reuse and local SDC commands. `scripts/formats.py` for additional definition formats, SDC review and replay-verified export. `scripts/data.py` for synthetic data and verified export. | Stable production interface |
 | REST/OpenAPI and web workbench | Not implemented | Approved stable core contracts |
 | Java/Node/.NET | Executed native comparison, canonical DTOs, Java embedded conversion and Node/.NET process examples | Production SDK packaging and application integration |
 | Docker/CDR integration | Not implemented | Supported Composition path and synthetic full-stack demonstration |
 
 ## Version distinctions
 
-The base Questionnaire targets are R4 **4.0.1**, R4B **4.3.0** and R5 **5.0.0** for the new definition path. The Web Template projection remains R4 only. SDC **3.0.0** and **4.0.0** inspection is limited to R4 4.0.1. Questionnaire business versions cannot select the FHIR release.
+The base Questionnaire targets are R4 **4.0.1**, R4B **4.3.0** and R5 **5.0.0** for the new definition path. The Web Template projection remains R4 only. SDC **3.0.0** and **4.0.0** inspection and runtime examples are limited to R4 4.0.1. Questionnaire business versions cannot select the FHIR release.
 
 openEHR RM, ADL/AM, ITS-REST, ITS-XML and Web Template versions are separate identifiers. The PoC's exact source fixture/version is locked in its provenance. Research of a standard or a library supporting it does not establish bridge support.
 

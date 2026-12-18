@@ -1,0 +1,14 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "packet-request-response",
+  "questionnaire": "https://example.org/fhir/Questionnaire/packet-request|1.0.0",
+  "status": "in-progress",
+  "subject": {"reference": "Patient/synthetic-demo"},
+  "authored": "2026-01-02T10:00:00Z",
+  "item": [
+    {"linkId": "active", "text": "Is the demo record active?", "answer": [{"valueBoolean": false}]},
+    {"linkId": "packets", "text": "Requested packets", "answer": [{"valueInteger": 2}]},
+    {"linkId": "spares", "text": "Spare packets", "answer": [{"valueInteger": 0}]},
+    {"linkId": "total", "text": "Total packets", "answer": [{"valueInteger": 2}]}
+  ]
+}
