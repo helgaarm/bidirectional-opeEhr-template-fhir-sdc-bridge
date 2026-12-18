@@ -39,6 +39,8 @@ The unbound authoring tree has no resolved values. Conversion without `--depende
 
 For `scripts/formats.py`, exit 0 means the requested output was produced. A blocked conversion emits JSON and exits 3. Invalid inputs, unavailable caches, failed replay and exporting a blocked result exit 1 with a generic refusal. A blocked report can still be explained. Strict mode blocks these projections because clinical equivalence remains unproved. Extended mode can omit mandatory information with an explicit loss. Never use a standalone draft to collect clinical data.
 
+The optional [OPT review](../../validation/norway/README.md#replay-the-opt-review) accepts `convert opt14 --opt-review` for R4 4.0.1 in the source language. Use it for offline structural inspection of standalone observations, action descriptions and explicitly named clusters. It keeps separate policy and link identities. The default examples below retain their original policy. See [ADR 0015](../adr/0015-opt-review.md) for review restrictions.
+
 ## Select the source representation
 
 | Reader | Supported input and limits |

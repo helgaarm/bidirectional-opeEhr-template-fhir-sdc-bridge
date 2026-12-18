@@ -21,7 +21,9 @@ The [canonical model](../specifications/canonical-model-v1.md) starts with no fo
 
 ## What can proceed to projection
 
-The supported hierarchy begins at one COMPOSITION. Its content can include SECTION, OBSERVATION and EVALUATION. Observation data goes through HISTORY and EVENT, POINT_EVENT or INTERVAL_EVENT. Evaluation or event data goes through ITEM_TREE, optionally nested CLUSTERs and an ELEMENT with one value. The reader permits type-only DV_BOOLEAN, DV_TEXT and DV_COUNT, a constrained DV_QUANTITY, and DV_CODED_TEXT with local code options. Form conversion applies further checks.
+The default hierarchy begins at one COMPOSITION. Its content can include SECTION, OBSERVATION and EVALUATION. Observation data goes through HISTORY and EVENT, POINT_EVENT or INTERVAL_EVENT. Evaluation or event data goes through ITEM_TREE, optionally nested CLUSTERs and an ELEMENT with one value. The reader permits type-only DV_BOOLEAN, DV_TEXT and DV_COUNT, a constrained DV_QUANTITY, and DV_CODED_TEXT with local code options. Form conversion applies further checks.
+
+An explicit [review option](../adr/0015-opt-review.md) adds singleton OBSERVATION roots, scoped ACTION descriptions, fixed name presentation and review of named sibling clusters. It retains four-digit versions on matching terminology identifiers. See [the per-template evidence](../research/norwegian-ckm.md#opt-in-review-results). Template differentials block both policies.
 
 The current projection subset uses the declared ISO_639-1 language and expects openEHR-EHR archetype identifiers whose RM class agrees with the constrained root. Each supported archetype root starts at `at0000`. Other specializations require review.
 

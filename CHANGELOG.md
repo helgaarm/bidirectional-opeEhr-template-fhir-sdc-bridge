@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 10
 
+Added [opt-review 0.1.0](docs/adr/0015-opt-review.md) for source-specific R4 drafts. Five more Bokmål templates yield partial drafts. Self-registration now shows 18 local choices. Chemistry defaults remain withheld. The default policy is unchanged.
+
 Indexed [Norwegian CKM variants](docs/research/norwegian-ckm.md) with offline source review, independent Archie comparisons, seven operational template checks and a partial Bokmål R4 draft rehearsal. No change to conversion rules.
 
 Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. Four Ubuntu security notices remain open in the pinned base.

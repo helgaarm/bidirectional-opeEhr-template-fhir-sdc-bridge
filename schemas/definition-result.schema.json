@@ -12,6 +12,7 @@
       "required":["format","version","mode","date","language"],
       "properties": {
         "format":{"enum":["opt14","adl14","adl2","opt2","oet"]},
+        "projection":{"const":"opt-review"},
         "version":{"$ref":"#/$defs/release"},
         "mode":{"enum":["strict","extended"]},
         "date":{"$ref":"#/$defs/date"},
@@ -47,8 +48,8 @@
       "required":["id","engineVersion","mappingPolicy","date","source","target","mode","status","canonicalSha256","coverage","losses","reviewRequired","validation","conformanceClaims"],
       "properties":{
         "id":{"type":"string","pattern":"^definition-[0-9a-f]{32}$"},
-        "engineVersion":{"const":"definition-forms-0.1.1"},
-        "mappingPolicy":{"const":{"id":"definition-forms","version":"0.1.1","sha256":"b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8"}},
+        "engineVersion":{"type":"string"},
+        "mappingPolicy":{"type":"object"},
         "date":{"$ref":"#/$defs/date"},
         "source":{"$ref":"urn:openehr-fhir-bridge:canonical-model:0.1.0#/$defs/Source"},
         "target":{
@@ -79,11 +80,29 @@
             "document":{"enum":["source","canonical"]}
           }
         }},
-        "reviewRequired":{"const":["entry-purpose","null-policy","repetition","context","terms","units","behaviour"]},
+        "reviewRequired":{"type":"array"},
         "validation":{"const":{"target":"not-run"}}, "conformanceClaims":{"const":[]}
       }
     }
   },
+  "allOf":[{
+    "if":{"properties":{"request":{"required":["projection"]}}},
+    "then":{"properties":{
+      "request":{"properties":{"format":{"const":"opt14"},"version":{"const":"4.0.1"}}},
+      "report":{"properties":{
+        "source":{"properties":{"format":{"const":"openEHR-OPT"},"version":{"const":"XML-v1"}}},
+        "target":{"properties":{"version":{"const":"4.0.1"}}},
+        "engineVersion":{"const":"opt-review-0.1.0"},
+        "mappingPolicy":{"const":{"id":"opt-review","version":"0.1.0","sha256":"009ef3ff950d058b88452f09536aa4c870c12d0e97c446644d373c01c37a023f"}},
+        "reviewRequired":{"const":["entry-purpose","null-policy","repetition","context","terms","units","behaviour","fixed-names","ambiguous-paths","omitted-owners","workflow"]}
+      }}
+    }},
+    "else":{"properties":{"report":{"properties":{
+      "engineVersion":{"const":"definition-forms-0.1.1"},
+      "mappingPolicy":{"const":{"id":"definition-forms","version":"0.1.1","sha256":"b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8"}},
+      "reviewRequired":{"const":["entry-purpose","null-policy","repetition","context","terms","units","behaviour"]}
+    }}}}
+  }],
   "if":{"properties":{"report":{"properties":{"status":{"const":"blocked"}}}}},
   "then":{"properties":{
     "questionnaire":false,

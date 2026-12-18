@@ -50,6 +50,8 @@ jobs:
       - name: Check typed OPT, ADL with second parser and OET dependency guards
         run: |
           python3 formats/opt/test_reader.py -v
+          python3 -IB validation/norway/test_differentials.py -v
+          python3 -IB -m unittest discover -s formats/opt -p 'test_*_review.py' -v
           python3 formats/adl/check.py --independent
           node validation/helsenorge/terminology.mjs
           python3 formats/oet/test_reader.py --cache "$COMPARISON_CACHE" -v

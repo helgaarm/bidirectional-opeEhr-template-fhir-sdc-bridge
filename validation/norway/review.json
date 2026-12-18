@@ -1,0 +1,771 @@
+{
+  "baselineSha256": "051e44a7d1f3e5ee8b66fd7e02b613113e7d6b6ee34b6737c60ea862c672eca2",
+  "fhirR4": {
+    "allowExampleUrls": true,
+    "cases": [
+      {
+        "answerOptionSystemWarnings": 0,
+        "case": "input-1",
+        "ckmId": "1078.60.848",
+        "inputSha256": "81c957485060e443d302e20d2fca3d48a54ed24ae7ba54b07e32d90f29c86418",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "81c957485060e443d302e20d2fca3d48a54ed24ae7ba54b07e32d90f29c86418"
+      },
+      {
+        "answerOptionSystemWarnings": 0,
+        "case": "input-2",
+        "ckmId": "1078.60.824",
+        "inputSha256": "450f39c2431f9782f69429d2d3167ddddcc8fa1882ddb6f61896af8abc5bab4a",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "450f39c2431f9782f69429d2d3167ddddcc8fa1882ddb6f61896af8abc5bab4a"
+      },
+      {
+        "answerOptionSystemWarnings": 0,
+        "case": "input-3",
+        "ckmId": "1078.60.865",
+        "inputSha256": "e9b4d956b58ddb23c5016b6ee38e7690b335a998ed45a3c8764cd8c63f280f77",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "e9b4d956b58ddb23c5016b6ee38e7690b335a998ed45a3c8764cd8c63f280f77"
+      },
+      {
+        "answerOptionSystemWarnings": 0,
+        "case": "input-4",
+        "ckmId": "1078.60.868",
+        "inputSha256": "2386c9989531d2463434771d86d76abcf1ff7eacafdae6b1d77b6fe82aa45358",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "2386c9989531d2463434771d86d76abcf1ff7eacafdae6b1d77b6fe82aa45358"
+      },
+      {
+        "answerOptionSystemWarnings": 36,
+        "case": "input-5",
+        "ckmId": "1078.60.859",
+        "inputSha256": "c6b5a85d00803c9d7fb64976fcc9022b86621377075eefc02e4658afb255f30b",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          },
+          {
+            "category": "other",
+            "count": 36,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "c6b5a85d00803c9d7fb64976fcc9022b86621377075eefc02e4658afb255f30b"
+      },
+      {
+        "answerOptionSystemWarnings": 0,
+        "case": "input-6",
+        "ckmId": "1078.60.900",
+        "inputSha256": "a4ecbd65438f02511ddd80ac5122e5e71e3acbe3d98d9c862ab108f17c369896",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "a4ecbd65438f02511ddd80ac5122e5e71e3acbe3d98d9c862ab108f17c369896"
+      },
+      {
+        "case": "duplicate-link",
+        "expectedError": "que-2",
+        "expectedExpression": "Questionnaire",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "que-2",
+            "count": 1,
+            "severity": "error"
+          },
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "2f48884e5b0550e7efeef59c01fe7f3b55af85e2c372ff32e55b1436d2ab2ffd"
+      },
+      {
+        "case": "empty-group",
+        "expectedError": "que-1",
+        "expectedExpression": "Questionnaire.item[0]",
+        "matchedExpectation": true,
+        "messages": [
+          {
+            "category": "que-1",
+            "count": 1,
+            "severity": "error"
+          },
+          {
+            "category": "dom-6",
+            "count": 1,
+            "severity": "warning"
+          }
+        ],
+        "validatedBytesSha256": "449e03ebae43535fece7682e021d2820f8d610effad55e9a9e40021f4282068d"
+      }
+    ],
+    "fhir": "4.0.1",
+    "http": false,
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "packages": [
+      {
+        "name": "hl7.fhir.r4.core",
+        "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091",
+        "version": "4.0.1"
+      },
+      {
+        "name": "hl7.fhir.xver-extensions",
+        "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a",
+        "version": "0.1.0"
+      },
+      {
+        "name": "hl7.terminology.r4",
+        "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2",
+        "version": "6.2.0"
+      },
+      {
+        "name": "hl7.fhir.uv.extensions.r4",
+        "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a",
+        "version": "5.2.0"
+      },
+      {
+        "name": "hl7.terminology",
+        "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0",
+        "version": "6.2.0"
+      },
+      {
+        "name": "hl7.fhir.uv.extensions",
+        "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987",
+        "version": "5.2.0"
+      },
+      {
+        "name": "hl7.fhir.uv.extensions.r5",
+        "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c",
+        "version": "5.1.0"
+      },
+      {
+        "name": "hl7.terminology.r5",
+        "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894",
+        "version": "6.2.0"
+      }
+    ],
+    "terminologyServer": false,
+    "validator": {
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37",
+      "version": "7.0.10"
+    }
+  },
+  "mappingPolicySha256": "009ef3ff950d058b88452f09536aa4c870c12d0e97c446644d373c01c37a023f",
+  "opt": {
+    "1078.60.678": {
+      "asset": 2,
+      "baselineId": "definition-d1cfafc84878a9f0dde80dda6548bd3f",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 0,
+          "metadataOnly": 407,
+          "projected": 0,
+          "total": 407
+        }
+      },
+      "defaultsWithheld": {
+        "DV_DATE_TIME": 1,
+        "DV_PROPORTION": 2,
+        "DV_QUANTITY": 5
+      },
+      "id": "definition-d5efd0ff10a09484b54c2408c7e36915",
+      "items": {
+        "differentialTrace": [
+          {
+            "allowedUnitCount": 0,
+            "applied": false,
+            "attributeIndex": 1,
+            "candidateOwner": "opt-79",
+            "candidateValue": "opt-80",
+            "fixedNameTests": 1,
+            "rmClass": "DV_QUANTITY",
+            "unqualifiedMatches": 9
+          },
+          {
+            "allowedUnitCount": 0,
+            "applied": false,
+            "attributeIndex": 2,
+            "candidateOwner": "opt-94",
+            "candidateValue": "opt-95",
+            "fixedNameTests": 1,
+            "rmClass": "DV_QUANTITY",
+            "unqualifiedMatches": 9
+          },
+          {
+            "applied": false,
+            "attributeIndex": 3,
+            "candidateOwner": "opt-128",
+            "candidateValue": "opt-129",
+            "fixedNameTests": 2,
+            "rmClass": "DV_PROPORTION",
+            "unqualifiedMatches": 9
+          },
+          {
+            "applied": false,
+            "attributeIndex": 4,
+            "candidateOwner": "opt-143",
+            "candidateValue": "opt-144",
+            "fixedNameTests": 2,
+            "rmClass": "DV_PROPORTION",
+            "unqualifiedMatches": 9
+          },
+          {
+            "allowedUnitCount": 0,
+            "applied": false,
+            "attributeIndex": 5,
+            "candidateOwner": "opt-179",
+            "candidateValue": "opt-180",
+            "fixedNameTests": 2,
+            "rmClass": "DV_QUANTITY",
+            "unqualifiedMatches": 9
+          },
+          {
+            "allowedUnitCount": 0,
+            "applied": false,
+            "attributeIndex": 6,
+            "candidateOwner": "opt-194",
+            "candidateValue": "opt-195",
+            "fixedNameTests": 2,
+            "rmClass": "DV_QUANTITY",
+            "unqualifiedMatches": 9
+          },
+          {
+            "applied": false,
+            "attributeIndex": 7,
+            "candidateOwner": "opt-270",
+            "candidateValue": "opt-271",
+            "fixedNameTests": 1,
+            "rmClass": "DV_DATE_TIME",
+            "unqualifiedMatches": 2
+          },
+          {
+            "allowedUnitCount": 0,
+            "applied": false,
+            "attributeIndex": 8,
+            "candidateOwner": "opt-360",
+            "candidateValue": "opt-361",
+            "fixedNameTests": 2,
+            "rmClass": "DV_QUANTITY",
+            "unqualifiedMatches": 9
+          }
+        ],
+        "fixedNames": 12,
+        "itemTypes": {},
+        "localOptions": 0,
+        "projectedNames": 0,
+        "quantityUnits": 0
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "NO_DIRECT_FORM_ITEM": 407,
+        "NO_PROJECTED_FORM": 1,
+        "OPT_AMBIGUOUS_PATH": 26,
+        "OPT_ANNOTATIONS": 1,
+        "OPT_ARCHETYPE_ID": 1,
+        "OPT_CHOICE": 12,
+        "OPT_CODE_REFERENCE": 2,
+        "OPT_DEFAULT_WITHHELD": 8,
+        "OPT_DIFFERENTIAL": 1,
+        "OPT_EXTERNAL_CODES": 1,
+        "OPT_FIXED_NAME_FOR_REVIEW": 12,
+        "OPT_METADATA": 1,
+        "OPT_MISSING_NODE_ID": 15,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 66,
+        "OPT_UNIT_CONSTRAINT": 5,
+        "OPT_UNPROJECTED_ELEMENT_OWNER": 2,
+        "OPT_UNRESOLVED_DIFFERENTIAL_PATH": 8,
+        "OPT_UNRESOLVED_SLOT": 38,
+        "OPT_UNSUPPORTED_OBJECT": 14,
+        "OPT_VALUE_CONSTRAINT": 16,
+        "OPT_VIEW": 1,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1
+      },
+      "newQuestionOwners": [],
+      "requiredLosses": 441,
+      "retainedSourceNodes": 0,
+      "reviewSha256": "18e711080a77a59f5e44384e10e354527c809853437af6280f88f9386bbc823c",
+      "root": "openEHR-EHR-COMPOSITION.report-result.v0",
+      "sdkWebTemplate": "2.3",
+      "sha256": "cab554fc01ae22e310dc46c04dbb250791cc2f95d7c6f6a0fd2282bff0305398",
+      "status": "blocked",
+      "strictStatus": "blocked",
+      "xsd": "valid"
+    },
+    "1078.60.824": {
+      "asset": 2,
+      "baselineId": "definition-506257d24135921ddb5a955f9220dc2b",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 3,
+          "metadataOnly": 13,
+          "projected": 4,
+          "total": 17
+        }
+      },
+      "defaultsWithheld": {},
+      "id": "definition-89dcd0b7732c379edf931d033b9eef88",
+      "items": {
+        "differentialTrace": [],
+        "fixedNames": 2,
+        "itemTypes": {
+          "group": 2,
+          "quantity": 1
+        },
+        "localOptions": 0,
+        "projectedNames": 2,
+        "quantityUnits": 1
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "COLLECTION_ORDER_COUNTS_AND_UNIQUENESS_IN_GRAPH": 2,
+        "GROUP_ROLE_REQUIRES_REVIEW": 2,
+        "NO_DIRECT_FORM_ITEM": 13,
+        "OPT_FIXED_NAME_FOR_REVIEW": 2,
+        "OPT_METADATA": 1,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 2,
+        "OPT_STANDALONE_OBSERVATION": 1,
+        "OPT_UNRESOLVED_SLOT": 5,
+        "OPT_VIEW": 1,
+        "REPETITION_CONTEXT_REVIEW": 1,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1,
+        "SOURCE_TERMS_UNVERIFIED": 5,
+        "STORAGE_WRAPPER_IN_GRAPH": 2,
+        "UNITS_RANGE_AND_PRECISION_NOT_ENFORCED": 1,
+        "UNSUPPORTED_OR_EXCLUDED_BRANCH": 2,
+        "VALUE_PRESENCE_IS_NOT_NULL_POLICY": 1,
+        "VALUE_TERMS_UNVERIFIED": 1
+      },
+      "newQuestionOwners": [
+        "opt-5"
+      ],
+      "requiredLosses": 31,
+      "retainedSourceNodes": 0,
+      "reviewSha256": "9b4b303d5ebb79bc17e8b842c4355394ea9af843b6808d4d7b8bff6dc03167f7",
+      "root": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+      "sdkWebTemplate": "2.3",
+      "sha256": "8a349ec0a4693e60569d63af2ed040be8c374b2584972630eee9f4f08f36f37a",
+      "status": "review",
+      "strictStatus": "blocked",
+      "targetSha256": "450f39c2431f9782f69429d2d3167ddddcc8fa1882ddb6f61896af8abc5bab4a",
+      "xsd": "valid"
+    },
+    "1078.60.848": {
+      "asset": 1,
+      "baselineId": "definition-955e6965f876c2d373ed5b79337c448d",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 4,
+          "metadataOnly": 12,
+          "projected": 6,
+          "total": 18
+        }
+      },
+      "defaultsWithheld": {},
+      "id": "definition-f7b762c2489fa07155cd0cb3bb44af4f",
+      "items": {
+        "differentialTrace": [],
+        "fixedNames": 2,
+        "itemTypes": {
+          "group": 2,
+          "quantity": 2
+        },
+        "localOptions": 0,
+        "projectedNames": 2,
+        "quantityUnits": 2
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "COLLECTION_ORDER_COUNTS_AND_UNIQUENESS_IN_GRAPH": 3,
+        "GROUP_ROLE_REQUIRES_REVIEW": 2,
+        "NO_DIRECT_FORM_ITEM": 12,
+        "OPT_BINDING_UNVERIFIED": 3,
+        "OPT_BINDING_VERSION_UNVERIFIED": 4,
+        "OPT_FIXED_NAME_FOR_REVIEW": 2,
+        "OPT_METADATA": 1,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 2,
+        "OPT_STANDALONE_OBSERVATION": 1,
+        "OPT_UNRESOLVED_SLOT": 4,
+        "OPT_VIEW": 1,
+        "REPETITION_CONTEXT_REVIEW": 1,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1,
+        "SOURCE_TERMS_UNVERIFIED": 6,
+        "STORAGE_WRAPPER_IN_GRAPH": 2,
+        "UNITS_RANGE_AND_PRECISION_NOT_ENFORCED": 2,
+        "UNSUPPORTED_OR_EXCLUDED_BRANCH": 2,
+        "VALUE_PRESENCE_IS_NOT_NULL_POLICY": 2,
+        "VALUE_TERMS_UNVERIFIED": 2
+      },
+      "newQuestionOwners": [
+        "opt-5",
+        "opt-7"
+      ],
+      "requiredLosses": 38,
+      "retainedSourceNodes": 0,
+      "reviewSha256": "0020aaeb70c4d48b9ea1e06e6833a99277327bbd7e102ed0cd65a28e48b96d28",
+      "root": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+      "sdkWebTemplate": "2.3",
+      "sha256": "75fe9853a6abe07585cb035c0f196e5acc6acd6f6c0605fe730e48e3da35388a",
+      "status": "review",
+      "strictStatus": "blocked",
+      "targetSha256": "81c957485060e443d302e20d2fca3d48a54ed24ae7ba54b07e32d90f29c86418",
+      "xsd": "valid"
+    },
+    "1078.60.859": {
+      "asset": 4,
+      "baselineId": "definition-eaf8e89954238c60c1c7c87a60379618",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 43,
+          "metadataOnly": 212,
+          "projected": 79,
+          "total": 291
+        }
+      },
+      "defaultsWithheld": {},
+      "id": "definition-f4c879716aade6958ebd2e4cab6976aa",
+      "items": {
+        "differentialTrace": [],
+        "fixedNames": 42,
+        "itemTypes": {
+          "choice": 18,
+          "group": 25
+        },
+        "localOptions": 36,
+        "projectedNames": 26,
+        "quantityUnits": 0
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "COLLECTION_ORDER_COUNTS_AND_UNIQUENESS_IN_GRAPH": 48,
+        "GROUP_HAS_NO_SAFE_ITEMS": 6,
+        "GROUP_ROLE_REQUIRES_REVIEW": 25,
+        "LOCAL_ANSWER_SCOPE_IN_MANIFEST": 18,
+        "NO_DIRECT_FORM_ITEM": 212,
+        "OPT_AMBIGUOUS_PATH_REVIEW_ONLY": 15,
+        "OPT_ANNOTATIONS": 1,
+        "OPT_ANSWER_BINDING": 34,
+        "OPT_EXTERNAL_CODES": 22,
+        "OPT_FIXED_NAME_FOR_REVIEW": 42,
+        "OPT_METADATA": 1,
+        "OPT_MISSING_NODE_ID": 8,
+        "OPT_OMITTED_SIBLING_OWNER": 17,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 19,
+        "OPT_UNPROJECTED_ELEMENT_OWNER": 22,
+        "OPT_UNRESOLVED_SLOT": 18,
+        "OPT_UNSUPPORTED_OBJECT": 8,
+        "OPT_VALUE_CONSTRAINT": 7,
+        "OPT_VIEW": 1,
+        "REPETITION_CONTEXT_REVIEW": 4,
+        "REQUIRED_OWNER_OPTIONAL_VALUE": 17,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1,
+        "SOURCE_TERMS_UNVERIFIED": 61,
+        "STORAGE_WRAPPER_IN_GRAPH": 12,
+        "UNSUPPORTED_OR_EXCLUDED_BRANCH": 47,
+        "VALUE_PRESENCE_IS_NOT_NULL_POLICY": 18
+      },
+      "newQuestionOwners": [
+        "opt-35",
+        "opt-50",
+        "opt-61",
+        "opt-72",
+        "opt-83",
+        "opt-94",
+        "opt-105",
+        "opt-116",
+        "opt-127",
+        "opt-138",
+        "opt-149",
+        "opt-182",
+        "opt-192",
+        "opt-202",
+        "opt-212",
+        "opt-222"
+      ],
+      "requiredLosses": 538,
+      "retainedSourceNodes": 13,
+      "reviewSha256": "dda6f4910f9836d8f4883363fb431ee2c18ff73bbb90905f46936e21f60367cc",
+      "root": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "sdkWebTemplate": "2.3",
+      "sha256": "8a02044590b89ecf059e2bda2b482c7de360a6f8a68893989bfd7cf5a31cceab",
+      "status": "review",
+      "strictStatus": "blocked",
+      "targetSha256": "c6b5a85d00803c9d7fb64976fcc9022b86621377075eefc02e4658afb255f30b",
+      "xsd": "valid"
+    },
+    "1078.60.865": {
+      "asset": 2,
+      "baselineId": "definition-20089c3564504ee864b03d2f1ff68a23",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 3,
+          "metadataOnly": 10,
+          "projected": 4,
+          "total": 14
+        }
+      },
+      "defaultsWithheld": {},
+      "id": "definition-321836fcd03f50a3547ef3e307a9d382",
+      "items": {
+        "differentialTrace": [],
+        "fixedNames": 2,
+        "itemTypes": {
+          "group": 2,
+          "quantity": 1
+        },
+        "localOptions": 0,
+        "projectedNames": 2,
+        "quantityUnits": 2
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "COLLECTION_ORDER_COUNTS_AND_UNIQUENESS_IN_GRAPH": 2,
+        "GROUP_ROLE_REQUIRES_REVIEW": 2,
+        "NO_DIRECT_FORM_ITEM": 10,
+        "OPT_EMPTY_ATTRIBUTE": 1,
+        "OPT_FIXED_NAME_FOR_REVIEW": 2,
+        "OPT_METADATA": 1,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 2,
+        "OPT_STANDALONE_OBSERVATION": 1,
+        "OPT_UNRESOLVED_SLOT": 2,
+        "OPT_VIEW": 1,
+        "REPETITION_CONTEXT_REVIEW": 1,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1,
+        "SOURCE_TERMS_UNVERIFIED": 5,
+        "STORAGE_WRAPPER_IN_GRAPH": 2,
+        "UNITS_RANGE_AND_PRECISION_NOT_ENFORCED": 1,
+        "UNSUPPORTED_OR_EXCLUDED_BRANCH": 2,
+        "VALUE_PRESENCE_IS_NOT_NULL_POLICY": 1,
+        "VALUE_TERMS_UNVERIFIED": 1
+      },
+      "newQuestionOwners": [
+        "opt-5"
+      ],
+      "requiredLosses": 29,
+      "retainedSourceNodes": 0,
+      "reviewSha256": "9e2b3dc98339602a6f983fddd4b7492dd97003ede71bbb718efd18e0a4a72954",
+      "root": "openEHR-EHR-OBSERVATION.body_weight.v2",
+      "sdkWebTemplate": "2.3",
+      "sha256": "f8f78cc5eeaaa049db053548de985b5df5f719386e63e8a4b86ec70878ab43fd",
+      "status": "review",
+      "strictStatus": "blocked",
+      "targetSha256": "e9b4d956b58ddb23c5016b6ee38e7690b335a998ed45a3c8764cd8c63f280f77",
+      "xsd": "valid"
+    },
+    "1078.60.868": {
+      "asset": 1,
+      "baselineId": "definition-e9d186aab15fa927538d74af1db2c25b",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 3,
+          "metadataOnly": 10,
+          "projected": 4,
+          "total": 14
+        }
+      },
+      "defaultsWithheld": {},
+      "id": "definition-1149b431016051c4bda89b155f688fac",
+      "items": {
+        "differentialTrace": [],
+        "fixedNames": 2,
+        "itemTypes": {
+          "group": 2,
+          "quantity": 1
+        },
+        "localOptions": 0,
+        "projectedNames": 2,
+        "quantityUnits": 1
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "COLLECTION_ORDER_COUNTS_AND_UNIQUENESS_IN_GRAPH": 2,
+        "GROUP_ROLE_REQUIRES_REVIEW": 2,
+        "NO_DIRECT_FORM_ITEM": 10,
+        "OPT_EMPTY_ATTRIBUTE": 1,
+        "OPT_FIXED_NAME_FOR_REVIEW": 2,
+        "OPT_METADATA": 1,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 2,
+        "OPT_STANDALONE_OBSERVATION": 1,
+        "OPT_UNRESOLVED_SLOT": 2,
+        "OPT_VIEW": 1,
+        "REPETITION_CONTEXT_REVIEW": 1,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1,
+        "SOURCE_TERMS_UNVERIFIED": 5,
+        "STORAGE_WRAPPER_IN_GRAPH": 2,
+        "UNITS_RANGE_AND_PRECISION_NOT_ENFORCED": 1,
+        "UNSUPPORTED_OR_EXCLUDED_BRANCH": 2,
+        "VALUE_PRESENCE_IS_NOT_NULL_POLICY": 1,
+        "VALUE_TERMS_UNVERIFIED": 1
+      },
+      "newQuestionOwners": [
+        "opt-5"
+      ],
+      "requiredLosses": 29,
+      "retainedSourceNodes": 0,
+      "reviewSha256": "772281f0bbfbe12a5c58a1f0380886bb62864720d5365d27a3a3903049b627b5",
+      "root": "openEHR-EHR-OBSERVATION.height.v2",
+      "sdkWebTemplate": "2.3",
+      "sha256": "2a17c014d814864f694f86900a66da59207df5b9173bbc2771c6999c161f7a96",
+      "status": "review",
+      "strictStatus": "blocked",
+      "targetSha256": "2386c9989531d2463434771d86d76abcf1ff7eacafdae6b1d77b6fe82aa45358",
+      "xsd": "valid"
+    },
+    "1078.60.900": {
+      "asset": 1,
+      "baselineId": "definition-11dffccfcb181b8da947ddf3ca10c61a",
+      "coverage": {
+        "semantic": {
+          "status": "not-assessed"
+        },
+        "structural": {
+          "formItems": 16,
+          "metadataOnly": 40,
+          "projected": 27,
+          "total": 67
+        }
+      },
+      "defaultsWithheld": {},
+      "id": "definition-b42af29af7731449b28863dce41cf8f3",
+      "items": {
+        "differentialTrace": [],
+        "fixedNames": 5,
+        "itemTypes": {
+          "boolean": 2,
+          "group": 5,
+          "integer": 1,
+          "text": 8
+        },
+        "localOptions": 0,
+        "projectedNames": 3,
+        "quantityUnits": 0
+      },
+      "language": "nb",
+      "losses": {
+        "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED": 1,
+        "COLLECTION_ORDER_COUNTS_AND_UNIQUENESS_IN_GRAPH": 16,
+        "COUNT_DOMAIN_NARROWER": 1,
+        "GROUP_HAS_NO_SAFE_ITEMS": 1,
+        "GROUP_ROLE_REQUIRES_REVIEW": 5,
+        "NO_DIRECT_FORM_ITEM": 40,
+        "OPT_ACTION_WORKFLOW_REQUIRED": 1,
+        "OPT_AMBIGUOUS_PATH": 2,
+        "OPT_CHOICE": 4,
+        "OPT_EXTERNAL_CODES": 5,
+        "OPT_FIXED_NAME_FOR_REVIEW": 5,
+        "OPT_METADATA": 1,
+        "OPT_MISSING_NODE_ID": 1,
+        "OPT_OMITTED_SIBLING_OWNER": 1,
+        "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA": 1,
+        "OPT_ROLE": 12,
+        "OPT_UNPROJECTED_ELEMENT_OWNER": 1,
+        "OPT_UNRESOLVED_SLOT": 5,
+        "OPT_VIEW": 1,
+        "REPETITION_CONTEXT_REVIEW": 2,
+        "REQUIRED_OWNER_OPTIONAL_VALUE": 3,
+        "SOURCE_CONSTRUCTS_RETAINED": 1,
+        "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST": 1,
+        "SOURCE_TERMS_UNVERIFIED": 18,
+        "STORAGE_WRAPPER_IN_GRAPH": 1,
+        "UNSUPPORTED_OR_EXCLUDED_BRANCH": 10,
+        "VALUE_PRESENCE_IS_NOT_NULL_POLICY": 11
+      },
+      "newQuestionOwners": [
+        "opt-25",
+        "opt-36",
+        "opt-38",
+        "opt-42",
+        "opt-44",
+        "opt-50",
+        "opt-52",
+        "opt-54",
+        "opt-56",
+        "opt-58",
+        "opt-60"
+      ],
+      "requiredLosses": 117,
+      "retainedSourceNodes": 0,
+      "reviewSha256": "96b963ec95702f13bc0eb3640d41d40502747b6ef631e7605d865fce730030a5",
+      "root": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "sdkWebTemplate": "2.3",
+      "sha256": "63a760ba18af4ad6f12adcaeba0b25bf3501da5e785443e4f105ae6bbac216ef",
+      "status": "review",
+      "strictStatus": "blocked",
+      "targetSha256": "a4ecbd65438f02511ddd80ac5122e5e71e3acbe3d98d9c862ab108f17c369896",
+      "xsd": "valid"
+    }
+  }
+}

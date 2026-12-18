@@ -4,6 +4,8 @@
 
 Use the [archetype index](../../validation/norway/archetypes.tsv) with `scope=national` and `status=PUBLISHED` for this selection. The [template index](../../validation/norway/templates.tsv) keeps OETs separate. The `ckmExport` column links to a specific public CKM asset. [Local review instructions](../../validation/norway/README.md) explain how to retrieve exact bytes and inspect a term table privately.
 
+**Conversion follow-up.** The [opt-in review](#opt-in-review-results) produces six partial R4 drafts from seven selected Bokmål operational templates. The chemistry template remains blocked. These drafts are for structural inspection only.
+
 ## Examples to start with
 
 All rows below are in the national subdomain with CKM status `PUBLISHED`. Links download the ADL 1.4 source. Term counts include group names, technical terms and answers. They do not measure the number of questions or clinical coverage.
@@ -52,6 +54,34 @@ Of 310 OET integrity declarations, 156 matched the current model's declared MD5-
 We also checked the [self-registration](https://arketyper.no/ckm/rest/v1/templates/1078.60.859/opt?asset-version=4), [SYSVAK](https://arketyper.no/ckm/rest/v1/templates/1078.60.900/opt?asset-version=1) and [clinical chemistry](https://arketyper.no/ckm/rest/v1/templates/1078.60.678/opt?asset-version=2) drafts. All seven OPTs declare `nb`. Their template UUIDs and root archetype IDs match the OETs. They passed the pinned ITS-XML 1.0.2 schema, XMLBeans validation and EHRbase SDK parsing to Web Template 2.3. This does not prove authoring-source equivalence or data validity.
 
 The [actual conversion checks](../../validation/norway/validation.json) used extended mode, R4 4.0.1 and explicit `nb`. Six produced no Questionnaire. The vital signs have OBSERVATION roots, outside the supported COMPOSITION projection. The self-registration template produced an experimental draft with seven groups and two choices. Only **13 of 291 clinical nodes projected**. The other 278 remained metadata. The report includes 778 loss entries. HL7 Validator 7.0.10 found zero errors and five warnings, including one missing narrative warning. Both negative controls triggered the expected errors. Terminology service access was disabled. There is no semantic equivalence, SDC profile or clinical use claim.
+
+### Opt-in review results
+
+On 18 December 2026 we compared [the original results](../../validation/norway/validation.json) with the [review run](../../validation/norway/review.json) on the same seven versioned exports. The default policy reproduced the six refusals and one partial draft. Under [opt-review 0.1.0](../adr/0015-opt-review.md), strict mode withheld all seven targets. Extended mode recovered **five additional drafts**. All six are partial. Each question is optional because the value can be absent, even where its ELEMENT must exist.
+
+| CKM template and asset | Groups | Questions before → after | Contributing nodes / total | Metadata only | Loss entries |
+|---|---:|---:|---:|---:|---:|
+| Blood pressure 1078.60.848 v1 | 2 | 0 → 2 | 6 / 18 | 12 | 56 |
+| Temperature 1078.60.824 v2 | 2 | 0 → 1 | 4 / 17 | 13 | 46 |
+| Weight 1078.60.865 v2 | 2 | 0 → 1 | 4 / 14 | 10 | 41 |
+| Height 1078.60.868 v1 | 2 | 0 → 1 | 4 / 14 | 10 | 41 |
+| SYSVAK 1078.60.900 v1 | 5 | 0 → 11 | 27 / 67 | 40 | 151 |
+| Self-registration 1078.60.859 v4 | 25 | 2 → 18 | 79 / 291 | 212 | 687 |
+| Clinical chemistry 1078.60.678 v2 | 0 | Blocked both times | 0 / 407 | 407 | 642 |
+
+The counts cover 34 questions and 38 groups. Multiple diagnostics can apply to one object. No clinical equivalence was assessed. Repeating events, exact occurrence limits, null handling, context and behaviour need separate decisions before reuse.
+
+**Vital signs.** Each standalone OBSERVATION has an optional repeating EVENT. The graph retains both blood pressure quantities with `mm[Hg]`, the temperature with `Cel`, weight options `kg` and `g`, and height with `cm`. Both pressure intervals include 0 and exclude 1000 with precision 0. Temperature includes 0 and excludes 100 with precision 1. Weight and height omit precision. R4 quantity questions do not enforce these constraints. The pressure OPT contains four version-qualified terminology assertions. Three occur on projected nodes. We preserved the stated version `2003` separately and verified no correspondence to a modern edition.
+
+**SYSVAK.** Only the ACTION description contributes questions. Eight text, two Boolean and one integer item survive. The `opt-50` question lacks the co-required external-code owner `opt-47`. The review omits the protocol, two transition alternatives and clinical workflow. A response cannot establish administration, registration, timing or submission.
+
+**Self-registration.** All 13 previously contributing nodes remain traceable. One new choice comes from an ELEMENT with a constrained name. Fifteen come from two colliding sets of ten and five named CLUSTERs. They still share storage paths. The review links use source bytes and XML positions. Of 42 fixed names, 26 supply form labels. The original dictionaries remain on clinical nodes. All 36 answer options carry their archetype scopes in the accompanying graph. Identical local codes in different archetypes can have different displays.
+
+Only 18 of 46 ELEMENTs supply questions. Of the 28 withheld, 19 have external code sets, six have constrained text, and one each has a duration, date-time or ordinal constraint. **Seventeen of the 18 choices have a missing sibling owner** with mandatory existence and positive occurrences. Its value can be optional. Check `OPT_OMITTED_SIBLING_OWNER` for each affected question. The draft cannot stand alone as a screening instrument.
+
+**Clinical chemistry.** The specialized root `at0000.1`, two laboratory OBSERVATION occurrences at one path and template differential constraints prevent projection. The independent snapshot trace matched 13 literal name conditions to eight candidate locations. Seven path shapes each match nine possible owners without name tests. The remaining path matches two. The [trace](../../validation/norway/review.json) records one candidate per path after the name tests and applies none of the five quantity, two proportion or one date-time defaults. All five quantity constraints lack explicit unit lists. A unit in a default does not establish an allowed domain. Review specialization, effective constraints and the intended use of defaults before considering a mapping.
+
+**Validation.** The [XML comparison](../../validation/norway/review_items.py) independently reconstructed the expected form hierarchy, links, labels, scoped options and quantity domains from these pinned sources. [HL7 Validator 7.0.10](../../scripts/hl7-validator.lock.json) examined each exact R4 4.0.1 Questionnaire. There were **zero errors and 42 warnings**, six for missing narrative and 36 `TERMINOLOGY_TX_SYSTEM_NO_CODE` warnings on local answer options. No code system URI was invented. The duplicate link and empty group controls failed with `que-2` and `que-1` respectively. These checks cover base structure with HTTP and the terminology server disabled. SDC conformance, clinical interpretation, Norwegian language quality and data round trips remain unverified. Follow the [offline procedure](../../validation/norway/README.md#replay-the-opt-review) for the private envelopes.
 
 ## Sources, reproducibility and limits
 

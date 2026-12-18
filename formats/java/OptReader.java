@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.text.Normalizer;
 import java.util.*;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -34,6 +35,8 @@ public final class OptReader {
     private int labelCount;
     private final String language;
     private final OPERATIONALTEMPLATE opt;
+    private final boolean review;
+    private final Set<String> nameParts = new HashSet<>();
 
     private static void require(boolean ok) {
         if (!ok) throw new IllegalArgumentException();
@@ -91,7 +94,8 @@ public final class OptReader {
         reference(out.addObject().put("language", language).put("text", text(value, 8192)), pointer);
     }
 
-    private OptReader(byte[] bytes) throws Exception {
+    private OptReader(byte[] bytes, boolean review) throws Exception {
+        this.review = review;
         opt = parse(bytes);
         String sha = digest(bytes);
         language = opt.getLanguage().getCodeString();
@@ -114,7 +118,10 @@ public final class OptReader {
                 loss(root, "ontology", "OPT_UNMATCHED_ONTOLOGY", "/template/component_ontologies[" + i + "]", false);
         }
         if (opt.isSetUid()) identifier(root, "uid", opt.getUid().getValue(), "/template/uid/value");
-        if (opt.isSetConstraints()) unsafe(root, "constraints", "OPT_DIFFERENTIAL", "/template/constraints");
+        if (opt.isSetConstraints()) {
+            unsafe(root, "constraints", "OPT_DIFFERENTIAL", "/template/constraints");
+            if (review) differentialLosses(root);
+        }
         if (opt.isSetView()) loss(root, "view", "OPT_VIEW", "/template/view", false);
         if (opt.sizeOfAnnotationsArray() > 0) loss(root, "annotations", "OPT_ANNOTATIONS", "/template/annotations[1]", false);
         if (opt.isSetDescription() || opt.isSetRevisionHistory() || opt.isSetIsControlled())
@@ -133,6 +140,21 @@ public final class OptReader {
             if (excluded.contains(id)) omit.add(id);
         }
         result.put("blocked", excluded.contains(root.get("id").asText()));
+    }
+
+    // Paths can contain name selectors. Do not evaluate them, pick an occurrence or apply a default.
+    private void differentialLosses(ObjectNode root) {
+        int i = 0;
+        for (var a : opt.getConstraints().getAttributesArray()) {
+            String path = "/template/constraints/attributes[" + (++i) + "]";
+            loss(root, "constraints", "OPT_UNRESOLVED_DIFFERENTIAL_PATH", path + "/differential_path", true);
+            int j = 0;
+            for (var child : a.getChildrenArray()) {
+                j++;
+                if (child.isSetDefaultValue()) loss(root, "defaultValue", "OPT_DEFAULT_WITHHELD",
+                        path + "/children[" + j + "]/default_value", true);
+            }
+        }
     }
 
     private void identifier(ObjectNode node, String kind, String value, String pointer) throws Exception {
@@ -225,7 +247,7 @@ public final class OptReader {
     }
 
     private record Label(String language, String value, String pointer) {}
-    private record Binding(String system, String code, String pointer) {}
+    private record Binding(String system, String version, String code, String pointer) {}
 
     /** Never join by at-code alone. A nested archetype starts a fresh dictionary. */
     private final class Dictionary {
@@ -239,7 +261,9 @@ public final class OptReader {
             archetype = text(root.getArchetypeId().getValue(), 256);
             node.put("archetypeId", archetype);
             archetypes.add(archetype);
-            if (!Set.of("COMPOSITION", "SECTION", "OBSERVATION", "EVALUATION", "CLUSTER").contains(root.getRmTypeName())
+            boolean supported = Set.of("COMPOSITION", "SECTION", "OBSERVATION", "EVALUATION", "CLUSTER")
+                    .contains(root.getRmTypeName()) || review && "ACTION".equals(root.getRmTypeName());
+            if (!supported
                     || !archetype.startsWith("openEHR-EHR-" + root.getRmTypeName() + ".")
                     || !"at0000".equals(root.getNodeId()))
                 unsafe(node, "archetypeId", "OPT_ARCHETYPE_ID", pointer + "/archetype_id/value");
@@ -294,15 +318,23 @@ public final class OptReader {
                     String location = path + "/items[" + (++j) + "]";
                     var phrase = item.getValue();
                     String system = phrase.getTerminologyId().getValue();
-                    if (!system.equals(binding.getTerminology())) {
+                    String base = binding.getTerminology();
+                    String version = null;
+                    if (review && base.matches("[A-Za-z][A-Za-z0-9_.-]{0,255}") && !base.equalsIgnoreCase("local")
+                            && system.startsWith(base + "(") && system.substring(base.length()).matches("[(][0-9]{4}[)]")) {
+                        version = system.substring(base.length() + 1, system.length() - 1);
+                        loss(node, "termBindings", "OPT_BINDING_VERSION_UNVERIFIED", location, true);
+                    } else if (!system.equals(base)) {
                         loss(node, "termBindings", "OPT_BINDING_SYSTEM", location, true);
                         ambiguous.add(item.getCode());
                         continue;
                     }
                     var set = mappings.computeIfAbsent(item.getCode(), k -> new LinkedHashSet<>());
-                    if (set.stream().anyMatch(b -> b.system().equals(system) && b.code().equals(phrase.getCodeString()))) {
+                    var candidate = new Binding(base, version, phrase.getCodeString(), location);
+                    if (set.stream().anyMatch(b -> b.system().equals(base) && Objects.equals(b.version(), candidate.version())
+                            && b.code().equals(phrase.getCodeString()))) {
                         loss(node, "termBindings", "OPT_DUPLICATE_BINDING", location, false);
-                    } else set.add(new Binding(system, phrase.getCodeString(), location));
+                    } else set.add(candidate);
                 }
             }
         }
@@ -337,6 +369,7 @@ public final class OptReader {
             if (label.value().length() <= 2048) concept.put("display", label.value());
             for (var mapping : mappings.getOrDefault(code, Set.of())) {
                 var output = term(node, mapping.system(), mapping.code(), "mapping", language, archetype);
+                if (mapping.version() != null) output.put("version", mapping.version());
                 output.put("equivalence", "unknown");
                 reference(node, mapping.pointer());
                 loss(node, "termBindings", "OPT_BINDING_UNVERIFIED", mapping.pointer(), false);
@@ -404,10 +437,12 @@ public final class OptReader {
         return id.isEmpty() ? "" : "[" + id + "]";
     }
 
-    private static boolean edge(String parent, String name, String rm, boolean multiple) {
+    private boolean edge(String parent, String name, String rm, boolean multiple) {
         if (multiple != Set.of("items", "content", "events").contains(name)) return false;
         return switch (parent + "/" + name) {
-            case "COMPOSITION/content", "SECTION/items" -> Set.of("OBSERVATION", "EVALUATION", "SECTION").contains(rm);
+            case "COMPOSITION/content", "SECTION/items" -> Set.of("OBSERVATION", "EVALUATION", "SECTION").contains(rm)
+                    || review && rm.equals("ACTION");
+            case "ACTION/description" -> review && rm.equals("ITEM_TREE");
             case "OBSERVATION/data" -> rm.equals("HISTORY");
             case "HISTORY/events" -> Set.of("EVENT", "INTERVAL_EVENT", "POINT_EVENT").contains(rm);
             case "EVALUATION/data", "EVENT/data", "INTERVAL_EVENT/data", "POINT_EVENT/data" -> rm.equals("ITEM_TREE");
@@ -424,7 +459,8 @@ public final class OptReader {
         String path = parent.get("path").asText();
         node.put("parentId", parent.get("id").asText()).put("attribute", name);
         node.put("path", text((path.equals("/") ? "" : path) + "/" + name + predicate(object), 2048));
-        if (!edge(parent.get("rmClass").asText(), name, rm, attribute instanceof CMULTIPLEATTRIBUTE))
+        if (!nameParts.contains(pointer)
+                && !edge(parent.get("rmClass").asText(), name, rm, attribute instanceof CMULTIPLEATTRIBUTE))
             unsafe(node, "attribute", "OPT_ROLE", pointer);
         var existence = counts(attribute.getExistence());
         require(existence.get("max").isInt() && existence.get("max").intValue() <= 1);
@@ -458,6 +494,64 @@ public final class OptReader {
                 || (!unbounded && upper < interval.getLower());
     }
 
+    private static boolean exactlyOne(IntervalOfInteger interval) {
+        var bound = counts(interval);
+        return bound.get("min").asInt() == 1 && bound.get("max").asInt(-1) == 1;
+    }
+
+    private static COBJECT single(CATTRIBUTE a) {
+        if (!(a instanceof CSINGLEATTRIBUTE) || !exactlyOne(a.getExistence()) || a.sizeOfChildrenArray() != 1)
+            return null;
+        var child = a.getChildrenArray(0);
+        return child.getNodeId().isEmpty() && exactlyOne(child.getOccurrences()) ? child : null;
+    }
+
+    // Only a closed, unambiguous LOCATABLE.name can supply presentation text.
+    // An identical literal under ELEMENT.value must never become an item label or an initial answer.
+    private static String fixedName(CATTRIBUTE attribute) {
+        if (!"name".equals(attribute.getRmAttributeName())
+                || !(single(attribute) instanceof CCOMPLEXOBJECT name) || name.schemaType() != CCOMPLEXOBJECT.type
+                || !name.getRmTypeName().equals("DV_TEXT") || name.sizeOfAttributesArray() != 1) return null;
+        var value = name.getAttributesArray(0);
+        if (!value.getRmAttributeName().equals("value") || !(single(value) instanceof CPRIMITIVEOBJECT p)
+                || !p.getRmTypeName().equals("STRING") || !(p.getItem() instanceof CSTRING s)
+                || s.isSetPattern() || s.getListOpen() || s.isSetAssumedValue() || s.sizeOfListArray() != 1)
+            return null;
+        return text(s.getListArray(0), 4096);
+    }
+
+    // A repeated clinical path stays ambiguous for data. Qualify only its *review* occurrences,
+    // and only as a complete sibling set. Never select a path by label, ordinal or at-code alone.
+    private static Set<String> namedClusters(CATTRIBUTE attribute) {
+        if (!(attribute instanceof CMULTIPLEATTRIBUTE) || !attribute.getRmAttributeName().equals("items"))
+            return Set.of();
+        var groups = new HashMap<String, Set<String>>();
+        var invalid = new HashSet<String>();
+        for (var child : attribute.getChildrenArray()) {
+            String key = predicate(child);
+            if (key.isEmpty() || !child.getRmTypeName().equals("CLUSTER") || child.schemaType() != CCOMPLEXOBJECT.type
+                    || !exactlyOne(child.getOccurrences())) {
+                invalid.add(key);
+                continue;
+            }
+            var names = Arrays.stream(((CCOMPLEXOBJECT) child).getAttributesArray())
+                    .filter(a -> "name".equals(a.getRmAttributeName())).toList();
+            String label = names.size() == 1 ? fixedName(names.getFirst()) : null;
+            if (label == null || label.codePoints().anyMatch(c -> Character.isISOControl(c)
+                    || Character.getType(c) == Character.FORMAT)) {
+                invalid.add(key);
+                continue;
+            }
+            String comparison = Normalizer.normalize(label, Normalizer.Form.NFKC)
+                    .replaceAll("[\\p{Z}\\s]+", " ").strip().toUpperCase(Locale.ROOT);
+            if (comparison.isEmpty() || !groups.computeIfAbsent(key, k -> new HashSet<>()).add(comparison))
+                invalid.add(key);
+        }
+        groups.keySet().removeAll(invalid);
+        groups.values().removeIf(names -> names.size() < 2);
+        return groups.keySet();
+    }
+
     private void descend(ObjectNode node, CCOMPLEXOBJECT object, String pointer, Dictionary dictionary) throws Exception {
         int i = 0, order = 0;
         var names = new HashSet<String>();
@@ -471,15 +565,28 @@ public final class OptReader {
         }
         for (var a : attributes) {
             String attribute = pointer + "/attributes[" + (++i) + "]";
+            if (review && "name".equals(a.getRmAttributeName())) {
+                if (fixedName(a) == null) unsafe(node, "name", "OPT_UNRESOLVED_NAME", attribute);
+                else {
+                    String part = attribute + "/children[1]";
+                    nameParts.add(part);
+                    nameParts.add(part + "/attributes[1]/children[1]");
+                    loss(node, "name", "OPT_FIXED_NAME_FOR_REVIEW", attribute, true);
+                }
+            }
             if (a.sizeOfChildrenArray() == 0) unsafe(node, "attribute", "OPT_EMPTY_ATTRIBUTE", attribute);
             boolean conflict = a instanceof CMULTIPLEATTRIBUTE multiple && impossible(multiple);
+            Set<String> named = review ? namedClusters(a) : Set.of();
             int j = 0;
             for (var child : a.getChildrenArray()) {
                 String location = attribute + "/children[" + (++j) + "]";
                 var out = visit(child, node, a, order++, location, dictionary);
                 if (conflict) unsafe(out, "cardinality", "OPT_INCONSISTENT_COUNTS", attribute + "/cardinality");
-                if (paths.get(a.getRmAttributeName() + predicate(child)) > 1)
-                    unsafe(out, "path", "OPT_AMBIGUOUS_PATH", location);
+                if (paths.get(a.getRmAttributeName() + predicate(child)) > 1) {
+                    if (named.contains(predicate(child)))
+                        loss(out, "path", "OPT_AMBIGUOUS_PATH_REVIEW_ONLY", location, true);
+                    else unsafe(out, "path", "OPT_AMBIGUOUS_PATH", location);
+                }
             }
         }
     }
@@ -496,10 +603,22 @@ public final class OptReader {
         if (node.at("/occurrences/max").asInt(-1) == 0) unsafe(node, "occurrences", "OPT_PROHIBITED", pointer);
         if (parent == null) {
             node.put("path", "/");
-            if (!"COMPOSITION".equals(rm) || node.at("/occurrences/min").asInt() != 1
+            boolean standalone = review && "OBSERVATION".equals(rm);
+            if ((!rm.equals("COMPOSITION") && !standalone) || node.at("/occurrences/min").asInt() != 1
                     || node.at("/occurrences/max").asInt(-1) != 1)
                 unsafe(node, "root", "OPT_ROOT", pointer);
+            else if (standalone) loss(node, "context", "OPT_STANDALONE_OBSERVATION", pointer, true);
         } else incoming(node, object, parent, attribute, pointer);
+
+        if (nameParts.contains(pointer)) {
+            excluded.add(id);
+            if (object instanceof CPRIMITIVEOBJECT primitive) {
+                var literal = node.putArray("values").addObject().put("purpose", "fixed").put("type", "STRING")
+                        .put("lexical", ((CSTRING) primitive.getItem()).getListArray(0));
+                reference(literal, pointer + "/item/list[1]");
+            } else descend(node, (CCOMPLEXOBJECT) object, pointer, dictionary);
+            return node;
+        }
 
         if (object instanceof CARCHETYPEROOT root) {
             dictionary = new Dictionary(root, node, pointer);
@@ -514,7 +633,10 @@ public final class OptReader {
         else if (!rm.startsWith("DV_") && !rm.equals("CODE_PHRASE"))
             unsafe(node, "nodeId", "OPT_MISSING_NODE_ID", pointer + "/node_id");
 
-        if (Set.of("EVALUATION", "OBSERVATION").contains(rm) && !(object instanceof CARCHETYPEROOT))
+        if (review && rm.equals("ACTION"))
+            loss(node, "workflow", "OPT_ACTION_WORKFLOW_REQUIRED", pointer, true);
+        if ((Set.of("EVALUATION", "OBSERVATION").contains(rm) || review && rm.equals("ACTION"))
+                && !(object instanceof CARCHETYPEROOT))
             unsafe(node, "archetypeId", "OPT_ENTRY_SCOPE", pointer);
         if (object instanceof ARCHETYPESLOT) {
             unsafe(node, "slot", "OPT_UNRESOLVED_SLOT", pointer);
@@ -532,8 +654,9 @@ public final class OptReader {
                 unsafe(node, "structure", "OPT_EMPTY_BRANCH", pointer);
             if (rm.equals("ELEMENT") || rm.equals("DV_CODED_TEXT")) {
                 String requiredAttribute = rm.equals("ELEMENT") ? "value" : "defining_code";
-                if (complex.sizeOfAttributesArray() != 1
-                        || !requiredAttribute.equals(complex.getAttributesArray(0).getRmAttributeName()))
+                var fields = Arrays.stream(complex.getAttributesArray())
+                        .filter(a -> !(review && rm.equals("ELEMENT") && fixedName(a) != null)).toList();
+                if (fields.size() != 1 || !requiredAttribute.equals(fields.getFirst().getRmAttributeName()))
                     unsafe(node, "attribute", "OPT_ANSWER_STRUCTURE", pointer);
             }
             descend(node, complex, pointer, dictionary);
@@ -551,7 +674,8 @@ public final class OptReader {
 
     public static void main(String[] args) {
         try {
-            var reader = new OptReader(System.in.readNBytes(LIMIT + 1));
+            require(args.length == 0 || args.length == 1 && args[0].equals("opt-review"));
+            var reader = new OptReader(System.in.readNBytes(LIMIT + 1), args.length == 1);
             byte[] output = JSON.writeValueAsBytes(reader.result);
             require(output.length <= LIMIT);
             System.out.write(output);

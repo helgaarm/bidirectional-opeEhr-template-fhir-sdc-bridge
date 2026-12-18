@@ -23,6 +23,8 @@ An incoming attribute can be absent even when an object must occur once within i
 
 A link ID starts with `oe-` and the first 32 hexadecimal characters of SHA-256 over `format|artifactId|path` in UTF-8. When an artefact identifier is absent the source digest supplies the scope. Paths refer to the group or owning ELEMENT. Duplicate IDs abort projection. Selection of label language, target release and run date are independent of this key. Identical IDs across revisions cannot establish identical semantics. Verify the source digest and policy in the [result](../../schemas/definition-result.schema.json).
 
+The separate [opt-review policy](../adr/0015-opt-review.md) uses source digest and indexed XML location for each review link. The optional `request.projection` field selects that branch of the result contract on replay. The default branch retains the original policy and identifiers.
+
 The [regression matrix](../../formats/check_outputs.py) checks the target bytes, loss codes and graph. The [boundary suite](../../formats/test_projection.py) tests strict refusal, dependency changes, incorrect versions, malformed inputs and altered envelopes. The original source is included solely for evidence and replay.
 
 Result schema and draft policy 0.1.1 require explicit units for a quantity question. The [canonical model](../specifications/canonical-model-v1.md) remains at 0.1.0. Regenerate earlier experimental definition results from the original sources and compare the affected items. Changing a version field or digest in an old result fails replay.

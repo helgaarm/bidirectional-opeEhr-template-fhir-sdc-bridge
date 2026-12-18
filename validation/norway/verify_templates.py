@@ -53,14 +53,10 @@ def validate_r4(data, work):
     return report
 
 
-def check_opt(source, sdk_cache, m2, work):
+def verified_opts(source, sdk_cache, work):
     sdk = runpy.run_path(str(ROOT / 'validation/instances/openehr/validate.py'))
-    formats = runpy.run_path(str(ROOT / 'scripts/formats.py'))
     schema, jars = sdk['prepare'](sdk_cache, False)
     probe = sdk['compile_probe'](str(work), jars)
-    runtime = formats['Runtime'](work, sdk_cache, m2)
-    records = {}
-    draft = None
     for name, pin in ckm.LOCK['sources'].items():
         if not name.endswith('.opt'):
             continue
@@ -72,11 +68,19 @@ def check_opt(source, sdk_cache, m2, work):
         archetype = root.findtext('{*}definition/{*}archetype_id/{*}value')
         require(checked['templateId'] == root.findtext('{*}template_id/{*}value')
                 and checked['archetypeId'] == archetype and checked['webTemplate'] == '2.3', "SDK mismatch")
+        yield pin['url'].split('/')[-2], pin, raw, archetype
+
+
+def check_opt(source, sdk_cache, m2, work):
+    formats = runpy.run_path(str(ROOT / 'scripts/formats.py'))
+    runtime = formats['Runtime'](work, sdk_cache, m2)
+    records = {}
+    draft = None
+    for cid, pin, raw, archetype in verified_opts(source, sdk_cache, work):
         result = runtime.convert('opt14', raw, '4.0.1', 'extended', ckm.LOCK['date'], 'nb')
         report = result['report']
         require(report['source']['sha256'] == digest(raw) and not report['conformanceClaims']
                 and report['coverage']['semantic']['status'] == 'not-assessed', "Unexpected claim")
-        cid = pin['url'].split('/')[-2]
         records[cid] = {'sha256': pin['sha256'], 'asset': int(pin['url'].split('=')[-1]),
                         'root': archetype, 'language': 'nb', 'xsd': 'valid', 'sdkWebTemplate': '2.3',
                         'id': report['id'], 'status': report['status'], 'coverage': report['coverage'],
