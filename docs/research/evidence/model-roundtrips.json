@@ -1,0 +1,1588 @@
+{
+  "schemaVersion": "0.1.0",
+  "date": "2026-12-18",
+  "source": "synthetic",
+  "ehrbaseSdk": "2.37.0",
+  "fhir": "4.0.1",
+  "webTemplate": "2.3",
+  "opt": "XML-v1",
+  "cases": [
+    {
+      "case": "intake",
+      "direction": "R4-OPT-WT-R4",
+      "sourceSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+      "optSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e",
+      "sdkWebTemplateSha256": "9b12de98df68dbdbb4646784b03754ad1fe3e25ca9780b0daf17bf5c08c0ec97",
+      "returnedSha256": "8b86b9b1861bb71331c8a3b369de30594c914b04383f80b4321bac45f2fd8885",
+      "byteEqual": false,
+      "sourceNodes": 6,
+      "aligned": 6,
+      "dropped": 0,
+      "added": 2,
+      "returnedNodes": 8,
+      "semanticEquivalence": "unproven",
+      "behaviouralEquivalence": "not-tested",
+      "sourceReconstruction": "not-used",
+      "differencesByDimension": {
+        "constraints": 6,
+        "identity": 9,
+        "presentation": 2,
+        "structure": 7,
+        "terminology": 1,
+        "version": 2
+      },
+      "differences": [
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "version",
+          "field": "experimental"
+        },
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "identity",
+          "field": "url"
+        },
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "version",
+          "field": "version"
+        },
+        {
+          "source": "/item/0",
+          "returned": "/item/0/item/0/item/0",
+          "dimension": "structure",
+          "field": "parent"
+        },
+        {
+          "source": "/item/0",
+          "returned": "/item/0/item/0/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/0/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "terminology",
+          "field": "code"
+        },
+        {
+          "source": "/item/0/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/0/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": true,
+          "after": false
+        },
+        {
+          "source": "/item/0/item/1",
+          "returned": "/item/0/item/0/item/0/item/1",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/0/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/1/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/0/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/1/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": true,
+          "after": false
+        },
+        {
+          "source": "/item/0/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/1/item/0",
+          "dimension": "structure",
+          "field": "type",
+          "before": "string",
+          "after": "text"
+        },
+        {
+          "source": "/item/0/item/1/item/1",
+          "returned": "/item/0/item/0/item/0/item/1/item/1",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/1",
+          "returned": "/item/0/item/0/item/1",
+          "dimension": "structure",
+          "field": "parent"
+        },
+        {
+          "source": "/item/1",
+          "returned": "/item/0/item/0/item/1",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "constraints",
+          "field": "repeats",
+          "before": null,
+          "after": false
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": null,
+          "after": true
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "structure",
+          "field": "type",
+          "before": null,
+          "after": "group"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "constraints",
+          "field": "repeats",
+          "before": null,
+          "after": false
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": null,
+          "after": true
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "structure",
+          "field": "type",
+          "before": null,
+          "after": "group"
+        }
+      ]
+    },
+    {
+      "case": "complex",
+      "direction": "R4-OPT-WT-R4",
+      "sourceSha256": "faf8f5b182d4e4e79aebc3e02077cfe7948b964859d041d96a9630e775148333",
+      "optSha256": "3aa97ca5e6b4b92ac93c14d7366a9e7987d0aa11694f0f1b6cf76195fd9e3ade",
+      "sdkWebTemplateSha256": "317055ad1646c92a35db597d4c97bb9287c2b743f5e219191b971b400f12d354",
+      "returnedSha256": "87734594c40bcf808c49ba153a68f365aed83fec7079ef424c97c3e2d06b28c8",
+      "byteEqual": false,
+      "sourceNodes": 12,
+      "aligned": 4,
+      "dropped": 8,
+      "added": 2,
+      "returnedNodes": 6,
+      "semanticEquivalence": "unproven",
+      "behaviouralEquivalence": "not-tested",
+      "sourceReconstruction": "not-used",
+      "differencesByDimension": {
+        "behaviour": 5,
+        "constraints": 9,
+        "identity": 15,
+        "presentation": 10,
+        "structure": 26,
+        "terminology": 2,
+        "version": 2
+      },
+      "differences": [
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "version",
+          "field": "experimental"
+        },
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "identity",
+          "field": "url"
+        },
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "version",
+          "field": "version"
+        },
+        {
+          "source": "/item/0",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/0",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/0",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/0",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "display",
+          "after": null
+        },
+        {
+          "source": "/item/1",
+          "returned": "/item/0/item/0/item/0",
+          "dimension": "structure",
+          "field": "parent"
+        },
+        {
+          "source": "/item/1",
+          "returned": "/item/0/item/0/item/0",
+          "dimension": "structure",
+          "field": "order",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "source": "/item/1",
+          "returned": "/item/0/item/0/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "terminology",
+          "field": "code"
+        },
+        {
+          "source": "/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": true,
+          "after": false
+        },
+        {
+          "source": "/item/1/item/0",
+          "returned": "/item/0/item/0/item/0/item/0",
+          "dimension": "structure",
+          "field": "type",
+          "before": "string",
+          "after": "text"
+        },
+        {
+          "source": "/item/1/item/1",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/1/item/1",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/1/item/1",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/1/item/1",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "quantity",
+          "after": null
+        },
+        {
+          "source": "/item/2",
+          "returned": "/item/0/item/0/item/1",
+          "dimension": "structure",
+          "field": "parent"
+        },
+        {
+          "source": "/item/2",
+          "returned": "/item/0/item/0/item/1",
+          "dimension": "structure",
+          "field": "order",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "source": "/item/2",
+          "returned": "/item/0/item/0/item/1",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "terminology",
+          "field": "code"
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "constraints",
+          "field": "maxLength",
+          "before": 80,
+          "after": null
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "constraints",
+          "field": "required",
+          "before": true,
+          "after": null
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/2/item/0",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "string",
+          "after": null
+        },
+        {
+          "source": "/item/2/item/1",
+          "returned": "/item/0/item/0/item/1/item/0",
+          "dimension": "structure",
+          "field": "order",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "source": "/item/2/item/1",
+          "returned": "/item/0/item/0/item/1/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/3",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/3",
+          "returned": null,
+          "dimension": "constraints",
+          "field": "answerOption"
+        },
+        {
+          "source": "/item/3",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/3",
+          "returned": null,
+          "dimension": "constraints",
+          "field": "required",
+          "before": true,
+          "after": null
+        },
+        {
+          "source": "/item/3",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/3",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "choice",
+          "after": null
+        },
+        {
+          "source": "/item/4",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/4",
+          "returned": null,
+          "dimension": "behaviour",
+          "field": "enableWhen"
+        },
+        {
+          "source": "/item/4",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/4",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/4",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "group",
+          "after": null
+        },
+        {
+          "source": "/item/4/item/0",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/4/item/0",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/4/item/0",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/4/item/0",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "text",
+          "after": null
+        },
+        {
+          "source": "/item/5",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/5",
+          "returned": null,
+          "dimension": "behaviour",
+          "field": "extension"
+        },
+        {
+          "source": "/item/5",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/5",
+          "returned": null,
+          "dimension": "behaviour",
+          "field": "readOnly"
+        },
+        {
+          "source": "/item/5",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/5",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "integer",
+          "after": null
+        },
+        {
+          "source": "/item/6",
+          "returned": null,
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": "/item/6",
+          "returned": null,
+          "dimension": "behaviour",
+          "field": "extension"
+        },
+        {
+          "source": "/item/6",
+          "returned": null,
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": "/item/6",
+          "returned": null,
+          "dimension": "behaviour",
+          "field": "readOnly"
+        },
+        {
+          "source": "/item/6",
+          "returned": null,
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": "/item/6",
+          "returned": null,
+          "dimension": "structure",
+          "field": "type",
+          "before": "date",
+          "after": null
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "constraints",
+          "field": "repeats",
+          "before": null,
+          "after": false
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": null,
+          "after": true
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": null,
+          "returned": "/item/0",
+          "dimension": "structure",
+          "field": "type",
+          "before": null,
+          "after": "group"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "identity",
+          "field": "linkId"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "constraints",
+          "field": "repeats",
+          "before": null,
+          "after": false
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "constraints",
+          "field": "required",
+          "before": null,
+          "after": true
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "presentation",
+          "field": "text"
+        },
+        {
+          "source": null,
+          "returned": "/item/0/item/0",
+          "dimension": "structure",
+          "field": "type",
+          "before": null,
+          "after": "group"
+        }
+      ]
+    },
+    {
+      "case": "forward",
+      "direction": "WT-R4-OPT-WT",
+      "sourceSha256": "a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+      "optSha256": "dc384f084dd5286acf175533380c719a3db7e535283c97bdc6db005fe6017525",
+      "sdkWebTemplateSha256": "ae28ea6c6a8f14595ae1542d31046f0234a200bef7372f0ed5184aad16bfb216",
+      "returnedSha256": "ae28ea6c6a8f14595ae1542d31046f0234a200bef7372f0ed5184aad16bfb216",
+      "byteEqual": false,
+      "sourceNodes": 4,
+      "aligned": 4,
+      "dropped": 0,
+      "added": 12,
+      "returnedNodes": 16,
+      "semanticEquivalence": "unproven",
+      "behaviouralEquivalence": "not-tested",
+      "sourceReconstruction": "not-used",
+      "differencesByDimension": {
+        "constraints": 30,
+        "context": 7,
+        "identity": 38,
+        "presentation": 28,
+        "structure": 27
+      },
+      "differences": [
+        {
+          "source": "",
+          "returned": "",
+          "dimension": "identity",
+          "field": "templateId"
+        },
+        {
+          "source": "/tree",
+          "returned": "/tree/children/0/children/0",
+          "dimension": "structure",
+          "field": "parent"
+        },
+        {
+          "source": "/tree",
+          "returned": "/tree/children/0/children/0",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": "/tree",
+          "returned": "/tree/children/0/children/0",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": "/tree",
+          "returned": "/tree/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedDescriptions"
+        },
+        {
+          "source": "/tree",
+          "returned": "/tree/children/0/children/0",
+          "dimension": "identity",
+          "field": "nodeId"
+        },
+        {
+          "source": "/tree",
+          "returned": "/tree/children/0/children/0",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": "COMPOSITION",
+          "after": "CLUSTER"
+        },
+        {
+          "source": "/tree/children/0",
+          "returned": "/tree/children/0/children/0/children/0",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": "/tree/children/0",
+          "returned": "/tree/children/0/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedDescriptions"
+        },
+        {
+          "source": "/tree/children/0",
+          "returned": "/tree/children/0/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedName"
+        },
+        {
+          "source": "/tree/children/0",
+          "returned": "/tree/children/0/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedNames"
+        },
+        {
+          "source": "/tree/children/0",
+          "returned": "/tree/children/0/children/0/children/0",
+          "dimension": "identity",
+          "field": "nodeId"
+        },
+        {
+          "source": "/tree/children/0",
+          "returned": "/tree/children/0/children/0/children/0",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": "EVALUATION",
+          "after": "CLUSTER"
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedDescriptions"
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedName"
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "presentation",
+          "field": "localizedNames"
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "constraints",
+          "field": "min",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "source": "/tree/children/0/children/0",
+          "returned": "/tree/children/0/children/0/children/0/children/0",
+          "dimension": "identity",
+          "field": "nodeId"
+        },
+        {
+          "source": "/tree/children/0/children/1",
+          "returned": "/tree/children/0/children/0/children/0/children/1",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": "/tree/children/0/children/1",
+          "returned": "/tree/children/0/children/0/children/0/children/1",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": "/tree/children/0/children/1",
+          "returned": "/tree/children/0/children/0/children/0/children/1",
+          "dimension": "presentation",
+          "field": "localizedDescriptions"
+        },
+        {
+          "source": "/tree/children/0/children/1",
+          "returned": "/tree/children/0/children/0/children/0/children/1",
+          "dimension": "presentation",
+          "field": "localizedName"
+        },
+        {
+          "source": "/tree/children/0/children/1",
+          "returned": "/tree/children/0/children/0/children/0/children/1",
+          "dimension": "presentation",
+          "field": "localizedNames"
+        },
+        {
+          "source": "/tree/children/0/children/1",
+          "returned": "/tree/children/0/children/0/children/0/children/1",
+          "dimension": "identity",
+          "field": "nodeId"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "presentation",
+          "field": "localizedDescriptions"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "presentation",
+          "field": "localizedName"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "presentation",
+          "field": "localizedNames"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "identity",
+          "field": "nodeId"
+        },
+        {
+          "source": null,
+          "returned": "/tree",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "COMPOSITION"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "presentation",
+          "field": "localizedDescriptions"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "presentation",
+          "field": "localizedName"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "presentation",
+          "field": "localizedNames"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "identity",
+          "field": "nodeId"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "EVALUATION"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "constraints",
+          "field": "inputs"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/1",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "PARTY_PROXY"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/2",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "CODE_PHRASE"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/0/children/3",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "CODE_PHRASE"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "constraints",
+          "field": "inputs"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/1",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "PARTY_PROXY"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/2",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "CODE_PHRASE"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 0
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "EVENT_CONTEXT"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "constraints",
+          "field": "inputs"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/0",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "DV_DATE_TIME"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "constraints",
+          "field": "inputs"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/3/children/1",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "DV_CODED_TEXT"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "constraints",
+          "field": "inputs"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/4",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "DV_CODED_TEXT"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "structure",
+          "field": "membership"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "identity",
+          "field": "aqlPath"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "identity",
+          "field": "id"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "context",
+          "field": "inContext"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "constraints",
+          "field": "max",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "constraints",
+          "field": "min",
+          "before": null,
+          "after": 1
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "presentation",
+          "field": "name"
+        },
+        {
+          "source": null,
+          "returned": "/tree/children/5",
+          "dimension": "structure",
+          "field": "rmType",
+          "before": null,
+          "after": "CODE_PHRASE"
+        }
+      ]
+    }
+  ]
+}

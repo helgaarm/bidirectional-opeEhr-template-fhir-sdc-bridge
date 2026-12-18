@@ -1,6 +1,6 @@
 # Development instructions
 
-The owner approved continuing after Milestone 1. Current scope is Milestone 2: guarded Web Template normalization into the canonical model, explicit FHIR R4 Questionnaire export, reports, CLI and independent validation. Continue using Astra ultra. Do not proceed beyond this milestone, merge, publish packages or create releases without explicit approval.
+The owner approved Milestone 3. Its scope covers independently authored FHIR R4 Questionnaires, reviewed archetype reuse, generic storage evaluation, draft openEHR artefacts, strict and extended handling, independent validation and semantic round-trip tests. Continue using Astra ultra. Merges, package publication and releases require explicit owner approval.
 
 The owner has delegated revisions and routine project decisions to Bjartur. Decisions relayed from Bjartur in this conversation may be treated as authorized within the approved scope. Do not infer an external account or send messages on the owner's behalf. Decisions materially affecting clinical meaning, security, licensing or the agreed architecture remain with the owner; routine implementation choices can be resolved autonomously and documented.
 

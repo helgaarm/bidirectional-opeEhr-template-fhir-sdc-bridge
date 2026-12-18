@@ -1,0 +1,43 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "https://example.org/bridge/Questionnaire/equipment-review",
+  "version": "1.0.0",
+  "language": "en",
+  "title": "Equipment inspection",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "inspection",
+      "type": "group",
+      "required": true,
+      "text": "Inspection record",
+      "item": [
+        {
+          "linkId": "inspected",
+          "type": "boolean",
+          "required": true,
+          "text": "Has the equipment been checked?",
+          "code": [
+            {
+              "system": "https://example.org/bridge/CodeSystem/bridge-review",
+              "version": "v1",
+              "code": "at0002"
+            }
+          ]
+        },
+        {
+          "linkId": "remarks",
+          "type": "text",
+          "text": "Any comments on the inspection?",
+          "code": [
+            {
+              "system": "https://example.org/bridge/CodeSystem/bridge-review",
+              "version": "v1",
+              "code": "at0003"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

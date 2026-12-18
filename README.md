@@ -2,11 +2,12 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 2: guarded Web Template 2.3 → canonical model → FHIR R4 form projection.** Extended mode produces review-required drafts with explicit losses. Strict mode blocks because Web Templates cannot establish full RM semantics. Java is the backend direction, supported by the [same-fixture comparison](docs/comparison/decision.md); Java, TypeScript and .NET share canonical contracts and executable integration examples. This is experimental, not a production clinical converter.
+**Milestone 3 adds FHIR R4 Questionnaire import and draft openEHR models.** A local Java library links clinical structure to form items in both directions. Extended conversion can propose an OPT XML v1 template and a separate ADL2 entry for review. Strict mode blocks generic storage. Existing archetype references require explicit reviewed mappings. The experiments exposed changes to required answers, codes and clinical structure even in valid output. Use synthetic definitions only.
 
 ## Start here
 
 - [Project status, tests and limitations](PROJECT_STATUS.md)
+- [Reverse guide](docs/tutorials/milestone3-reverse.md), [existing model review](docs/mappings/archetype-reuse.md), [independent OPT checks](validation/reverse/), [candidate archetypes](validation/archetype/) and [round-trip differences](docs/research/roundtrip-results.md)
 - [Conversion guide](docs/tutorials/milestone2-conversion.md), [mapping rules](docs/mappings/web-template-r4.md), [Java/Node/.NET examples](examples/integration/) and [independent R4 validation](docs/research/milestone2-validation.md)
 - [Executed Java/TypeScript/.NET comparison](docs/comparison/decision.md) and [ADR 0005](docs/adr/0005-milestone1-java-contract-core.md)
 - [Canonical model contract](docs/specifications/canonical-model-v1.md), [JSON Schemas](schemas/) and [generated types](contracts/)
@@ -20,6 +21,10 @@ Requires Java 21, Python 3 and curl for initial acquisition. The acquisition com
 
 ```sh
 python3 scripts/core.py --fetch test
+form=examples/reverse/inputs/medication-intake.json
+python3 scripts/core.py reverse "$form" extended 2026-12-18 > draft.json
+python3 scripts/core.py explain-reverse "$form" draft.json
+python3 scripts/core.py export-opt "$form" draft.json > draft.opt
 python3 scripts/core.py inspect examples/conversion/measurements.json
 python3 scripts/core.py convert examples/conversion/measurements.json extended 2026-12-18 > result.json
 python3 scripts/core.py validate-conversion examples/conversion/measurements.json result.json
@@ -46,6 +51,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-There is no production API, web workbench, generic bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. Current work is authorized through Milestone 2; subsequent milestones, merges, releases and package publication require authorization. The owner has delegated routine revisions and decisions to Bjartur.
+There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 3 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

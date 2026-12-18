@@ -13,3 +13,5 @@ Reviewed on 18 December 2026. The [POM](pom.xml) declares the direct dependencie
 Jackson Core bundles FastDoubleParser by Werner Randelshofer and Schubfach by Raffaello Giulietti. The JAR includes `META-INF/FastDoubleParser-LICENSE` and `META-INF/Schubfach-LICENSE` under MIT. Its `META-INF/FastDoubleParser-ThirdParty-LICENSE` also covers code from fast_double_parser (BSL-1.0), fast_float (MIT) and bigint (BSD-2-Clause).
 
 This source tree carries references and checksums. Before packaging binaries, obtain the applicable [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), preserve third-party licence text and notices, and check the precise upstream versions. This inventory does not grant redistribution rights or establish vulnerability status.
+
+The reverse writer uses the JDK XML API. The optional Archie generator, SDK, XML and FHIR validators and Ehrtslib readback have [separate dependencies and content terms](../docs/research/licensing-analysis.md#milestone-3-draft-generation-and-validation). They run outside the core classpath.

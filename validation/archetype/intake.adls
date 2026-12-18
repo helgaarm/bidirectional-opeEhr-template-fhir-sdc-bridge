@@ -1,0 +1,99 @@
+archetype (adl_version=2.0.6; rm_release=1.1.0; generated)
+    openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0.1.0
+
+language
+    original_language = <[ISO_639-1::en]>
+
+description
+    original_author = <
+        ["generator"] = <"openEHR bridge">
+    >
+    lifecycle_state = <"unmanaged">
+    other_details = <
+        ["canonical_sha256"] = <"8b1b13f694cb8aac81e354b7c24b952cd130d211c83e2bd89360f6aecce5184a">
+        ["source_sha256"] = <"6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb">
+        ["opt_sha256"] = <"75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e">
+        ["status"] = <"draft">
+    >
+    details = <
+        ["en"] = <
+            language = <[ISO_639-1::en]>
+            purpose = <"Generated draft for review only. No clinical approval.">
+        >
+    >
+
+definition
+    EVALUATION[id1] matches {    -- Questionnaire responses
+        data existence matches {1} matches {
+            ITEM_TREE[id2] occurrences matches {1} matches {    -- Answers
+                items existence matches {1} cardinality matches {1..*; ordered} matches {
+                    CLUSTER[id3] occurrences matches {1} matches {    -- Current medicines
+                        items existence matches {1} cardinality matches {1..*; ordered} matches {
+                            ELEMENT[id4] occurrences matches {1} matches {    -- Are you taking any medicines now?
+                                value existence matches {1} matches {
+                                    DV_BOOLEAN[id5] occurrences matches {1}
+                                }
+                            }
+                            CLUSTER[id6] occurrences matches {0..*} matches {    -- Details for one medicine
+                                items existence matches {1} cardinality matches {1..*; ordered} matches {
+                                    ELEMENT[id7] occurrences matches {1} matches {    -- What is the name on the label?
+                                        value existence matches {1} matches {
+                                            DV_TEXT[id8] occurrences matches {1}
+                                        }
+                                    }
+                                    ELEMENT[id9] occurrences matches {0..1} matches {    -- How do you take this medicine?
+                                        value existence matches {1} matches {
+                                            DV_TEXT[id10] occurrences matches {1}
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    ELEMENT[id11] occurrences matches {0..1} matches {    -- Would you like to discuss your medicines at the visit?
+                        value existence matches {1} matches {
+                            DV_BOOLEAN[id12] occurrences matches {1}
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+terminology
+    term_definitions = <
+        ["en"] = <
+            ["id1"] = <
+                text = <"Questionnaire responses">
+                description = <"OPT 1.4 at0000">
+            >
+            ["id2"] = <
+                text = <"Answers">
+                description = <"OPT 1.4 at0001">
+            >
+            ["id3"] = <
+                text = <"Current medicines">
+                description = <"OPT 1.4 at0002">
+            >
+            ["id4"] = <
+                text = <"Are you taking any medicines now?">
+                description = <"OPT 1.4 at0003">
+            >
+            ["id6"] = <
+                text = <"Details for one medicine">
+                description = <"OPT 1.4 at0004">
+            >
+            ["id7"] = <
+                text = <"What is the name on the label?">
+                description = <"OPT 1.4 at0005">
+            >
+            ["id9"] = <
+                text = <"How do you take this medicine?">
+                description = <"OPT 1.4 at0006">
+            >
+            ["id11"] = <
+                text = <"Would you like to discuss your medicines at the visit?">
+                description = <"OPT 1.4 at0007">
+            >
+        >
+    >

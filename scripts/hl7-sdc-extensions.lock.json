@@ -1,0 +1,9 @@
+{
+  "name": "hl7.fhir.uv.sdc",
+  "version": "4.0.0",
+  "sha256": "d785be8474c7ec7988e32e326430d9ca4aeb2cac4a1f195022e4d6f7dc5c5291",
+  "definitions": {
+    "StructureDefinition-sdc-questionnaire-calculatedExpression.json": "085c2b6ba9826dfc17d4bde42027e979432a2925c6080a662c01d037d31a52a1",
+    "StructureDefinition-sdc-questionnaire-initialExpression.json": "2e03a8f7425e0af772880d5a60a3113c8f9a6df41b2658ac053602e9d4ea0d10"
+  }
+}

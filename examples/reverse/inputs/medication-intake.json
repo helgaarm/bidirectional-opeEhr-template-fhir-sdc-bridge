@@ -1,0 +1,55 @@
+{
+  "resourceType": "Questionnaire",
+  "language": "en",
+  "url": "https://example.org/fhir/Questionnaire/medication-intake",
+  "version": "1.0.0",
+  "title": "Medicines you take",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "review",
+      "text": "Current medicines",
+      "type": "group",
+      "required": true,
+      "item": [
+        {
+          "linkId": "current-use",
+          "code": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/intake",
+              "version": "1.0.0",
+              "code": "current-use"
+            }
+          ],
+          "text": "Are you taking any medicines now?",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "linkId": "medication",
+          "text": "Details for one medicine",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "medication-name",
+              "text": "What is the name on the label?",
+              "type": "string",
+              "required": true
+            },
+            {
+              "linkId": "medication-notes",
+              "text": "How do you take this medicine?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "follow-up",
+      "text": "Would you like to discuss your medicines at the visit?",
+      "type": "boolean"
+    }
+  ]
+}

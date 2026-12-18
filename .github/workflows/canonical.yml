@@ -48,6 +48,7 @@ jobs:
           python3 scripts/check-schemas.py -v
           python3 scripts/conversion-examples.py
           python3 scripts/check-conversion-schema.py -v
+          python3 scripts/check-reverse.py -v
 
       # check-contracts.sh also runs generate-contracts.py --check before compiling.
       - name: Check generated Java, TypeScript and .NET contracts

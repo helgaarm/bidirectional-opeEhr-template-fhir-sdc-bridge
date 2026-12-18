@@ -1,0 +1,72 @@
+name: Reverse model validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  roundtrip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BRIDGE_M2: .cache/m2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Select a cache outside the checkout
+        run: echo "COMPARISON_CACHE=$RUNNER_TEMP/bridge-validation" >> "$GITHUB_ENV"
+
+      - name: Acquire pinned validation tools and build the core
+        run: |
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
+          python3 scripts/core.py --fetch build
+          python3 scripts/validate-reverse-opt.py --fetch-only
+          bash comparison/typescript/prepare.sh
+          python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions --fetch-only
+
+      - name: Check independent forms and selected SDC definitions using the HL7 validator
+        run: |
+          python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions \
+            examples/reverse/inputs/medication-intake.json examples/reverse/inputs/intake-constraints.json \
+            mappings/openehr/reuse-demo-questionnaire.json mappings/openehr/reuse-temperature-questionnaire.json \
+            > "$RUNNER_TEMP/sources.json"
+          cmp "$RUNNER_TEMP/sources.json" docs/research/evidence/reverse-fhir-validation.json
+
+      - name: Verify replay and refusals before parsing local draft XML
+        run: |
+          python3 scripts/validate-reverse-opt.py --source examples/reverse/inputs/medication-intake.json \
+            examples/reverse/generated-intake.json
+          python3 validation/reverse/test_refusal.py -v
+
+      - name: Compare actual model round trips through ITS-XML, XMLBeans and EHRbase SDK
+        run: python3 scripts/roundtrip.py --returned "$RUNNER_TEMP/returned"
+
+      - name: Validate both returned Questionnaires with HL7
+        run: |
+          python3 scripts/validate-questionnaires.py --cache .cache/hl7 \
+            "$RUNNER_TEMP/returned/returned-intake.json" "$RUNNER_TEMP/returned/returned-complex.json" \
+            > "$RUNNER_TEMP/forms.json"
+          cmp "$RUNNER_TEMP/forms.json" docs/research/evidence/returned-fhir-validation.json
+
+      - name: Recreate both draft entries with Archie and check independent Ehrtslib readback
+        run: |
+          python3 scripts/reverse-archetype.py --test examples/reverse/inputs/medication-intake.json \
+            examples/reverse/generated-intake.json > "$RUNNER_TEMP/intake.json"
+          cmp "$RUNNER_TEMP/intake.json" validation/archetype/intake.json
+          python3 scripts/reverse-archetype.py --test examples/reverse/inputs/intake-constraints.json \
+            examples/reverse/generated-complex.json > "$RUNNER_TEMP/complex.json"
+          cmp "$RUNNER_TEMP/complex.json" validation/archetype/complex.json
+          node validation/archetype/check.mjs

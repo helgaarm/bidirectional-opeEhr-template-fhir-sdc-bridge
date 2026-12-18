@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "temperature-log",
+  "version": "0.1.0",
+  "intent": "review-existing-template",
+  "source": {
+    "fhirVersion": "4.0.1",
+    "url": "https://example.org/bridge/Questionnaire/temperature-log",
+    "version": "1.0.0",
+    "sha256": "c3030486d6deae70d1aee4f27a9971f82f2c440e8014663a8437757b925f5ee3",
+    "modelSha256": "d3925b371e743c983427ef1cae82910d4beffa5674e549f6783a45cb7793895c"
+  },
+  "target": {
+    "webTemplateVersion": "2.3",
+    "templateId": "ehrbase_multi_occurrence.de.v1",
+    "compositionArchetypeId": "openEHR-EHR-COMPOSITION.encounter.v1",
+    "sha256": "d14c4b011bdee846c5a5da173a7746e580c701a01b626af4a01866d12c690cef",
+    "modelSha256": "427c1168111c6d34f2992eae3ac486c9ac76dd6a5af53788d288d1a8dd164178"
+  },
+  "rules": [
+    {
+      "id": "measurement",
+      "source": {
+        "questionnaireSha256": "c3030486d6deae70d1aee4f27a9971f82f2c440e8014663a8437757b925f5ee3",
+        "linkId": "reading",
+        "type": "quantity",
+        "code": {
+          "system": "https://example.org/bridge/CodeSystem/body-temperature",
+          "version": "v2",
+          "code": "at0004"
+        },
+        "required": true,
+        "repeats": false,
+        "groups": [
+          {"linkId": "series", "required": false, "repeats": true},
+          {"linkId": "measurement", "required": false, "repeats": true}
+        ]
+      },
+      "target": {
+        "archetypeId": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+        "nodeId": "at0004",
+        "path": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]/data[at0001]/items[at0004]/value",
+        "rmClass": "DV_QUANTITY",
+        "occurrences": {"min": 1, "max": 1},
+        "groups": [
+          {"nodeId": "openEHR-EHR-OBSERVATION.body_temperature.v2", "rmClass": "OBSERVATION", "occurrences": {"min": 0, "max": null}},
+          {"nodeId": "at0003", "rmClass": "EVENT", "occurrences": {"min": 0, "max": null}}
+        ]
+      },
+      "approval": {"status": "proposed"}
+    }
+  ]
+}
