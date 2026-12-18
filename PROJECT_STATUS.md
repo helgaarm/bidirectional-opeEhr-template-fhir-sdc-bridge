@@ -24,7 +24,9 @@ On 2026-12-18 the Milestone 10 checks passed locally. They include 10 inventory,
 
 ### Milestone 9 baseline
 
-All 14 push and pull request workflow runs passed on revision `0d6bd0e`. Structor, Refero and Helsenorge repository rules apply only to the optional service. Generic Norwegian processing requires none of them.
+All 14 push and pull request workflow runs passed on revision `0d6bd0e`. Structor, Refero, [Skjema](docs/mappings/helsenorge-tasks.md#skjema-test-client) and Helsenorge repository conventions apply only to the optional service. Generic Norwegian processing requires none of them.
+
+The [Skjema follow-up](validation/helsenorge/test_profile.py) adds a ninth integration test. Generic R4 inspection refuses both catalogue Tasks and the request Bundle. It retains the same `skjema-id` system as metadata on a standalone Nynorsk Questionnaire. Explicit Helsenorge review recognizes the Task route and leaves catalogue resolution open. No client code or access rules were imported.
 
 On 2026-12-18 the [local profile](docs/research/milestone9-validation.md) passed 2,055 Java checks and eight schema, CLI, workflow and client tests. The 5,095 generic Java checks, 25 frontend tests, 12 loopback tests and eight Helsenorge Chromium scenarios passed. All three language variants reproduced the expected bytes. Client reports matched across Java, Node.js and .NET.
 

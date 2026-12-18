@@ -23,6 +23,8 @@ See the [support matrix](../specifications/support-matrix.md) for earlier R4B, R
 
 **Norwegian language, national profiles and terminology never select a service.** The [Milestone 9 evidence](milestone9-validation.md) covers Helsenorge only when explicitly selected. Generic Bokmål and Nynorsk imports run without that profile. Structor can change identity, translations and option displays on re-export. Both tested Refero versions set a fresh optional Boolean to false. Keep the complete source and reviewed change set. Ask for evidence of interaction before interpreting that answer.
 
+The shared [Skjema sender](../mappings/helsenorge-tasks.md#skjema-test-client) is Helsenorge-specific reference material. We reviewed its source without running it. Its submission checks and acknowledgement flow establish no general Norwegian access, representation or delivery policy.
+
 The [SDF definitions](helsenorge-validation.md) produced **15 errors in ten of eleven external drafts** even though the checked instances produced no errors. Count these separately from the editor round trips and generic validator cases. NHN acceptance, deploying renderer versions, language review, identity, access and delivery are unverified. These findings confer no national requirements and no authority to submit a Task.
 
 ## Work required before any deployment decision

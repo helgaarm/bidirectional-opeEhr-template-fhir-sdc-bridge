@@ -35,7 +35,7 @@ The [discovery ledger](evidence/fhir-helsenorge-sources.csv) records public page
 
 ## Workflow boundaries
 
-The public integration repositories below are source examples. This review did not run those clients or the population engine. Use NHN's guidance and the applicable agreement to determine the actual contract.
+The [shared Skjema repository](https://github.com/helgaarm/skjemaoppgave-testklient/blob/c45c7ab359123d06dd2e5ca8d041402bc19675d3/README.md#L1-L7) and [Helsenorge's repository](https://github.com/helsenorge/skjemaoppgave-testklient/blob/33947de67626b06757f4023725d9d114bad2dbd6/README.md#L1-L7) are separately pinned examples of a Helsenorge sender. The [comparison](../mappings/helsenorge-tasks.md#skjema-test-client) distinguishes client restrictions from the bridge's local checks. Neither repository defines generic Norwegian form handling. This review did not run the clients or the population engine. Use NHN's guidance and the applicable agreement to determine the actual contract.
 
 | Step | Public NHN guidance | Example and limit |
 |---|---|---|

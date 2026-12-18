@@ -8,7 +8,7 @@ The [public NHN documentation](../research/helsenorge.md), [three pinned package
 
 ## Decision
 
-The service boundary is explicit. Norwegian modelling guidance and national terminology may apply in many settings. Structor, Refero, the Helsenorge repositories, SDF rules and Task contracts apply only to the selected Helsenorge use case. Never select that service using language, territory, an OID, or the presence of a Norwegian profile. [Generic import regression tests](../../validation/helsenorge/test_profile.py) exercise Bokmål and Nynorsk with the profile absent from the classpath.
+The service boundary is explicit. Norwegian modelling guidance and national terminology may apply in many settings. Structor, Refero, the [Skjema sender](../mappings/helsenorge-tasks.md#skjema-test-client), Helsenorge repositories, SDF rules and Task contracts apply only to the selected Helsenorge use case. Never select that service using language, territory, an OID, a catalogue identifier or the presence of a Norwegian profile. [Generic import regression tests](../../validation/helsenorge/test_profile.py) exercise Bokmål and Nynorsk with the profile absent from the classpath.
 
 The optional [Java module](../../profiles/helsenorge/src/) consumes the generic engine and its exact bytes. The core builds without it. A pinned [review policy](../../profiles/helsenorge/policy.json) binds public revisions and a [package lock](../../profiles/helsenorge/packages.lock.json). Load the policy and verify its hash and the lock hash on each call. Verify third-party archive and member bytes separately during testing. The runtime never downloads them. Version the local policy independently of an npm release, form business version and FHIR release.
 
