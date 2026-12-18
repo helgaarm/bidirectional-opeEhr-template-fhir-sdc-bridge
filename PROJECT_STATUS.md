@@ -36,7 +36,7 @@ All [ADRs](docs/adr/0001-linked-intermediate-models.md) remain proposed. Central
 
 The next task is owner review of the [decision list](docs/architecture/owner-decisions.md), including version baseline, validation gates, initial clinical scope, mapping review authority and library-comparison scope. The review branch is not approval of any architecture or clinical mapping.
 
-GitHub delivery is blocked: pushing `milestone-0/discovery` to `helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge` returned HTTP 403, permission denied to `helgaarm`. The environment's repository-access check returned an installation-management link for selection recovery. Work is committed locally; no draft pull request was created. Update connector repository access and request a retry before another push attempt.
+GitHub delivery is restored: the repository-access check confirms write permission, and `milestone-0/discovery` has been pushed successfully to `helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge`. The branch is available for draft review. No merge or approval of the proposed architecture is implied.
 
 ## Open questions and risks
 
