@@ -2,6 +2,8 @@
 
 The owner approved the Milestone 9 revision and Milestone 10 production readiness assessment. Use Astra ultra and parallel agents for independent work. Subsequent milestones, merges, package publication and releases require explicit owner approval.
 
+Keep production use blocked. Follow the [offline checks](docs/tutorials/operations.md) after implementation, contract or dependency changes. Review any changed evidence before updating the [assessment record](validation/readiness/assessment.json). Reproduce negative controls and clinical counterexamples. A green workflow grants no clinical or deployment authority. Historical locks for Helsenorge and comparison tests are separate from the shipping dependency review.
+
 Treat Structor, Refero, Helsenorge repositories, workflow examples and SDF expectations as Helsenorge-specific. Never infer a service, editor, language policy, identity convention or route from Norwegian content or national standards. Preserve the independent generic import tests.
 
 Keep Helsenorge rules in `profiles/helsenorge/` and its explicit UI and CLI integration. Run [the profile and independent checks](docs/research/milestone9-validation.md). Keep application policy, distribution versions, national profile versions and form versions separate. Never add profile claims, infer access, default an unanswered Boolean, select a person's language, invoke an endpoint or submit a Task. Retain full source digests and require complete language evidence. Check source defects separately from fixture results.

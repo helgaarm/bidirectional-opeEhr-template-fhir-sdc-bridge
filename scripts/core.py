@@ -6,9 +6,26 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(2, "Invalid core arguments (see --help)\n")
+
+
+def run_bounded(command, **options):
+    # Raw subprocess exceptions contain argument values, including local input paths.
+    try:
+        return subprocess.run(command, **options)
+    except subprocess.TimeoutExpired:
+        sys.exit("Bridge process timed out.")
+    except (OSError, subprocess.CalledProcessError):
+        sys.exit("Bridge process failed.")
+
 
 ROOT = Path(__file__).resolve().parents[1]
-parser = argparse.ArgumentParser(description=__doc__)
+parser = Parser(description=__doc__, allow_abbrev=False)
 parser.add_argument('--m2', type=Path, default=os.environ.get('BRIDGE_M2', ROOT / '.cache/m2'))
 parser.add_argument('--fetch', action='store_true', help='Acquire only missing pinned Maven Central JARs')
 parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath', 'inspect', 'convert',
@@ -29,9 +46,10 @@ for line in (ROOT / 'core/dependencies.sha256').read_text().splitlines():
         if not args.fetch:
             sys.exit('Missing locked dependency; use --fetch during acquisition or supply --m2 cache')
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix('.download')
+        with NamedTemporaryFile(dir=path.parent, delete=False) as file:
+            temporary = Path(file.name)
         try:
-            subprocess.run(['curl', '-qfsSL', '--proto', '=https', '--proto-redir', '=https',
+            run_bounded(['curl', '-qfsS', '--proto', '=https', '--max-filesize', '8388608',
                             '--retry', '4', '--retry-max-time', '90', '--max-time', '120',
                             'https://repo.maven.apache.org/maven2/' + relative,
                             '-o', str(temporary)], check=True, timeout=215)
@@ -52,7 +70,7 @@ build.mkdir(parents=True, exist_ok=True)
 sources = sorted((ROOT / 'core/src/main/java').rglob('*.java'))
 if args.command == 'test':
     sources += sorted((ROOT / 'core/src/test/java').rglob('*.java'))
-subprocess.run(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-source', '21', '-target', '21',
+run_bounded(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-proc:none', '-source', '21', '-target', '21',
                 '-encoding', 'UTF-8', '-cp', classpath, '-d', str(build), *map(str, sources)],
                check=True, cwd=ROOT, timeout=90)
 if args.command != 'build':
@@ -64,7 +82,7 @@ if args.command != 'build':
               'SemanticAdviceTests', 'SemanticBridgeTests']
     mains = ['org.openehr.bridge.' + name for name in (suites if args.command == 'test' else ['Main'])]
     for main in mains:
-        run = subprocess.run(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,
+        run = run_bounded(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,
                               main, *options], cwd=ROOT, timeout=90)
         if run.returncode:
             sys.exit(run.returncode)

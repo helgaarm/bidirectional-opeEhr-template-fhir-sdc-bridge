@@ -2,6 +2,8 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
+**Milestone 10 [readiness assessment](docs/research/milestone10-readiness.md) — local synthetic use only.** Independent clinical review, security, distribution rights and deployment evidence remain open. See the [clinical counterexamples](docs/clinical/review.md), [operations guide](docs/tutorials/operations.md), [offline Docker demonstration](docs/tutorials/runtime-assessment.md) and [machine-readable findings](validation/readiness/assessment.json).
+
 **Milestone 9 adds [Helsenorge review](docs/tutorials/milestone9-helsenorge.md).** Select this optional service explicitly. Structor, Refero and Helsenorge repository conventions apply only here. Generic Norwegian models remain independent. Prepare synthetic FHIR R4 drafts in Bokmål, Nynorsk and English and [compare editor exports](docs/mappings/helsenorge-authoring.md). Compare a response with its exact form and inspect a Task or attached variants. All operations run locally. [Published draft errors and renderer differences](docs/research/milestone9-validation.md) prevent a production compatibility claim.
 
 **Try the [local conversion workbench](docs/tutorials/milestone8-workbench.md).** Inspect a synthetic vital-signs template alongside its generated Questionnaire. Select a measurement to see which constraints survived, fill in a draft response and compare a fresh return conversion. Import an independently authored Questionnaire to examine a proposed openEHR model.

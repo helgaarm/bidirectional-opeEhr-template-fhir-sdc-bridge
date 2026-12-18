@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "cleanDirectories": 2,
+  "matched": true,
+  "scope": "same-toolchain-and-dependencies",
+  "classes": {
+    "files": 96,
+    "sha256": "88c2d1df2996289e35ef4d7c01bb7b4b3f6991205f987c372fe856ae77bf973a"
+  },
+  "workbench": {
+    "files": 6,
+    "sha256": "a6304793ee328d6ba571241904581633ed47f14f038241bea31cf9bce218b7d2"
+  },
+  "exampleSha256": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3"
+}
