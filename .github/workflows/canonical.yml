@@ -50,7 +50,9 @@ jobs:
           python3 -IB validation/authoring/test_validate_scoped.py -v
           python3 -IB validation/authoring/verify_scoped.py
           python3 -IB validation/authoring/test_validate_absence.py -v
-          python3 -IB validation/authoring/verify_absence.py
+          python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/test_validate_composition.py -v
+          python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/test_validate.py -v
           python3 -IB validation/authoring/verify.py
           python3 scripts/conversion-examples.py

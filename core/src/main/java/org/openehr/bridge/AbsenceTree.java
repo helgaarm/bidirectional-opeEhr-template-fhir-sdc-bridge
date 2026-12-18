@@ -27,13 +27,15 @@ final class AbsenceTree {
     private static final String NS = OptDraftExporter.NS;
     private static final String XSI = XMLConstants.W3C_XML_SCHEMA_INSTANCE_NS_URI;
     private static final Pattern ITEM = Pattern.compile("/items\\[(at[0-9]{4})](?:/value)?\\z");
-    private static final int LIMIT = 65_536;
+    static final int LIMIT = 65_536;
+    static final int MAX_ITEMS = 1024;
+    static final int MAX_DEPTH = 16;
 
-    private record Term(String key, String parent, String code, String label, String type) {}
-    private static final Term ROOT = new Term("", null, "at0001", "Data", "ITEM_TREE");
+    record Term(String key, String parent, String code, String label, String type, int order) {}
+    static final Term ROOT = new Term("", null, "at0001", "Data", "ITEM_TREE", -1);
     private final Map<String,Term> keys = new HashMap<>();
     private final Map<String,Term> codes = new HashMap<>();
-    private int remaining = 1024;
+    private int remaining = MAX_ITEMS;
 
     private static IllegalArgumentException refused() {
         return new IllegalArgumentException("ABSENCE_TREE_UNSUPPORTED");
@@ -43,7 +45,8 @@ final class AbsenceTree {
         if (!condition) throw refused();
     }
 
-    private AbsenceTree(JsonNode facts) {
+    /** Both native codecs use the same OPT paths, local codes and labels. */
+    AbsenceTree(JsonNode facts) {
         require(facts != null && facts.path("evaluationId").isTextual());
         String base = "/content[" + facts.get("evaluationId").textValue() + "]/data[at0001]";
         var nodes = facts.path("nodes");
@@ -61,13 +64,16 @@ final class AbsenceTree {
             require(group != key.endsWith("/value") && !code.equals("at0000") && !code.equals(ROOT.code));
             String label = node.path("label").textValue();
             require(label != null && !label.isBlank() && label.codePointCount(0, label.length()) <= 200);
-            var term = new Term(key, parent, code, label, group ? "CLUSTER" : "ELEMENT");
+            var term = new Term(key, parent, code, label, group ? "CLUSTER" : "ELEMENT", keys.size());
             require(keys.put(key, term) == null && codes.put(code, term) == null);
         }
     }
 
+    Term byKey(String key) { return keys.get(key); }
+    Term byCode(String code) { return codes.get(code); }
+
     private void check(Term child, Term parent, int depth) {
-        require(child != null && child.parent.equals(parent.key) && depth <= 16 && remaining-- > 0);
+        require(child != null && child.parent.equals(parent.key) && depth <= MAX_DEPTH && remaining-- > 0);
     }
 
     static byte[] write(JsonNode facts, JsonNode rows) {

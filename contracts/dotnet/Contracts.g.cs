@@ -1197,3 +1197,39 @@ public sealed record AbsenceContext
     [JsonPropertyName("rows")]
     public required AbsenceRow[] Rows { get; init; }
 }
+
+public sealed record AbsenceExecution
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("policy")]
+    public required string Policy { get; init; }
+    [JsonPropertyName("definitionSha256")]
+    public required string DefinitionSha256 { get; init; }
+    [JsonPropertyName("sampleSha256")]
+    public required string SampleSha256 { get; init; }
+    [JsonPropertyName("indexSubjectId")]
+    public required string IndexSubjectId { get; init; }
+    [JsonPropertyName("composerName")]
+    public required string ComposerName { get; init; }
+    [JsonPropertyName("startTime")]
+    public required string StartTime { get; init; }
+    [JsonPropertyName("language")]
+    public required string Language { get; init; }
+    [JsonPropertyName("territory")]
+    public required string Territory { get; init; }
+    [JsonPropertyName("categoryCode")]
+    public required string CategoryCode { get; init; }
+    [JsonPropertyName("category")]
+    public required string Category { get; init; }
+    [JsonPropertyName("settingCode")]
+    public required string SettingCode { get; init; }
+    [JsonPropertyName("setting")]
+    public required string Setting { get; init; }
+    [JsonPropertyName("rmVersion")]
+    public required string RmVersion { get; init; }
+    [JsonPropertyName("subjectRole")]
+    public required string SubjectRole { get; init; }
+    [JsonPropertyName("encoding")]
+    public required string Encoding { get; init; }
+}

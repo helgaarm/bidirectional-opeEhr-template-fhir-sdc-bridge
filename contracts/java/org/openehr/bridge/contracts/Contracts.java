@@ -668,4 +668,23 @@ public final class Contracts {
         String sampleSha256,
         List<AbsenceRow> rows
     ) {}
+
+    public record AbsenceExecution(
+        String schemaVersion,
+        String policy,
+        String definitionSha256,
+        String sampleSha256,
+        String indexSubjectId,
+        String composerName,
+        String startTime,
+        String language,
+        String territory,
+        String categoryCode,
+        String category,
+        String settingCode,
+        String setting,
+        String rmVersion,
+        String subjectRole,
+        String encoding
+    ) {}
 }

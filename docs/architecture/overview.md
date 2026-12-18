@@ -10,6 +10,8 @@ The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts
 
 [ADR 0021](../adr/0021-explicit-absence.md) adds an opt-in [explicit absence mapping](../mappings/explicit-absence.md) for one optional details collection and a Boolean child. Technical alternatives carry absence decisions inside each repeat. A separate occurrence context retains identity, time and provenance. Native data and both kinds of evidence must agree before either direction returns a result.
 
+[ADR 0022](../adr/0022-family-history-composition.md) extends review to [complete historical evaluations](../mappings/family-composition.md) in a synthetic COMPOSITION. The execution adapter checks the supplied header against the neutral model, sample and owning subject. Independent SDK, direct OPT and linked response checks stay outside the conversion library.
+
 ## Design boundary
 
 openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.

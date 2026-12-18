@@ -19,6 +19,7 @@ foreach (string arg in args)
         "scoped-manifests" => typeof(ScopedManifest),
         "absence-manifests" => typeof(AbsenceManifest),
         "absence-contexts" => typeof(AbsenceContext),
+        "absence-execution" => typeof(AbsenceExecution),
         _ => throw new ArgumentException("Unknown fixture family")
     };
     var input = JsonNode.Parse(File.ReadAllBytes(arg));

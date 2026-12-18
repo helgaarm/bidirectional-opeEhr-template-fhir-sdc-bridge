@@ -678,3 +678,22 @@ export interface AbsenceContext {
   sampleSha256: string;
   rows: Array<AbsenceRow>;
 }
+
+export interface AbsenceExecution {
+  schemaVersion: "1.0.0";
+  policy: "absence-execution/1.0.0";
+  definitionSha256: string;
+  sampleSha256: string;
+  indexSubjectId: AuthorId;
+  composerName: string;
+  startTime: string;
+  language: "en";
+  territory: "NO";
+  categoryCode: "433";
+  category: "event";
+  settingCode: "238";
+  setting: "other care";
+  rmVersion: "1.1.0";
+  subjectRole: "PARTY_SELF";
+  encoding: "UTF-8";
+}

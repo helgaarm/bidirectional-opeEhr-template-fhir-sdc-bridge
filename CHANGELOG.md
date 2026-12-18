@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 11
 
+Added [full COMPOSITION review](docs/mappings/family-composition.md) for the historical family interview. The new execution contract binds explicit header values to the reviewed patient, model and sample. The [offline checks](docs/research/composition-validation.md) validate three complete records and their linked responses. All 18 adverse changes were refused, including 11 that passed the SDK. The template remains a draft and clinical use is blocked.
+
 Added [explicit absence review](docs/mappings/explicit-absence.md) for one optional details collection and a Boolean child. Transfer a pinned Questionnaire and in-progress response to an OPT draft and ITEM_TREE fragment, or return through the neutral model. The [original example and seven-state controls](docs/research/absence-validation.md) keep false, absence, explicit empty and versioned reasons separate. Strict mode and the original writer refusals remain in effect.
 
 Added [bidirectional definition review](docs/mappings/scoped-review.md) between ClinicalModel 0.3.0, a constrained openEHR OPT XML v1 subset and FHIR R4 Questionnaires checked against SDC STU4. Inspect, import, project, transfer and replay exact pairs offline. [The results](docs/research/scoped-validation.md) cover four Questionnaires, four generated OPTs, two independent inputs and refusal of a family-history constraint in both formats. Extended mode requires a pinned companion for return. Strict mode refuses external dependencies.

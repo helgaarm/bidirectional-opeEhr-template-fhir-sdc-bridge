@@ -17,7 +17,8 @@ MODELS = ("boolean", "temperature", "questionnaire")
 REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
 CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model",
-             "clinical-model", "clinical-sample", "scoped-manifest", "absence-manifest", "absence-context")
+             "clinical-model", "clinical-sample", "scoped-manifest", "absence-manifest", "absence-context",
+             "absence-execution")
 
 
 def load(path):
@@ -87,6 +88,47 @@ class SchemaTests(unittest.TestCase):
                     self.assertFalse(shape.is_valid(altered))
                 del manifest["branch"]["markers"][1]["reasonIndex"]
                 self.assertFalse(shape.is_valid(manifest))
+
+    def test_absence_execution_evidence(self):
+        execution = load(EXAMPLES / "absence-execution/family-history.json")
+        self.validators["absence-execution"].validate(execution)
+        for fmt in ("opt", "sdc"):
+            with self.subTest(format=fmt):
+                manifest = load(EXAMPLES / f"absence-manifests/{fmt}.json")
+                context = load(EXAMPLES / f"absence-contexts/{fmt}.json")
+                self.assertEqual(execution["definitionSha256"], manifest["definitionSha256"])
+                self.assertEqual(execution["sampleSha256"], context["sampleSha256"])
+                patients = [row["context"]["subjectId"] for row in context["rows"]
+                            if row.get("context", {}).get("subjectRole") == "patient"]
+                self.assertEqual(patients, [execution["indexSubjectId"]])
+                self.assertFalse(self.validators["absence-context"].is_valid(execution))
+                self.assertFalse(self.validators["absence-execution"].is_valid(context))
+
+    def test_absence_execution_boundaries(self):
+        execution = load(EXAMPLES / "absence-execution/family-history.json")
+        contract = self.validators["absence-execution"]
+        for key in execution:
+            with self.subTest(missing=key):
+                self.assertFalse(contract.is_valid({k: v for k, v in execution.items() if k != key}))
+        self.rejects("absence-execution", execution, [
+            ("/schemaVersion", "0.1.0"), ("/policy", "absence-sample/1.0.0"),
+            ("/definitionSha256", "A" * 64), ("/sampleSha256", "0" * 63),
+            ("/indexSubjectId", "Patient/index"), ("/indexSubjectId", "i" * 49),
+            ("/composerName", "Recorder"), ("/composerName", "Synthetic "),
+            ("/composerName", "Synthetic " + "x" * 81), ("/composerName", "Synthetic recorder\n"),
+            ("/language", "nb"), ("/territory", "GB"), ("/rmVersion", "1.0.4"),
+            ("/encoding", "UTF-16"), ("/subjectRole", "PARTY_RELATED"),
+            ("/category", "persistent"), ("/categoryCode", "431"),
+            ("/setting", "primary care"), ("/settingCode", "228"),
+            ("/subject", "Patient/synthetic-1"), ("/authored", execution["startTime"]),
+            ("/status", "completed"), ("/booleanValue", False), ("/rows", []),
+            ("/startTime", "2026-02-29T12:00:00Z"), ("/startTime", "2026-04-31T12:00:00Z"),
+            ("/startTime", "2026-01-01T12:00:00"), ("/startTime", "2026-01-01T12:00:00.1Z"),
+            ("/startTime", "2026-01-01T12:00:00-00:00"), ("/startTime", "2026-01-01T12:00:00+14:01"),
+        ])
+        for offset in ("Z", "+14:00", "-14:00"):
+            contract.validate({**execution, "indexSubjectId": "i" * 48, "composerName": "Synthetic " + "x" * 80,
+                               "startTime": "2000-02-29T23:59:59" + offset})
 
     def test_scoped_mapping_contracts(self):
         contract = self.validators["scoped-manifest"]

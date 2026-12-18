@@ -94,6 +94,7 @@ if args.command != 'build':
     suites = ['ContractTests', 'AuthoringTests', 'ClinicalTimeTests', 'ClinicalMeasureTests', 'ClinicalModelTests',
               'ScopedFhirTests', 'ScopedOptTests', 'ScopedMappingTests',
               'AbsenceResponseTests', 'AbsenceTreeTests', 'AbsenceTests',
+              'AbsenceCompositionTests', 'AbsenceRecordTests',
               'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
               'ArchetypeReuseTests', 'ReverseTests', 'VersionedFhirTests', 'ResponseDataTests', 'CompositionDataTests',
               'ClinicalDataTests', 'SdcAqlTests', 'SdcPopulationTests', 'SdcExpressionTests',

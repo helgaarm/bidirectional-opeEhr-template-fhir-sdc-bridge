@@ -1,4 +1,4 @@
-"""Generate the absence review manifest and sample context from local closed contracts."""
+"""Generate the absence review manifest, sample context and execution inputs from local contracts."""
 import argparse
 import json
 from pathlib import Path
@@ -69,12 +69,28 @@ def context(scoped):
                 rows={**sample["properties"]["occurrences"], "items": ref("AbsenceRow")})
 
 
+def execution(scoped):
+    sample = load("clinical-sample", "0.3.0")
+    instance = load("instance-context", "0.1.0")
+    props = instance["properties"]
+    digest = scoped["properties"]["nativeSha256"]
+    # Share only the openEHR inputs. No FHIR subject, authored time or completion status.
+    fixed = {key: {"type": "string", "const": props[key]["const"]}
+             for key in ("language", "territory", "categoryCode", "category", "settingCode",
+                         "setting", "rmVersion", "subjectRole", "encoding")}
+    return make("absence-execution", "AbsenceExecution",
+                "Synthetic openEHR Composition inputs bound to one clinical definition and sample.",
+                "absence-execution", {"AuthorId": sample["$defs"]["AuthorId"]},
+                definitionSha256=digest, sampleSha256=digest, indexSubjectId=ref("AuthorId"),
+                composerName=props["composerName"], startTime=instance["$defs"]["Timestamp"], **fixed)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="detect stale outputs without writing")
     args = parser.parse_args()
     source = load("scoped-manifest", VERSION)
-    for schema in (manifest(source), context(source)):
+    for schema in (manifest(source), context(source), execution(source)):
         path = ROOT / (schema["$id"].split(":")[-2] + ".schema.json")
         text = json.dumps(schema, ensure_ascii=False, indent=2) + "\n"
         if args.check:

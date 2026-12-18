@@ -1,5 +1,7 @@
 # Family history with explicit absence
 
+For complete synthetic records, use the [COMPOSITION procedure](family-composition.md). It requires an additional execution file and a different native data digest. The commands below continue to use an ITEM_TREE fragment.
+
 Use `absence` to review a limited Boolean definition and synthetic sample in both directions. [ClinicalModel 0.3.0](../specifications/clinical-model.md) stays independent of the native artefacts. The [ordinary policy](scoped-review.md) continues to refuse the original family-history structure. This additional policy requires visible technical fields and separate, pinned evidence. **Never use the output for clinical care, automatic capture or a CDR write.**
 
 ## Interpret one group at a time

@@ -2,7 +2,7 @@
 
 **Start with a clinical definition and check a synthetic example directly.** The patient and relative in the [family history](../../examples/clinical-models/family-history.json) both have a field labelled “Prior symptom”. The [sample](../../examples/clinical-samples/family-history.json) records false for the patient, a withheld answer about one relative and no details collection for another. The three meanings survive without generating a form.
 
-See [ADR 0019](../adr/0019-scoped-clinical-model.md), [standards evidence](../research/clinical-constraints.md), [model schema](../../schemas/clinical-model.schema.json), [sample schema](../../schemas/clinical-sample.schema.json) and [test results](../../validation/authoring/constraints.json). Use synthetic inputs only. This experiment cannot authorize a clinical mapping or generate a record.
+See [ADR 0019](../adr/0019-scoped-clinical-model.md), [standards evidence](../research/clinical-constraints.md), [model schema](../../schemas/clinical-model.schema.json), [sample schema](../../schemas/clinical-sample.schema.json) and [test results](../../validation/authoring/constraints.json). Use synthetic inputs only. The neutral checker cannot authorize a clinical mapping. A separate [record policy](../mappings/family-composition.md) requires additional inputs.
 
 ## Try it locally
 
@@ -92,6 +92,8 @@ Specify both precision and `precisionMode`, or neither. Exact scale three accept
 ## Versioning, refusal and validation
 
 The [explicit absence policy](../mappings/explicit-absence.md) maps the unmodified family-history model and sample in both directions. One selected alternative represents a clinical Boolean or a declared marker. The child’s versioned reason still requires a field occurrence. An absent collection has none. This policy changes neither the 0.3.0 schema nor the original writers.
+
+[Full COMPOSITION review](../adr/0022-family-history-composition.md) adds a separate [execution contract](../../schemas/absence-execution.schema.json) for RM metadata. The neutral declarations do not acquire an openEHR subject type, composer or template identifier. The occurrence file binds the whole native instance by digest. Use the [complete record context](../../examples/absence-contexts/composition.json) only with the reviewed canonical JSON.
 
 The [Bokmål example](../../examples/clinical-models/episode-review.json) and the Nynorsk example are explicit new author revisions. `author-diff` can compare them with their 0.2.0 predecessors by stable IDs. It classifies changes to scope, time, collection, absence, measurement and presentation. A changed ID appears as deletion and addition. Equality never establishes semantic equivalence. A 0.1.0 import or a 0.2.0 definition needs authored decisions for every new requirement. Changing the version string alone fails validation.
 

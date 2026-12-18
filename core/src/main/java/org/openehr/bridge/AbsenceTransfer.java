@@ -32,25 +32,39 @@ public final class AbsenceTransfer {
     }
 
     public static ObjectNode transfer(Inputs input, String format, String mode, String date, String layout) {
+        return transfer(input, format, mode, date, layout, null);
+    }
+
+    public static ObjectNode transferRecord(Inputs input, String format, String mode, String date, String layout,
+                                            byte[] execution, String executionPin) {
+        return transfer(input, format, mode, date, layout, new AbsenceExecution(execution, executionPin));
+    }
+
+    private static ObjectNode transfer(Inputs input, String format, String mode, String date, String layout,
+                                       AbsenceExecution execution) {
         ScopedMappings.options(format, mode, date, input.definition());
         require(Set.of("authored", "clinical", "clinical-order").contains(layout), "LAYOUT");
         String target = format.equals("sdc") ? "opt" : "sdc";
+        boolean record = execution != null;
         var summary = new ScopedReview("transfer", format, mode, date, layout, input.definition(),
-                Bridge.sha256(input.manifest()), AbsenceBranch.POLICY,
-                "|" + Bridge.sha256(input.data()) + "|" + Bridge.sha256(input.context()));
+                Bridge.sha256(input.manifest()), record ? AbsenceExecution.POLICY : AbsenceBranch.POLICY,
+                "|" + Bridge.sha256(input.data()) + "|" + Bridge.sha256(input.context())
+                        + (record ? "|" + execution.hash : ""));
+        if (record) execution.describe(summary);
         summary.report.put("targetFormat", target).put("contextSha256", Bridge.sha256(input.context()))
                 .put("sourceDataSha256", Bridge.sha256(input.data()));
         var imported = AbsenceMappings.importModel(input.definition(), input.manifest(), input.manifestPin(), format, mode, date);
         if (!imported.has("model")) return refused(summary, "import", imported.get("report"));
+        // Only the openEHR leg needs the execution header. Leave the linked response untouched.
         var decoded = AbsenceSamples.decode(format, date, input.definition(), input.manifest(), input.manifestPin(),
-                input.data(), input.context(), input.contextPin());
+                input.data(), input.context(), input.contextPin(), format.equals("opt") ? execution : null);
         if (!decoded.has("sample")) return refused(summary, "decode", decoded.get("report"));
         var model = imported.get("model");
         var sample = decoded.get("sample");
         var projection = AbsenceMappings.project(compact(model), target, mode, date, layout);
         if (!projection.has("native")) return refused(summary, "project", projection.get("report"));
         var encoding = AbsenceSamples.encode(target, date, bytes(projection.get("native")), compact(projection.get("manifest")),
-                projection.at("/report/manifestSha256").asText(), compact(sample));
+                projection.at("/report/manifestSha256").asText(), compact(sample), target.equals("opt") ? execution : null);
         if (!encoding.has("native")) return refused(summary, "encode", encoding.get("report"));
         summary.identity(model);
         if (!summary.report.get("definitionSha256").equals(projection.at("/report/definitionSha256"))
@@ -62,8 +76,12 @@ public final class AbsenceTransfer {
                 .put("targetManifestSha256", projection.at("/report/manifestSha256").asText())
                 .put("targetDataSha256", encoding.at("/report/nativeSha256").asText())
                 .put("targetContextSha256", encoding.at("/report/contextSha256").asText());
-        summary.issue("SYNTHETIC_TRANSFER", "", "Both external pairs are required. Native identifiers and wrappers change. "
-                + "An in-progress QuestionnaireResponse and an ITEM_TREE fragment cannot supply a complete clinical record.");
+        if (record) {
+            AbsenceExecution.explain(summary);
+            summary.report.put("sourceDataType", decoded.at("/report/dataType").asText())
+                    .put("targetDataType", encoding.at("/report/dataType").asText());
+        } else summary.issue("SYNTHETIC_TRANSFER", "", "Both external pairs are required. Native identifiers and wrappers change. "
+                    + "An in-progress QuestionnaireResponse and an ITEM_TREE fragment cannot supply a complete clinical record.");
         summary.report.set("incoming", imported.get("report"));
         summary.report.set("decoded", decoded.get("report"));
         summary.report.set("outgoing", projection.get("report"));
@@ -83,9 +101,17 @@ public final class AbsenceTransfer {
     }
 
     public static byte[] extract(Inputs input, byte[] receipt, String part) {
+        return extract(input, receipt, part, null);
+    }
+
+    public static byte[] extractRecord(Inputs input, byte[] execution, String executionPin, byte[] receipt, String part) {
+        return extract(input, receipt, part, new AbsenceExecution(execution, executionPin));
+    }
+
+    private static byte[] extract(Inputs input, byte[] receipt, String part, AbsenceExecution execution) {
         var r = JsonIO.parse(receipt).path("report");
         var result = transfer(input, r.path("format").asText(), r.path("mode").asText(),
-                r.path("date").asText(), r.path("layout").asText());
+                r.path("date").asText(), r.path("layout").asText(), execution);
         require(Arrays.equals(receipt, compact(result)), "CHANGED_RESULT");
         require(result.has("model"), "BLOCKED");
         require(Set.of("model", "sample", "definition", "manifest", "data", "context").contains(part), "INVALID_PART");

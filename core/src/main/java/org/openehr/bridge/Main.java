@@ -14,6 +14,15 @@ public final class Main {
     }
 
     private static int absence(String[] args) throws java.io.IOException {
+        if (args.length == 12 && args[1].equals("extract-record-transfer")) {
+            System.out.write(AbsenceTransfer.extractRecord(pair(args, 2), input(args[8]), args[9], input(args[10]), args[11]));
+            return 0;
+        }
+        if (args.length == 10 && args[1].equals("extract-record")) {
+            System.out.write(AbsenceSamples.extractRecord(input(args[2]), input(args[3]), args[4], input(args[5]),
+                    input(args[6]), args[7], input(args[8]), args[9]));
+            return 0;
+        }
         if (args.length == 10 && args[1].equals("extract-transfer")) {
             System.out.write(AbsenceTransfer.extract(pair(args, 2), input(args[8]), args[9]));
             return 0;
@@ -38,12 +47,22 @@ public final class Main {
                 case "encode" -> AbsenceSamples.encode(args[2], args[3], input(args[4]), input(args[5]), args[6], input(args[7]));
                 default -> null;
             };
+            case 9 -> args[1].equals("record-encode") ? AbsenceSamples.encodeRecord(args[2], input(args[3]), input(args[4]),
+                    args[5], input(args[6]), input(args[7]), args[8]) : null;
             case 10 -> args[1].equals("decode") ? AbsenceSamples.decode(args[2], args[3], input(args[4]), input(args[5]),
                     args[6], input(args[7]), input(args[8]), args[9]) : null;
             case 11, 12 -> {
+                if (args.length == 11 && args[1].equals("record-decode"))
+                    yield AbsenceSamples.decodeRecord(args[2], input(args[3]), input(args[4]), args[5],
+                            input(args[6]), input(args[7]), args[8], input(args[9]), args[10]);
                 if (!args[1].equals("transfer")) yield null;
                 String layout = args.length == 12 ? args[11] : args[2].equals("opt") ? "authored" : "clinical";
                 yield AbsenceTransfer.transfer(pair(args, 5), args[2], args[3], args[4], layout);
+            }
+            case 13, 14 -> {
+                if (!args[1].equals("record-transfer")) yield null;
+                String layout = args.length == 14 ? args[13] : args[2].equals("opt") ? "authored" : "clinical";
+                yield AbsenceTransfer.transferRecord(pair(args, 5), args[2], args[3], args[4], layout, input(args[11]), args[12]);
             }
             default -> null;
         };

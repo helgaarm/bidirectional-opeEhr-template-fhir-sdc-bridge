@@ -61,6 +61,12 @@ jobs:
           python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/validate_absence.py --check "$RUNNER_TEMP/absence-targets"
 
+      - name: Check full synthetic COMPOSITIONs against the OPT, RM and family history
+        run: |
+          python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_composition.py --check "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_family_repeats.py --check "$RUNNER_TEMP/absence-targets"
+
       - name: Check independent forms and selected SDC definitions using the HL7 validator
         run: |
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions \

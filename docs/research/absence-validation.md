@@ -1,5 +1,7 @@
 # Family-history validation · 18 December 2026
 
+This record covers the original ITEM_TREE fragment. See [whole-record validation](composition-validation.md) for the additional COMPOSITION and three-relative checks.
+
 **The two blocked definitions now have a separate review route.** Both routes returned the original [0.3.0 model](../../examples/clinical-models/family-history.json) and [five occurrences](../../examples/clinical-samples/family-history.json) with all declared context. The earlier [refusals](scoped-validation.md) still reproduce. Only the explicit [alternative mapping](../mappings/explicit-absence.md) adds technical fields. These are synthetic engineering checks. No clinical interpretation, distribution or production use is approved.
 
 ## Evidence

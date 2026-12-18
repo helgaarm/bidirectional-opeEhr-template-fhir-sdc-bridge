@@ -50,6 +50,16 @@ final class ScopedReview {
             case "AUTHORED_VIEW_UNSUPPORTED" -> "This mapping cannot preserve an authored view. The original definition is unchanged.";
             case "ALTERNATIVE_COUNT" -> "Each group occurrence requires exactly one native alternative, including absent details.";
             case "MARKER_MUST_BE_TRUE" -> "Technical markers require true. Only a clinical answer may supply false.";
+            case "EXECUTION_LOCK" -> "Supply the exact separately pinned record execution context.";
+            case "EXECUTION_SCHEMA", "EXECUTION_TIME" -> "Review the synthetic RM header, composer, language, setting and complete event start with offset.";
+            case "EXECUTION_BINDING" -> "The execution context must name this definition, language and complete sample.";
+            case "RECORD_SUBJECT" -> "One explicitly identified patient owns the historical evaluation. Keep each relative distinct from that patient.";
+            case "ABSENCE_COMPOSITION_HEADER" -> "The entire record header and EVALUATION must agree with the OPT and execution context.";
+            case "ABSENCE_COMPOSITION_BOOLEAN" -> "Each selected ELEMENT requires a DV_BOOLEAN with one true or false JSON value. No coercion is permitted.";
+            case "ABSENCE_COMPOSITION_ITEM", "ABSENCE_COMPOSITION_ITEMS", "ABSENCE_COMPOSITION_NODE", "ABSENCE_COMPOSITION_ORDER" ->
+                    "Check the OPT node IDs, names, RM types, parentage, mandatory contents and order in the ITEM_TREE.";
+            case "ABSENCE_COMPOSITION_LIMIT" -> "The record exceeds the bounded JSON size, depth or item budget.";
+            case "ABSENCE_COMPOSITION_JSON" -> "Supply canonical JSON within the parser limits, without duplicate keys or trailing content.";
             case "CONTEXT_LOCK", "SAMPLE_LOCK", "DATA_LOCK", "BINDING_LOCK" ->
                     "Recheck the pinned context, occurrence order and exact revisions of the native files and manifest.";
             case "SAMPLE_ORDER" -> "Supply occurrences in depth-first model order. No identity or order is inferred.";
@@ -184,7 +194,8 @@ final class ScopedReview {
         for (var name : List.of("id", "operation", "mode", "policy", "date", "layout", "modelId", "modelVersion",
                 "clinicalVersion", "sourceSha256", "definitionSha256", "nativeSha256", "manifestSha256",
                 "targetFormat", "targetNativeSha256", "targetManifestSha256", "definitionNativeSha256",
-                "contextSha256", "sampleSha256", "sourceDataSha256", "targetDataSha256", "targetContextSha256")) {
+                "contextSha256", "sampleSha256", "sourceDataSha256", "targetDataSha256", "targetContextSha256",
+                "executionSha256", "recordValidation")) {
             if (report.has(name)) text.append("- ").append(name).append(" `")
                     .append(report.get(name).asText()).append("`\n");
         }
