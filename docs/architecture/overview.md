@@ -1,6 +1,6 @@
 # Architecture proposal — Milestone 0
 
-This Milestone 0 proposal describes the long-term target. See [current status](../../PROJECT_STATUS.md), [forward projection](../adr/0006-guarded-web-template-r4-projection.md), [reverse architecture](../adr/0007-reverse-draft-boundary.md), [versioned readers](../adr/0008-expanded-formats.md), [clinical instance conversion](../adr/0009-clinical-data.md), [local SDC workflows](../adr/0010-sdc-runtime.md), [semantic review](../adr/0011-semantic-review.md) and [the loopback workbench](../adr/0012-local-workbench.md) for the experimental implementation through Milestone 8.
+This Milestone 0 proposal describes the long-term target. See [current status](../../PROJECT_STATUS.md), [forward projection](../adr/0006-guarded-web-template-r4-projection.md), [reverse architecture](../adr/0007-reverse-draft-boundary.md), [versioned readers](../adr/0008-expanded-formats.md), [clinical instance conversion](../adr/0009-clinical-data.md), [local SDC workflows](../adr/0010-sdc-runtime.md), [semantic review](../adr/0011-semantic-review.md), [the loopback workbench](../adr/0012-local-workbench.md) and [the optional Helsenorge profile](../adr/0013-helsenorge-review.md) for the experimental implementation through Milestone 9.
 
 ## Design boundary
 

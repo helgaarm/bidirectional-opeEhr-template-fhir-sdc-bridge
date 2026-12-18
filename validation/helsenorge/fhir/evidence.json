@@ -1,0 +1,686 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "packages": [
+    {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+    },
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    }
+  ],
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "sdf": {
+    "name": "@helsenorge/fhir-sdf",
+    "version": "0.1.38",
+    "sha256": "453da5914d20176264ffcbbc54e7b6e68afe7db3c95e41c9978ddbd4dfc77d43"
+  },
+  "sdfLockSha256": "6c3d9a28259188e3c202033575ef9ff6667c9c82e6ffda1e5528766a0533c81e",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "questionnaire": "required",
+  "runs": [
+    {
+      "check": "base-r4",
+      "explicitProfile": null,
+      "totals": {
+        "fixture": {
+          "cases": 9,
+          "fatal": 0,
+          "error": 0,
+          "warning": 15,
+          "information": 0
+        },
+        "limit-probe": {
+          "cases": 2,
+          "fatal": 0,
+          "error": 0,
+          "warning": 2,
+          "information": 0
+        },
+        "negative": {
+          "cases": 4,
+          "fatal": 0,
+          "error": 4,
+          "warning": 4,
+          "information": 0
+        }
+      },
+      "cases": [
+        {
+          "case": "nb-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "b7baf6914192fb3b4a588f4cbd0d66d787f2275bc4e56c47dcbf6dbee2175213",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "nn-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "f7f586ad31ecb6cefb3783df22e69b295d33911fd79d9852ebffe5c3d98d98ad",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "en-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "aa57fb048204925c93d2efe8fc0aab5581c7f464f62b9f345b7971847f1875cf",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "nb-response",
+          "kind": "fixture",
+          "validatedBytesSha256": "a459e1ca10f6e2639cc649502c3118e0e3e7d752d7dbb567023162e9c21727c8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "nn-response",
+          "kind": "fixture",
+          "validatedBytesSha256": "24cc49af078e239e339bff0db8f6bc0dba7f8658e2e5cc0472e6c3bb651af9c0",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "en-response",
+          "kind": "fixture",
+          "validatedBytesSha256": "998d6e7b931e484b662fd844ea5296cdef236fbcf65f14767277e697ef5e3b7b",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "attached",
+          "kind": "fixture",
+          "validatedBytesSha256": "72858bb5f71283d1224f0ff5b84e638138acd92304f10d50c2a6ffe88d5c9082",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 4,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "blankett-nummer",
+          "kind": "fixture",
+          "validatedBytesSha256": "71aec1f0bbdf5d9e2b9f886372a1758b64b0d6d387e77c5ea1dd08d0244e4dd0",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "skjema-id",
+          "kind": "fixture",
+          "validatedBytesSha256": "c116ccc6986bde1dc827db9f740932dee51495b7b14b18cc30206dc68b596bad",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "missing-name",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "17ab5ebe8b547b8ca1ea1fced2edcf2f4697ab4c7c9ed6f1b8be4af3489de867",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "missing-title",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "1836fa5543336d0809f774e952fb47a75d45cf03b5272fa52aabb2c07157d932",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "duplicate-link",
+          "kind": "negative",
+          "validatedBytesSha256": "2b33d2f3a0111514a014dcc6599f6a2814f04b85af513d826d29b65dc25a1ad2",
+          "expectedErrors": [
+            {
+              "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+              "expression": "Questionnaire"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-version",
+          "kind": "negative",
+          "validatedBytesSha256": "6277ed9c19b45e572a75bb27dd5dd0cd8d5008ea3513c651e0111c5c08db4b4e",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Q_NotFound",
+              "expression": "QuestionnaireResponse"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Q_NotFound": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-type",
+          "kind": "negative",
+          "validatedBytesSha256": "3703fb1bb58d25577c31c3f91e9d35401394e55b1a28fd7262018b04ce848df2",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_WrongType",
+              "expression": "QuestionnaireResponse.item[0].item[0].item[0].answer[0].value.ofType(string)"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_WrongType": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "missing-intent",
+          "kind": "negative",
+          "validatedBytesSha256": "57d72880b0305febb6fbbc57a3daf6badf1fde54d025e191e397bbd67b626437",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Task"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    },
+    {
+      "check": "sdf-definitions",
+      "explicitProfile": null,
+      "totals": {
+        "definition": {
+          "cases": 11,
+          "fatal": 0,
+          "error": 15,
+          "warning": 11,
+          "information": 1
+        }
+      },
+      "cases": [
+        {
+          "case": "defs/sdf-AuthenticationRequirement-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "d27f3fe98dde7f38f701623fa2cbeb61f419ad525ffb26d789b418098f203c7e",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-CanBePerformedBy-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "b60e693a8400fb929e9617d41e02554e58188f0bf62ce269dc7ba4ad0db57b47",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-accessibilitytoresponse-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "e54b359efa964517c1ff6f4715fe16bb391e4ce88f4ec5e030a982e17b1566f3",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-discretion-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "867f28c974407e91ad55308c921a6e6feaa2ba9bedc14d84766d6a556721c24a",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-endpoint-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "4b2e8479543f99f507f064c7ce78933f7189c0b6a04dd6f41c971a01d5fc2576",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-fhirpath-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "5d12ebe4d35be3a1321d3f7aa64604915c9455f16b1f9c3a4532131e2854ea24",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-optionReference-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "d9d85bd2a359efa9dae6c3e612e90a9e0abadd7847fe0a93ed3d8d8782f6fb6c",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-questionnaire-profile",
+          "kind": "definition",
+          "validatedBytesSha256": "496454604c37c41ad1f089349000d95dc7eeb4d92d9361e91291c2349b1b329b",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[10].slicing"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[13].slicing"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[17].slicing"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[21].slicing"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[26].slicing"
+            },
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[29].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 6,
+            "information/deprecated-dependency": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-questionnaireresponse-profile",
+          "kind": "definition",
+          "validatedBytesSha256": "f44d25109f88f91679303dbbb02ad3911156d1ec3fe1d9507db0f1527c456e65",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-repeatstext-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "91a6257b8d191fd591e334b54ea5a7303e989c42380d8b52c0932d6e9ba0305c",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "defs/sdf-validationtext-extension",
+          "kind": "definition",
+          "validatedBytesSha256": "41818c05407e2334a1677d4f4fc277c626c8295fde277e31f7cd021b9ff4f49d",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "StructureDefinition.differential.element[1].slicing"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    },
+    {
+      "check": "sdf-questionnaire",
+      "explicitProfile": "http://ehelse.no/fhir/StructureDefinition/sdf-Questionnaire",
+      "totals": {
+        "fixture": {
+          "cases": 3,
+          "fatal": 0,
+          "error": 0,
+          "warning": 4,
+          "information": 0
+        },
+        "limit-probe": {
+          "cases": 2,
+          "fatal": 0,
+          "error": 0,
+          "warning": 2,
+          "information": 0
+        },
+        "negative": {
+          "cases": 2,
+          "fatal": 0,
+          "error": 2,
+          "warning": 2,
+          "information": 0
+        }
+      },
+      "cases": [
+        {
+          "case": "nb-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "b7baf6914192fb3b4a588f4cbd0d66d787f2275bc4e56c47dcbf6dbee2175213",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "nn-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "f7f586ad31ecb6cefb3783df22e69b295d33911fd79d9852ebffe5c3d98d98ad",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "en-questionnaire",
+          "kind": "fixture",
+          "validatedBytesSha256": "aa57fb048204925c93d2efe8fc0aab5581c7f464f62b9f345b7971847f1875cf",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "missing-name",
+          "kind": "negative",
+          "validatedBytesSha256": "17ab5ebe8b547b8ca1ea1fced2edcf2f4697ab4c7c9ed6f1b8be4af3489de867",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Questionnaire"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "missing-title",
+          "kind": "negative",
+          "validatedBytesSha256": "1836fa5543336d0809f774e952fb47a75d45cf03b5272fa52aabb2c07157d932",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Minimum",
+              "expression": "Questionnaire"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Minimum": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "url-question",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "c180bdd86bd593fb7664b36c76e5fdc262e87bef7c4935ddadecef33a852225f",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "reference-question",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "443cae27afb17276cf9d3475b2dda38d9296f97d834dd3f1996cfa8ab61d69b7",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    },
+    {
+      "check": "sdf-response",
+      "explicitProfile": "http://ehelse.no/fhir/StructureDefinition/sdf-QuestionnaireResponse",
+      "totals": {
+        "fixture": {
+          "cases": 3,
+          "fatal": 0,
+          "error": 0,
+          "warning": 4,
+          "information": 0
+        },
+        "limit-probe": {
+          "cases": 3,
+          "fatal": 0,
+          "error": 0,
+          "warning": 3,
+          "information": 0
+        },
+        "negative": {
+          "cases": 2,
+          "fatal": 0,
+          "error": 2,
+          "warning": 2,
+          "information": 2
+        }
+      },
+      "cases": [
+        {
+          "case": "nb-response",
+          "kind": "fixture",
+          "validatedBytesSha256": "a459e1ca10f6e2639cc649502c3118e0e3e7d752d7dbb567023162e9c21727c8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "nn-response",
+          "kind": "fixture",
+          "validatedBytesSha256": "24cc49af078e239e339bff0db8f6bc0dba7f8658e2e5cc0472e6c3bb651af9c0",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "en-response",
+          "kind": "fixture",
+          "validatedBytesSha256": "998d6e7b931e484b662fd844ea5296cdef236fbcf65f14767277e697ef5e3b7b",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/terminology": 1
+          }
+        },
+        {
+          "case": "unversioned",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "cd092676fc76faee579389b8015c8d0218863731f8c0cfb03addbdaed053c83e",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-language",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "3321956f2680bf7cefdbda736e934f65ee0d6a7ca0bd459d8d83a690d2cfa5a8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "amended",
+          "kind": "limit-probe",
+          "validatedBytesSha256": "369917af57b02156b62b3b75bd43eeafcb14d891cfef0ac718854392d6a96bb8",
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-text",
+          "kind": "negative",
+          "validatedBytesSha256": "2f3d24b10d434b7606d14e85207a7d4a6d2649d23894688b55cdac7c7290e870",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_Text",
+              "expression": "QuestionnaireResponse.item[0].item[0].item[0]"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_Text": 1,
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "duplicate-discretion",
+          "kind": "negative",
+          "validatedBytesSha256": "e5361bb1d809b4e447b81c0ddecd1f0e2d6d721545203a45817a562ab6aa398e",
+          "expectedErrors": [
+            {
+              "id": "Validation_VAL_Profile_Maximum",
+              "expression": "QuestionnaireResponse"
+            }
+          ],
+          "matchedExpectation": true,
+          "messages": {
+            "error/Validation_VAL_Profile_Maximum": 1,
+            "information/unknown-code-system": 2,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    }
+  ]
+}

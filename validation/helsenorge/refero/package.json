@@ -1,0 +1,19 @@
+{
+  "name": "bridge-refero-validation",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "@helsenorge/refero": "26.0.14",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.2.0",
+    "redux": "5.0.1",
+    "sass": "1.97.3",
+    "vite": "8.4.4"
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Milestone 9
+
+Helsenorge policy 1.1.0 adds [Structor comparison](docs/mappings/helsenorge-authoring.md), replayable authoring examples, two Refero test versions and explicit Boolean intent findings. The checks are specific to Helsenorge. Generic Norwegian-language conversions run independently.
+
+Added the isolated [Helsenorge R4 review profile](docs/tutorials/milestone9-helsenorge.md), trilingual drafts, CLI, local workbench panel, response and Task checks, replay, examples and [test evidence](docs/research/milestone9-validation.md). The profile withholds strict exports. Published source defects and public renderer behaviour leave NHN compatibility unresolved. No service connection or production use.
+
 ## Unreleased — Milestone 8
 
 Added a [local React and TypeScript workbench](docs/tutorials/milestone8-workbench.md) with side-by-side mappings, draft change proposals, semantic review, form preview, model comparison and exact downloads. The loopback server uses existing bridge readers and replay policies. Optional native readers also support R4 candidate archetype export. Added Chromium, defensive transport and [independent R4 checks](docs/research/milestone8-validation.md). Unlinked responses carry no evidence that the answers belong to a particular Questionnaire.

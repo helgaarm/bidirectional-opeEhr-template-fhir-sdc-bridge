@@ -89,7 +89,7 @@ def cache(name, default):
 
 
 def compile_worker(work, *, tests=False):
-    """Compile just the web entry point. The operator builds the core separately."""
+    """Compile the web entry point and optional profile. The core builds separately."""
     core = ROOT / ".cache/core/classes"
     m2 = cache("BRIDGE_M2", ROOT / ".cache/m2")
     if not core.is_dir() or any(os.pathsep in str(path) for path in (work, ROOT)):
@@ -100,7 +100,7 @@ def compile_worker(work, *, tests=False):
                             **options).stdout.decode().rstrip("\n")
     classpath = str(core) + os.pathsep + locked
     classes = work / "classes"
-    sources = [HERE / "Workbench.java"]
+    sources = [HERE / "Workbench.java", *sorted((ROOT / "profiles/helsenorge/src").glob("*.java"))]
     if tests:
         sources.append(HERE / "WorkbenchTests.java")
     java = ["java", "-Xmx256m", *JVM, f"-Duser.home={work}", f"-Djava.io.tmpdir={work}"]

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { CircleAlert, Download, FileJson2, FlaskConical, LockKeyhole, Plus, Trash2 } from 'lucide-react'
 import { download, run } from '../api'
 import { display } from '../files'
@@ -6,7 +6,14 @@ import { applyEvaluation, expressionRequest, type Evaluation } from './expressio
 import { blank, buildForm, MAX_REPEATS, MAX_ROWS, newRowSize, preview, type Form, type Item, type Row, type View } from './model'
 import './preview.css'
 
+const defaults = {
+  lang: "en", yes: "Yes", no: "No", unset: "Unset", choose: "Select an option",
+  required: "Required for completion", safety: "Synthetic answers only. Keep patient data out.",
+}
+const Prompts = createContext<typeof defaults & { language?: string }>(defaults)
+
 type Props = {
+  prompts?: typeof defaults
   questionnaire: Record<string, unknown>, release: string, expressionSource?: string, date: string,
   onResponse: (json: string | null) => void
 }
@@ -23,6 +30,7 @@ function Input({ item, row, error, update }: {
   item: Item, row: Row, error?: string, update: (row: Row) => void
 }) {
   const id = useId()
+  const prompts = useContext(Prompts)
   const help = error ? id + '-error' : undefined
   const edit = (value: string) => update({ ...row, value })
   const common = {
@@ -33,8 +41,8 @@ function Input({ item, row, error, update }: {
   const numeric = ['integer', 'decimal', 'quantity'].includes(item.type)
   return <>
     {item.type === 'boolean' ?
-      <div className="qp-radio" role="radiogroup" aria-label={item.title} aria-required={item.required}>
-        {[['true', 'Yes'], ['false', 'No'], ['', 'Unset']].map(([v, label]) =>
+      <div className="qp-radio" lang={prompts.lang} role="radiogroup" aria-label={item.title} aria-required={item.required}>
+        {[['true', prompts.yes], ['false', prompts.no], ['', prompts.unset]].map(([v, label]) =>
           <label key={v}>
             <input type="radio" name={id} value={v} checked={row.value === v}
               disabled={item.readOnly} onChange={() => edit(v)} />{label}
@@ -42,7 +50,7 @@ function Input({ item, row, error, update }: {
       </div>
       : item.options.length ?
         <select {...common} disabled={item.readOnly}>
-          <option value="">Select an option</option>
+          <option lang={prompts.lang} value="">{prompts.choose}</option>
           {item.options.map((option, i) => <option key={i} value={i}>
             {option.display ? `${option.display} (${option.code})` : option.code}
           </option>)}
@@ -69,6 +77,7 @@ function Fields({ views, update, remaining, busy, stale }: {
   views: View[], update: (items: Item[]) => void, remaining: number, busy: boolean, stale: boolean
 }) {
   const items = views.map(v => v.item)
+  const { language } = useContext(Prompts)
   return <div className="qp-fields">
     {views.map(({ item, disabled, conflict, rows }, i) => {
       const { title, type, linkId, issue } = item
@@ -87,12 +96,12 @@ function Fields({ views, update, remaining, busy, stale }: {
           </>}
         </div>
       }
-      if (type === 'display') return <p key={linkId} className="qp-copy">{title}</p>
+      if (type === 'display') return <p key={linkId} className="qp-copy" lang={language}>{title}</p>
       const group = type === 'group'
       const add = group ? 'Add ' + title : 'Add answer'
       const limit = rows.length >= MAX_REPEATS || remaining < newRowSize(item)
       return <fieldset key={linkId} className={group ? 'qp-group' : 'qp-question'}>
-        <legend>
+        <legend lang={language}>
           {title}{item.required && <span className="qp-star" aria-hidden> *</span>}
           {item.readOnly && <span className="qp-lock"><LockKeyhole size={12} aria-hidden />Read only</span>}
         </legend>
@@ -126,7 +135,7 @@ function Fields({ views, update, remaining, busy, stale }: {
   </div>
 }
 
-export function QuestionnairePreview({ questionnaire, release, expressionSource, date, onResponse }: Props) {
+export function QuestionnairePreview({ questionnaire, release, expressionSource, date, onResponse, prompts = defaults }: Props) {
   const [state, setState] = useState<State>(() => ({
     form: buildForm(questionnaire, release, !!expressionSource), phase: expressionSource ? 'initialize' : undefined
   }))
@@ -178,19 +187,23 @@ export function QuestionnairePreview({ questionnaire, release, expressionSource,
   const marked = flatten ? draft.views[0].rows[0]?.children.some(containsRequired) : draft.views.some(containsRequired)
   const status = warning || (busy ? 'Checking expressions…' : json ? 'In progress' : 'Enter a synthetic answer to start.')
 
+  const language = typeof questionnaire.language === "string" && /^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$/.test(questionnaire.language)
+    ? questionnaire.language : undefined
   return <div className="qp-preview">
     <section className="qp-sheet" aria-label="Questionnaire preview">
       <header>
         <div className="qp-meta">FHIR {release} {form.session && ' · SDC 4.0.0'}</div>
-        <h2>{form.session && form.title === 'packet-request' ? 'Packet request' : form.title}</h2>
-        <p className="qp-safety"><FlaskConical size={15} aria-hidden />Synthetic answers only. Keep patient data out.</p>
+        <h2 lang={language}>{form.session && form.title === 'packet-request' ? 'Packet request' : form.title}</h2>
+        <p className="qp-safety" lang={prompts.lang}><FlaskConical size={15} aria-hidden />{prompts.safety}</p>
       </header>
       {!form.items.length && <p className="qp-notice">{form.issue}</p>}
       {!!form.items.length && <form className={flatten ? "qp-flat" : undefined} autoComplete="off" spellCheck={false} onSubmit={e => e.preventDefault()}>
-        {marked && <p className="qp-hint"><span className="qp-star">*</span> Required for completion</p>}
+        {marked && <p className="qp-hint" lang={prompts.lang}><span className="qp-star">*</span> {prompts.required}</p>}
         {form.session && !state.started ?
           <p role="status">{error ? 'Initialization failed.' : 'Loading the synthetic expression session…'}</p> :
-          <Fields views={draft.views} update={update} remaining={MAX_ROWS - draft.rows} busy={busy} stale={!!form.session && !evaluation && !busy} />}
+          <Prompts.Provider value={{ ...prompts, language }}>
+            <Fields views={draft.views} update={update} remaining={MAX_ROWS - draft.rows} busy={busy} stale={!!form.session && !evaluation && !busy} />
+          </Prompts.Provider>}
       </form>}
     </section>
 

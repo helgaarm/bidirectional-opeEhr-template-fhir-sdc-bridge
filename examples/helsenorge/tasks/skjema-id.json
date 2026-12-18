@@ -1,0 +1,20 @@
+{
+  "resourceType": "Task",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:29c63b93-74dd-4f02-aebc-737e88039fc1"
+    }
+  ],
+  "status": "ready",
+  "intent": "proposal",
+  "code": { "text": "Synthetic workshop form" },
+  "description": "Try a specific instance of the workshop form.",
+  "focus": {
+    "type": "Questionnaire",
+    "identifier": {
+      "system": "http://helsenorge.no/fhir/skjema-id",
+      "value": "SYNTHETIC-INSTANCE-2"
+    }
+  }
+}

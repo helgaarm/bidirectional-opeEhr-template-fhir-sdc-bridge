@@ -46,6 +46,7 @@ public final class Workbench {
                 case "inspect", "convert" -> definition(request, op.equals("inspect"));
                 case "discover", "review", "suggest" -> semantic(request, op);
                 case "expressions" -> expressions(request);
+                case "helsenorge" -> helsenorge(request);
                 default -> throw new IllegalArgumentException("INVALID_OPERATION");
             };
             require(response.length <= LIMIT, "OUTPUT_LIMIT");
@@ -125,6 +126,21 @@ public final class Workbench {
         return reply(saved, new String(compact(checked.required("resource")), UTF_8), "");
     }
 
+    private static byte[] helsenorge(JsonNode command) {
+        fields(command, "op", "action", "release", "mode", "date", "source", "mapping", "language", "response", "reExport");
+        String action = option(command, "action");
+        var request = new Helsenorge.Request(action, option(command, "release"), option(command, "mode"),
+                option(command, "date"), document(command.path("source"), action.equals("task") ? JsonIO.MAX_BYTES : DEFINITION),
+                command.has("mapping") ? document(command.get("mapping"), DEFINITION) : null,
+                command.has("language") ? option(command, "language") : null,
+                command.has("response") ? document(command.get("response"), DEFINITION) : null,
+                command.has("reExport") ? document(command.get("reExport"), DEFINITION) : null);
+        var report = Helsenorge.run(request);
+        byte[] saved = compact(report);
+        return reply(saved, report.has("questionnaire") ? new String(Helsenorge.export(request, saved), UTF_8) : "",
+                Helsenorge.explain(request, saved));
+    }
+
     private static byte[] reply(byte[] result, String target, String explanation) {
         require(result.length <= JsonIO.MAX_BYTES, "OUTPUT_LIMIT");
         return compact(JsonIO.MAPPER.createObjectNode().put("result", new String(result, UTF_8))
@@ -165,7 +181,8 @@ public final class Workbench {
             case "unsupported-fhir-release" -> "INVALID_RELEASE";
             case "mode" -> "INVALID_MODE";
             case "date", "SDC_RUN_DATE" -> "INVALID_DATE";
-            case "INVALID_RELEASE", "INVALID_FORMAT", "INVALID_OPERATION", "INPUT_LIMIT", "OUTPUT_LIMIT",
+            case "HN_REQUEST", "HN_DATE", "HN_SIZE", "HN_LIMIT", "HN_POLICY_LOCK", "HN_EXPORT_REFUSED", "HN_REPLAY",
+                    "INVALID_RELEASE", "INVALID_FORMAT", "INVALID_OPERATION", "INPUT_LIMIT", "OUTPUT_LIMIT",
                     "INVALID_CATALOG", "INACTIVE_CATALOG", "UNSAFE_IDENTIFIER", "UNKNOWN_CATALOG_PATH",
                     "TEMPLATE_COUNT", "DUPLICATE_TEMPLATE", "TEMPLATE_LOCK_MISMATCH", "TEMPLATE_ID_MISMATCH",
                     "CANDIDATE_LIMIT", "DISCOVERY_LIMIT", "UNTRUSTED_REVIEW", "STALE_REVIEW", "INVALID_REVIEW",

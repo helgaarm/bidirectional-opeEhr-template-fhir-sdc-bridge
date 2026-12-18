@@ -1,5 +1,13 @@
 # Security and privacy
 
+## Milestone 9 Helsenorge boundary
+
+Use only synthetic models, translations and responses. The optional [profile](../mappings/helsenorge.md) rejects access metadata and external prefill or routing endpoints for form generation. Task inspection checks local identifiers only. A Task finding confers no authority. Additional review files and the original form can contain private text or security metadata. Even a redacted report may have linkable hashes. Protect source files, local caches and downloads.
+
+The engine pins policy and lock bytes. Changes to executable code or a compromised workstation defeat these checks. The [package verifier](../../validation/helsenorge/packages.py) acquires only named archives on explicit request and bounds archive members. The separate [Refero harness](../research/helsenorge-refero.md) runs third-party code only against fixed hash-checked synthetic files in offline contexts. Never run that harness with user-supplied forms. Browser tests found an unsolicited Boolean value on first render. Verify answer intent, version and provenance before interpreting any imported response.
+
+The [Structor mapper replay](../../validation/helsenorge/structor/README.md) runs separately on a trusted development machine. The application compares supplied JSON without importing editor code. Treat editor-added service-area codes as unverified access changes. Keep editor bundles separate from Task messages.
+
 ## Milestone 8 workbench
 
 Run [the synthetic workbench](../../web/server/README.md) on a trusted single-user Linux workstation. Use a private checkout, private caches and `umask 077`. Never expose the unauthenticated host through a proxy, tunnel or shared service. Any local process that can forge the HTTP headers is inside the trust boundary. Loopback is not user authentication.

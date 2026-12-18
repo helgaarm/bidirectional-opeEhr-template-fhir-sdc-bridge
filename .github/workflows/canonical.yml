@@ -66,6 +66,11 @@ jobs:
       - name: Verify semantic discovery, decisions, optional advice and reviewed rule replay
         run: python3 validation/semantic/test_workflow.py -v
 
+      - name: Verify Helsenorge drafts, response and Task checks, replay and three local clients
+        run: |
+          python3 scripts/helsenorge.py test
+          python3 -B validation/helsenorge/test_profile.py -v
+
       # Read committed observations. Only synthetic comparison fixtures are regenerated.
       - name: Verify comparison evidence and synthetic fixtures
         run: |

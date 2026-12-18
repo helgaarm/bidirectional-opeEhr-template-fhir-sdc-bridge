@@ -91,6 +91,52 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(result.startswith(b"Workbench worker checks passed"))
 
+    def test_helsenorge_separate_review_and_identity(self):
+        request = dict(op="helsenorge", release="4.0.1", mode="extended", date="2026-12-18",
+                       action="project", language="nn", source=example("examples/helsenorge/follow-up.json"),
+                       mapping=example("examples/helsenorge/translations.json"))
+        out = self.post(request)
+        self.assertEqual(out["target"], example("examples/helsenorge/nn/questionnaire.json"))
+        self.assertIn("BILINGUAL_REVIEW_REQUIRED", out["explanation"])
+        self.assertEqual(json.loads(out["result"])["targetSha256"], sha256(out["target"].encode()).hexdigest())
+        for changes in ({"release": "5.0.0"}, {"language": " "}, {"response": "NO-ECHO"},
+                        {"endpoint": "https://example.invalid"}, {"action": "submit"}):
+            self.assertNotIn("NO-ECHO", self.post(request | changes, 422)["error"])
+        for changes in ({"mode": "strict"}, {"source": request["source"] + " "}, {"language": "nb-NO"}):
+            blocked = self.post(request | changes)
+            self.assertEqual(blocked["target"], "")
+            self.assertEqual(json.loads(blocked["result"])["status"], "blocked")
+        response = dict(op="helsenorge", release="4.0.1", mode="extended", date="2026-12-18",
+                        action="response", source=out["target"], response=example("examples/helsenorge/nn/response.json"))
+        result = self.post(response)
+        self.assertEqual(json.loads(result["result"])["responseCheck"]["answerCount"], 1)
+        self.assertEqual(result["target"], "")
+        self.assertNotIn("valueBoolean", result["result"] + result["explanation"])
+
+    def test_helsenorge_authoring_pair_and_redaction(self):
+        request = dict(op="helsenorge", action="authoring", release="4.0.1", mode="extended", date="2026-12-18",
+                       source=example("examples/helsenorge/authoring/short-input.json"))
+        exported = example("examples/helsenorge/authoring/short-output.json")
+        pair = dict(request, reExport=exported)
+        self.assertEqual(self.post(request, 422)["error"], "HN_REQUEST")
+        for changes in ({"action": "task"}, {"action": "inspect"}, {"release": "4.3.0"},
+                        {"response": "NO-ECHO"}, {"language": "nb"}, {"mapping": "NO-ECHO"}):
+            self.assertEqual(self.post(pair | changes, 422)["error"], "HN_REQUEST")
+        for field in ("source", "reExport"):
+            for value in ("", "ø" * (128 * 1024 + 1)):
+                self.assertEqual(self.post(pair | {field: value}, 422)["error"], "INPUT_LIMIT")
+        for edited in (exported, '{"NO-ECHO":}'):
+            result = self.post(dict(request, reExport=edited))
+            self.assertEqual(result["target"], "")
+            report = json.loads(result["result"])
+            self.assertEqual(report["status"], "blocked")
+            self.assertNotIn("questionnaire", report)
+            self.assertNotIn("NO-ECHO", result["result"] + result["explanation"])
+            for field, data in (("source", request["source"]), ("reExport", edited)):
+                digest = sha256(data.encode()).hexdigest()
+                self.assertEqual(report[field + "Sha256"], digest)
+                self.assertIn(digest, result["explanation"])
+
     def test_snapshot_routes(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
         self.assertEqual(self.request("/", "GET")[:2], (200, b"<!doctype html>"))

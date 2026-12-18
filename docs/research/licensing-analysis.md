@@ -2,6 +2,12 @@
 
 **Keep the repository's [MIT licence](../../LICENSE) unchanged.** Copyright © 2026 Armann Helgason. Preserve its copyright and permission notice in copies or substantial portions. A licence for a conversion program does not settle the rights to the models, questionnaire text, terminology, logos or examples it reads or writes.
 
+## Milestone 9 Norwegian review
+
+The [profile](../../profiles/helsenorge/) adds no runtime dependency. Keep the [package inventory](helsenorge-packages.md) separate from distributed software. The npm SDF manifest states MIT. The two context package manifests do not establish redistribution rights. Do not distribute the downloaded archives or assume a clinical terminology licence. The [public ADL 1.4 sample](norwegian-modelling.md) states CC BY-SA 4.0. Tests report only counts and identity metadata. All committed localized form examples are original synthetic material.
+
+[Refero 26.0.14](helsenorge-refero.md) is MIT and isolated to the validation harness. Its dependencies include libraries with separate terminology notices. Any distribution of the harness dependencies or reused content needs a separate review. Keep third-party bundles out of the workbench and obtain rights before translating licensed displays.
+
 ## Milestone 8 browser build
 
 Checked installed package metadata and licence files on 2026-12-18 against the [npm lock](../../web/package-lock.json). The [build](../../web/vite.config.ts) checks runtime versions and licence identifiers and embeds the applicable texts in **Help → Third-party notices**. Keep these notices and the project licence with copies.

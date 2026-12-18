@@ -18,5 +18,22 @@
   "history-catalog": "examples/semantic/history/catalog.json",
   "family": "examples/semantic/history/family.json",
   "personal": "examples/semantic/history/personal.json",
-  "intake5": "examples/formats/fhir/intake-r5.json"
+  "intake5": "examples/formats/fhir/intake-r5.json",
+  "hn-wt": "examples/helsenorge/follow-up.json",
+  "hn-map": "examples/helsenorge/translations.json",
+  "hn-task": "examples/helsenorge/tasks/attached.json",
+  "hn-short-input": "examples/helsenorge/authoring/short-input.json",
+  "hn-short-output": "examples/helsenorge/authoring/short-output.json",
+  "hn-regional-input": "examples/helsenorge/authoring/regional-input.json",
+  "hn-regional-output": "examples/helsenorge/authoring/regional-output.json",
+  "hn-versions-input": "examples/helsenorge/authoring/versions-input.json",
+  "hn-versions-output": "examples/helsenorge/authoring/versions-output.json",
+  "hn-collision-input": "examples/helsenorge/authoring/collision-input.json",
+  "hn-collision-output": "examples/helsenorge/authoring/collision-output.json",
+  "hn-distinct-input": "examples/helsenorge/authoring/distinct-input.json",
+  "hn-distinct-output": "examples/helsenorge/authoring/distinct-output.json",
+  "hn-untouched-response": "examples/helsenorge/authoring/fresh-response.json",
+  "hn-nb-response": "examples/helsenorge/nb/response.json",
+  "hn-nn-response": "examples/helsenorge/nn/response.json",
+  "hn-en-response": "examples/helsenorge/en/response.json"
 }

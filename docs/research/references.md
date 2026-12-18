@@ -14,6 +14,7 @@ Research session date: **2026-12-18**, as reported by the execution environment.
 | [Library comparison](library-comparison.md) | Technology, licence and dependency compatibility evidence |
 | [Licensing](licensing-analysis.md) | Project/software/model/terminology rights distinguished |
 | [Helsenorge](helsenorge.md) | Public Norwegian implementation evidence and access/profile gaps |
+| [Milestone 9](milestone9-validation.md) | [Additional source ledger](evidence/helsenorge-m9.csv), [Norwegian evidence](norwegian-modelling.md), [packages](helsenorge-packages.md), [draft profile validation](helsenorge-validation.md) and [Refero](helsenorge-refero.md) |
 | [Feasibility](feasibility-assessment.md) | Consolidated conclusions, risks and automation boundaries |
 | [PoC validation](poc-validation.md) | Exact executed checks, results and remaining blockers |
 
