@@ -27,7 +27,9 @@ jobs:
       - name: Select a cache outside the checkout
         run: echo "COMPARISON_CACHE=$RUNNER_TEMP/bridge-validation" >> "$GITHUB_ENV"
       - name: Test bounded offline acquisition controls
-        run: python3 validation/reverse/test_acquisition.py -v
+        run: |
+          python3 validation/reverse/test_acquisition.py -v
+          python3 -IB validation/reverse/test_xml_cache.py -v
 
       - name: Acquire pinned validation tools and build the core
         run: |
@@ -35,6 +37,7 @@ jobs:
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
           python3 scripts/core.py --fetch build
+          python3 -IB scripts/prepare-xml-cache.py opt
           python3 scripts/validate-reverse-opt.py --fetch-only
           bash comparison/typescript/prepare.sh
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions --fetch-only

@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, Norwegian CKM review.** The [national source review](docs/research/norwegian-ckm.md) builds on [licensing draft PR #13](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/13). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
+**Current milestone — 10, Norwegian CKM conversion follow-up.** The [OPT review](docs/research/norwegian-ckm.md#opt-in-review-results) builds on [draft PR #14](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/14). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
 
 ## Completed work
 
@@ -19,6 +19,14 @@
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
 
 ## Test results
+
+### Norwegian CKM conversion follow-up on 2026-12-18
+
+The [seven pinned OPT comparisons](validation/norway/review.json) reproduced the default results. The separate review policy produced six partial R4 drafts with 34 optional questions. Self-registration increased from two to 18 choices, 79 of 291 nodes. Seventeen choices need omitted sibling context. The chemistry template remains blocked. The eight default locations have candidate matches only. Strict mode withheld all seven.
+
+The XML checker verified 67 fixed names, 37 displayed overrides, 36 scoped options and six unit entries. HL7 Validator 7.0.10 returned zero errors and 42 warnings. Both negative controls failed as intended. All 17 Norwegian evidence tests, three differential trace tests, nine synthetic review tests, six OPT reader tests and eight projection tests passed. The 13 prior projection examples, Java suite, two clean builds, offline readiness checks and both refusal gates reproduced. [Private review commands](validation/norway/README.md#replay-the-opt-review) require the external locked caches.
+
+After CI download timeouts, all nine [openEHR release schemas](validation/reverse/README.md#verify-release-files-from-the-openehr-repository) matched the original locks byte for byte. Three [cache tests](validation/reverse/test_xml_cache.py) cover the allowed files, download failures and path safeguards. Existing readers still verify the incoming files.
 
 ### Norwegian CKM review on 2026-12-18
 
@@ -75,6 +83,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0015](docs/adr/0015-opt-review.md) scopes review links to exact OPT bytes and XML locations. The original clinical paths stay visible. Names, links, unverified terms and candidate default matches convey no data mapping authority.
+
 [ADR 0014](docs/adr/0014-readiness-evidence.md) separates evidence from approval. The clinical review packet documents conflicting history context, medicine answers, event timing and carried-forward provenance. The lock and image inventories remain incomplete. Host software, reachability, residual embedded code and independent security review remain open. The inventory still has three missing licence declarations, two file references and one conflict. SDK checks missed eight mutations. Retain independent checks and review all losses.
 
 [ADR 0013](docs/adr/0013-helsenorge-review.md) isolates Structor, Refero and Helsenorge repository conventions within the selected Helsenorge profile and keeps version checks, language evidence and exact replay local. Current NHN acceptance rules, QR canonical and itemControl conflicts, published slicing defects, deployed renderer behaviour, terminology rights and bilingual review remain unresolved. Strict Helsenorge export, profile assertions, catalogue access, real submissions and automatic clinical mapping remain disabled.
@@ -94,5 +104,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 ## Current tasks and next steps
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
+
+Keep the [Norwegian review issues](docs/research/norwegian-ckm.md#opt-in-review-results) separate from Helsenorge. Prioritize omitted context in self-registration and SYSVAK, effective chemistry constraints and versioned terminology evidence. Resolve unit domains and event semantics before any data mapping. Keep CKM derivatives private pending rights review.
 
 Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, rebuild against a reviewed patched base, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

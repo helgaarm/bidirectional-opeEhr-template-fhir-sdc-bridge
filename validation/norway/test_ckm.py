@@ -109,7 +109,7 @@ term_definitions = <
         self.assertEqual(len({r['sha256'] for r in temps}), 2)
         self.assertEqual(len(matches), 5)
 
-    def test_clinical_evidence_has_one_lossy_draft(self):
+    def test_default_policy_has_one_lossy_draft(self):
         report = json.loads((ckm.HERE / 'validation.json').read_bytes())
         self.assertEqual(report['oet'], {'OET_XSD': 75})
         self.assertEqual(len(report['opt']), 7)
@@ -126,6 +126,84 @@ term_definitions = <
         self.assertTrue(all(c['matchedExpectation'] for c in cases))
         self.assertEqual({c.get('expectedError') for c in cases}, {None, 'que-1', 'que-2'})
         self.assertEqual(sum(m['count'] for m in cases[0]['messages'] if m['severity'] == 'warning'), 5)
+
+    def test_review_uses_the_same_pins_and_keeps_strict_blocked(self):
+        report = json.loads((ckm.HERE / 'review.json').read_bytes())
+        original = (ckm.HERE / 'validation.json').read_bytes()
+        policy = ckm.HERE.parents[1] / 'mappings/openehr/opt-review.json'
+        self.assertEqual(report['baselineSha256'], terms.digest(original))
+        self.assertEqual(report['mappingPolicySha256'], terms.digest(policy.read_bytes()))
+        baseline = json.loads(original)['opt']
+        self.assertEqual(set(report['opt']), set(baseline))
+        for cid, case in report['opt'].items():
+            old = baseline[cid]
+            for field in ('sha256', 'root', 'language', 'asset', 'xsd', 'sdkWebTemplate'):
+                self.assertEqual(case[field], old[field])
+            self.assertEqual(case['baselineId'], old['id'])
+            self.assertNotEqual(case['id'], old['id'])
+            self.assertEqual(case['retainedSourceNodes'], old['coverage']['structural']['projected'])
+            self.assertEqual(case['strictStatus'], 'blocked')
+            self.assertEqual(case['coverage']['semantic'], {'status': 'not-assessed'})
+            self.assertEqual(case['status'], 'blocked' if cid.endswith('.678') else 'review')
+            self.assertEqual(case['losses']['OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA'], 1)
+            counts = case['coverage']['structural']
+            self.assertEqual(counts['total'], counts['projected'] + counts['metadataOnly'])
+            self.assertEqual(counts['metadataOnly'], case['losses']['NO_DIRECT_FORM_ITEM'])
+
+    def test_review_question_domains_and_omissions(self):
+        records = json.loads((ckm.HERE / 'review.json').read_bytes())['opt']
+        for key, quantity, units in (('848', 2, 2), ('824', 1, 1), ('865', 1, 2), ('868', 1, 1)):
+            row = records['1078.60.' + key]
+            self.assertEqual(row['items']['itemTypes'], {'group': 2, 'quantity': quantity})
+            self.assertEqual(row['items']['quantityUnits'], units)
+            self.assertEqual(row['losses']['OPT_STANDALONE_OBSERVATION'], 1)
+            self.assertEqual(row['losses']['UNITS_RANGE_AND_PRECISION_NOT_ENFORCED'], quantity)
+        self.assertEqual(records['1078.60.848']['losses']['OPT_BINDING_VERSION_UNVERIFIED'], 4)
+        action = records['1078.60.900']
+        self.assertEqual(action['items']['itemTypes'], {'group': 5, 'boolean': 2, 'text': 8, 'integer': 1})
+        self.assertEqual(action['losses']['OPT_ACTION_WORKFLOW_REQUIRED'], 1)
+        self.assertEqual(action['losses']['OPT_OMITTED_SIBLING_OWNER'], 1)
+        partial = records['1078.60.859']
+        self.assertEqual(partial['items']['itemTypes'], {'group': 25, 'choice': 18})
+        self.assertEqual(len(partial['newQuestionOwners']), 16)
+        self.assertEqual(partial['coverage']['structural'],
+                         {'total': 291, 'formItems': 43, 'projected': 79, 'metadataOnly': 212})
+        self.assertEqual(partial['losses']['OPT_AMBIGUOUS_PATH_REVIEW_ONLY'], 15)
+        self.assertEqual(partial['losses']['OPT_OMITTED_SIBLING_OWNER'], 17)
+        self.assertEqual(partial['items']['localOptions'], 36)
+
+    def test_chemistry_is_traceable_and_withheld(self):
+        case = json.loads((ckm.HERE / 'review.json').read_bytes())['opt']['1078.60.678']
+        self.assertNotIn('targetSha256', case)
+        self.assertEqual(case['coverage']['structural']['metadataOnly'], 407)
+        self.assertEqual(case['defaultsWithheld'], {'DV_DATE_TIME': 1, 'DV_PROPORTION': 2, 'DV_QUANTITY': 5})
+        for code in ('OPT_ARCHETYPE_ID', 'OPT_DIFFERENTIAL', 'OPT_AMBIGUOUS_PATH'):
+            self.assertGreater(case['losses'][code], 0)
+        for code in ('OPT_UNRESOLVED_DIFFERENTIAL_PATH', 'OPT_DEFAULT_WITHHELD'):
+            self.assertEqual(case['losses'][code], 8)
+        trace = case['items']['differentialTrace']
+        self.assertEqual([r['unqualifiedMatches'] for r in trace], [9, 9, 9, 9, 9, 9, 2, 9])
+        self.assertEqual(sum(r['fixedNameTests'] for r in trace), 13)
+        self.assertEqual(len({r['candidateValue'] for r in trace}), 8)
+        self.assertTrue(all(r['applied'] is False for r in trace))
+        self.assertEqual([r['allowedUnitCount'] for r in trace if r['rmClass'] == 'DV_QUANTITY'], [0] * 5)
+
+    def test_review_targets_match_the_independent_r4_checks(self):
+        report = json.loads((ckm.HERE / 'review.json').read_bytes())
+        validation = report['fhirR4']
+        self.assertEqual(validation['fhir'], '4.0.1')
+        self.assertIs(validation['http'], False)
+        self.assertIs(validation['terminologyServer'], False)
+        cases = validation['cases']
+        self.assertTrue(all(c['matchedExpectation'] for c in cases))
+        self.assertEqual([c['expectedError'] for c in cases[-2:]], ['que-2', 'que-1'])
+        drafts = cases[:-2]
+        self.assertEqual(len(drafts), 6)
+        self.assertEqual({c['ckmId']: c['validatedBytesSha256'] for c in drafts},
+                         {k: v['targetSha256'] for k, v in report['opt'].items() if v['status'] == 'review'})
+        self.assertEqual(sum(c['answerOptionSystemWarnings'] for c in drafts), 36)
+        self.assertEqual(sum(m['count'] for c in drafts for m in c['messages'] if m['severity'] == 'warning'), 42)
+        self.assertFalse(any(m['severity'] in ('error', 'fatal') for c in drafts for m in c['messages']))
 
     def test_reject_changed_archive_before_parsing(self):
         with TemporaryDirectory() as folder, patch.object(ckm.tarfile, 'open') as opened:

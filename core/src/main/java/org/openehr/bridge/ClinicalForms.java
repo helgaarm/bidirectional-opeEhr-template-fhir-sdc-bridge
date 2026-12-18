@@ -32,6 +32,8 @@ public final class ClinicalForms {
     private final Set<String> links = new HashSet<>();
     private final Set<String> unsafe = new HashSet<>();
     private final String scope;
+    private final boolean optReview;
+    private final Map<String, JsonNode> presentation = new HashMap<>();
 
     private static String id(JsonNode n) { return n.required("id").asText(); }
     private static String rm(JsonNode n) { return n.path("rmClass").asText(); }
@@ -49,7 +51,8 @@ public final class ClinicalForms {
         throw new IllegalArgumentException("policy-lock");
     }
 
-    private ClinicalForms(ObjectNode source, Set<String> excluded, String language) {
+    private ClinicalForms(ObjectNode source, Set<String> excluded, String language, boolean optReview) {
+        this.optReview = optReview;
         model = source.deepCopy();
         policy = policy();
         if (!Bridge.validate("model", model).isEmpty() || !model.at("/form/items").isEmpty()
@@ -60,7 +63,8 @@ public final class ClinicalForms {
             throw new IllegalArgumentException("language");
         this.excluded = new HashSet<>(excluded);
         var doc = model.at("/sources/0");
-        scope = doc.path("format").asText() + "|" + doc.path("artifactId").asText(doc.path("sha256").asText());
+        scope = optReview ? "opt-review|" + doc.required("sha256").asText()
+                : doc.path("format").asText() + "|" + doc.path("artifactId").asText(doc.path("sha256").asText());
         for (var context : model.path("context")) {
             if (context.has("nodeId")) this.excluded.add(context.path("nodeId").asText());
         }
@@ -76,13 +80,48 @@ public final class ClinicalForms {
         }
         if (!indexes.keySet().containsAll(this.excluded)) throw new IllegalArgumentException("excluded");
         children.values().forEach(list -> list.sort(Comparator.comparingInt(n -> n.path("order").asInt())));
+        if (optReview) {
+            if (!doc.path("format").asText().equals("openEHR-OPT") || !doc.path("version").asText().equals("XML-v1")
+                    || !this.language.equalsIgnoreCase(model.at("/metadata/language").asText()))
+                throw new IllegalArgumentException("review-source");
+            for (var n : model.at("/clinical/nodes")) {
+                if (n.path("attribute").asText().equals("name")) retainName(n);
+            }
+        }
     }
+
+    // Only the isolated OPT reader can designate these two excluded nodes as a fixed name.
+    // Keep the archetype dictionary on the clinical owner. Never consume an answer as a label.
+    private void retainName(JsonNode name) {
+        String owner = name.required("parentId").asText();
+        if (excluded.contains(owner)) return;
+        if (!rm(name).equals("DV_TEXT") || !excluded.contains(id(name)) || nested(name).size() != 1)
+            throw new IllegalArgumentException("review-name");
+        var child = nested(name).getFirst();
+        var literal = child.at("/values/0");
+        if (!rm(child).equals("STRING") || !excluded.contains(id(child)) || !nested(child).isEmpty()
+                || !child.path("attribute").asText().equals("value") || child.path("values").size() != 1
+                || !literal.path("purpose").asText().equals("fixed") || !literal.path("type").asText().equals("STRING"))
+            throw new IllegalArgumentException("review-literal");
+        var labels = model.arrayNode();
+        labels.addObject().put("language", language).put("text", literal.required("lexical").asText())
+                .set("sourceRefs", literal.required("sourceRefs").deepCopy());
+        if (presentation.put(owner, labels) != null) throw new IllegalArgumentException("duplicate-name");
+        children.get(owner).remove(name);
+    }
+
+    private JsonNode labels(JsonNode n) { return presentation.getOrDefault(id(n), n.path("labels")); }
 
     /** Run after the source reader and its dependency checks. The orchestration layer enforces strict mode. */
     public static Result project(ObjectNode model, Set<String> excluded, boolean blocked, String version, String language) {
-        var projection = new ClinicalForms(model, excluded, language);
+        var projection = new ClinicalForms(model, excluded, language, false);
         if (!contains(projection.policy.path("targets"), version)) throw new IllegalArgumentException("target");
         return projection.build(blocked, version);
+    }
+
+    /** Explicit review of a trusted OPT XML v1 reader result, scoped to the exact bytes and R4. */
+    public static Result reviewOpt(ObjectNode model, Set<String> excluded, boolean blocked, String language) {
+        return new ClinicalForms(model, excluded, language, true).build(blocked, "4.0.1");
     }
 
     private void issue(JsonNode node, String property, String code, boolean required) {
@@ -91,6 +130,7 @@ public final class ClinicalForms {
     }
 
     private Result build(boolean blocked, String version) {
+        if (optReview) issue(model, "identity", "OPT_REVIEW_LINKS_UNSUITABLE_FOR_DATA", true);
         issue(model, "semantics", "CLINICAL_INTENT_CONTEXT_AND_NULLS_UNVERIFIED", true);
         issue(model, "metadata", "SOURCE_IDENTITY_AND_VERSION_IN_MANIFEST", false);
         if (!model.path("dependencies").isEmpty()) issue(model, "dependencies", "DEPENDENCIES_NOT_EMBEDDED", true);
@@ -171,7 +211,7 @@ public final class ClinicalForms {
             for (var child : nested(n)) descendants.addAll(visit(child, required, depth + 1));
             return descendants;
         }
-        if (DefinitionQuestionnaire.label(n.path("labels"), language) == null)
+        if (DefinitionQuestionnaire.label(labels(n), language) == null)
             return reject(n, "MISSING_LABEL_IN_SELECTED_LANGUAGE");
         if (n.path("labels").size() > 1) issue(n,"labels","TRANSLATION_EXTENSION_REQUIRED",false);
         if (n.has("cardinality")) {
@@ -183,7 +223,7 @@ public final class ClinicalForms {
         }
         int min = rootWrapper ? 1 : required ? n.at("/occurrences/min").asInt() : 0;
         if (max != null && max < min) return reject(n, "INCONSISTENT_COLLECTION_LIMIT");
-        if (contains(policy.path("groups"), rm(n))) {
+        if (contains(policy.path("groups"), rm(n)) || optReview && rm(n).equals("ACTION")) {
             var descendants = new ArrayList<Plan>();
             for (var child : nested(n)) descendants.addAll(visit(child, true, depth + 1));
             if (descendants.isEmpty()) return reject(n, "GROUP_HAS_NO_SAFE_ITEMS");
@@ -250,7 +290,8 @@ public final class ClinicalForms {
     private void bind(Plan plan, String parent, int depth) {
         if (depth > 16 || counts.size() >= 256) throw new IllegalArgumentException("form-limit");
         JsonNode n = plan.owner();
-        String path = n.required("path").asText();
+        String path = optReview ? n.required("sourceRefs").required(0).required("pointer").asText()
+                : n.required("path").asText();
         String link = "oe-" + Bridge.sha256((scope + "|" + path).getBytes(UTF_8)).substring(0, 32);
         if (!links.add(link)) throw new IllegalArgumentException("duplicate-path");
         String formId = "f-" + link;
@@ -260,7 +301,7 @@ public final class ClinicalForms {
         boolean group = plan.value() == null;
         item.put("kind", group ? "group" : "question");
         if (!group) item.put("answerType", plan.type());
-        item.set("labels", n.path("labels").deepCopy());
+        item.set("labels", labels(n).deepCopy());
         item.set("sourceRefs", n.path("sourceRefs").deepCopy());
         item.put("required", plan.count().min > 0).put("repeats", plan.count().repeats());
         if (!plan.options().isEmpty()) for (var term : plan.options()) item.withArray("options").add(term.deepCopy());
@@ -275,6 +316,7 @@ public final class ClinicalForms {
         binding.putObject("approval").put("status", "draft");
         binding.putArray("preconditions").add("Verify entry role, presence, answer domain and context.");
         binding.putArray("losses").add("The clinical constraint graph remains necessary for interpretation.");
+        if (optReview) binding.withArray("losses").add("Source-specific review only. No clinical data mapping.");
         var base = policy.path("extensionBase").asText();
         if (plan.count().min > 1) binding.withArray("requiredExtensions").add(base + "questionnaire-minOccurs");
         if (plan.count().emitMaximum())

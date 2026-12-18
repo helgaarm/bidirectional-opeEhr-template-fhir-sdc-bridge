@@ -23,9 +23,10 @@ OET = runpy.run_path(str(FORMATS / "oet/reader.py"))
 SDC = runpy.run_path(str(FORMATS / "sdc/reader.py"))
 POLICY = ROOT / "mappings/openehr/definition-forms.json"
 PIN = "b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8"
+REVIEW_POLICY = POLICY.with_name("opt-review.json")
+REVIEW_PIN = "009ef3ff950d058b88452f09536aa4c870c12d0e97c446644d373c01c37a023f"
 LIMIT = 1024 * 1024
 VERSION = "0.1.1"
-ENGINE = "definition-forms-" + VERSION
 READERS = {"opt14": "openEHR-OPT", "oet": "openEHR-OET", "adl14": "openEHR-ADL",
            "adl2": "openEHR-ADL", "opt2": "openEHR-OPT"}
 TARGETS = ("4.0.1", "4.3.0", "5.0.0")
@@ -100,8 +101,9 @@ class Runtime:
             self.sdk = [*JAVA, "-cp", str(classes) + os.pathsep + jars]
         return self.sdk
 
-    def source(self, kind, raw, dependency=None):
+    def source(self, kind, raw, dependency=None, *, opt_review=False):
         require(kind in READERS and (not dependency or kind == "oet"))
+        require(type(opt_review) is bool and (not opt_review or kind == "opt14"))
         require(0 < len(raw) <= LIMIT and b"\0" not in raw)
         raw.decode("utf-8")
         if kind == "opt14":
@@ -113,7 +115,7 @@ class Runtime:
             xml = OPT["parse"](raw)
             require(xml is not None and sum(1 for _ in xml.iter()) <= 20000)
             require(self.schema.validate(xml))
-            result = decode(run([*sdk, "OptReader"], self.work, raw))
+            result = decode(run([*sdk, "OptReader", *(["opt-review"] if opt_review else [])], self.work, raw))
         elif kind == "oet":
             adl = self.source("adl14", dependency) if dependency is not None else None
             result = OET["read"](raw, self.cache, dependency=adl)
@@ -151,12 +153,19 @@ class Runtime:
         finally:
             source.unlink(missing_ok=True)
 
-    def convert(self, kind, raw, target, mode, day, language="", dependency=None):
+    def convert(self, kind, raw, target, mode, day, language="", dependency=None, *, opt_review=False):
         require(target in TARGETS and mode in ("strict", "extended") and date.fromisoformat(day).isoformat() == day)
         require(isinstance(language, str) and len(language) <= 64)
-        read = self.source(kind, raw, dependency)
+        policy, pin = decode(self.policy), PIN
+        if opt_review:
+            rules = read_file(REVIEW_POLICY)
+            require(digest(rules) == REVIEW_PIN)
+            policy, pin = decode(rules), REVIEW_PIN
+            require(kind == policy["source"] and target == policy["target"] and policy["basePolicySha256"] == PIN)
+        read = self.source(kind, raw, dependency, opt_review=opt_review)
         read["blocked"] |= mode == "strict"
-        view = decode(run([*self.java, "Project", target, language], ROOT, compact(read)))
+        args = ["opt-review"] if opt_review else []
+        view = decode(run([*self.java, "Project", target, language, *args], ROOT, compact(read)))
         model, q = view["canonical"], view["questionnaire"]
         require(read["canonical"]["clinical"] == model["clinical"])
         require(not read["blocked"] or q is None)
@@ -173,16 +182,27 @@ class Runtime:
                 require(source_id not in bound)
                 bound[source_id] = (item, binding)
         nodes = []
-        for n in model["clinical"]["nodes"]:
+        clinical = model["clinical"]["nodes"]
+        missing_context = {n["parentId"] for n in clinical if opt_review and n["rmClass"] == "ELEMENT"
+                           and n["id"] not in bound and n["occurrences"]["min"] > 0
+                           and n.get("existence", {}).get("min") == 1}
+        for n in clinical:
             record = {"sourceId": n["id"], "rmClass": n["rmClass"], "pointer": n["sourceRefs"][0]["pointer"],
                       "disposition": "metadata-only"}
             if "path" in n:
                 record["path"] = n["path"]
             if n["id"] in bound:
                 item, binding = bound[n["id"]]
+                if n["rmClass"] == "ELEMENT" and n.get("parentId") in missing_context:
+                    losses.append({"sourceId": n["id"], "property": "context", "code": "OPT_OMITTED_SIBLING_OWNER",
+                                   "required": True, "document": "canonical", "pointer": "/clinical/nodes/" + str(len(nodes))})
                 record.update(disposition="projected", formId=item["id"], linkId=item["linkId"],
                               classification=binding["classification"])
             else:
+                if opt_review and n["rmClass"] == "ELEMENT" and n["occurrences"]["min"] > 0:
+                    losses.append({"sourceId": n["id"], "property": "occurrences",
+                                   "code": "OPT_UNPROJECTED_ELEMENT_OWNER", "required": True,
+                                   "document": "canonical", "pointer": "/clinical/nodes/" + str(len(nodes))})
                 losses.append({"sourceId": n["id"], "property": "structure", "code": "NO_DIRECT_FORM_ITEM",
                                "required": n.get("occurrences", {}).get("min", 0) > 0, "document": "canonical",
                                "pointer": "/clinical/nodes/" + str(len(nodes))})
@@ -194,15 +214,18 @@ class Runtime:
         evidence = [{"sourceId": src["id"], "sha256": src["sha256"], "utf8": data.decode("utf-8")}
                     for src, data in zip(sources, inputs, strict=True)]
         params = {"format": kind, "version": target, "language": language, "mode": mode, "date": day}
-        identity = compact([ENGINE, PIN, params, [s["sha256"] for s in sources]])
-        report = {"id": "definition-" + digest(identity)[:32], "engineVersion": ENGINE,
-                  "mappingPolicy": {"id": "definition-forms", "version": VERSION, "sha256": PIN},
+        if opt_review:
+            params["projection"] = policy["id"]
+        engine = policy["id"] + "-" + policy["version"]
+        identity = compact([engine, pin, params, [s["sha256"] for s in sources]])
+        report = {"id": "definition-" + digest(identity)[:32], "engineVersion": engine,
+                  "mappingPolicy": {"id": policy["id"], "version": policy["version"], "sha256": pin},
                   "date": day, "source": sources[0], "target": {"format": "FHIR-Questionnaire", "version": target},
                   "mode": mode, "status": "review" if q else "blocked", "canonicalSha256": digest(compact(model)),
                   "coverage": {"structural": {"total": len(nodes), "projected": len(bound),
                                               "metadataOnly": len(nodes) - len(bound), "formItems": len(items)},
                                "semantic": {"status": "not-assessed"}},
-                  "losses": losses, "reviewRequired": decode(self.policy)["review"],
+                  "losses": losses, "reviewRequired": policy["review"],
                   "validation": {"target": "not-run"}, "conformanceClaims": []}
         result = {"schemaVersion": VERSION, "request": params, "canonical": model, "manifest": {"nodes": nodes},
                   "report": report, "evidence": evidence}
@@ -218,7 +241,7 @@ class Runtime:
         self.contract.validate(candidate)
         params = candidate["request"]
         expected = self.convert(kind, raw, params["version"], params["mode"], params["date"],
-                                params["language"], dependency)
+                                params["language"], dependency, opt_review=params.get("projection") == "opt-review")
         # Use canonical JSON comparison to distinguish booleans from 0/1.
         require(json.dumps(candidate, sort_keys=True) == json.dumps(expected, sort_keys=True))
         return expected
@@ -228,7 +251,7 @@ def explain(result):
     report = result["report"]
     stats = report["coverage"]["structural"]
     text = ["# Clinical model projection review", "",
-            f"Run `{report['id']}` on {report['date']} with {ENGINE} and policy {VERSION}.",
+            f"Run `{report['id']}` on {report['date']} with {report['engineVersion']} and policy {report['mappingPolicy']['version']}.",
             f"Source {result['request']['format']} ({report['source']['version']}) to FHIR {report['target']['version']}.",
             f"Mode {report['mode']}. Result **{report['status']}**.",
             f"Source SHA-256 `{report['source']['sha256']}`.", "",
@@ -240,6 +263,11 @@ def explain(result):
         text.append(f"| {i} | {row['rmClass']} | {row['disposition']} |")
     text += ["", "| Diagnostic | Count |", "|---|---:|"]
     from collections import Counter
+    if result["request"].get("projection") == "opt-review":
+        text[2:2] = ["**Review only.** Links identify constraints in these exact bytes. "
+                     "Do not use this draft to collect data or infer an action, timing or workflow.",
+                     "Fixed names supply presentation text. Inspect the scoped terms, quantity limits, "
+                     "repeated paths and omitted owners in the accompanying graph.", ""]
     for code, count in sorted(Counter(l["code"] for l in report["losses"]).items()):
         text.append(f"| {code} | {count} |")
     return ("\n".join(text) + "\n").encode()
@@ -252,7 +280,7 @@ class PrivateParser(argparse.ArgumentParser):
 
 
 def main():
-    parser = PrivateParser(description=__doc__)
+    parser = PrivateParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--cache", type=Path, default=os.environ.get("COMPARISON_CACHE", ROOT.parent / "bridge-comparison-cache"))
     parser.add_argument("--m2", type=Path, default=os.environ.get("BRIDGE_M2", ROOT / ".cache/m2"))
     commands = parser.add_subparsers(dest="command", required=True)
@@ -261,7 +289,7 @@ def main():
     sdc.add_argument("release", choices=SDC["RELEASES"])
     sdc.add_argument("source", type=Path)
     for command in ("inspect", "convert", "verify", "export", "explain"):
-        sub = commands.add_parser(command)
+        sub = commands.add_parser(command, allow_abbrev=False)
         sub.add_argument("kind", choices=READERS)
         sub.add_argument("source", type=Path)
         sub.add_argument("--dependency", type=Path, help="Single ADL 1.4 dependency for OET")
@@ -270,6 +298,7 @@ def main():
             sub.add_argument("--mode", choices=("strict", "extended"), required=True)
             sub.add_argument("--date", required=True)
             sub.add_argument("--language", default="")
+            sub.add_argument("--opt-review", action="store_true", help="OPT XML v1 to R4 source-specific review only")
         elif command != "inspect":
             sub.add_argument("result", type=Path)
     args = parser.parse_args()
@@ -289,7 +318,8 @@ def main():
         elif args.command == "inspect":
             output = compact(runtime.inspect(args.kind, source, dependency))
         elif args.command == "convert":
-            result = runtime.convert(args.kind, source, args.target, args.mode, args.date, args.language, dependency)
+            result = runtime.convert(args.kind, source, args.target, args.mode, args.date, args.language, dependency,
+                                     opt_review=args.opt_review)
             output = compact(result)
             if result["report"]["status"] == "blocked":
                 status = 3

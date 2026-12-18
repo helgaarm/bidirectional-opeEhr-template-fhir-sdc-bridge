@@ -35,6 +35,7 @@ jobs:
           python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
+          python3 -IB scripts/prepare-xml-cache.py formats
           python3 scripts/formats.py prepare
           python3 scripts/comparison-fixtures.py --fetch
           bash comparison/typescript/prepare.sh
@@ -50,6 +51,8 @@ jobs:
       - name: Check typed OPT, ADL with second parser and OET dependency guards
         run: |
           python3 formats/opt/test_reader.py -v
+          python3 -IB validation/norway/test_differentials.py -v
+          python3 -IB -m unittest discover -s formats/opt -p 'test_*_review.py' -v
           python3 formats/adl/check.py --independent
           node validation/helsenorge/terminology.mjs
           python3 formats/oet/test_reader.py --cache "$COMPARISON_CACHE" -v
