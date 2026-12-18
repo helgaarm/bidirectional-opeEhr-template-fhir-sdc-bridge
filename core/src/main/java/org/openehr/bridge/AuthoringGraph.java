@@ -19,12 +19,15 @@ final class AuthoringGraph {
 
     static void check(JsonNode source, List<Bridge.Diagnostic> errors) {
         if (!errors.isEmpty()) return;
-        checkText(source, "", errors);
+        checkText(source, "", errors, ClinicalRules.applies(source));
         var nodes = index(source, "clinical", errors);
         var view = index(source, "presentation", errors);
         for (var n : nodes.values()) domain(n, errors);
-        if (view.isEmpty() && source.get("bindings").isEmpty() && source.get("rules").isEmpty()) return;
         if (!errors.isEmpty()) return;
+        if (view.isEmpty() && source.get("bindings").isEmpty() && source.get("rules").isEmpty()) {
+            if (ClinicalRules.applies(source)) ClinicalRules.check(source, Map.of(), errors);
+            return;
+        }
 
         var toView = new HashMap<String,String>();
         var toNode = new HashMap<String,String>();
@@ -56,7 +59,7 @@ final class AuthoringGraph {
             var visualChain = item.ancestors().stream().filter(toNode::containsKey).map(toNode::get).toList();
             if (!clinicalChain.equals(visualChain)) fail(errors, "BINDING_SCOPE_MISMATCH", item.pointer());
         }
-        var targets = new HashSet<String>();
+        var targets = new HashMap<String,JsonNode>();
         index = 0;
         for (var rule : source.path("rules")) {
             var from = view.get(rule.path("sourceId").textValue());
@@ -68,28 +71,40 @@ final class AuthoringGraph {
             }
             var control = nodes.get(toNode.get(from.id()));
             var dependent = nodes.get(toNode.get(to.id()));
+            if (ClinicalRules.applies(source))
+                ClinicalRules.condition(control.row(), dependent.row(), path, errors);
             if (!control.singleton() || !"boolean".equals(control.row().path("valueType").textValue()))
                 fail(errors, "CONDITION_NEEDS_SINGLE_REQUIRED_BOOLEAN", path);
             if (!from.parent().equals(to.parent()) || from.index() >= to.index())
                 fail(errors, "CONDITION_SCOPE_OR_ORDER", path);
             if (dependent.row().at("/occurs/min").asInt() > 0)
                 fail(errors, "CANNOT_DISABLE_REQUIRED_VALUE", path);
-            if (!targets.add(to.id())) fail(errors, "MULTIPLE_CONDITIONS", path);
+            if (targets.putIfAbsent(dependent.id(), rule) != null) fail(errors, "MULTIPLE_CONDITIONS", path);
         }
+        if (errors.isEmpty() && ClinicalRules.applies(source)) ClinicalRules.check(source, targets, errors);
     }
 
-    private static void checkText(JsonNode value, String pointer, List<Bridge.Diagnostic> errors) {
+    // A combining mark may extend another character. Alone it cannot supply a clinical answer or an identity.
+    private static boolean blank(int c, boolean scoped) {
+        if (Character.isSpaceChar(c) || Character.isWhitespace(c)) return true;
+        return scoped && switch (Character.getType(c)) {
+            case Character.NON_SPACING_MARK, Character.ENCLOSING_MARK, Character.COMBINING_SPACING_MARK -> true;
+            default -> c == 0x115f || c == 0x1160 || c == 0x2800 || c == 0x3164 || c == 0xffa0;
+        };
+    }
+
+    static void checkText(JsonNode value, String pointer, List<Bridge.Diagnostic> errors, boolean scoped) {
         if (value.isTextual()) {
             String s = value.textValue();
-            if (s.codePoints().allMatch(c -> Character.isSpaceChar(c) || Character.isWhitespace(c))
+            if (s.codePoints().allMatch(c -> blank(c, scoped))
                     || s.codePoints().anyMatch(c -> Character.isISOControl(c) || Character.getType(c) == Character.FORMAT
                     || c == 0xfffe || c == 0xffff))
                 fail(errors, "INVALID_AUTHORING_TEXT", pointer);
         } else if (value.isArray()) {
             int i = 0;
-            for (var item : value) checkText(item, pointer + "/" + i++, errors);
+            for (var item : value) checkText(item, pointer + "/" + i++, errors, scoped);
         } else if (value.isObject()) {
-            value.properties().forEach(p -> checkText(p.getValue(), pointer + "/" + p.getKey(), errors));
+            value.properties().forEach(p -> checkText(p.getValue(), pointer + "/" + p.getKey(), errors, scoped));
         }
     }
 

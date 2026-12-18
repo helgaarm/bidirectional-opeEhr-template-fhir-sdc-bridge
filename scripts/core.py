@@ -31,6 +31,7 @@ parser.add_argument('--fetch', action='store_true', help='Acquire only missing p
 parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath', 'inspect', 'convert',
                                        'validate-conversion', 'explain', 'inspect-r4', 'reverse',
                                        'author', 'author-diff', 'verify-authoring', 'export-authoring', 'explain-authoring',
+                                       'inspect-clinical', 'check-clinical',
                                        'verify-reverse', 'export-opt', 'explain-reverse', 'reuse', 'inspect-fhir',
                                        'reverse-fhir', 'verify-reverse-fhir', 'export-opt-fhir', 'explain-reverse-fhir',
                                        'clinical-data', 'data-header', 'sdc', 'sdc-verify', 'sdc-export', 'sdc-explain',
@@ -90,7 +91,8 @@ run_bounded(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-proc:none'
                check=True, cwd=ROOT, timeout=90)
 if args.command != 'build':
     options = [] if args.command == 'test' else [args.command, *args.arguments]
-    suites = ['ContractTests', 'AuthoringTests', 'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
+    suites = ['ContractTests', 'AuthoringTests', 'ClinicalTimeTests', 'ClinicalMeasureTests', 'ClinicalModelTests',
+              'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
               'ArchetypeReuseTests', 'ReverseTests', 'VersionedFhirTests', 'ResponseDataTests', 'CompositionDataTests',
               'ClinicalDataTests', 'SdcAqlTests', 'SdcPopulationTests', 'SdcExpressionTests',
               'SdcObservationTests', 'SdcStatementTests', 'SemanticIndexTests', 'SemanticTerminologyTests',

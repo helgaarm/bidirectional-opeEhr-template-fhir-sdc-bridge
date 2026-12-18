@@ -1,5 +1,7 @@
 # Independent clinical authoring · 0.2.0
 
+Use [ClinicalModel 0.3.0](clinical-model.md) to express event scopes, explicit absent values and measurement constraints and check synthetic occurrences. Paired drafts remain limited to 0.2.0.
+
 Start with a clinical definition. A form designer can arrange its prompts independently, or request a first draft in clinical order. This experiment generates a FHIR R4 Questionnaire and a draft openEHR OPT from one definition. **Use synthetic inputs for local review only.** The outputs do not establish a diagnosis, capture an event or authorize a clinical write.
 
 See the [schema](../../schemas/authoring-model.schema.json), [decision](../adr/0018-independent-authoring.md), [evidence and counterexamples](../research/authoring-validation.md) and [previous canonical contract](canonical-model-v1.md).

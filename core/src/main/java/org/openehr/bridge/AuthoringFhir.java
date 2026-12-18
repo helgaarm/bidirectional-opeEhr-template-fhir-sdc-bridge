@@ -9,6 +9,8 @@ final class AuthoringFhir {
     private AuthoringFhir() {}
 
     static ObjectNode project(JsonNode source) {
+        if (!"0.2.0".equals(source.path("schemaVersion").textValue()))
+            throw new IllegalArgumentException("AUTHORING_FHIR_UNSUPPORTED");
         String language = source.get("language").textValue();
         String title = source.get("title").textValue();
         var form = FhirR4Exporter.draft(language, title);

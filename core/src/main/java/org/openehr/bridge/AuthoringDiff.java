@@ -31,7 +31,7 @@ public final class AuthoringDiff {
                 .put("sourceSha256", Bridge.sha256(earlier)).put("targetSha256", Bridge.sha256(later))
                 .put("byteEqual", Arrays.equals(earlier, later)).put("semanticEquivalence", "not-assessed");
         var changes = result.putArray("changes");
-        for (String field : List.of("version", "language", "title", "context")) {
+        for (String field : List.of("schemaVersion", "version", "language", "title", "context")) {
             if (!left.get(field).equals(right.get(field)))
                 change(changes, "model", left.get("id").textValue(), field, "changed");
         }
@@ -58,8 +58,19 @@ public final class AuthoringDiff {
                 before.data().properties().forEach(e -> fields.add(e.getKey()));
                 after.data().properties().forEach(e -> fields.add(e.getKey()));
                 for (String field : fields) {
-                    if (!before.data().path(field).equals(after.data().path(field)))
-                        change(changes, group, id, field, "changed");
+                    var old = before.data().path(field);
+                    var next = after.data().path(field);
+                    if (old.equals(next)) continue;
+                    if (field.equals("scope")) {
+                        Set<String> parts = new TreeSet<>();
+                        old.properties().forEach(e -> parts.add(e.getKey()));
+                        next.properties().forEach(e -> parts.add(e.getKey()));
+                        for (String part : parts)
+                            if (!old.path(part).equals(next.path(part)))
+                                change(changes, group, id, "scope." + part, "changed");
+                    } else if (field.equals("units") && (ClinicalRules.applies(left) || ClinicalRules.applies(right))) {
+                        change(changes, group, id, field, "changed").put("dimension", "measurement");
+                    } else change(changes, group, id, field, "changed");
                 }
             }
         }
@@ -67,22 +78,25 @@ public final class AuthoringDiff {
         return result;
     }
 
-    private static void change(ArrayNode changes, String group, String id, String field, String action) {
+    private static ObjectNode change(ArrayNode changes, String group, String id, String field, String action) {
         String dimension = switch (group) {
             case "rules" -> "behaviour";
             case "bindings" -> "binding";
             case "presentation" -> "presentation";
             default -> switch (field) {
-                case "subject", "context" -> "context";
-                case "timing" -> "temporal";
+                case "subject", "context", "scope", "scopeId", "scope.requires" -> "context";
+                case "timing", "scope.effective", "scope.recorded", "scope.withinParent" -> "temporal";
+                case "absence" -> "absence";
+                case "collection" -> "collection";
+                case "countRange" -> "measurement";
                 case "terms" -> "terminology";
                 case "valueType", "occurs", "units" -> "constraints";
                 case "definition", "label" -> "clinical-definition";
-                case "title", "language", "version" -> "metadata";
+                case "title", "language", "version", "schemaVersion" -> "metadata";
                 default -> "clinical-structure";
             };
         };
-        changes.addObject().put("area", group).put("id", id).put("field", field)
+        return changes.addObject().put("area", group).put("id", id).put("field", field)
                 .put("dimension", dimension).put("action", action);
     }
 }

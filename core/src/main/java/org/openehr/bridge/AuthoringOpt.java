@@ -18,6 +18,7 @@ final class AuthoringOpt {
     private int nextCode = 2;
 
     static Result project(JsonNode clinicalSource, String digest) {
+        if (!"0.2.0".equals(clinicalSource.path("schemaVersion").textValue())) throw refused();
         var draft = new AuthoringOpt(clinicalSource, digest);
         OptDraftExporter.Result result;
         try {

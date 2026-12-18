@@ -16,7 +16,8 @@ REGISTRY = EXAMPLES / "registry/draft.json"
 MODELS = ("boolean", "temperature", "questionnaire")
 REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
-CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model")
+CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model",
+             "clinical-model", "clinical-sample")
 
 
 def load(path):
@@ -143,6 +144,38 @@ class SchemaTests(unittest.TestCase):
             ("/clinical/1/valueType", "quantity"), ("/presentation/1/linkId", "rest"),
             ("/rules/0/expected", "false"), ("/rules/0/kind", "execute"),
             ("/bindings/0/approved", True), ("/status", "active"),
+        ])
+
+    def test_scoped_definitions_and_synthetic_samples(self):
+        definition = self.validators["clinical-model"]
+        sample = self.validators["clinical-sample"]
+        for name in ("family-history", "episode-review", "paired-measurements"):
+            with self.subTest(name=name):
+                m = load(EXAMPLES / f"clinical-models/{name}.json")
+                s = load(EXAMPLES / f"clinical-samples/{name}.json")
+                definition.validate(m)
+                sample.validate(s)
+                self.assertEqual((m["id"], m["version"]), (s["modelId"], s["modelVersion"]))
+                self.assertFalse(self.validators["authoring-model"].is_valid(m))
+                self.assertFalse(definition.is_valid(s))
+                self.assertFalse(sample.is_valid(m))
+        self.assertFalse(definition.is_valid(load(EXAMPLES / "authoring/paired-measurements.json")))
+        self.rejects("clinical-model", load(EXAMPLES / "clinical-models/paired-measurements.json"), [
+            ("/schemaVersion", "0.2.0"), ("/clinical/0/scope/effective/zone", "guess"),
+            ("/clinical/0/scope/requires", ["state", "state"]), ("/clinical/1/scopeId", "x\n"),
+            ("/clinical/1/absence/reasons", []), ("/clinical/1/absence/allowEmpty", 0),
+            ("/clinical/1/units/0/precisionMode", "round"), ("/clinical/1/subject", "unspecified"),
+            ("/clinical/1/units/0/upper/value", "1,75"), ("/clinical/1/units/0/version", ""),
+        ])
+        self.rejects("clinical-sample", load(EXAMPLES / "clinical-samples/paired-measurements.json"), [
+            ("/clinicalSha256", "a"*63), ("/occurrences/0/context/effective/authored", "2024"),
+            ("/occurrences/1/quantity/magnitude", 1), ("/occurrences/1/quantity/magnitude", "1e3"),
+            ("/occurrences/3/quantity/magnitude", "72,5"), ("/occurrences/5/empty", False),
+            ("/occurrences/5/absentReason/code", None), ("/occurrences/5/default", False),
+        ])
+        self.rejects("clinical-sample", load(EXAMPLES / "clinical-samples/episode-review.json"), [
+            ("/occurrences/1/booleanValue", None), ("/occurrences/2/countValue", 2**31),
+            ("/occurrences/1/booleanValue", "false"), ("/occurrences/3/empty", 1),
         ])
 
     def test_invalid_registry_shapes(self):

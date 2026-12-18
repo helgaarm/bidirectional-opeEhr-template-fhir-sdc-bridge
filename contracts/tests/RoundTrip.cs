@@ -14,6 +14,8 @@ foreach (string arg in args)
         "registry" => typeof(MappingRegistry),
         "reports" => typeof(ConversionReport),
         "authoring" => typeof(AuthoringModel),
+        "clinical-models" => typeof(ClinicalModel),
+        "clinical-samples" => typeof(ClinicalSample),
         _ => throw new ArgumentException("Unknown fixture family")
     };
     var input = JsonNode.Parse(File.ReadAllBytes(arg));

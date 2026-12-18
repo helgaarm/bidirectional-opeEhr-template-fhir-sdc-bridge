@@ -460,3 +460,132 @@ export interface AuthoringModel {
   bindings: Array<AuthorBinding>;
   rules: Array<AuthorCondition>;
 }
+
+export interface CareCode {
+  system: string;
+  version: string;
+  code: string;
+}
+
+export interface CareTimeRule {
+  kind: "point" | "interval";
+  precision: "day" | "minute" | "second" | "millisecond";
+  zone: "none" | "offset";
+  startInclusive?: boolean;
+  endInclusive?: boolean;
+}
+
+export interface CareScope {
+  requires: Array<"respondent" | "performer" | "encounter" | "protocol" | "state" | "provenance">;
+  effective: CareTimeRule;
+  recorded?: CareTimeRule;
+  withinParent?: true;
+}
+
+export interface CareAbsence {
+  allowEmpty: boolean;
+  reasons?: Array<CareCode>;
+}
+
+export interface CareCollection {
+  required: boolean;
+  count: AuthorOccurrences;
+}
+
+export interface CareCount {
+  min: number;
+  max: number;
+}
+
+export interface CareUnit {
+  system: string;
+  version: string;
+  code: string;
+  symbol: string;
+  precision?: number;
+  lower?: AuthorLimit;
+  upper?: AuthorLimit;
+  precisionMode?: "exact" | "maximum";
+}
+
+export interface CareNode {
+  id: AuthorId;
+  parentId?: AuthorId;
+  kind: "field" | "group";
+  label: AuthorText;
+  definition: string;
+  subject: "patient" | "relative" | "respondent";
+  timing: "current" | "historical" | "event";
+  occurs: AuthorOccurrences;
+  valueType?: "boolean" | "text" | "count" | "quantity";
+  units?: Array<CareUnit>;
+  terms?: Array<AuthorTerm>;
+  scopeId: AuthorId;
+  scope?: CareScope;
+  collection?: CareCollection;
+  absence?: CareAbsence;
+  countRange?: CareCount;
+}
+
+export interface ClinicalModel {
+  schemaVersion: "0.3.0";
+  id: AuthorId;
+  version: string;
+  status: "draft";
+  language: "en" | "nb" | "nn";
+  title: AuthorText;
+  context: Array<"subject" | "event-time" | "occurrence-identity" | "recorded-time" | "missingness" | "respondent" | "performer" | "encounter" | "protocol" | "state" | "provenance">;
+  clinical: Array<CareNode>;
+  presentation: Array<AuthorItem>;
+  bindings: Array<AuthorBinding>;
+  rules: Array<AuthorCondition>;
+}
+
+export interface CareTime {
+  at?: string;
+  start?: string;
+  end?: string;
+}
+
+export interface CareContext {
+  eventId: AuthorId;
+  subjectId: AuthorId;
+  subjectRole: "patient" | "relative" | "respondent";
+  effective: CareTime;
+  recorded?: CareTime;
+  respondent?: AuthorId;
+  performer?: AuthorId;
+  encounter?: AuthorId;
+  protocol?: AuthorId;
+  state?: AuthorId;
+  provenance?: AuthorId;
+}
+
+export interface CareQuantity {
+  system: string;
+  version: string;
+  code: string;
+  magnitude: string;
+}
+
+export interface CareOccurrence {
+  id: AuthorId;
+  clinicalId: AuthorId;
+  parentId?: AuthorId;
+  context?: CareContext;
+  collectionPresent?: boolean;
+  booleanValue?: boolean;
+  countValue?: number;
+  textValue?: AuthorText;
+  quantity?: CareQuantity;
+  absentReason?: CareCode;
+  empty?: true;
+}
+
+export interface ClinicalSample {
+  schemaVersion: "0.3.0";
+  modelId: AuthorId;
+  modelVersion: string;
+  clinicalSha256: string;
+  occurrences: Array<CareOccurrence>;
+}

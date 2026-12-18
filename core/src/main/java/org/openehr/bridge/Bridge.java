@@ -20,10 +20,11 @@ public final class Bridge {
         List<Diagnostic> errors = new ArrayList<>();
         for (String error : SchemaChecks.validate(kind, input)) errors.add(new Diagnostic("SCHEMA", error));
         if (!errors.isEmpty()) return List.copyOf(errors);
-        inspect(input, "", errors);
+        inspect(input, "", errors, "authoring".equals(kind) && ClinicalRules.applies(input));
         switch (kind) {
             case "model" -> modelChecks(input, errors);
             case "authoring" -> AuthoringGraph.check(input, errors);
+            case "clinical-sample" -> errors.add(new Diagnostic("CLINICAL_DEFINITION_REQUIRED", ""));
             case "registry" -> registryChecks(input, errors);
             case "report" -> reportChecks(input, errors);
             default -> throw new IllegalArgumentException("unknown-kind");
@@ -48,7 +49,7 @@ public final class Bridge {
         }
         return result;
     }
-    private static void inspect(JsonNode n, String path, List<Diagnostic> errors) {
+    private static void inspect(JsonNode n, String path, List<Diagnostic> errors, boolean codedUnits) {
         if(n.isTextual())add(errors,!StandardCharsets.UTF_8.newEncoder().canEncode(n.textValue()),"INVALID_UNICODE",path);
         if (n.isObject()) {
             if (n.has("min") && n.has("max") && n.get("min").isNumber() && n.get("max").isNumber())
@@ -61,6 +62,7 @@ public final class Bridge {
             if (n.has("date")) checkDate(s(n,"date"), path + "/date", errors);
             if (n.has("created")) checkDate(s(n,"created"), path + "/created", errors);
             for (String field : List.of("units", "labels", "help", "instructions", "title", "description")) {
+                if (codedUnits && field.equals("units")) continue; // ClinicalMeasure checks the versioned identity.
                 if (n.path(field).isArray()) {
                     Set<String> seen = new HashSet<>(); int i = 0;
                     String key = field.equals("units") ? "symbol" : "language";
@@ -69,9 +71,9 @@ public final class Bridge {
                     }
                 }
             }
-            n.properties().forEach(e -> inspect(e.getValue(),path + "/" + pointer(e.getKey()),errors));
+            n.properties().forEach(e -> inspect(e.getValue(),path + "/" + pointer(e.getKey()),errors,codedUnits));
         } else if (n.isArray()) {
-            for (int i = 0; i < n.size(); i++) inspect(n.get(i),path + "/" + i,errors);
+            for (int i = 0; i < n.size(); i++) inspect(n.get(i),path + "/" + i,errors,codedUnits);
         }
     }
     private static void checkDate(String value, String path, List<Diagnostic> errors) {

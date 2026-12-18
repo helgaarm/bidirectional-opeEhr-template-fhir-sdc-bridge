@@ -23,11 +23,13 @@ public final class Authoring {
                 || LocalDate.parse(date).getYear() < 1) throw new IllegalArgumentException("INVALID_OPTIONS");
         var model = JsonIO.parse(source);
         var checks = Bridge.validate("authoring", model);
-        var result = JsonIO.MAPPER.createObjectNode().put("schemaVersion", "0.2.0");
+        boolean scoped = ClinicalRules.applies(model);
+        String policy = scoped ? "paired-review/" + ClinicalRules.VERSION : POLICY;
+        var result = JsonIO.MAPPER.createObjectNode().put("schemaVersion", scoped ? ClinicalRules.VERSION : "0.2.0");
         String hash = Bridge.sha256(source);
-        String key = String.join("|", POLICY, hash, mode, date, layout);
+        String key = String.join("|", policy, hash, mode, date, layout);
         var report = result.putObject("report").put("id", "author-" + Bridge.sha256(key.getBytes(UTF_8)))
-                .put("policy", POLICY).put("sourceSha256", hash).put("date", date).put("mode", mode).put("layout", layout)
+                .put("policy", policy).put("sourceSha256", hash).put("date", date).put("mode", mode).put("layout", layout)
                 .put("status", "blocked").put("clinicalApproval", false).put("semanticEquivalence", "not-assessed")
                 .put("fhirVersion", "4.0.1").put("openEhrFormat", "OPT XML v1");
         var issues = report.putArray("issues");
@@ -36,8 +38,7 @@ public final class Authoring {
             return result;
         }
         var clinical = clinicalPart(model);
-        // The UTF-8 byte generator may escape a surrogate pair. Hash literal Unicode scalars.
-        String clinicalHash = Bridge.sha256(clinical.toString().getBytes(UTF_8));
+        String clinicalHash = digest(clinical);
         report.put("modelId", model.get("id").textValue()).put("modelVersion", model.get("version").textValue())
                 .put("clinicalSha256", clinicalHash);
         boolean generate = layout.equals("clinical-order");
@@ -53,6 +54,10 @@ public final class Authoring {
         var coverage = report.putObject("coverage").put("clinicalNodes", model.get("clinical").size())
                 .put("presentationItems", model.get("presentation").size()).put("bindings", model.get("bindings").size())
                 .put("exportedBindings", 0).put("verifiedClinicalBindings", 0);
+        if (scoped) {
+            reviewScopes(model, issues);
+            return result;
+        }
         review(model, mode, issues);
         for (var warning : issues) if (warning.get("blocking").booleanValue()) return result;
 
@@ -115,7 +120,7 @@ public final class Authoring {
     }
 
     // Keep the original byte lock separate. A display-only edit must not rename an archetype.
-    private static ObjectNode clinicalPart(JsonNode model) {
+    static ObjectNode clinicalPart(JsonNode model) {
         var selected = JsonIO.MAPPER.createObjectNode();
         for (var name : List.of("schemaVersion", "id", "version", "language", "title", "status", "clinical", "context"))
             selected.set(name, model.get(name));
@@ -125,6 +130,11 @@ public final class Authoring {
             children.computeIfAbsent(node.path("parentId").asText(""), ignored -> new ArrayList<>()).add(node);
         preorder(children, "", selected.putArray("clinical"));
         return (ObjectNode) sorted(selected);
+    }
+
+    // The UTF-8 byte generator may escape a surrogate pair. Hash literal Unicode scalars.
+    static String digest(ObjectNode clinical) {
+        return Bridge.sha256(clinical.toString().getBytes(UTF_8));
     }
 
     private static void preorder(Map<String,List<JsonNode>> children, String parent, ArrayNode nodes) {
@@ -145,6 +155,41 @@ public final class Authoring {
         input.properties().stream().sorted(Map.Entry.comparingByKey())
                 .forEach(e -> object.set(e.getKey(), sorted(e.getValue())));
         return object;
+    }
+
+    private static void reviewScopes(JsonNode model, ArrayNode issues) {
+        int i = 0;
+        for (var node : model.get("clinical")) {
+            String path = "/clinical/" + i++;
+            if (node.has("scope")) {
+                issue(issues, true, "both", "UNSUPPORTED_EVENT_SCOPE", path + "/scope",
+                        "The paired writers cannot bind subject, event identity and required context per occurrence.");
+                issue(issues, true, "both", "UNSUPPORTED_EFFECTIVE_TIME", path + "/scope/effective",
+                        "The event time shape, precision, zone and any interval boundaries require a reviewed mapping.");
+                if (node.get("scope").has("withinParent"))
+                    issue(issues, true, "both", "UNSUPPORTED_TIME_CONTAINMENT", path + "/scope/withinParent",
+                            "Neither draft writer checks time containment against the enclosing event occurrence.");
+                if (node.get("scope").has("recorded"))
+                    issue(issues, true, "both", "UNSUPPORTED_RECORDED_TIME", path + "/scope/recorded",
+                            "Recording time requires a distinct mapping. It cannot supply the event time.");
+            }
+            if (node.has("collection"))
+                issue(issues, true, "both", "UNSUPPORTED_COLLECTION", path + "/collection",
+                        "Neither draft writer enforces this collection's existence and aggregate child count.");
+            if (node.has("absence") && ClinicalRules.nullable(node))
+                issue(issues, true, "both", "UNSUPPORTED_ABSENCE", path + "/absence",
+                        "The paired writers cannot distinguish every allowed absent state from an omitted field.");
+            if (node.has("units"))
+                issue(issues, true, "both", "UNSUPPORTED_UNIT_CONSTRAINTS", path + "/units",
+                        "The paired writers cannot enforce the versioned unit, decimal range and lexical scale together.");
+            if (node.has("countRange"))
+                issue(issues, true, "both", "UNSUPPORTED_COUNT_RANGE", path + "/countRange",
+                        "The paired writers cannot enforce both inclusive count limits.");
+            var max = node.at("/occurs/max");
+            if (node.at("/occurs/min").asInt() > 1 || !max.isNull() && max.asInt() > 1)
+                issue(issues, true, "both", "FINITE_MULTIPLICITY", path + "/occurs",
+                        "The paired writers cannot enforce the finite occurrence bounds.");
+        }
     }
 
     private static void review(JsonNode model, String mode, ArrayNode issues) {

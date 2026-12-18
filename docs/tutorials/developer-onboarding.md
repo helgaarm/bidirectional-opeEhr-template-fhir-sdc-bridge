@@ -17,6 +17,7 @@ Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md).
 12. Run the [SDC walkthrough](milestone6-sdc.md), [cross-language examples](../../examples/sdc-clients/) and [validator checks](../research/milestone6-validation.md). Keep FHIR transaction previews in private temporary storage. Never submit them to a server.
 13. Run the [semantic mapping walkthrough](milestone7-semantic.md) and [offline checks](../research/milestone7-validation.md). Review the exact definitions, competing alternatives, decision digest and existing consumer before changing a test mapping. Keep the synthetic approval fixture separate from any governance process.
 14. Run the [Norwegian review walkthrough](milestone9-helsenorge.md) and [test matrix](../research/milestone9-validation.md). Preserve the separation between the offline Java module, operator-facing panel and independent validation packages.
+15. Reproduce [paired authoring evidence](../research/authoring-validation.md#reproduction) and [clinical constraint checks](../specifications/clinical-model.md#reproduce-the-engineering-checks). Use the exact model and sample versions. Keep both writer refusals for scoped definitions.
 
 The canonical CI workflow uses pinned action commits, a hashed Java runtime classpath, a locked TypeScript compiler and hash-locked Python dependencies. It compiles all three contract representations. Separate workflows exercise the discovery PoC, independent base R4 validation and reverse model checks.
 

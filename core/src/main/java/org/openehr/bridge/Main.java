@@ -11,6 +11,14 @@ public final class Main {
                         args.length == 5 ? args[4] : "authored");
                 System.out.write(Conversions.compact(draft));
                 if (draft.at("/report/status").asText().equals("blocked")) System.exit(3);
+            } else if (args.length == 2 && args[0].equals("inspect-clinical")) {
+                var result = ClinicalSamples.inspect(JsonIO.read(Path.of(args[1])));
+                System.out.write(Conversions.compact(result));
+                if (!result.get("valid").booleanValue()) System.exit(2);
+            } else if (args.length == 3 && args[0].equals("check-clinical")) {
+                var result = ClinicalSamples.check(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])));
+                System.out.write(Conversions.compact(result));
+                if (!result.get("valid").booleanValue()) System.exit(2);
             } else if (args.length == 3 && args[0].equals("author-diff")) {
                 System.out.write(Conversions.compact(AuthoringDiff.compare(
                         JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])))));

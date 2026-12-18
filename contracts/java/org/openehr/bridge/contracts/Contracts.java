@@ -450,4 +450,133 @@ public final class Contracts {
         List<AuthorBinding> bindings,
         List<AuthorCondition> rules
     ) {}
+
+    public record CareCode(
+        String system,
+        String version,
+        String code
+    ) {}
+
+    public record CareTimeRule(
+        String kind,
+        String precision,
+        String zone,
+        Boolean startInclusive,
+        Boolean endInclusive
+    ) {}
+
+    public record CareScope(
+        List<String> requires,
+        CareTimeRule effective,
+        CareTimeRule recorded,
+        Boolean withinParent
+    ) {}
+
+    public record CareAbsence(
+        boolean allowEmpty,
+        List<CareCode> reasons
+    ) {}
+
+    public record CareCollection(
+        boolean required,
+        AuthorOccurrences count
+    ) {}
+
+    public record CareCount(
+        int min,
+        int max
+    ) {}
+
+    public record CareUnit(
+        String system,
+        String version,
+        String code,
+        String symbol,
+        Integer precision,
+        AuthorLimit lower,
+        AuthorLimit upper,
+        String precisionMode
+    ) {}
+
+    public record CareNode(
+        String id,
+        String parentId,
+        String kind,
+        String label,
+        String definition,
+        String subject,
+        String timing,
+        AuthorOccurrences occurs,
+        String valueType,
+        List<CareUnit> units,
+        List<AuthorTerm> terms,
+        String scopeId,
+        CareScope scope,
+        CareCollection collection,
+        CareAbsence absence,
+        CareCount countRange
+    ) {}
+
+    public record ClinicalModel(
+        String schemaVersion,
+        String id,
+        String version,
+        String status,
+        String language,
+        String title,
+        List<String> context,
+        List<CareNode> clinical,
+        List<AuthorItem> presentation,
+        List<AuthorBinding> bindings,
+        List<AuthorCondition> rules
+    ) {}
+
+    public record CareTime(
+        String at,
+        String start,
+        String end
+    ) {}
+
+    public record CareContext(
+        String eventId,
+        String subjectId,
+        String subjectRole,
+        CareTime effective,
+        CareTime recorded,
+        String respondent,
+        String performer,
+        String encounter,
+        String protocol,
+        String state,
+        String provenance
+    ) {}
+
+    public record CareQuantity(
+        String system,
+        String version,
+        String code,
+        String magnitude
+    ) {}
+
+    public record CareOccurrence(
+        String id,
+        String clinicalId,
+        String parentId,
+        CareContext context,
+        Boolean collectionPresent,
+        Boolean booleanValue,
+        Integer countValue,
+        String textValue,
+        CareQuantity quantity,
+        CareCode absentReason,
+        Boolean empty
+    ) {}
+
+    public record ClinicalSample(
+        String schemaVersion,
+        String modelId,
+        String modelVersion,
+        String clinicalSha256,
+        List<CareOccurrence> occurrences
+    ) {}
 }

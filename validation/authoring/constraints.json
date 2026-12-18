@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "0.3.0",
+  "scope": "synthetic-engineering",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "cases": {
+    "episode-review": {
+      "sourceSha256": "2f8c26e2757d19827acdb50c9ec03178aeaa377c0c4bc64b0f4eb6b0e3a81ea2",
+      "clinicalSha256": "2adc41fd9a70f1b191b6a27f745a7c68feb17ee2b41bb54533a19886fa43a910",
+      "sampleSha256": "8ef19b3e0d29fb2f6f6523b3f8d4f3d97a6f731a669e957fdaced7102722bc4d",
+      "validSample": true,
+      "minimumStructuralRows": "0",
+      "sampleRows": 4,
+      "layout": "authored",
+      "pairedDrafts": "blocked",
+      "blockingIssues": [
+        [
+          "/clinical/0/scope",
+          "UNSUPPORTED_EVENT_SCOPE"
+        ],
+        [
+          "/clinical/0/scope/effective",
+          "UNSUPPORTED_EFFECTIVE_TIME"
+        ],
+        [
+          "/clinical/0/scope/recorded",
+          "UNSUPPORTED_RECORDED_TIME"
+        ],
+        [
+          "/clinical/0/collection",
+          "UNSUPPORTED_COLLECTION"
+        ],
+        [
+          "/clinical/2/countRange",
+          "UNSUPPORTED_COUNT_RANGE"
+        ],
+        [
+          "/clinical/3/absence",
+          "UNSUPPORTED_ABSENCE"
+        ]
+      ]
+    },
+    "paired-measurements": {
+      "sourceSha256": "147ee8304a4a10fd8fa9df35c07b8843e4085a7a2d2db20eb5189009e5707fff",
+      "clinicalSha256": "c3baf148fc8f7d48683eb13a30b87173cbb0a22b195d995a8c22d1165c25ae88",
+      "sampleSha256": "c910b431e9b6e12f6babd595bb7b5ca7507086a75c380c05f30b898e0c5a0630",
+      "validSample": true,
+      "minimumStructuralRows": "4",
+      "sampleRows": 6,
+      "layout": "authored",
+      "pairedDrafts": "blocked",
+      "blockingIssues": [
+        [
+          "/clinical/0/scope",
+          "UNSUPPORTED_EVENT_SCOPE"
+        ],
+        [
+          "/clinical/0/scope/effective",
+          "UNSUPPORTED_EFFECTIVE_TIME"
+        ],
+        [
+          "/clinical/0/scope/recorded",
+          "UNSUPPORTED_RECORDED_TIME"
+        ],
+        [
+          "/clinical/0/collection",
+          "UNSUPPORTED_COLLECTION"
+        ],
+        [
+          "/clinical/0/occurs",
+          "FINITE_MULTIPLICITY"
+        ],
+        [
+          "/clinical/1/absence",
+          "UNSUPPORTED_ABSENCE"
+        ],
+        [
+          "/clinical/1/units",
+          "UNSUPPORTED_UNIT_CONSTRAINTS"
+        ]
+      ]
+    },
+    "family-history": {
+      "sourceSha256": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+      "clinicalSha256": "9dea338efe59bea77989c0ff77aecb59900e82c38dfaa3d506f8262146d6a4ef",
+      "sampleSha256": "1c00e5932bd3ca43355d736b4757b39982b62140e577b6b8584cb3b3bd3e82f0",
+      "validSample": true,
+      "minimumStructuralRows": "3",
+      "sampleRows": 5,
+      "layout": "clinical-order",
+      "pairedDrafts": "blocked",
+      "blockingIssues": [
+        [
+          "/clinical/0/scope",
+          "UNSUPPORTED_EVENT_SCOPE"
+        ],
+        [
+          "/clinical/0/scope/effective",
+          "UNSUPPORTED_EFFECTIVE_TIME"
+        ],
+        [
+          "/clinical/0/collection",
+          "UNSUPPORTED_COLLECTION"
+        ],
+        [
+          "/clinical/2/scope",
+          "UNSUPPORTED_EVENT_SCOPE"
+        ],
+        [
+          "/clinical/2/scope/effective",
+          "UNSUPPORTED_EFFECTIVE_TIME"
+        ],
+        [
+          "/clinical/2/scope/withinParent",
+          "UNSUPPORTED_TIME_CONTAINMENT"
+        ],
+        [
+          "/clinical/2/collection",
+          "UNSUPPORTED_COLLECTION"
+        ],
+        [
+          "/clinical/2/occurs",
+          "FINITE_MULTIPLICITY"
+        ],
+        [
+          "/clinical/3/absence",
+          "UNSUPPORTED_ABSENCE"
+        ]
+      ]
+    }
+  }
+}
