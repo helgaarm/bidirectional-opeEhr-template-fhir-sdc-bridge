@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "synthetic-measurements",
+  "version": "1.0.0",
+  "status": "test-only",
+  "approval": "unapproved",
+  "fhir": "4.0.1",
+  "questionnaire": "https://example.org/fhir/Questionnaire/measurement-notes|1.0.0",
+  "questionnaireSha256": "8bfaf4238cd722a54966fe927afa9f58a13ca57c28c1b8291a447c8c825aa307",
+  "optFormat": "XML-v1",
+  "templateId": "bridge-draft-8bfaf4238cd722a5.v0",
+  "optSha256": "70823489ca71bf23d2f3edf38cd949a3cde9544f8e8c8834f239fb92150c1e3f",
+  "rmVersion": "1.1.0",
+  "subjectRole": "PARTY_SELF",
+  "missing": "omit-optional",
+  "repetitions": "ordered-within-parent",
+  "items": [
+    {
+      "linkId": "reading",
+      "nodeId": "at0002",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_8bfaf4238cd722a5.v0]/data[at0001]/items[at0002]",
+      "rmClass": "CLUSTER",
+      "required": true,
+      "type": "group",
+      "repeats": true
+    },
+    {
+      "linkId": "height",
+      "nodeId": "at0003",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_8bfaf4238cd722a5.v0]/data[at0001]/items[at0002]/items[at0003]/value",
+      "rmClass": "DV_QUANTITY",
+      "required": true,
+      "type": "quantity",
+      "repeats": false,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org"
+    },
+    {
+      "linkId": "steps",
+      "nodeId": "at0004",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_8bfaf4238cd722a5.v0]/data[at0001]/items[at0002]/items[at0004]/value",
+      "rmClass": "DV_COUNT",
+      "required": false,
+      "type": "integer",
+      "repeats": false
+    },
+    {
+      "linkId": "remark",
+      "nodeId": "at0005",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_8bfaf4238cd722a5.v0]/data[at0001]/items[at0002]/items[at0005]/value",
+      "rmClass": "DV_TEXT",
+      "required": false,
+      "type": "string",
+      "repeats": true
+    }
+  ]
+}

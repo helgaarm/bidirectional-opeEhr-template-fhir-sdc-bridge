@@ -2,11 +2,14 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 4 adds versioned definition conversion.** Inspect selected OPT, ADL and OET models, project review drafts to FHIR R4, R4B or R5 and read independently authored forms from those releases. A separate inspector checks selected STU 3 and STU 4 SDC extensions on R4. Strict mode blocks conversion where clinical equivalence is unproved. Extended drafts can lose codes and constraints even when they pass independent validation. Use synthetic definitions only.
+**Milestone 5 converts synthetic clinical data in both directions.** Two versioned mappings connect completed FHIR R4 QuestionnaireResponses to draft openEHR Compositions. Try [the walkthrough](docs/tutorials/milestone5-data.md) to see how repeated answers, a missing value and decimal precision survive conversion. Keep the execution context with each result. These examples have no clinical approval.
+
+**Definition conversion.** Inspect selected OPT, ADL and OET models, project review drafts to FHIR R4, R4B or R5 and read independently authored forms from those releases. A separate inspector checks selected STU 3 and STU 4 SDC extensions on R4. Strict mode blocks conversion where clinical equivalence is unproved. Extended drafts can lose codes and constraints even when they pass independent validation. Use synthetic definitions only.
 
 ## Start here
 
 - [Project status, tests and limitations](PROJECT_STATUS.md)
+- [Clinical data mapping](docs/mappings/clinical-data.md), [validation and limitations](docs/research/milestone5-validation.md), [two synthetic cases](examples/data/) and [Java, Node.js and .NET clients](examples/data-clients/)
 - [Milestone 4 walkthrough](docs/tutorials/milestone4-formats.md), [mapping rules](docs/mappings/definition-forms.md), [SDC checks](docs/mappings/sdc-versions.md) and [measured results](docs/research/milestone4-validation.md)
 - [Reverse guide](docs/tutorials/milestone3-reverse.md), [existing model review](docs/mappings/archetype-reuse.md), [independent OPT checks](validation/reverse/), [candidate archetypes](validation/archetype/) and [round-trip differences](docs/research/roundtrip-results.md)
 - [Conversion guide](docs/tutorials/milestone2-conversion.md), [mapping rules](docs/mappings/web-template-r4.md), [Java/Node/.NET examples](examples/integration/) and [independent R4 validation](docs/research/milestone2-validation.md)
@@ -52,6 +55,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 4 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
+There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 5 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

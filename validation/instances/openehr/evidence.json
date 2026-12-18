@@ -1,0 +1,163 @@
+{
+  "scope": "synthetic-instances",
+  "clinicalApproval": false,
+  "ehrbaseSdk": "2.37.0",
+  "archie": "3.13.0",
+  "xmlbeans": "3.1.0",
+  "schemaRelease": "ITS-XML 1.0.2",
+  "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+  "baseRuntimeLockSha256": "dc9436a4d1394965307a515ec8f445ee791790c9bc7fc94cec8c00bcd18da5eb",
+  "extraRuntimeLockSha256": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
+  "cases": {
+    "medicines": {
+      "optSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e",
+      "compositionSha256": "99b1b8dd05de4a9a33e7791d0d1e8f9866f96b828f1bc6492455a1a4e1126559",
+      "optXsd": "valid",
+      "xmlbeans": "valid",
+      "webTemplate": "2.3",
+      "original": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 0
+      },
+      "controls": {
+        "missing-composer": {
+          "rmViolations": 1,
+          "templateViolations": null,
+          "directOpt": "matched",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "missing-element-value": {
+          "rmViolations": 1,
+          "templateViolations": null,
+          "directOpt": "existence",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "missing-name-in-first-repeat": {
+          "rmViolations": 0,
+          "templateViolations": 1,
+          "directOpt": "occurrences",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "duplicate-boolean": {
+          "rmViolations": 0,
+          "templateViolations": 1,
+          "directOpt": "occurrences",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "duplicate-entry": {
+          "rmViolations": 0,
+          "templateViolations": 1,
+          "directOpt": "cardinality",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "unknown-child": {
+          "rmViolations": 0,
+          "templateViolations": 1,
+          "directOpt": "unknown-child",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "wrong-template-id": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "template-id",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        },
+        "wrong-value-type": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "rm-type",
+          "numericPolicy": "matched",
+          "readback": "matched",
+          "decimalScaleChanges": 0
+        }
+      }
+    },
+    "measurements": {
+      "optSha256": "70823489ca71bf23d2f3edf38cd949a3cde9544f8e8c8834f239fb92150c1e3f",
+      "compositionSha256": "fcf45cd72cb3241451c5f020e154ce0c3e2aa3eb93c778dce0ca6533c7aac637",
+      "optXsd": "valid",
+      "xmlbeans": "valid",
+      "webTemplate": "2.3",
+      "original": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 1
+      },
+      "controls": {
+        "missing-units": {
+          "rmViolations": 1,
+          "templateViolations": null,
+          "directOpt": "matched",
+          "numericPolicy": "units",
+          "readback": "matched",
+          "decimalScaleChanges": 1
+        },
+        "wrong-units": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "matched",
+          "numericPolicy": "units",
+          "readback": "matched",
+          "decimalScaleChanges": 1
+        },
+        "fractional-count": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "matched",
+          "numericPolicy": "count-type",
+          "readback": "scalar-type"
+        },
+        "string-magnitude": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "matched",
+          "numericPolicy": "magnitude-type",
+          "readback": "scalar-type"
+        },
+        "fractional-precision": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "matched",
+          "numericPolicy": "precision-type",
+          "readback": "scalar-type"
+        },
+        "incorrect-precision": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "matched",
+          "numericPolicy": "precision-scale",
+          "readback": "matched",
+          "decimalScaleChanges": 1
+        },
+        "lossy-magnitude": {
+          "rmViolations": 0,
+          "templateViolations": 0,
+          "directOpt": "matched",
+          "numericPolicy": "matched",
+          "readback": "scalar-value"
+        }
+      }
+    }
+  }
+}

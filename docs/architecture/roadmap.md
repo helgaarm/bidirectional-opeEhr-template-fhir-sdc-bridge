@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through Milestone 4 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. FORMAT-1 and FORMAT-2 cover the [tested definition subsets](../tutorials/milestone4-formats.md). Broader model compilation, complete SDC conformance and clinical approval remain open. The next proposed work is DATA-1. Later milestones remain backlog.
+Work through Milestone 5 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. DATA-1 to DATA-3 cover [two tested agreements](../mappings/clinical-data.md). Other templates, multiple entries, clinical approval and CDR exchange remain open. SDC-1 is proposed for Milestone 6 and awaits owner approval.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -19,9 +19,9 @@ Work through Milestone 4 is authorized. The [current status](../../PROJECT_STATU
 | P0 REV-3 | 3 | Semantic comparison independent of preserved source, presentation and behaviour comparisons separately; adversarial same-label cases | REV-2 |
 | P1 FORMAT-1 | 4 | Typed OPT XML v1 import, independent XSD checks and direct XML readback. Output remains the scoped generic draft. | REV-3 |
 | P1 FORMAT-2 | 4 | Standalone ADL, one OET binding, diagnostic OPT2 text, explicit FHIR releases, static R4 SDC checks, translated labels and reported constraint losses. Revisit general compilation when component resolution is validated. | FORMAT-1 |
-| P0 DATA-1 | 5 | Explicit versioned item↔path mappings, repetition identity, typed values and null semantics; no invented clinical context | IR-2; FW-2 |
-| P0 DATA-2 | 5 | Composition↔QuestionnaireResponse with execution-context schema; validate against matching OPT and Questionnaire | DATA-1; supported OPT |
-| P1 DATA-3 | 5 | FLAT/canonical JSON adapters; XML only with entity/resource-limit tests; retrieval adapters separate from conversion | DATA-2 |
+| P0 DATA-1 | 5 | [Two versioned item-to-path mappings](../mappings/clinical-data.md), ordered repeats, typed values, missing optional items and explicit rejection of nulls | IR-2, FW-2 |
+| P0 DATA-2 | 5 | [Composition ↔ QuestionnaireResponse](../tutorials/milestone5-data.md) with explicit context, [independent model checks and counterexamples](../research/milestone5-validation.md) | DATA-1, supported OPT |
+| P1 DATA-3 | 5 | Canonical JSON and guarded XML for both standards, restricted FLAT and [round trips](../../validation/instances/roundtrip.json). STRUCTURED and retrieval remain separate work. | DATA-2 |
 | P1 SDC-1 | 6 | Prepopulation policy, stale/conflicting data handling, explicit AQL data adapter; standards-compliant FHIR expressions | DATA-2 |
 | P1 SDC-2 | 6 | Extraction contracts for openEHR adapter and selected FHIR resources; SDC mechanisms tested per release, context and provenance | DATA-2 |
 | P1 SDC-3 | 6 | Small typed expression AST, scoped bindings and behavioural tests; untranslated expressions reported | FW-2 |

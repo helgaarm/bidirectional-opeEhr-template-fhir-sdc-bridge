@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — Milestone 4
+## Unreleased — Milestone 5
+
+Added [two synthetic instance mappings](docs/mappings/clinical-data.md), FHIR R4 QuestionnaireResponse JSON and XML, openEHR Composition JSON and XML, restricted FLAT, explicit context, occurrence traces, replay checks and Java, Node.js and .NET integration examples. [Fourteen round trips](docs/research/milestone5-validation.md) matched the tested values and structure. Independent validators accepted some intentionally altered records, so the bridge also checks the exact model, units and numeric representation. Clinical approval remains open.
+
+## Milestone 4
 
 Added [versioned model readers and projectors](docs/tutorials/milestone4-formats.md) for bounded OPT XML v1, ADL 1.4, ADL 2.0.6, experimental single-entry OPT2 text and OET 1.0.1. Added R4B and R5 import and draft storage, explicit release controls, source replay, local coded options, translations, occurrence constraints and static R4 SDC 3.0.0 and 4.0.0 review. [Three direct OPT round trips](docs/research/milestone4-validation.md) retain required and repeat flags on the tested items. All three lose a versioned item code. No clinical approval or SDC runtime is included.
 

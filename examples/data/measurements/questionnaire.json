@@ -1,0 +1,36 @@
+{
+  "resourceType": "Questionnaire",
+  "language": "en",
+  "url": "https://example.org/fhir/Questionnaire/measurement-notes",
+  "version": "1.0.0",
+  "title": "Measurement notes",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "reading",
+      "text": "One reading",
+      "type": "group",
+      "required": true,
+      "repeats": true,
+      "item": [
+        {
+          "linkId": "height",
+          "text": "Height in centimetres",
+          "type": "quantity",
+          "required": true
+        },
+        {
+          "linkId": "steps",
+          "text": "Step count",
+          "type": "integer"
+        },
+        {
+          "linkId": "remark",
+          "text": "Notes on the reading",
+          "type": "string",
+          "repeats": true
+        }
+      ]
+    }
+  ]
+}

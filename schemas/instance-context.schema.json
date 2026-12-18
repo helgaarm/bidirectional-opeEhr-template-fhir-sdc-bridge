@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:instance-context:0.1.0",
+  "title": "Synthetic execution context",
+  "description": "Explicit inputs to the R4 and RM 1.1.0 instance adapters. ClinicalData also checks the original UTF-8 input for duplicate fields and a 4096 byte limit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "subject", "authored", "status", "composerName", "language", "territory",
+    "categoryCode", "category", "settingCode", "setting", "startTime",
+    "rmVersion", "subjectRole", "encoding"
+  ],
+  "properties": {
+    "subject": {"const": "Patient/synthetic-1"},
+    "authored": {
+      "$ref": "#/$defs/Timestamp",
+      "description": "QuestionnaireResponse authored time."
+    },
+    "status": {"const": "completed"},
+    "composerName": {
+      "type": "string",
+      "pattern": "^Synthetic [A-Za-z0-9 -]{1,80}$(?![\\s\\S])"
+    },
+    "language": {"const": "en"},
+    "territory": {"const": "NO"},
+    "categoryCode": {"const": "433"},
+    "category": {"const": "event"},
+    "settingCode": {"const": "238"},
+    "setting": {"const": "other care"},
+    "startTime": {
+      "$ref": "#/$defs/Timestamp",
+      "description": "Start of the openEHR event context, supplied independently of authored."
+    },
+    "rmVersion": {"const": "1.1.0"},
+    "subjectRole": {"const": "PARTY_SELF"},
+    "encoding": {"const": "UTF-8"}
+  },
+  "$defs": {
+    "Timestamp": {
+      "description": "Gregorian years 0001 to 9999, whole seconds and a known offset of at most 14 hours. Calendar checks also apply when the validator treats format as an annotation.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:Z|(?!-00:00)[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00))$(?![\\s\\S])",
+      "not": {"pattern": "^[0-9]{4}-(?:02-3[01]|(?:04|06|09|11)-31)"},
+      "if": {"pattern": "^[0-9]{4}-02-29"},
+      "then": {
+        "$comment": "February 29 requires a multiple of four. Century years must also be multiples of 400.",
+        "pattern": "^(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[48]|[2468][048]|[13579][26])00)-"
+      }
+    }
+  }
+}
