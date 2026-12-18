@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Read local openEHR definitions, project a draft Questionnaire or inspect R4 SDC behaviour."""
+import argparse
+from datetime import date
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import stat
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+ROOT = Path(__file__).resolve().parents[1]
+FORMATS = ROOT / "formats"
+OPT = runpy.run_path(str(ROOT / "scripts/validate-reverse-opt.py"))
+OET = runpy.run_path(str(FORMATS / "oet/reader.py"))
+SDC = runpy.run_path(str(FORMATS / "sdc/reader.py"))
+POLICY = ROOT / "mappings/openehr/definition-forms.json"
+PIN = "821bbfd13b4dc03e6367f148a495a70214c7e2569c5f464b0aa7ff7f67e03e3d"
+LIMIT = 1024 * 1024
+ENGINE = "definition-forms-0.1.0"
+READERS = {"opt14": "openEHR-OPT", "oet": "openEHR-OET", "adl14": "openEHR-ADL",
+           "adl2": "openEHR-ADL", "opt2": "openEHR-OPT"}
+TARGETS = ("4.0.1", "4.3.0", "5.0.0")
+JAVA = ["java", "-Xmx384m", "-XX:+ExitOnOutOfMemoryError", "-Duser.language=en", "-Duser.country=US",
+        "-Djavax.xml.accessExternalDTD=", "-Djavax.xml.accessExternalSchema=", "-Djavax.xml.accessExternalStylesheet="]
+JAVAC = ["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-encoding", "UTF-8",
+         "-source", "21", "-target", "21"]
+
+
+def require(condition):
+    if not condition:
+        raise ValueError("invalid")
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def compact(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+
+
+def read_file(path, limit=LIMIT):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode))
+        data = stream.read(limit + 1)
+    require(0 < len(data) <= limit and b"\0" not in data)
+    data.decode("utf-8", errors="strict")
+    return data
+
+
+def decode(data):
+    def reject(_):
+        raise ValueError("non-integer")
+    return json.loads(data.decode("utf-8"), object_pairs_hook=OPT["unique"],
+                      parse_float=reject, parse_constant=reject)
+
+
+def run(cmd, work, data=b""):
+    result = subprocess.run(cmd, cwd=work, input=data, capture_output=True, check=True, timeout=90)
+    require(len(result.stdout) <= LIMIT)
+    return result.stdout
+
+
+class Runtime:
+    """Compile trusted sources into private directories. Keep the SDK off the core classpath."""
+    def __init__(self, work, cache, m2):
+        self.work = Path(work).resolve()
+        self.cache = cache.resolve()
+        require(not self.cache.is_relative_to(ROOT))
+        require(all(os.pathsep not in str(p) for p in [ROOT, self.cache, self.work, m2.resolve()]))
+        self.sdk = None
+        self.policy = read_file(POLICY)
+        require(digest(self.policy) == PIN)
+        deps = run([sys.executable, ROOT / "scripts/core.py", "--m2", m2.resolve(), "classpath"], ROOT).decode().strip()
+        classes = self.work / "core"
+        sources = sorted((ROOT / "core/src/main/java").rglob("*.java"))
+        run([*JAVAC, "-d", classes, "-cp", deps, *sources, FORMATS / "core/Project.java"], self.work)
+        self.java = [*JAVA, "-cp", str(classes) + os.pathsep + deps]
+        schema = decode(read_file(ROOT / "schemas/definition-result.schema.json"))
+        Draft202012Validator.check_schema(schema)
+        canonical = decode(read_file(ROOT / "schemas/canonical-model.schema.json"))
+        registry = Registry().with_resource(canonical["$id"], Resource.from_contents(canonical))
+        self.contract = Draft202012Validator(schema, registry=registry)
+
+    def tools(self):
+        if not self.sdk:
+            self.schema, jars = OPT["prepare"](self.cache, False)
+            classes = self.work / "sdk"
+            sources = sorted((FORMATS / "java").glob("*.java"))
+            run([*JAVAC, "-d", classes, "-cp", jars, *sources], self.work)
+            self.sdk = [*JAVA, "-cp", str(classes) + os.pathsep + jars]
+        return self.sdk
+
+    def source(self, kind, raw, dependency=None):
+        require(kind in READERS and (not dependency or kind == "oet"))
+        require(0 < len(raw) <= LIMIT and b"\0" not in raw)
+        raw.decode("utf-8")
+        if kind == "opt14":
+            sdk = self.tools()
+            # Fix the interpretation to UTF-8 in both parsers. Only local pinned schemas can be used.
+            declaration = raw.removeprefix(b"\xef\xbb\xbf").split(b"?>", 1)[0]
+            if declaration.startswith(b"<?xml") and b"encoding" in declaration:
+                require(re.search(br"""encoding\s*=\s*['"]utf-8['"]""", declaration, re.I))
+            xml = OPT["parse"](raw)
+            require(xml is not None and sum(1 for _ in xml.iter()) <= 20000)
+            require(self.schema.validate(xml))
+            result = decode(run([*sdk, "OptReader"], self.work, raw))
+        elif kind == "oet":
+            adl = self.source("adl14", dependency) if dependency is not None else None
+            result = OET["read"](raw, self.cache, dependency=adl)
+        else:
+            result = decode(run([*self.tools(), "AdlReader", kind], self.work, raw))
+        require(set(result) == {"canonical", "losses", "excluded", "blocked"})
+        model = result["canonical"]
+        sources = model["sources"]
+        require(sources[0]["format"] == READERS[kind] and sources[0]["sha256"] == digest(raw))
+        if dependency is not None:
+            require(len(sources) == 2 and sources[1]["sha256"] == digest(dependency))
+        else:
+            require(len(sources) == 1)
+        require(not model["bindings"] and not model["form"]["items"] and type(result["blocked"]) is bool)
+        require(isinstance(result["losses"], list) and isinstance(result["excluded"], list))
+        require(len(compact(result)) <= LIMIT)
+        return result
+
+    def inspect(self, kind, raw, dependency=None):
+        source = self.source(kind, raw, dependency)
+        run([*self.java, "Project"], ROOT, compact(source))
+        return source
+
+    def sdc(self, raw, release):
+        source = self.work / "sdc-input.json"
+        with source.open("xb") as out:
+            out.write(raw)
+        try:
+            imported = decode(run([*self.java, "org.openehr.bridge.Main", "inspect-r4", source], ROOT))
+            report = SDC["read"](raw, release)
+            require(report["sourceSha256"] == imported["model"]["sources"][0]["sha256"])
+            report["r4ImportIssues"] = imported["issues"]
+            report["storageExcluded"] = sorted(imported["excluded"])
+            return report
+        finally:
+            source.unlink(missing_ok=True)
+
+    def convert(self, kind, raw, target, mode, day, language="", dependency=None):
+        require(target in TARGETS and mode in ("strict", "extended") and date.fromisoformat(day).isoformat() == day)
+        require(isinstance(language, str) and len(language) <= 64)
+        read = self.source(kind, raw, dependency)
+        read["blocked"] |= mode == "strict"
+        view = decode(run([*self.java, "Project", target, language], ROOT, compact(read)))
+        model, q = view["canonical"], view["questionnaire"]
+        require(read["canonical"]["clinical"] == model["clinical"])
+        require(not read["blocked"] or q is None)
+        losses = read["losses"] + view["losses"]
+        if mode == "strict":
+            losses.append({"sourceId": model["id"], "property": "semantics", "code": "STRICT_EQUIVALENCE_UNPROVEN",
+                           "required": True, "document": "canonical", "pointer": ""})
+        items = {i["id"]: i for i in model["form"]["items"]}
+        bound = {}
+        for binding in model["bindings"]:
+            target_id, = binding["targetRefs"]
+            item = items[target_id]
+            for source_id in binding["sourceRefs"]:
+                require(source_id not in bound)
+                bound[source_id] = (item, binding)
+        nodes = []
+        for n in model["clinical"]["nodes"]:
+            record = {"sourceId": n["id"], "rmClass": n["rmClass"], "pointer": n["sourceRefs"][0]["pointer"],
+                      "disposition": "metadata-only"}
+            if "path" in n:
+                record["path"] = n["path"]
+            if n["id"] in bound:
+                item, binding = bound[n["id"]]
+                record.update(disposition="projected", formId=item["id"], linkId=item["linkId"],
+                              classification=binding["classification"])
+            else:
+                losses.append({"sourceId": n["id"], "property": "structure", "code": "NO_DIRECT_FORM_ITEM",
+                               "required": n.get("occurrences", {}).get("min", 0) > 0, "document": "canonical",
+                               "pointer": "/clinical/nodes/" + str(len(nodes))})
+            nodes.append(record)
+        require(set(bound) <= {r["sourceId"] for r in nodes} and bool(items) == bool(q))
+        inputs = [raw] if dependency is None else [raw, dependency]
+        # Canonical source fragments and the separate original witnesses never populate the target.
+        sources = model["sources"]
+        evidence = [{"sourceId": src["id"], "sha256": src["sha256"], "utf8": data.decode("utf-8")}
+                    for src, data in zip(sources, inputs, strict=True)]
+        params = {"format": kind, "version": target, "language": language, "mode": mode, "date": day}
+        identity = compact([ENGINE, PIN, params, [s["sha256"] for s in sources]])
+        report = {"id": "definition-" + digest(identity)[:32], "engineVersion": ENGINE,
+                  "mappingPolicy": {"id": "definition-forms", "version": "0.1.0", "sha256": PIN},
+                  "date": day, "source": sources[0], "target": {"format": "FHIR-Questionnaire", "version": target},
+                  "mode": mode, "status": "review" if q else "blocked", "canonicalSha256": digest(compact(model)),
+                  "coverage": {"structural": {"total": len(nodes), "projected": len(bound),
+                                              "metadataOnly": len(nodes) - len(bound), "formItems": len(items)},
+                               "semantic": {"status": "not-assessed"}},
+                  "losses": losses, "reviewRequired": decode(self.policy)["review"],
+                  "validation": {"target": "not-run"}, "conformanceClaims": []}
+        result = {"schemaVersion": "0.1.0", "request": params, "canonical": model, "manifest": {"nodes": nodes},
+                  "report": report, "evidence": evidence}
+        if q:
+            report["target"]["sha256"] = digest(compact(q))
+            result["questionnaire"] = q
+        require(len(compact(result)) <= 4 * LIMIT)
+        self.contract.validate(result)
+        return result
+
+    def replay(self, kind, raw, saved, dependency=None):
+        candidate = decode(saved)
+        self.contract.validate(candidate)
+        params = candidate["request"]
+        expected = self.convert(kind, raw, params["version"], params["mode"], params["date"],
+                                params["language"], dependency)
+        # Use canonical JSON comparison to distinguish booleans from 0/1.
+        require(json.dumps(candidate, sort_keys=True) == json.dumps(expected, sort_keys=True))
+        return expected
+
+
+def explain(result):
+    report = result["report"]
+    stats = report["coverage"]["structural"]
+    text = ["# Clinical model projection review", "",
+            f"Run `{report['id']}` on {report['date']} with {ENGINE} and policy 0.1.0.",
+            f"Source {result['request']['format']} ({report['source']['version']}) to FHIR {report['target']['version']}.",
+            f"Mode {report['mode']}. Result **{report['status']}**.",
+            f"Source SHA-256 `{report['source']['sha256']}`.", "",
+            f"{stats['projected']} of {stats['total']} clinical nodes contributed to {stats['formItems']} form items.",
+            "Semantic equivalence remains unassessed. Validate the target separately and review clinical context,",
+            "entry role, units, terms, missingness and repetition before considering reuse.", "",
+            "| Clinical index | RM class | Disposition |", "|---:|---|---|"]
+    for i, row in enumerate(result["manifest"]["nodes"]):
+        text.append(f"| {i} | {row['rmClass']} | {row['disposition']} |")
+    text += ["", "| Diagnostic | Count |", "|---|---:|"]
+    from collections import Counter
+    for code, count in sorted(Counter(l["code"] for l in report["losses"]).items()):
+        text.append(f"| {code} | {count} |")
+    return ("\n".join(text) + "\n").encode()
+
+
+class PrivateParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse includes user-supplied tokens in diagnostics by default.
+        raise ValueError("invalid arguments")
+
+
+def main():
+    parser = PrivateParser(description=__doc__)
+    parser.add_argument("--cache", type=Path, default=os.environ.get("COMPARISON_CACHE", ROOT.parent / "bridge-comparison-cache"))
+    parser.add_argument("--m2", type=Path, default=os.environ.get("BRIDGE_M2", ROOT / ".cache/m2"))
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("prepare", help="Acquire only the pinned schema, SDK and core dependencies")
+    sdc = commands.add_parser("sdc")
+    sdc.add_argument("release", choices=SDC["RELEASES"])
+    sdc.add_argument("source", type=Path)
+    for command in ("inspect", "convert", "verify", "export", "explain"):
+        sub = commands.add_parser(command)
+        sub.add_argument("kind", choices=READERS)
+        sub.add_argument("source", type=Path)
+        sub.add_argument("--dependency", type=Path, help="Single ADL 1.4 dependency for OET")
+        if command == "convert":
+            sub.add_argument("--target", choices=TARGETS, required=True)
+            sub.add_argument("--mode", choices=("strict", "extended"), required=True)
+            sub.add_argument("--date", required=True)
+            sub.add_argument("--language", default="")
+        elif command != "inspect":
+            sub.add_argument("result", type=Path)
+    args = parser.parse_args()
+    if args.command == "prepare":
+        run([sys.executable, ROOT / "scripts/core.py", "--m2", args.m2.resolve(), "--fetch", "classpath"], ROOT)
+        OPT["prepare"](args.cache.resolve(), True)
+        OET["prepare"](args.cache.resolve())
+        print("Verified definition reader dependencies.")
+        return 0
+    source = read_file(args.source)
+    dependency = read_file(args.dependency) if getattr(args, "dependency", None) is not None else None
+    status = 0
+    with TemporaryDirectory() as work:
+        runtime = Runtime(work, args.cache, args.m2)
+        if args.command == "sdc":
+            output = compact(runtime.sdc(source, args.release))
+        elif args.command == "inspect":
+            output = compact(runtime.inspect(args.kind, source, dependency))
+        elif args.command == "convert":
+            result = runtime.convert(args.kind, source, args.target, args.mode, args.date, args.language, dependency)
+            output = compact(result)
+            if result["report"]["status"] == "blocked":
+                status = 3
+        else:
+            result = runtime.replay(args.kind, source, read_file(args.result, 4 * LIMIT), dependency)
+            if args.command == "export":
+                output = compact(result["questionnaire"])
+            elif args.command == "explain":
+                output = explain(result)
+            else:
+                output = b'{"replayVerified":true,"clinicalEquivalence":"not-assessed"}'
+    sys.stdout.buffer.write(output)
+    return status
+
+
+if __name__ == "__main__":
+    try:
+        status = main()
+    except (Exception, SystemExit) as error:
+        if isinstance(error, SystemExit) and error.code == 0:
+            raise
+        sys.exit("Definition request refused. Check release, local files, validation and locked dependencies.")
+    sys.exit(status)

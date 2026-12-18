@@ -1,6 +1,6 @@
 # Architecture proposal — Milestone 0
 
-This Milestone 0 proposal describes the long-term target. See [current status](../../PROJECT_STATUS.md), [forward projection](../adr/0006-guarded-web-template-r4-projection.md) and [reverse architecture](../adr/0007-reverse-draft-boundary.md) for the experimental implementation through Milestone 3.
+This Milestone 0 proposal describes the long-term target. See [current status](../../PROJECT_STATUS.md), [forward projection](../adr/0006-guarded-web-template-r4-projection.md), [reverse architecture](../adr/0007-reverse-draft-boundary.md) and [versioned readers](../adr/0008-expanded-formats.md) for the experimental implementation through Milestone 4.
 
 ## Design boundary
 

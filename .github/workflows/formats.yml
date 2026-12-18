@@ -1,0 +1,99 @@
+name: Expanded model formats
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BRIDGE_M2: .cache/m2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Select a private cache for openEHR libraries and public test inputs
+        run: echo "COMPARISON_CACHE=$RUNNER_TEMP/bridge-formats" >> "$GITHUB_ENV"
+      - name: Acquire pinned readers, schemas and comparison fixtures
+        run: |
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
+          python3 scripts/formats.py prepare
+          python3 scripts/comparison-fixtures.py --fetch
+          bash comparison/typescript/prepare.sh
+      - name: Check typed OPT, ADL with second parser and OET dependency guards
+        run: |
+          python3 formats/opt/test_reader.py -v
+          python3 formats/adl/check.py --independent
+          python3 formats/oet/test_reader.py --cache "$COMPARISON_CACHE" -v
+      - name: Rebuild all form drafts, compare real XML round trips and check refusals
+        run: |
+          python3 formats/check_outputs.py
+          python3 formats/test_projection.py -v
+      - name: Replay R4B and R5 reverse drafts and check XSD, XMLBeans and EHRbase SDK
+        run: |
+          python3 scripts/validate-reverse-opt.py --fhir 4.3.0 \
+            --source examples/formats/fhir/intake-r4b.json examples/formats/fhir/generated-intake-r4b.json
+          python3 scripts/validate-reverse-opt.py --fhir 5.0.0 \
+            --source examples/formats/fhir/intake-r5.json examples/formats/fhir/generated-intake-r5.json
+
+  hl7:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Acquire checksum-locked validator, FHIR releases and SDC packages
+        run: |
+          echo "POC_CACHE=$RUNNER_TEMP/bridge-hl7" >> "$GITHUB_ENV"
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          python3 formats/validation/validate.py --cache "$RUNNER_TEMP/bridge-hl7" --fetch-only
+      - name: Rebuild SDC inventory and run inspection and validator controls
+        run: |
+          python3 formats/validation/test_runner.py -v
+          python3 -m unittest formats.sdc.test_reader
+          python3 formats/sdc/inventory.py "$POC_CACHE/hl7.fhir.uv.sdc-3.0.0.tgz" \
+            "$POC_CACHE/hl7.fhir.uv.sdc.tgz" "$POC_CACHE/hl7.fhir.r4.core.tgz" \
+            > "$RUNNER_TEMP/inventory.json"
+          cmp formats/sdc/inventory.json "$RUNNER_TEMP/inventory.json"
+      - name: Validate 11 projections and three XML readbacks against their FHIR releases
+        run: python3 formats/check_outputs.py --hl7
+      - name: Validate source forms and selected SDC definitions
+        run: |
+          runner=formats/validation/validate.py
+          for release in 4.3.0 5.0.0; do
+            tag=r4b
+            if [ "$release" = 5.0.0 ]; then tag=r5; fi
+            python3 "$runner" --fhir "$release" \
+              "examples/formats/fhir/intake-$tag.json" "examples/formats/fhir/choices-$tag.json" \
+              > "$RUNNER_TEMP/$tag.json"
+            cmp "formats/validation/evidence/$tag.json" "$RUNNER_TEMP/$tag.json"
+          done
+          for stu in 3 4; do
+            python3 "$runner" --fhir 4.0.1 --sdc "$stu.0.0" \
+              "formats/sdc/fixtures/stu$stu.json" examples/reverse/inputs/intake-constraints.json \
+              > "$RUNNER_TEMP/stu$stu.json"
+            cmp "formats/validation/evidence/stu$stu.json" "$RUNNER_TEMP/stu$stu.json"
+          done

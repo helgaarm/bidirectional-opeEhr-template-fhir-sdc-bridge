@@ -1,0 +1,59 @@
+archetype (adl_version=1.4)
+    openEHR-EHR-EVALUATION.inspection.v0
+concept
+    [at0000]
+language
+    original_language = <[ISO_639-1::en]>
+description
+    original_author = <
+        ["name"] = <"Bridge test team">
+    >
+    lifecycle_state = <"unmanaged">
+    details = <
+        ["en"] = <
+            language = <[ISO_639-1::en]>
+            purpose = <"Synthetic equipment inspection for parser tests.">
+        >
+    >
+definition
+    EVALUATION[at0000] matches {
+        data existence matches {1} matches {
+            ITEM_TREE[at0001] occurrences matches {1} matches {
+                items existence matches {1} cardinality matches {1..2; ordered} matches {
+                    ELEMENT[at0002] occurrences matches {0..1} matches {
+                        value existence matches {1} matches {
+                            DV_BOOLEAN occurrences matches {1} matches {*}
+                        }
+                    }
+                    ELEMENT[at0003] occurrences matches {1} matches {
+                        value existence matches {1} matches {
+                            DV_TEXT occurrences matches {1} matches {*}
+                        }
+                    }
+                }
+            }
+        }
+    }
+ontology
+    term_definitions = <
+        ["en"] = <
+            items = <
+                ["at0000"] = <
+                    text = <"Bench inspection">
+                    description = <"Inspection of equipment in a training room.">
+                >
+                ["at0001"] = <
+                    text = <"Observations">
+                    description = <"Recorded findings.">
+                >
+                ["at0002"] = <
+                    text = <"Seal intact">
+                    description = <"Whether the training case seal is intact.">
+                >
+                ["at0003"] = <
+                    text = <"Comment">
+                    description = <"Inspection notes.">
+                >
+            >
+        >
+    >

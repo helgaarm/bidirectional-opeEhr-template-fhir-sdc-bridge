@@ -9,16 +9,18 @@ import java.util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 /**
- * Explicitly selected R4 4.0.1 definition adapter. No URL resolution or expression evaluation.
+ * Public R4 4.0.1 entry point and shared release-aware Questionnaire reader for VersionedFhir.
+ * Parses each source directly under its selected wire contract. No URL resolution or expression evaluation.
  * The form is independent of any clinical model. Consumers must honour the excluded item IDs.
  */
 public final class FhirR4Importer {
     public record Result(ObjectNode model, List<ConversionIssue> issues, Set<String> excluded) {}
 
     private static final JsonNodeFactory JSON = JsonNodeFactory.instance;
-    private static final String R4 = "4.0.1";
+    private final FhirRelease release;
     private static final String BASE = "http://hl7.org/fhir/StructureDefinition/Questionnaire";
     private static final String HIDDEN = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden";
+    private static final String TRANSLATION = "http://hl7.org/fhir/StructureDefinition/translation";
     private static final String SDC = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-";
     private static final Set<String> ROOT_FIELDS = Set.of("resourceType", "id", "meta", "implicitRules",
             "language", "text", "contained", "extension", "modifierExtension", "url", "identifier", "version",
@@ -31,9 +33,6 @@ public final class FhirR4Importer {
     private static final Set<String> META_FIELDS = Set.of("id", "extension", "versionId", "lastUpdated",
             "source", "profile", "security", "tag");
     private static final Set<String> CODING_FIELDS = Set.of("id", "system", "version", "code", "display", "userSelected");
-    private static final Set<String> TYPES = Set.of("group", "display", "boolean", "decimal", "integer",
-            "date", "dateTime", "time", "string", "text", "url", "choice", "open-choice", "attachment",
-            "reference", "quantity");
     private static final Set<String> PROJECTABLE = Set.of("group", "boolean", "text", "string", "integer", "quantity");
     private static final Set<String> OPERATORS = Set.of("exists", "=", "!=", ">", "<", ">=", "<=");
     private static final Set<String> OPTION_TYPES = Set.of("Integer", "Date", "Time", "String", "Coding", "Reference");
@@ -50,20 +49,25 @@ public final class FhirR4Importer {
     private final JsonNode source;
 
     public static Result importQuestionnaire(byte[] bytes) {
-        require(bytes != null && bytes.length <= 256 * 1024);
-        return new FhirR4Importer(bytes.clone()).read();
+        return importQuestionnaire(bytes, FhirRelease.R4);
     }
 
-    private FhirR4Importer(byte[] bytes) {
+    static Result importQuestionnaire(byte[] bytes, FhirRelease release) {
+        require(bytes != null && bytes.length <= 256 * 1024);
+        return new FhirR4Importer(bytes.clone(), release).read();
+    }
+
+    private FhirR4Importer(byte[] bytes, FhirRelease release) {
+        this.release = release;
         source = JsonIO.parseDefinition(bytes);
         require("Questionnaire".equals(source.path("resourceType").textValue()));
         // version is the business version. It does not select a FHIR release.
-        require(!source.has("fhirVersion") && !source.has("versionAlgorithmString") &&
-                !source.has("versionAlgorithmCoding") && !source.has("copyrightLabel"));
-        language = source.has("language") ? text(source.get("language"), 48) : "und";
-        require(language.matches("[A-Za-z]{2,8}(-[a-zA-Z0-9]{1,8})*"));
-        try { new Locale.Builder().setLanguageTag(language); }
-        catch (IllformedLocaleException ex) { throw new IllegalArgumentException("invalid-language"); }
+        require(!source.has("fhirVersion") && !source.has("_fhirVersion"));
+        if (release != FhirRelease.R5)
+            require(!source.has("versionAlgorithmString") && !source.has("versionAlgorithmCoding")
+                    && !source.has("copyrightLabel") && !source.has("_copyrightLabel")
+                    && !source.has("_versionAlgorithmString"));
+        language = source.has("language") ? language(source.get("language")) : "und";
 
         String hash = Bridge.sha256(bytes);
         model.put("schemaVersion","0.1.0").put("id","q-" + hash).put("version","0.1.0");
@@ -72,7 +76,7 @@ public final class FhirR4Importer {
         model.putArray("bindings");
         model.putArray("context");
         var origin = model.putArray("sources").addObject().put("id","q")
-                .put("format","FHIR-Questionnaire").put("version",R4).put("sha256",hash);
+                .put("format","FHIR-Questionnaire").put("version",release.version).put("sha256",hash);
         if (source.has("id")) {
             String id = text(source.get("id"), 64);
             require(id.matches("[A-Za-z0-9.-]+"));
@@ -90,6 +94,8 @@ public final class FhirR4Importer {
 
     private Result read() {
         var root = new Scope(source, model, "");
+        if (release == FhirRelease.R5) r5Metadata(root);
+        translations(root, "_title", (ArrayNode) model.at("/metadata/title"));
         var status = text(source.path("status"), 16);
         require(Set.of("draft", "active", "retired", "unknown").contains(status));
         if (status.equals("retired") || status.equals("unknown")) {
@@ -138,7 +144,7 @@ public final class FhirR4Importer {
             }
             for (var value : array(meta,"profile")) {
                 String profile = uri(value);
-                if (profile.startsWith(BASE + "|")) require(profile.equals(BASE + "|" + R4));
+                if (profile.startsWith(BASE + "|")) require(profile.equals(BASE + "|" + release.version));
                 else if (!profile.equals(BASE)) root.block("constructs","Q_PROFILE_UNRESOLVED","/meta/profile");
             }
             if (meta.has("security")) root.block("constructs","Q_SECURITY_LABELS","/meta/security");
@@ -152,6 +158,33 @@ public final class FhirR4Importer {
         return new Result(model,List.copyOf(issues),Collections.unmodifiableSet(excluded));
     }
 
+    private void r5Metadata(Scope root) {
+        if (source.has("_versionAlgorithmString")) require(source.get("_versionAlgorithmString").isObject());
+        if (source.has("_copyrightLabel")) require(source.get("_copyrightLabel").isObject());
+        require(!source.has("versionAlgorithmCoding") ||
+                !source.has("versionAlgorithmString") && !source.has("_versionAlgorithmString"));
+        if (source.has("versionAlgorithmString")) {
+            text(source.get("versionAlgorithmString"), 8192);
+            root.loss("version", "Q_VERSION_ALGORITHM_INERT", "/versionAlgorithmString");
+        }
+        if (source.has("versionAlgorithmCoding")) {
+            var algorithm = source.get("versionAlgorithmCoding");
+            require(algorithm.isObject() && !algorithm.isEmpty());
+            if (algorithm.has("system")) uri(algorithm.get("system"));
+            if (algorithm.has("code")) text(algorithm.get("code"), 256);
+            if (algorithm.has("userSelected")) require(algorithm.get("userSelected").isBoolean());
+            for (String field : List.of("id", "display", "version"))
+                if (algorithm.has(field)) text(algorithm.get(field), 2048);
+            if (algorithm.properties().stream().anyMatch(e -> !CODING_FIELDS.contains(e.getKey())))
+                root.block("constructs", "Q_UNSUPPORTED_FIELD", "/versionAlgorithmCoding");
+            root.loss("version", "Q_VERSION_ALGORITHM_INERT", "/versionAlgorithmCoding");
+        }
+        if (source.has("copyrightLabel")) {
+            text(source.get("copyrightLabel"), 65536);
+            root.loss("metadata", "Q_COPYRIGHT_LABEL_METADATA_ONLY", "/copyrightLabel");
+        }
+    }
+
     private void visit(Scope parent, int depth) {
         int order = 0;
         for (JsonNode raw : array(parent.raw,"item")) {
@@ -162,7 +195,9 @@ public final class FhirR4Importer {
             var edges = new ArrayList<String>();
             dependencies.put(link,edges);
             String type = text(raw.path("type"), 32);
-            require(TYPES.contains(type) && !raw.has("disabledDisplay") && !raw.has("answerConstraint"));
+            require(release.itemType(type));
+            if (release != FhirRelease.R5) require(!raw.has("disabledDisplay") && !raw.has("answerConstraint")
+                    && !raw.has("_disabledDisplay") && !raw.has("_answerConstraint"));
             boolean group = type.equals("group"), display = type.equals("display");
             require(!group || raw.has("item"));
             if (display) require(!raw.has("item") && !raw.has("code") && !raw.has("required") &&
@@ -185,6 +220,7 @@ public final class FhirR4Importer {
                 label(item,"labels","Unlabelled item","und");
                 scope.block("labels","Q_MISSING_LABEL","");
             }
+            translations(scope, "_text", (ArrayNode) item.get("labels"));
             if (raw.has("prefix")) {
                 text(raw.get("prefix"),8192);
                 scope.loss("constructIds","Q_PREFIX_METADATA_ONLY","/prefix");
@@ -203,7 +239,7 @@ public final class FhirR4Importer {
                 scope.block("kind",display ? "Q_DISPLAY_ONLY" : "Q_UNSUPPORTED_TYPE","/type");
             if (!group && raw.has("item"))
                 scope.block("kind","Q_ANSWER_CHILDREN","/item");
-            if (raw.has("code")) concepts(scope);
+            if (raw.has("code")) codings(scope, false);
             answers(scope,type);
             scope.retain();
             if (scope.blocked) excluded.add(id);
@@ -211,11 +247,64 @@ public final class FhirR4Importer {
         }
     }
 
-    /** The only source of item concepts is item.code. Do not drop competing or partial codings silently. */
-    private void concepts(Scope scope) {
+    /** Only simple translations of title/text become labels. No language fallback or markdown interpretation. */
+    private void translations(Scope scope, String field, ArrayNode labels) {
+        if (!scope.raw.has(field)) return;
+        var primitive = scope.raw.get(field);
+        require(primitive.isObject());
+        var seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        seen.add(labels.get(0).get("language").textValue());
+        var translated = JSON.arrayNode();
+        boolean supported = true;
+        for (var ext : array(primitive, "extension")) {
+            if (!TRANSLATION.equals(ext.path("url").textValue())) continue;
+            if (ext.properties().stream().anyMatch(e -> !Set.of("id", "url", "extension").contains(e.getKey())))
+                supported = false;
+            String tag = null, value = null;
+            boolean hasContent = false;
+            for (var part : array(ext, "extension")) {
+                if (part.properties().stream().anyMatch(e ->
+                        !Set.of("id", "url", "valueCode", "valueString").contains(e.getKey()))) supported = false;
+                switch (part.path("url").asText()) {
+                    case "lang" -> {
+                        require(tag == null);
+                        tag = language(part.path("valueCode"));
+                    }
+                    case "content" -> {
+                        require(!hasContent);
+                        hasContent = true;
+                        if (part.has("valueMarkdown")) {
+                            text(part.get("valueMarkdown"), 65536);
+                            supported = false;
+                        }
+                        else value = text(part.path("valueString"), 8192);
+                    }
+                    default -> supported = false;
+                }
+            }
+            require(tag != null && hasContent);
+            if (!seen.add(tag)) supported = false;
+            translated.addObject().put("language", tag).put("text", value);
+        }
+        if (translated.isEmpty()) return;
+        supported &= translated.size() + labels.size() <= 128;
+        if (supported) labels.addAll(translated);
+        scope.block(scope.target == model ? "title" : "labels",
+                supported ? "Q_TRANSLATION_NOT_IN_OPT" : "Q_TRANSLATION_EVIDENCE_ONLY", "/" + field);
+    }
+
+    /** Keep answer codes separate from item concepts. Never promote just a subset of the list. */
+    private void codings(Scope scope, boolean options) {
         var terms = JSON.arrayNode();
         boolean complete = true;
-        for (var coding : array(scope.raw,"code")) {
+        String field = options ? "answerOption" : "code";
+        String property = options ? "options" : "concepts";
+        for (var row : array(scope.raw, field)) {
+            var coding = options ? row.path("valueCoding") : row;
+            if (coding.isMissingNode()) {
+                complete = false;
+                continue;
+            }
             require(coding.isObject() && !coding.isEmpty());
             if (coding.has("userSelected")) require(coding.get("userSelected").isBoolean());
             String system = coding.has("system") ? uri(coding.get("system")) : null;
@@ -229,12 +318,12 @@ public final class FhirR4Importer {
                 continue;
             }
             var term = terms.addObject().put("scope","system").put("system",system).put("code",code)
-                    .put("language",language).put("purpose","concept").put("status","unresolved");
+                    .put("language",language).put("purpose",options ? "answer" : "concept").put("status","unresolved");
             if (version != null) term.put("version",version);
             if (display != null) term.put("display",display);
         }
-        if (complete) scope.target.set("concepts",terms);
-        else scope.block("concepts","Q_CODING_INCOMPLETE","/code");
+        if (complete && (!options || terms.valueStream().distinct().count() == terms.size())) scope.target.set(property,terms);
+        else scope.block(property,"Q_CODING_INCOMPLETE","/" + field);
     }
 
     /** Keep constraints as source evidence. A constraint cannot become an unconstrained answer. */
@@ -243,6 +332,24 @@ public final class FhirR4Importer {
         var initial = array(raw,"initial");
         var options = array(raw,"answerOption");
         boolean repeats = raw.path("repeats").asBoolean();
+        if (raw.has("_disabledDisplay")) require(raw.get("_disabledDisplay").isObject());
+        if (raw.has("_answerConstraint")) require(raw.get("_answerConstraint").isObject());
+        if (raw.has("disabledDisplay")) {
+            require(Set.of("hidden", "protected").contains(text(raw.get("disabledDisplay"), 16)));
+            scope.block("constructIds", "Q_DISABLED_DISPLAY_UNSUPPORTED", "/disabledDisplay");
+        }
+        if (raw.has("answerConstraint")) {
+            require(!type.equals("group") && !type.equals("display"));
+            String code = switch (text(raw.get("answerConstraint"), 32)) {
+                case "optionsOnly" -> "Q_OPTIONS_ONLY";
+                case "optionsOrType" -> "Q_OPTIONS_OR_TYPE";
+                case "optionsOrString" -> "Q_OPTIONS_OR_STRING";
+                default -> throw new IllegalArgumentException("invalid-answer-constraint");
+            };
+            scope.block("options", code, "/answerConstraint");
+            if (!raw.has("answerOption") && !raw.has("answerValueSet"))
+                scope.block("options", "Q_ANSWER_SOURCE_UNRESOLVED", "/answerConstraint");
+        }
         if (raw.has("maxLength")) {
             var max = raw.get("maxLength");
             require(Set.of("boolean","decimal","integer","string","text","url","open-choice").contains(type)
@@ -250,7 +357,7 @@ public final class FhirR4Importer {
             scope.block("constructIds","Q_MAX_LENGTH","/maxLength");
         }
         if (raw.has("answerValueSet") || raw.has("answerOption")) {
-            require(Set.of("choice","open-choice","integer","date","time","string","decimal","dateTime",
+            require(release.coded(type) || Set.of("integer","date","time","string","decimal","dateTime",
                     "quantity").contains(type));
             if (raw.has("answerValueSet")) {
                 require(!raw.has("answerOption"));
@@ -268,12 +375,16 @@ public final class FhirR4Importer {
                     }
                 }
                 require(repeats || selected <= 1);
+                if (release != FhirRelease.R4 && release.coded(type)) codings(scope, true);
                 scope.block("options","Q_ANSWER_OPTIONS","/answerOption");
             }
         }
         if (raw.has("initial")) {
             require(repeats || initial.size() == 1);
-            for (var row : initial) require(compatible(type,valueType(row,"value")));
+            for (var row : initial) {
+                require(answerCompatible(raw, valueType(row, "value")));
+                if (release == FhirRelease.R5) require(!row.path("valueQuantity").has("comparator"));
+            }
             scope.block("initial","Q_INITIAL_VALUE","/initial");
         }
     }
@@ -310,6 +421,12 @@ public final class FhirR4Importer {
         };
     }
 
+    // optionsOrString permits another response datatype. The listed options still match the item type.
+    private static boolean answerCompatible(JsonNode item, String suffix) {
+        return compatible(item.get("type").textValue(), suffix)
+                || suffix.equals("String") && item.path("answerConstraint").asText().equals("optionsOrString");
+    }
+
     /** Resolve references after indexing, including forward references. Never evaluate conditions. */
     private void checkDependencies() {
         for (var entry : links.entrySet()) {
@@ -326,7 +443,7 @@ public final class FhirR4Importer {
                 String op = text(rule.path("operator"),6);
                 String answer = valueType(rule,"answer");
                 require(OPERATORS.contains(op) && !answer.equals("Attachment") && !answer.equals("Uri"));
-                require(op.equals("exists") ? answer.equals("Boolean") : compatible(type,answer));
+                require(op.equals("exists") ? answer.equals("Boolean") : answerCompatible(links.get(ref),answer));
                 dependencies.get(entry.getKey()).add(ref);
             }
         }
@@ -372,7 +489,8 @@ public final class FhirR4Importer {
             boolean unknown = false;
             for (var e : raw.properties()) {
                 if (e.getKey().equals("item")) continue;
-                if (!keys.contains(e.getKey()) && !e.getKey().startsWith("_")) unknown = true;
+                if (!keys.contains(e.getKey()) && !e.getKey().startsWith("_")
+                        && !release.r5Field(root, e.getKey())) unknown = true;
                 fields.set(e.getKey(),e.getValue());
             }
             String payload = fields.toString();
@@ -394,7 +512,7 @@ public final class FhirR4Importer {
             }
             String key = root ? "q-envelope" : "raw-" + id;
             var construct = constructs.addObject().put("id",key)
-                    .put("namespace","urn:openehr-fhir-bridge:questionnaire-fields").put("version",R4)
+                    .put("namespace","urn:openehr-fhir-bridge:questionnaire-fields").put("version",release.version)
                     .put("required",blocked).put("modifier",modifier || inactive || raw.has("enableWhen") || raw.has("implicitRules"))
                     .put("preservation",blocked ? "unsupported" : "metadata").put("mediaType","application/json")
                     .put("payload",payload).put("sha256",Bridge.sha256(payload.getBytes(UTF_8)));
@@ -468,6 +586,14 @@ public final class FhirR4Importer {
 
     private static boolean canonicalVersion(String version) {
         return version.matches("[A-Za-z0-9][A-Za-z0-9_.+-]{0,95}");
+    }
+
+    private static String language(JsonNode node) {
+        String tag = text(node, 48);
+        require(tag.matches("[A-Za-z]{2,8}(-[a-zA-Z0-9]{1,8})*"));
+        try { new Locale.Builder().setLanguageTag(tag); }
+        catch (IllformedLocaleException ex) { throw new IllegalArgumentException("invalid-language"); }
+        return tag;
     }
 
     private static String linkId(JsonNode value) {

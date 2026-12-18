@@ -1,0 +1,178 @@
+[
+  {
+    "case": "finite",
+    "reader": "opt14",
+    "sourceSha256": "7286b0fc7dcf6e179eceb3f7d95f522cc38ef75a604d5f68777ce7138b69cb4b",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "7aac6211baf8a687abe001c8823fab2e5339fc3899871fbe906a03bd4bc00840",
+    "structural": {
+      "total": 7,
+      "projected": 5,
+      "metadataOnly": 2,
+      "formItems": 4
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "units",
+    "reader": "opt14",
+    "sourceSha256": "93ce4fa9a55a9268c96ff23d7ce10a66c7265dfdaa5e0c9a84bbdf4aeb52cc8e",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "0d7dd043189cf16ca67284232e2773d2ee94e86d91f2978e95917572e643c0b7",
+    "structural": {
+      "total": 7,
+      "projected": 5,
+      "metadataOnly": 2,
+      "formItems": 4
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "optional",
+    "reader": "opt14",
+    "sourceSha256": "96ce16f6478729742e46739e2f6dda21b198f66925ccc257b42005f409f9173b",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "5778d87f3aa629a917b77da0e7daa88edaa6efdec86ef9024aa133eb1c84e4fc",
+    "structural": {
+      "total": 7,
+      "projected": 5,
+      "metadataOnly": 2,
+      "formItems": 4
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "coded",
+    "reader": "opt14",
+    "sourceSha256": "2d935b79aac60e60d21ecc65b373b85cba9430337961d6d78fc9d38eb2534847",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "c7c6331d54747c2f9ff843b5935a50a6b3a51f9d776cf1dcd0311ac2830ada21",
+    "structural": {
+      "total": 8,
+      "projected": 6,
+      "metadataOnly": 2,
+      "formItems": 4
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "legacy",
+    "reader": "adl14",
+    "sourceSha256": "6aea42888470725fbe4ce24a61e70334e2083250b760683e5a600a776541fc7b",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "0c864109195d182958b561ae468fb21e48ee717308c4abc3c97d186af41f416e",
+    "structural": {
+      "total": 6,
+      "projected": 5,
+      "metadataOnly": 1,
+      "formItems": 3
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "translated",
+    "reader": "adl2",
+    "sourceSha256": "61a58544ecbaa8bfd978cc181a6d4051267bc11a33abb397f9de9978af03b022",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "76bc481cc417aa972ab61d133163bcbed6201f9aabd2c53259bd181f5f170802",
+    "structural": {
+      "total": 6,
+      "projected": 5,
+      "metadataOnly": 1,
+      "formItems": 3
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "bound",
+    "reader": "oet",
+    "sourceSha256": "e3876e0681c52ee835031ebd692919da45aebed937d4066cfba49a1628a77cb4",
+    "dependencySha256": "6aea42888470725fbe4ce24a61e70334e2083250b760683e5a600a776541fc7b",
+    "version": "4.3.0",
+    "targetSha256": "0494fef0628268461c5c274dee573f683061d2cb4ee1e3282833a394b54304a7",
+    "structural": {
+      "total": 6,
+      "projected": 5,
+      "metadataOnly": 1,
+      "formItems": 3
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "bokmal",
+    "reader": "adl2",
+    "sourceSha256": "61a58544ecbaa8bfd978cc181a6d4051267bc11a33abb397f9de9978af03b022",
+    "dependencySha256": null,
+    "version": "4.3.0",
+    "targetSha256": "345041622c71287c9d0abd6db919b55b051bffb2e9082ec9859204c70187b8f6",
+    "structural": {
+      "total": 6,
+      "projected": 5,
+      "metadataOnly": 1,
+      "formItems": 3
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "operational",
+    "reader": "opt2",
+    "sourceSha256": "5f5f7836d15600e11ec73b8942eabcf9548c3fe37924e484a7bcdc0bfdce7460",
+    "dependencySha256": null,
+    "version": "5.0.0",
+    "targetSha256": "dd7cf29bc26fff5d6cc20b5ccd79cac15b69dd210be37e5752021d68e5860638",
+    "structural": {
+      "total": 6,
+      "projected": 5,
+      "metadataOnly": 1,
+      "formItems": 3
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "nynorsk",
+    "reader": "adl2",
+    "sourceSha256": "61a58544ecbaa8bfd978cc181a6d4051267bc11a33abb397f9de9978af03b022",
+    "dependencySha256": null,
+    "version": "5.0.0",
+    "targetSha256": "10ec759bafdba5548e5ea89e90004939ee4d39ef1f7990d69a3ac252ebc7bf08",
+    "structural": {
+      "total": 6,
+      "projected": 5,
+      "metadataOnly": 1,
+      "formItems": 3
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "coded-r5",
+    "reader": "opt14",
+    "sourceSha256": "2d935b79aac60e60d21ecc65b373b85cba9430337961d6d78fc9d38eb2534847",
+    "dependencySha256": null,
+    "version": "5.0.0",
+    "targetSha256": "f836bc917027e6691ca050cddfe82a3dc070c078f4e2f62193cf1cc58a2fdc45",
+    "structural": {
+      "total": 8,
+      "projected": 6,
+      "metadataOnly": 2,
+      "formItems": 4
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  }
+]

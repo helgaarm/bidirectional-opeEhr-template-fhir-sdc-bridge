@@ -1,0 +1,79 @@
+{
+  "id": "versioned-fhir-generic-storage",
+  "version": "0.1.0",
+  "status": "draft",
+  "direction": "reverse",
+  "source": {
+    "format": "FHIR-Questionnaire",
+    "versions": [
+      "4.3.0",
+      "5.0.0"
+    ]
+  },
+  "target": {
+    "format": "openEHR-OPT",
+    "version": "XML-v1",
+    "namespace": "http://schemas.openehr.org/v1"
+  },
+  "scope": "Generic questionnaire answer storage for clinical review. No clinical entry type, code or context is inferred.",
+  "structure": [
+    "COMPOSITION",
+    "EVALUATION",
+    "ITEM_TREE"
+  ],
+  "rules": [
+    {
+      "type": "group",
+      "rmClass": "CLUSTER",
+      "classification": "structural",
+      "loss": "A present cluster must contain a nested item. A presentation group alone does not establish a clinical structure."
+    },
+    {
+      "type": "boolean",
+      "rmClass": "DV_BOOLEAN",
+      "classification": "conditional",
+      "loss": "Only a present boolean is represented. Absence, disablement and null flavours need separate review."
+    },
+    {
+      "type": "string",
+      "rmClass": "DV_TEXT",
+      "classification": "approximate",
+      "loss": "The short answer presentation and the FHIR string domain are not enforced."
+    },
+    {
+      "type": "text",
+      "rmClass": "DV_TEXT",
+      "classification": "conditional",
+      "loss": "Formatting, text length and absence constraints need separate review."
+    },
+    {
+      "type": "integer",
+      "rmClass": "DV_COUNT",
+      "classification": "approximate",
+      "loss": "A count assumes a discrete magnitude. Its allowed domain differs from a FHIR integer."
+    },
+    {
+      "type": "quantity",
+      "rmClass": "DV_QUANTITY",
+      "classification": "approximate",
+      "loss": "Units and precision require review. The draft cannot enforce SimpleQuantity in R5 or comparator semantics in R4B."
+    }
+  ],
+  "preconditions": [
+    "The caller selects FHIR R4B 4.3.0 or R5 5.0.0. The business version and version algorithm do not select a release.",
+    "The target is an unmanaged draft for review.",
+    "A reviewer must determine clinical intent, missingness, subject, timing and appropriate entry type."
+  ],
+  "excluded": "Withhold unsupported items and descendants, including translations, answer lists or constraints, conditions and disabled display rules. Keep the original forms of coded and open answers as evidence.",
+  "validation": [
+    "Validate against the selected FHIR release separately",
+    "Check draft XML independently",
+    "Human clinical review required before use"
+  ],
+  "examples": [
+    "examples/formats/fhir/intake-r4b.json",
+    "examples/formats/fhir/intake-r5.json",
+    "examples/formats/fhir/choices-r4b.json",
+    "examples/formats/fhir/choices-r5.json"
+  ]
+}

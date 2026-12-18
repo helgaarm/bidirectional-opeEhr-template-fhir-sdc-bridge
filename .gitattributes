@@ -1,5 +1,8 @@
 *.json text eol=lf
 *.adls text eol=lf
+*.adl text eol=lf
+*.opt text eol=lf
+*.oet text eol=lf
 *.mjs text eol=lf
 *.sh text eol=lf
 *.py text eol=lf

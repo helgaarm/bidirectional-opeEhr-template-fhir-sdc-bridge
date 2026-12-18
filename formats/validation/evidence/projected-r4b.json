@@ -1,0 +1,270 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "baseLockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "lockSha256": "bb7ac264788496556c0b2fe44aca055a770ae351cdf089e1c0b711026bd5ff0b",
+  "packages": [
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    },
+    {
+      "name": "hl7.fhir.r4b.core",
+      "version": "4.3.0",
+      "sha256": "56ade6affa774053e8e514d480944568705d93d9252e264888ee224907fe40e7"
+    }
+  ],
+  "fhir": "4.3.0",
+  "sdcExtensions": null,
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "cases": [
+    {
+      "case": "input-1",
+      "validatedBytesSha256": "0494fef0628268461c5c274dee573f683061d2cb4ee1e3282833a394b54304a7",
+      "inputSha256": "0494fef0628268461c5c274dee573f683061d2cb4ee1e3282833a394b54304a7",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-2",
+      "validatedBytesSha256": "345041622c71287c9d0abd6db919b55b051bffb2e9082ec9859204c70187b8f6",
+      "inputSha256": "345041622c71287c9d0abd6db919b55b051bffb2e9082ec9859204c70187b8f6",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "information",
+          "category": "Terminology_TX_NoValid_18",
+          "count": 4
+        },
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 4
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-3",
+      "validatedBytesSha256": "1af42439c9e4f9b2c820c99d8aaeaa572b04651b1dfc2f3945515bf7bee2c24b",
+      "inputSha256": "1af42439c9e4f9b2c820c99d8aaeaa572b04651b1dfc2f3945515bf7bee2c24b",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "duplicate-link",
+      "validatedBytesSha256": "25c584de20924b4426f979b60555fc86e74e76904450849fc67c575597df1851",
+      "expectedIssues": [
+        {
+          "severity": "error",
+          "category": "que-2",
+          "expression": "Questionnaire"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "que-2",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "empty-group",
+      "validatedBytesSha256": "9b65529c94d56371b6331cd260b45e96a17b77d0d69d561409e882adcfd8aeee",
+      "expectedIssues": [
+        {
+          "severity": "warning",
+          "category": "que-1b",
+          "expression": "Questionnaire.item[0]"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "que-1b",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "choice",
+      "validatedBytesSha256": "bf89887b74b1d497f1c837a01f980e8545a71c72d02d144241ba0b380f69aa0e",
+      "expectedIssues": [],
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "coding",
+      "validatedBytesSha256": "b1e03d9cce825704cb147f43ca32228c761b780613a6a16da5a917dff8e9afdb",
+      "expectedIssues": [
+        {
+          "severity": "error",
+          "category": "que-5",
+          "expression": "Questionnaire.item[0]"
+        },
+        {
+          "severity": "error",
+          "category": "UNABLE_TO_INFER_CODESYSTEM",
+          "expression": "Questionnaire.item[0].type"
+        },
+        {
+          "severity": "error",
+          "category": "Terminology_TX_NoValid_16",
+          "expression": "Questionnaire.item[0].type"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "Terminology_TX_NoValid_16",
+          "count": 1
+        },
+        {
+          "severity": "error",
+          "category": "UNABLE_TO_INFER_CODESYSTEM",
+          "count": 1
+        },
+        {
+          "severity": "error",
+          "category": "que-5",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "optional-maximum",
+      "validatedBytesSha256": "c8f4218373b623e9ff05e316d3bb7190b50f5610c0aab8a10bcd2f73d9ce0bc5",
+      "expectedIssues": [
+        {
+          "severity": "error",
+          "category": "Profile_EXT_Not_Here",
+          "expression": "Questionnaire.item[0]"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "Profile_EXT_Not_Here",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "TERMINOLOGY_TX_WARNING",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

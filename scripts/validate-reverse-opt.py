@@ -93,14 +93,14 @@ def unique(pairs):
     return obj
 
 
-def load(path):
+def load(path, fhir="4.0.1"):
     # Input is a private, bounded snapshot in both modes.
     doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
     model, opt, report = doc["canonical"], doc["opt"], doc["report"]
     source, = model["sources"]
     key = source["sha256"]
     require(source == report["source"] and source["format"] == "FHIR-Questionnaire"
-            and source["version"] == "4.0.1", "Unexpected source")
+            and source["version"] == fhir, "Unexpected source")
     require(report["mode"] == "extended" and report["status"] == "review"
             and report["strategy"] == "generic-storage" and opt["status"] == "draft"
             and report["conformanceClaims"] == [] and report["reviewRequired"]
@@ -175,8 +175,9 @@ def validate_local(args, schema, inspect, work):
     source, envelope = work / "source.json", work / "result.json"
     REPLAY["snapshot"](args.source, source)
     REPLAY["snapshot"](args.inputs[0], envelope)
-    REPLAY["replay"](args.m2.resolve(), work, source, envelope)
-    model, xml, report = load(envelope)
+    fhir = args.fhir or "4.0.1"
+    REPLAY["replay"](args.m2.resolve(), work, source, envelope, fhir)
+    model, xml, report = load(envelope, fhir)
     require(report["source"]["sha256"] == digest(source.read_bytes()), "Unexpected replay identity")
     root = parse(xml)
     require(root is not None and schema.validate(root), "Generated OPT failed XSD or XML guard")
@@ -187,6 +188,7 @@ def validate_local(args, schema, inspect, work):
             and wt["version"] == "2.3" and wt["tree"]["rmType"] == "COMPOSITION"
             and wt["tree"]["nodeId"] == model["clinical"]["nodes"][0]["archetypeId"], "Unexpected SDK root")
     print(json.dumps({"scope": "local-replayed-draft", **tool_versions(), "java": result["runtime"],
+                      **({"sourceFhir": fhir} if args.fhir else {}),
                       "replayVerified": True, "xsd": "valid", "xmlbeansValidation": "valid",
                       "sdkProjection": "2.3", "independentGraphCheck": "not-run"}, indent=2))
 
@@ -234,12 +236,15 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--cache", type=Path, default=os.environ.get("COMPARISON_CACHE", "/workspace/bridge-comparison-cache"))
     cli.add_argument("--fetch-only", action="store_true", help="Acquire locked tools only, without inputs")
-    cli.add_argument("--source", type=Path, help="Original R4 source for one local draft. Requires Java replay.")
+    cli.add_argument("--source", type=Path, help="Original Questionnaire for one local draft. Requires Java replay.")
+    cli.add_argument("--fhir", choices=("4.0.1", "4.3.0", "5.0.0"),
+                     help="Explicit Questionnaire release for --source (default 4.0.1)")
     cli.add_argument("--m2", type=Path, default=os.environ.get("BRIDGE_M2", ROOT / ".cache/m2"),
                      help="Locked core dependencies for --source")
     cli.add_argument("--wt-dir", type=Path, help="New directory for SDK Web Templates (same names as inputs)")
     cli.add_argument("inputs", type=Path, nargs="*")
     args = cli.parse_args()
+    require(not args.fhir or args.source, "--fhir requires --source")
     if args.fetch_only:
         require(not args.source and not args.wt_dir and not args.inputs, "Acquisition does not accept inputs or export options")
         prepare(args.cache.resolve(), True)

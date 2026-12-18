@@ -1,0 +1,62 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "equipment-label",
+  "language": "nb",
+  "title": "Merking av utstyr",
+  "status": "draft",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemExtractionContext",
+      "valueCode": "Device"
+    }
+  ],
+  "item": [
+    {
+      "linkId": "has-label",
+      "type": "boolean",
+      "text": "Har utstyret en etikett?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {"url": "lang", "valueCode": "nn"},
+              {"url": "content", "valueString": "Har utstyret ein etikett?"}
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {"url": "lang", "valueCode": "en"},
+              {"url": "content", "valueString": "Does the equipment have a label?"}
+            ]
+          }
+        ]
+      },
+      "code": [
+        {"system": "https://example.org/equipment", "version": "1", "code": "label-present"}
+      ],
+      "required": true
+    },
+    {
+      "linkId": "serial",
+      "type": "string",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Device#Device.serialNumber",
+      "text": "Serienummer på etiketten",
+      "enableWhen": [
+        {"question": "has-label", "operator": "=", "answerBoolean": true}
+      ]
+    },
+    {
+      "linkId": "copies",
+      "type": "integer",
+      "text": "Antall kopier av etiketten",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+          "valueExpression": {"language": "text/fhirpath", "expression": "1"}
+        }
+      ]
+    }
+  ]
+}

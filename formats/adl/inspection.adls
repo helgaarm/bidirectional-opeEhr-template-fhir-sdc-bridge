@@ -1,0 +1,113 @@
+archetype (adl_version=2.0.6; rm_release=1.1.0)
+    openEHR-EHR-EVALUATION.bench_check.v0.1.0
+language
+    original_language = <[ISO_639-1::en]>
+    translations = <
+        ["nb"] = <
+            language = <[ISO_639-1::nb]>
+            author = <
+                ["name"] = <"Bridge test team">
+            >
+        >
+        ["nn"] = <
+            language = <[ISO_639-1::nn]>
+            author = <
+                ["name"] = <"Bridge test team">
+            >
+        >
+    >
+description
+    original_author = <
+        ["name"] = <"Bridge test team">
+    >
+    lifecycle_state = <"unmanaged">
+    details = <
+        ["en"] = <
+            language = <[ISO_639-1::en]>
+            purpose = <"Synthetic bench inspection for parser tests.">
+        >
+        ["nb"] = <
+            language = <[ISO_639-1::nb]>
+            purpose = <"Syntetisk kontroll av utstyr for testing av parseren.">
+        >
+        ["nn"] = <
+            language = <[ISO_639-1::nn]>
+            purpose = <"Syntetisk kontroll av utstyr for testing av tolken.">
+        >
+    >
+definition
+    EVALUATION[id1] matches {
+        data existence matches {1} matches {
+            ITEM_TREE[id2] occurrences matches {1} matches {
+                items existence matches {1} cardinality matches {1..3; ordered} matches {
+                    ELEMENT[id3] occurrences matches {1} matches {
+                        value existence matches {1} matches {
+                            DV_BOOLEAN[id4] occurrences matches {1}
+                        }
+                    }
+                    ELEMENT[id5] occurrences matches {0..2} matches {
+                        value existence matches {1} matches {
+                            DV_TEXT[id6] occurrences matches {1}
+                        }
+                    }
+                }
+            }
+        }
+    }
+terminology
+    term_definitions = <
+        ["en"] = <
+            ["id1"] = <
+                text = <"Bench check">
+                description = <"Equipment in a training room.">
+            >
+            ["id2"] = <
+                text = <"Findings">
+                description = <"Recorded findings.">
+            >
+            ["id3"] = <
+                text = <"Seal intact">
+                description = <"Whether the training case seal is intact.">
+            >
+            ["id5"] = <
+                text = <"Note">
+                description = <"One observation.">
+            >
+        >
+        ["nb"] = <
+            ["id1"] = <
+                text = <"Utstyrskontroll">
+                description = <"Utstyr i et øvingsrom.">
+            >
+            ["id2"] = <
+                text = <"Funn">
+                description = <"Registrerte funn.">
+            >
+            ["id3"] = <
+                text = <"Forseglingen er intakt">
+                description = <"Om forseglingen på øvingskofferten er intakt.">
+            >
+            ["id5"] = <
+                text = <"Merknad">
+                description = <"Én observasjon.">
+            >
+        >
+        ["nn"] = <
+            ["id1"] = <
+                text = <"Utstyrskontroll">
+                description = <"Utstyr i eit øvingsrom.">
+            >
+            ["id2"] = <
+                text = <"Funn">
+                description = <"Registrerte funn.">
+            >
+            ["id3"] = <
+                text = <"Forseglinga er intakt">
+                description = <"Om forseglinga på øvingskofferten er intakt.">
+            >
+            ["id5"] = <
+                text = <"Merknad">
+                description = <"Éin observasjon.">
+            >
+        >
+    >
