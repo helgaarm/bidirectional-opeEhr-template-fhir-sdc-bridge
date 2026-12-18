@@ -2,7 +2,7 @@
 
 ## Milestone 10 assessment
 
-Use the [engineering checks and threat boundaries](engineering-assessment.md), [dependency and licence inventory](dependency-assessment.md), [advisory results](advisory-scan.md) and [local operations procedure](../tutorials/operations.md) together. Run untrusted readers only inside a separately reviewed isolation boundary. The current evidence covers synthetic engineering tests on trusted hosts. Patient use, network services and release remain blocked under [ADR 0014](../adr/0014-readiness-evidence.md).
+Use the [engineering checks and threat boundaries](engineering-assessment.md), [dependency and licence inventory](dependency-assessment.md), [advisory results](advisory-scan.md), [reader and workbench changes](milestone10-follow-up.md) and [local operations procedure](../tutorials/operations.md) together. Run untrusted readers only inside a separately reviewed isolation boundary. The current evidence covers synthetic engineering tests on trusted hosts. Patient use, network services and release remain blocked under [ADR 0014](../adr/0014-readiness-evidence.md).
 
 ## Milestone 9 Helsenorge boundary
 

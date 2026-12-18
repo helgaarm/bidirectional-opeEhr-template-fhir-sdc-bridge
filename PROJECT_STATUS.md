@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, production readiness assessment.** Local synthetic use only. [Engineering evidence](docs/research/milestone10-readiness.md) is available on the [Milestone 10 branch](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/milestone-10/production-readiness), based on the revised [Milestone 9 draft PR #10](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/10). Independent clinical validation remains open. No merge, release, clinical approval, NHN connection or submission.
+**Current milestone — 10, security follow-up to the production readiness assessment.** Local synthetic use only. The [security follow-up](docs/security/milestone10-follow-up.md) builds on [readiness draft PR #11](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/11). Independent clinical validation remains open. No merge, release, clinical approval, NHN connection or submission.
 
 ## Completed work
 
@@ -20,7 +20,13 @@
 
 ## Test results
 
-On 2026-12-18 the Milestone 10 checks passed locally. They include 10 inventory, six advisory, 10 security, eight clinical characterization, six benchmark, five runtime and six evidence tests. Two clean builds agreed. The host and Docker SDK rehearsal passed with zero HL7 errors and five warnings. The seven performance cases reproduced their expected bytes in 4,200 calls. All 14 data paths matched normalized values, six matched bytes. The 5,095 generic Java checks, 2,055 profile checks, eight profile integration tests and the instance, workbench, expression, SDC and discovery validator evidence replayed after the core Jackson update.
+### Security follow-up on 2026-12-18
+
+[OSV](docs/security/advisory-scan.md) reported zero matches on 374 current public versions and reproduced 40 advisory IDs on nine historical controls. The optional Java and TypeScript readers reproduced all 12 comparison cases each. Helsenorge tests retained six Structor outputs and 36 Refero 26.0.14 browser scenarios. The Refero 24.1.2 replay is retired. The refreshed [readiness record](validation/readiness/assessment.json) covers 280 registry components in the 299-component inventory. All 15 inventory, six advisory, eight acquisition, ten security, 14 HTTP and seven assessment tests passed. The production check still refuses with exit 2.
+
+### Milestone 10 baseline
+
+On 2026-12-18 the original Milestone 10 checks passed locally. They include 10 inventory, six advisory, 10 security, eight clinical characterization, six benchmark, five runtime and six evidence tests. Two clean builds agreed. The host and Docker SDK rehearsal passed with zero HL7 errors and five warnings. The seven performance cases reproduced their expected bytes in 4,200 calls. All 14 data paths matched normalized values, six matched bytes. The 5,095 generic Java checks, 2,055 profile checks, eight profile integration tests and the instance, workbench, expression, SDC and discovery validator evidence replayed after the core Jackson update.
 
 ### Milestone 9 baseline
 
@@ -57,7 +63,7 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
-[ADR 0014](docs/adr/0014-readiness-evidence.md) separates evidence from approval. The clinical review packet documents conflicting history context, medicine answers, event timing and carried-forward provenance. The base 13 packages returned no OSV matches after the core patch. Forty advisories remain in optional readers and tooling. The 320-component inventory is incomplete. SDK checks missed eight mutations. Retain independent checks and review all losses.
+[ADR 0014](docs/adr/0014-readiness-evidence.md) separates evidence from approval. The clinical review packet documents conflicting history context, medicine answers, event timing and carried-forward provenance. The package scan leaves embedded code, host and image contents, deployed reachability and independent security review open. The inventory still has three missing licence declarations, two file references and one conflict. SDK checks missed eight mutations. Retain independent checks and review all losses.
 
 [ADR 0013](docs/adr/0013-helsenorge-review.md) isolates Structor, Refero and Helsenorge repository conventions within the selected Helsenorge profile and keeps version checks, language evidence and exact replay local. Current NHN acceptance rules, QR canonical and itemControl conflicts, published slicing defects, deployed renderer behaviour, terminology rights and bilingual review remain unresolved. Strict Helsenorge export, profile assertions, catalogue access, real submissions and automatic clinical mapping remain disabled.
 
@@ -77,4 +83,4 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, remediate affected dependency sets, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.
+Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

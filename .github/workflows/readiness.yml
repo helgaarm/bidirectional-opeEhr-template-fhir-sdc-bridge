@@ -61,6 +61,6 @@ jobs:
           status=0
           python3 -B validation/readiness/assess.py --require-production || status=$?
           test "$status" -eq 2
-      - name: Optional fresh advisory check including historical tools
+      - name: Optional fresh advisory check with historical positive controls
         if: github.event_name == 'workflow_dispatch' && inputs.refresh_advisories
         run: timeout 160s python3 -IB validation/readiness/advisories/scan.py --scan

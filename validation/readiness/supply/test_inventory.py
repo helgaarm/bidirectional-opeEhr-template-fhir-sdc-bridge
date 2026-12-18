@@ -38,10 +38,53 @@ class InventoryTests(unittest.TestCase):
                          {"@fontsource-variable/inter", "@fontsource/ibm-plex-mono",
                           "react", "react-dom", "lucide-react", "scheduler"})
         self.assertTrue(all(c["licenses"] and c["hashes"] for c in required))
-        self.assertEqual(sum(c["scope"] == "optional" for c in rows), 78)
+        self.assertEqual(sum(c["scope"] == "optional" for c in rows), 77)
         self.assertTrue(all(c["scope"] == "excluded" for c in rows if c["name"] in {
             "@types/react", "csstype", "structor", "@helsenorge/refero", "validator_cli"}))
         self.assertTrue(all("hashes" not in c for c in rows if c["purl"].startswith("pkg:nuget/")))
+
+    def test_shared_annotations_and_distinct_parsers(self):
+        rows = inv.read("validation/readiness/supply/bridge.cdx.json")["components"]
+        aliases = [c for c in rows if c["name"] == "jackson-annotations"]
+        self.assertEqual(len(aliases), 1)
+        item = aliases[0]
+        self.assertEqual((item["scope"], item["version"]), ("required", "2.22"))
+        self.assertEqual({p["value"] for p in item["properties"] if p["name"] == "bridge:use"},
+                         {"core", "reader-java"})
+        self.assertEqual({p["name"]: p["value"] for p in item["properties"] if p["name"] != "bridge:use"},
+                         {"bridge:declared-license:core": "Apache-2.0",
+                          "bridge:declared-license:reader-java": "The Apache Software License, Version 2.0"})
+        for name in ("jackson-core", "jackson-databind"):
+            self.assertEqual({(c["group"], c["version"], c["scope"]) for c in rows if c["name"] == name},
+                             {("com.fasterxml.jackson.core", "2.22.4", "required"),
+                              ("com.fasterxml.jackson.core", "2.18.13", "optional"),
+                              ("tools.jackson.core", "3.1.8", "optional")})
+
+    def test_maven_alias_cannot_mask_conflicts(self):
+        core = inv.Package("maven", "lib", "1", "a" * 64, "Apache-2.0", "test")
+        alias = replace(core, licence="The Apache Software License, Version 2.0")
+        for other in (replace(alias, digest="b" * 64), replace(alias, licence=None),
+                      replace(alias, licence="The Apache Software License, Version 2.0; GPL")):
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                inv.render([(core, "core"), (other, "reader-java")])
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            inv.render([(core, "core"), (alias, "core")])
+
+    def test_separate_renderer_and_mapper_locks(self):
+        base = "validation/helsenorge/"
+        self.assertFalse((inv.ROOT / base / "refero/structor/package-lock.json").exists())
+        renderer = list(inv.npm(base + "refero", "refero-test", False))
+        mapper = list(inv.npm(base + "structor", "structor-mapper", False))
+        self.assertEqual((len(renderer), len(mapper)), (143, 60))
+        self.assertEqual([p.version for p, _ in renderer if p.name == "@helsenorge/refero"], ["26.0.14"])
+        self.assertFalse({"@helsenorge/refero", "dompurify", "csv-parse"} & {p.name for p, _ in mapper})
+        self.assertEqual({(p.name, p.version) for p, _ in renderer if p.finding() == "file-reference"},
+                         set(verify.REFERENCES))
+        current = inv.read("validation/readiness/supply/bridge.cdx.json")["components"]
+        for records, use in [(renderer, "refero-test"), (mapper, "structor-mapper")]:
+            refs = {c["purl"] for c in current if c["purl"].startswith("pkg:npm/")
+                    and {"name": "bridge:use", "value": use} in c["properties"]}
+            self.assertEqual(refs, {p.purl for p, _ in records})
 
     def test_matching_classpath_and_pom_required(self):
         tree = inv.read("core/dependencies.json")
@@ -121,6 +164,47 @@ class CacheTests(unittest.TestCase):
         jar.write_bytes(b"altered")
         with self.assertRaisesRegex(ValueError, "Digest mismatch"):
             verify.core(pkg, self.temp, jar.name)
+
+    def test_embedded_reader_metadata_drift(self):
+        jar = self.temp / "reader.jar"
+        with ZipFile(jar, "w") as archive:
+            archive.writestr("META-INF/maven/org.sample/library/pom.properties",
+                             "groupId=org.sample\nversion=1\nartifactId=library\n")
+            archive.writestr("META-INF/maven/org.sample/library/pom.xml",
+                             "<project><licenses><license><name>MIT</name></license></licenses></project>")
+        pkg = inv.Package("maven", "library", "1", sha256(jar.read_bytes()).hexdigest(), "MIT", "org.sample")
+        verify.reader(pkg, jar)
+        with self.assertRaisesRegex(ValueError, "identity"):
+            verify.reader(replace(pkg, version="2"), jar)
+        with self.assertRaisesRegex(ValueError, "POM licence"):
+            verify.reader(replace(pkg, licence="ISC"), jar)
+
+    def test_npm_archives_and_licence_reference_drift(self):
+        manifest = b'{"name":"test","version":"1","license":"SEE LICENSE IN LICENSE.md"}'
+        stream = io.BytesIO()
+        with tarfile.open(fileobj=stream, mode="w:gz") as archive:
+            for name, data in [("package.json", manifest), ("LICENSE.md", b"terms")]:
+                member = tarfile.TarInfo("package/" + name)
+                member.size = len(data)
+                archive.addfile(member, io.BytesIO(data))
+        pkg = inv.Package("npm", "test", "1", sha512(stream.getvalue()).hexdigest(), "SEE LICENSE IN LICENSE.md")
+        archives = verify.NpmArchives([self.temp])
+        archives.check(pkg, platform_only=True)
+        self.assertEqual(archives.absent, {pkg})
+        with self.assertRaisesRegex(ValueError, "Missing npm archive"):
+            archives.check(pkg, platform_only=False)
+        path = verify.tarball(self.temp, pkg.digest)
+        path.parent.mkdir(parents=True)
+        path.write_bytes(stream.getvalue())
+        with self.assertRaisesRegex(ValueError, "Archive metadata"):
+            archives.check(replace(pkg, version="2"), False)
+        with patch.dict(verify.REFERENCES, {("test", "1"): sha256(b"other terms").hexdigest()}):
+            with self.assertRaisesRegex(ValueError, "licence file"):
+                archives.check(pkg, False)
+        with patch.dict(verify.REFERENCES, {("test", "1"): sha256(b"terms").hexdigest()}):
+            archives.check(pkg, False)
+        self.assertEqual(archives.checked, {pkg})
+        self.assertFalse(archives.absent)
 
     def test_built_notices_and_font_required(self):
         pkg = inv.Package("npm", "font", "2", "0" * 128, "OFL-1.1")

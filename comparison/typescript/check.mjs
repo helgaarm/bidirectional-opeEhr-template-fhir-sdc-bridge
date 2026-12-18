@@ -8,6 +8,22 @@ const manifest = readFileSync(local('../fixtures/manifest.json'))
 const { cases } = JSON.parse(manifest)
 const report = JSON.parse(readFileSync(process.argv[2] ?? local('../results/typescript.json')))
 assert.equal(report.runner, 'typescript')
+const pin = JSON.parse(readFileSync(local('source.json')))
+const lock = readFileSync(local('package-lock.json'))
+assert.equal(report.library, pin.name)
+assert.equal(report.version, pin.version)
+assert.equal(report.archiveSha256, pin.sha256)
+assert.equal(report.sourceRevision, pin.sourceRevision)
+assert.equal(report.lockSha256, createHash('sha256').update(lock).digest('hex'))
+assert.deepEqual(report.dependencies, Object.entries(JSON.parse(lock).packages)
+  .filter(([path]) => path)
+  .map(([path, {version, license, integrity}]) => ({
+    name: path.slice('node_modules/'.length), version, license, integrity
+  })))
+assert.deepEqual(report.xmlParserImport, {
+  from: pin.directory + '/parser/legacy/xml_aom_mapper.ts',
+  to: 'node_modules/fast-xml-parser/src/fxp.js'
+})
 assert.equal(report.fixtureManifestSha256, createHash('sha256').update(manifest).digest('hex'))
 assert.deepEqual(report.cases.map(c => c.id), cases.map(c => c.id))
 

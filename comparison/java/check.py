@@ -1,13 +1,21 @@
 """Check the observed Java baseline, including known failure modes, against the separate oracle."""
+import argparse
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
+import runpy
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = (HERE.parent / "fixtures/manifest.json").read_bytes()
+# comparison/results/java.json at 0038b74fb0364858ad98e4e394d8eaf59e0b0a88
+MILESTONE1_SHA256 = "fca005953e95b9150444ec42246c1e2391f52c64c7d83d6bd058af8e87d5dfd8"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("report", type=Path, nargs="?", help="Current replay (defaults to the recorded result)")
+parser.add_argument("--milestone1", type=Path, help="Compare outcomes with the original Java result")
+args = parser.parse_args()
 baseline = json.loads((HERE.parent / "results/java.json").read_bytes())
-data = json.loads(Path(sys.argv[1]).read_bytes()) if len(sys.argv) > 1 else baseline
+data = json.loads(args.report.read_bytes()) if args.report else baseline
 
 
 def require(condition, message):
@@ -15,11 +23,35 @@ def require(condition, message):
         raise SystemExit(f"Java comparison drift: {message}")
 
 
+def observations(report):
+    cases = [{k: v for k, v in case.items() if k != "elapsedMs"} for case in report["cases"]]
+    # Comparing serialized forms keeps JSON booleans distinct from integer 0 and 1.
+    return json.dumps(cases, sort_keys=True, allow_nan=False)
+
+
+if args.milestone1:
+    original = args.milestone1.read_bytes()
+    require(sha256(original).hexdigest() == MILESTONE1_SHA256, "Milestone 1 result digest")
+    historical = json.loads(original)
+    for key in ("runner", "version", "sourceRevision", "fixtureManifestSha256", "hapiR4Serialization"):
+        require(data[key] == historical[key], f"Milestone 1 {key}")
+    require(observations(data) == observations(historical), "Milestone 1 observations")
+
+
 require(data["fixtureManifestSha256"] == sha256(MANIFEST).hexdigest(), "manifest")
-require(data["runtimeLockSha256"] == sha256((HERE / "runtime.tsv").read_bytes()).hexdigest(), "JAR lock")
-for key in ("runner", "version", "sourceRevision", "dependencies"):
+lock = HERE / "runtime.tsv"
+dependency = runpy.run_path(str(HERE.parents[1] / "scripts/comparison-java.py"))["dependency"]
+with lock.open(encoding="utf-8") as source:
+    dependencies = [dependency(row) for row in csv.DictReader(source, delimiter="\t")]
+require(data["runtimeLockSha256"] == baseline["runtimeLockSha256"] == sha256(lock.read_bytes()).hexdigest(),
+        "JAR lock")
+require(data["dependencies"] == baseline["dependencies"] == dependencies, "ordered JARs and licences")
+for key in ("runner", "version", "sourceRevision"):
     require(data[key] == baseline[key], key)
-require(data["hapiR4Serialization"] == {"decimalToken12_30": True, "booleanFalse": True}, "R4 scalars")
+for key, checks in (("hapiR4Serialization", {"decimalToken12_30", "booleanFalse"}),
+                    ("readerCompatibility", {"archieIsoDate", "traceStateEqualsGuavaMap"})):
+    for report in (data, baseline):
+        require(set(report[key]) == checks and all(report[key][flag] is True for flag in checks), key)
 expected = json.loads(MANIFEST)["cases"]
 require(len(expected) == len(data["cases"]) == len(baseline["cases"]), "case count")
 for fixture, entry, saved in zip(expected, data["cases"], baseline["cases"]):

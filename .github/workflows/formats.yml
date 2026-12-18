@@ -34,6 +34,11 @@ jobs:
           python3 scripts/formats.py prepare
           python3 scripts/comparison-fixtures.py --fetch
           bash comparison/typescript/prepare.sh
+      - name: Replay locked Java and TypeScript readers and reject stale installations
+        run: |
+          python3 scripts/comparison-java.py > "$RUNNER_TEMP/java.json"
+          python3 comparison/java/check.py "$RUNNER_TEMP/java.json"
+          node --test comparison/typescript/install.test.mjs
       - name: Check the unresolved temperature candidate against the pinned public Web Template
         run: |
           python3 scripts/core.py build

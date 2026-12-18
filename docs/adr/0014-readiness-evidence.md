@@ -22,7 +22,7 @@ flowchart LR
     I -.-> J[Separate owner decision]
 ```
 
-The [local Docker run](../tutorials/runtime-assessment.md) uses in-memory storage with a fixed synthetic snapshot. This makes retrieval repeatable without credentials or a remote route. A real CDR will need a separate assessment. Builds use fixed inputs and compare output bytes within one toolchain. Historical renderer locks remain isolated so newer dependencies cannot silently change observations.
+The [local Docker run](../tutorials/runtime-assessment.md) uses in-memory storage with a fixed synthetic snapshot. This makes retrieval repeatable without credentials or a remote route. A real CDR will need a separate assessment. Builds use fixed inputs and compare output bytes within one toolchain. The [security follow-up](../security/milestone10-follow-up.md) retires execution of the older Refero harness. Its results stay in version history. The Helsenorge mapper has an independent dependency lock. Historical vulnerable package versions serve as positive OSV controls without installing them. A version present in any active scope always counts there, even when a control matches the same advisory.
 
 ## Consequences
 

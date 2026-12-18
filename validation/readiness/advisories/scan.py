@@ -17,19 +17,25 @@ ROOT = HERE.parents[2]
 MANIFEST = 'validation/readiness/advisories/validator-classpath.txt'
 HL7 = 'scripts/hl7-validator.lock.json'
 ENDPOINT = 'https://api.osv.dev/v1/querybatch'
+BATCH_SIZE = 100
+# Verbatim advisory evidence at 0038b74fb0364858ad98e4e394d8eaf59e0b0a88.
+BASELINE = 'validation/readiness/advisories/baseline.json'
+BASELINE_SHA256 = '1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611'
 # Binds the ordered list of public coordinates, input digests and scope counts.
 # Review new coordinates locally before changing this.
-REVIEWED_SHA256 = 'f0058ac4074831d054ea3f5c1a93354164c68faf3bc7c33ff568d87650835356'
-CONTROLS = {
-    'com.fasterxml.jackson.core:jackson-core': 'GHSA-7hhh-6rmp-j9qf',
-    'com.fasterxml.jackson.core:jackson-databind': 'GHSA-cxp5-3px4-pw24',
-}
+REVIEWED_SHA256 = 'fea8da5d0f32039ddd421d7565d8a96fe730441671a176018ec6b011fabecc17'
+RETIRED = ROOT / 'validation/helsenorge/refero/structor'
 NPM = {
     'web': 'web-dev',
     'contracts/typescript': 'contracts',
     'comparison/typescript': 'comparison-ts',
     'validation/helsenorge/refero': 'refero',
-    'validation/helsenorge/refero/structor': 'structor',
+    'validation/helsenorge/structor': 'structor-mapper',
+}
+REQUIRED_SCOPES = {
+    'core', 'web', 'web-dev', 'readers', 'instance-checks', 'schema-checks', 'contracts',
+    'comparison-ts', 'comparison-net', 'refero', 'structor-mapper', 'build', 'actions',
+    'validator', 'validator-classpath', 'baseline',
 }
 # Public tags for actual workflow pins, checked against GitHub on 2026-12-18.
 ACTIONS = {
@@ -135,10 +141,6 @@ def coordinates(read):
         require(action in ACTIONS, 'unreviewed action revision')
         yield 'actions', ('GitHub Actions', action.split('@')[0], ACTIONS[action])
 
-    # Superseded pins from 0d6bd0e also serve as positive controls.
-    for name in CONTROLS:
-        yield 'baseline', ('Maven', name, '2.22.1')
-
 
 def source(path):
     if path == 'workflow-pins':
@@ -157,14 +159,31 @@ def inventory(load=source):
         inputs[path] = digest(data)
         return data.decode()
 
+    for name in ('package.json', 'package-lock.json'):
+        require(not (RETIRED / name).exists() and not (RETIRED / name).is_symlink(),
+                'retired renderer found, review scan scope')
+    previous = read(BASELINE)
+    require(inputs[BASELINE] == BASELINE_SHA256, 'baseline report changed')
+    controls = {(hit['ecosystem'], hit['name'], hit['version']): set(hit['ids'])
+                for hit in json.loads(previous)['matches']}
     scopes, counts = defaultdict(set), Counter()
     for scope, coordinate in coordinates(read):
         scopes[coordinate].add(scope)
         counts[scope] += 1
+    # A reintroduced version keeps every active scope, even as a control.
+    for coordinate in controls:
+        scopes[coordinate].add('baseline')
+    counts['baseline'] = len(controls)
+    require(set(counts) == REQUIRED_SCOPES, 'missing or unexpected scan scope')
+    ordered = sorted(scopes)
+    # Put a known-positive query in every batch so a blank batch fails.
+    for start, control in zip(range(0, len(ordered), BATCH_SIZE), sorted(controls)):
+        index = ordered.index(control)
+        ordered[start], ordered[index] = ordered[index], ordered[start]
     queries = [{'package': {'ecosystem': eco, 'name': name}, 'version': version}
-               for eco, name, version in sorted(scopes)]
+               for eco, name, version in ordered]
     return {'sha256': inputs, 'entries': dict(counts), 'queries': len(queries),
-            'querySha256': digest(encode(queries))}, scopes, queries
+            'querySha256': digest(encode(queries))}, scopes, queries, controls
 
 
 class RefuseRedirects(HTTPRedirectHandler):
@@ -205,22 +224,22 @@ def parse(reply, expected):
 
 
 def scan(load=source, send=post):
-    record, scopes, queries = inventory(load)
+    record, scopes, queries, controls = inventory(load)
     require(digest(encode(record)) == REVIEWED_SHA256 and 0 < len(queries) <= 500,
             'review public coordinates before sending')
     matches = []
-    for start in range(0, len(queries), 100):
-        batch = queries[start:start + 100]
+    for start in range(0, len(queries), BATCH_SIZE):
+        batch = queries[start:start + BATCH_SIZE]
         results = parse(send(batch), len(batch))
         for query, ids in zip(batch, results, strict=True):
+            name, version = query['package']['name'], query['version']
+            eco = query['package']['ecosystem']
+            key = (eco, name, version)
+            if key in controls:
+                require(controls[key].issubset(ids), 'baseline controls missing')
             if ids:
-                name, version = query['package']['name'], query['version']
-                eco = query['package']['ecosystem']
                 matches.append({'ecosystem': eco, 'name': name, 'version': version,
-                                'scopes': sorted(scopes[eco, name, version]), 'ids': ids})
-    controls = {hit['name']: hit['ids'] for hit in matches if 'baseline' in hit['scopes']}
-    require(all(expected in controls.get(name, []) for name, expected in CONTROLS.items()),
-            'baseline controls missing')
+                                'scopes': sorted(scopes[key]), 'ids': ids})
     return {**record, 'source': ENDPOINT, 'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
             'matches': matches}
 
@@ -235,7 +254,7 @@ def main():
     if args.classpath:
         print(classpath(args.classpath), end='')
     elif args.plan:
-        record, _, queries = inventory()
+        record, _, queries, _ = inventory()
         print(json.dumps({**record, 'reviewSha256': digest(encode(record)), 'coordinatesForReview': queries},
                          sort_keys=True, indent=2))
     else:

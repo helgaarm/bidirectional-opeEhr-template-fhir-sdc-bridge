@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -203,6 +204,68 @@ class WorkbenchTests(unittest.TestCase):
             with self.assertRaises(subprocess.TimeoutExpired):
                 serve.invoke([sys.executable, "-IB", "-c", "import time; time.sleep(10)"],
                              b"", self.work, env, 0.2)
+
+    def test_full_duplex_worker_at_exact_reply_limit(self):
+        # Force the parent to drain stdout before it can finish writing stdin.
+        program = """
+import sys
+sys.stdout.buffer.write(b'a' * int(sys.argv[1]))
+sys.stdout.buffer.flush()
+sys.stdout.buffer.write(sys.stdin.buffer.read())
+"""
+        data = bytes(range(256)) * 4096
+        prefix = serve.LIMIT - len(data)
+        code, out = serve.invoke([sys.executable, "-IB", "-c", program, str(prefix)],
+                                 data, self.work, serve.environment(self.work), 10)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(out), serve.LIMIT)
+        self.assertTrue(out == b"a" * prefix + data)
+
+    def test_worker_overflow_and_timeout_reap_and_redact(self):
+        # The overflow worker sends one extra byte then holds stdout open. The
+        # timeout worker closes stdout early. Neither should expose partial output.
+        program = """
+import os, sys, time
+from pathlib import Path
+data = sys.stdin.buffer.read()
+Path(sys.argv[1]).write_text(str(os.getpid()))
+if os.getpgrp() != os.getpid() or not os.path.samestat(os.fstat(2), os.stat(os.devnull)):
+    raise SystemExit(1)
+Path(os.environ['TMPDIR'], 'test-input').write_bytes(data)
+sys.stderr.buffer.write(data)
+sys.stderr.buffer.flush()
+sys.stdout.buffer.write(data)
+if sys.argv[2] == 'overflow':
+    sys.stdout.buffer.write(b'x' * (int(sys.argv[3]) + 1 - len(data)))
+sys.stdout.buffer.flush()
+if sys.argv[2] == 'timeout':
+    os.close(1)
+time.sleep(15)
+"""
+        invoke = serve.invoke
+        folders = []
+
+        def short_run(argv, data, cwd, env, timeout):
+            folders.append(Path(env["TMPDIR"]))
+            return invoke(argv, data, cwd, env, 2)
+
+        for mode, status, error in (("overflow", 500, "WORKER_FAILED"), ("timeout", 504, "TIMEOUT")):
+            with self.subTest(mode=mode):
+                pid_file = self.work / (mode + ".pid")
+                worker = [sys.executable, "-IB", "-c", program, pid_file, mode, str(serve.LIMIT)]
+                log = io.StringIO()
+                with patch.object(self.server, "worker", worker), patch.object(serve, "invoke", short_run), \
+                     patch.object(os, "killpg", wraps=os.killpg) as stop, redirect_stdout(log), redirect_stderr(log):
+                    self.assertEqual(self.post(dict(op="inspect", source="synthetic-secret"), status),
+                                     {"error": error})
+                self.assertEqual(log.getvalue(), "")
+                pid = int(pid_file.read_text())
+                stop.assert_called_once_with(pid, signal.SIGKILL)
+                with self.assertRaises(ChildProcessError):
+                    os.waitpid(pid, os.WNOHANG)
+                self.assertFalse(folders[-1].exists())
+                self.assertTrue(self.server.slot.acquire(False))
+                self.server.slot.release()
 
     def test_conversion_preserves_raw_output_and_blocked_report(self):
         result = self.post(conversion())

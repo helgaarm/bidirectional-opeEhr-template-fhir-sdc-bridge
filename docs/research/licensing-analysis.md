@@ -4,7 +4,7 @@
 
 ## Milestone 10 distribution review
 
-The [inventory and licence queue](../security/dependency-assessment.md) covers 320 locked components across three scopes. Four have missing declarations, four require a referenced licence file and one NuGet package has conflicting terms. Resolve notices, bundled dependencies, content and terminology rights for the exact artefacts under consideration. Keep the assessment image and dependencies local. Distribution is unapproved.
+The [inventory and licence queue](../security/dependency-assessment.md) covers 299 locked components across three scopes. Three have missing declarations, two require a referenced licence file and one NuGet package has conflicting terms. Resolve notices, bundled dependencies, content and terminology rights for the exact artefacts under consideration. Keep the assessment image and dependencies local. Distribution is unapproved.
 
 ## Milestone 9 Helsenorge review
 

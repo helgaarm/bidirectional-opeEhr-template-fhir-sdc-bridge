@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
-import re
+import runpy
 import subprocess
 import tempfile
 import time
@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "comparison/java"
 LOCK = SOURCE / "runtime.tsv"
 CENTRAL = "https://repo.maven.apache.org/maven2/"
+JARS = runpy.run_path(str(ROOT / "scripts/locked_jars.py"))
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -46,23 +47,26 @@ def download(relative):
 
 def jar(item, repository, fetch):
     relative = item["jar"]
-    if not re.fullmatch(r"(?:[A-Za-z0-9][A-Za-z0-9._-]*/)+[A-Za-z0-9._-]+\.jar", relative):
-        raise ValueError("Unexpected artifact path")
-    path = repository / relative
-    if path.resolve() != path:
-        raise ValueError(f"Symlink in artifact path: {relative}")
+    path = JARS["artifact"](repository, relative)
     if not path.exists():
         if not fetch:
             raise SystemExit(f"Missing {relative}. Use --fetch first.")
         content = download(relative)
-        if sha256(content).hexdigest() != item["sha256"]:
+        if len(content) > 32 * JARS["MIB"] or sha256(content).hexdigest() != item["sha256"]:
             raise ValueError(f"Download digest mismatch: {relative}")
         path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
-            out.write(content)
-        Path(out.name).replace(path)
-    if sha256(path.read_bytes()).hexdigest() != item["sha256"]:
-        raise ValueError(f"Cached artifact digest mismatch: {relative}")
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+                temporary = Path(out.name)
+                out.write(content)
+            JARS["verify"](temporary, item["sha256"])
+            temporary.replace(path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+    else:
+        JARS["verify"](path, item["sha256"])
     return str(path)
 
 

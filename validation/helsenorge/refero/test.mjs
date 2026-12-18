@@ -1,16 +1,15 @@
-import { build, normalizePath } from "vite"
-import { chromium } from "playwright-core"
 import { readFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { join } from "node:path"
 import assert from "node:assert/strict"
 
-const structor = process.argv[2] === "--structor"
-assert.deepEqual(process.argv.slice(2), structor ? ["--structor"] : [])
-const root = structor ? join(import.meta.dirname, "structor") : import.meta.dirname
+assert.equal(process.argv.length, 2, "Only the pinned Refero 26.0.14 renderer is supported")
+const root = import.meta.dirname
 const rendererDir = join(root, "node_modules/@helsenorge/refero")
 const { version } = JSON.parse(await readFile(join(rendererDir, "package.json")))
-assert.equal(version, structor ? "24.1.2" : "26.0.14")
+assert.equal(version, "26.0.14")
+const { build, normalizePath } = await import("vite")
+const { chromium } = await import("playwright-core")
 
 const fixtures = {
   nb: ["b7baf6914192fb3b4a588f4cbd0d66d787f2275bc4e56c47dcbf6dbee2175213", "a459e1ca10f6e2639cc649502c3118e0e3e7d752d7dbb567023162e9c21727c8"],
@@ -27,11 +26,6 @@ async function readFixture(folder, name, digest) {
 // Keep the complete renderer, including its worker and stylesheet, in memory.
 const [bundle] = await build({
   root,
-  // Resolve the shared host against the optional renderer's own React tree.
-  resolve: structor ? {
-    dedupe: ["@helsenorge/refero", "react", "react-dom", "react-redux", "redux"],
-    alias: { "@helsenorge/datepicker/components/DatePicker/": "@helsenorge/datepicker/components/DatePicker" },
-  } : undefined,
   configFile: false,
   publicDir: false,
   envDir: false,
@@ -262,7 +256,7 @@ async function lifecycle(browser, { nb, en }) {
   console.log("Same store retained Bokmål until the language prop changed")
 
   const before = page.workers().length
-  assert.equal(before, structor ? 0 : 1)
+  assert.equal(before, 1)
   await exercise(page, q, { initial: { flag: false, comment: null } })
   if (!page.workers().length) await page.waitForEvent("worker")
   assert.equal(page.workers().length, 1)

@@ -15,14 +15,16 @@ class AdvisoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((scan.HERE / 'osv.json').read_bytes())
+        cls.previous = json.loads((scan.HERE / 'baseline.json').read_bytes())
         with (scan.HERE / 'severity.tsv').open() as f:
             cls.details = {line['id']: line for line in csv.DictReader(f, delimiter='\t')}
 
     def test_replay_scope_and_input_binding(self):
-        # Reconstruct batch replies from the historical matches. Run today's
-        # inventory logic on them. No online lookups or installs in this test.
+        # The original finding set is independent of the latest OSV file.
+        # No lookups or installs. Any active match requires a new review.
         by_key = {(hit['ecosystem'], hit['name'], hit['version']): hit['ids']
-                  for hit in self.report['matches']}
+                  for hit in self.previous['matches']}
+        self.assertEqual(len(by_key), 9)
         batches = []
 
         def replay(batch):
@@ -34,29 +36,68 @@ class AdvisoryTests(unittest.TestCase):
                 ids = by_key.get(key, [])
                 results.append({'vulns': [{'id': i, 'modified': self.details[i]['modified']}
                                           for i in ids]} if ids else {})
+            self.assertIn('vulns', results[0])
             return {'results': results}
 
         actual = scan.scan(send=replay)
-        self.assertEqual(batches, [100] * 4)
+        self.assertEqual(batches, [100, 100, 100, 83])
         self.assertEqual({**actual, 'checkedAt': self.report['checkedAt']}, self.report)
         self.assertIsNotNone(datetime.fromisoformat(self.report['checkedAt']).tzinfo)
+        self.assertGreater(datetime.fromisoformat(self.report['checkedAt']),
+                           datetime.fromisoformat(self.previous['checkedAt']))
         self.assertEqual(set(self.details), {i for ids in by_key.values() for i in ids})
         self.assertEqual(Counter(row['severity'] for row in self.details.values()),
                          {'HIGH': 10, 'MODERATE': 22, 'LOW': 8})
         totals = Counter()
-        for hit in self.report['matches']:
+        for hit in self.previous['matches']:
             for scope in hit['scopes']:
                 totals[scope] += len(hit['ids'])
         self.assertEqual(totals, {'readers': 18, 'comparison-ts': 2, 'structor': 20, 'baseline': 7})
-        controls = [hit for hit in actual['matches'] if hit['scopes'] == ['baseline']]
+        self.assertEqual([hit['scopes'] for hit in actual['matches']], [['baseline']] * 9)
+
+        def new_finding(batch):
+            reply = replay(batch)
+            for query, result in zip(batch, reply['results'], strict=True):
+                if query['package']['name'] == 'fast-xml-parser' and query['version'] == '5.12.1':
+                    result['vulns'] = [{'id': 'TEST-1', 'modified': '2026-12-18T12:00:00Z'}]
+            return reply
+
+        fresh = scan.scan(send=new_finding)
+        self.assertIn(['comparison-ts'], [hit['scopes'] for hit in fresh['matches']])
+
+        # Reintroducing one vulnerable version must keep its active scope and
+        # fail the gate even if the lock change was reviewed for disclosure.
+        def reintroduce(path):
+            raw = scan.source(path)
+            if path == 'comparison/typescript/package-lock.json':
+                return raw.replace(b'5.12.1', b'5.11.2')
+            return raw
+
+        record, *_ = scan.inventory(reintroduce)
+        with patch.object(scan, 'REVIEWED_SHA256', scan.digest(scan.encode(record))):
+            regression = scan.scan(load=reintroduce, send=replay)
+        self.assertIn(['baseline', 'comparison-ts'], [hit['scopes'] for hit in regression['matches']])
         with patch('sys.argv', ['scan.py', '--scan']), patch('builtins.print'), patch.object(scan, 'scan') as run:
             run.return_value = actual
-            self.assertEqual(scan.main(), 1)
-            run.return_value = {**actual, 'matches': controls}
             self.assertEqual(scan.main(), 0)
+            run.return_value = fresh
+            self.assertEqual(scan.main(), 1)
+            run.return_value = regression
+            self.assertEqual(scan.main(), 1)
+
+        # Loss of a single historical finding must block even when all nine
+        # versions still have other advisory IDs in the results.
+        by_key['npm', 'dompurify', '3.3.2'] = by_key['npm', 'dompurify', '3.3.2'][1:]
+        with self.assertRaisesRegex(scan.Incomplete, 'controls'):
+            scan.scan(send=replay)
 
     def test_minimal_public_query_shape(self):
-        _, scopes, queries = scan.inventory()
+        record, scopes, queries, controls = scan.inventory()
+        self.assertEqual(set(record['entries']), scan.REQUIRED_SCOPES)
+        active = {key for key, uses in scopes.items() if uses != {'baseline'}}
+        self.assertEqual(len(active), 374)
+        self.assertEqual(Counter(eco for eco, _, _ in active),
+                         {'Maven': 174, 'npm': 177, 'NuGet': 9, 'PyPI': 7, 'GitHub Actions': 7})
         self.assertEqual(len(queries), len(scopes))
         for query in queries:
             self.assertEqual(set(query), {'package', 'version'})
@@ -67,14 +108,22 @@ class AdvisoryTests(unittest.TestCase):
             self.assertNotIn(root, names)
         self.assertIn('web-dev', scopes['npm', '@types/react', '19.3.4'])
         self.assertIn('web', scopes['npm', 'react', '19.3.1'])
-        self.assertEqual(scopes['Maven', 'com.fasterxml.jackson.core:jackson-core', '2.19.4'], {'readers'})
-        self.assertNotIn('core', scopes['Maven', 'com.fasterxml.jackson.core:jackson-core', '2.22.1'])
-        self.assertIn('core', scopes['Maven', 'com.fasterxml.jackson.core:jackson-core', '2.22.4'])
+        for key in controls:
+            self.assertEqual(scopes[key], {'baseline'})
+        for artifact in ('jackson-core', 'jackson-databind'):
+            name = 'com.fasterxml.jackson.core:' + artifact
+            self.assertIn('core', scopes['Maven', name, '2.22.4'])
+            self.assertIn('readers', scopes['Maven', name, '2.18.13'])
+        self.assertIn('comparison-ts', scopes['npm', 'fast-xml-parser', '5.12.1'])
+        self.assertIn('structor-mapper', scopes['npm', 'lexical', '0.35.0'])
+        self.assertIn('refero', scopes['npm', '@helsenorge/refero', '26.0.14'])
+        self.assertNotIn(('npm', '@helsenorge/refero', '24.1.2'), scopes)
 
     def test_review_before_disclosure(self):
         for path, old, new in [('core/dependencies.sha256', b'jackson-core', b'private-name'),
                                ('web/package-lock.json', b'registry.npmjs.org', b'unknown.invalid'),
                                ('workflow-pins', b'actions/', b'elsewhere/'),
+                               (scan.BASELINE, b'GHSA-', b'fake-'),
                                (scan.MANIFEST, b'ffbde7e6', b'00000000'),
                                ('contracts/typescript/package-lock.json', b'{', b' {')]:
             def load(name):
@@ -85,6 +134,15 @@ class AdvisoryTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 scan.scan(load=load, send=send)
             send.assert_not_called()
+        send = Mock()
+        with TemporaryDirectory() as folder, patch.object(scan, 'RETIRED', Path(folder)):
+            (Path(folder) / 'package-lock.json').touch()
+            with self.assertRaisesRegex(scan.Incomplete, 'retired'):
+                scan.scan(send=send)
+        with self.assertRaisesRegex(scan.Incomplete, 'scope'):
+            scan.scan(load=lambda path: b'' if path == 'comparison/java/runtime.tsv' else scan.source(path),
+                      send=send)
+        send.assert_not_called()
 
     def test_reject_incomplete_or_ambiguous_results(self):
         record = {'id': 'GHSA-test', 'modified': '2026-12-18T12:00:00Z'}

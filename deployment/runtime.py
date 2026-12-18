@@ -13,6 +13,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+JARS = runpy.run_path(str(ROOT / "scripts/locked_jars.py"))
 CASE = Path("examples/data/measurements")
 FIXTURES = {
     Path("mappings/openehr/r4-generic-storage.json"): "f28dfac6e9fdeeb844951b2a1ea7779a327e71f709812b4ccfbddc5b6ff5e9fa",
@@ -38,6 +39,7 @@ def copy(source, target, digest=None):
 def libraries(work, name, locks):
     # Retain jar order and keep SDK classes and bridge classes on separate JVM classpaths.
     jars = []
+    limit = (8 if name == "core" else 32) * JARS["MIB"]
     for manifest, cache in locks:
         with (ROOT / manifest).open() as stream:
             if manifest.endswith(".tsv"):
@@ -45,12 +47,18 @@ def libraries(work, name, locks):
             else:
                 entries = (line.split() for line in stream)
             for digest, entry in entries:
-                if not re.fullmatch(r"(?:[A-Za-z0-9][A-Za-z0-9._-]*/)+[A-Za-z0-9._-]+\.jar", entry):
-                    raise ValueError("Unexpected artifact path")
+                source = JARS["artifact"](cache, entry)
+                if source.stat().st_size > limit:
+                    raise ValueError("Oversized dependency")
                 jar = f"{name}/{Path(entry).name}"
-                copy(cache / entry, work / jar, digest)
-                jars.append(jar)
-    (work / f"{name}.cp").write_text(":".join(jars))
+                copy(source, work / jar)
+                jars.append((jar, digest))
+    # Check after staging every file so a manifest cannot silently add another dependency.
+    if not jars:
+        raise ValueError("Empty classpath")
+    for jar, digest in jars:
+        JARS["verify"](work / jar, digest, limit)
+    (work / f"{name}.cp").write_text(":".join(jar for jar, _ in jars))
 
 
 def stage(work):

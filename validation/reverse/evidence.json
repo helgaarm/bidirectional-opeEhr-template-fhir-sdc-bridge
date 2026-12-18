@@ -7,7 +7,7 @@
   "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
   "xmlbeans": "3.1.0",
   "ehrbaseSdk": "2.37.0",
-  "runtimeLockSha256": "dc9436a4d1394965307a515ec8f445ee791790c9bc7fc94cec8c00bcd18da5eb",
+  "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
   "cases": [
     {
       "fixture": "medication-intake",

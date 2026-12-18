@@ -3,6 +3,9 @@ import ca.uhn.fhir.parser.StrictErrorHandler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.google.common.collect.ImmutableMap;
+import com.nedap.archie.json.JacksonUtil;
+import io.opentelemetry.api.trace.TraceState;
 import java.io.StringReader;
 import java.lang.management.ManagementFactory;
 import java.nio.ByteBuffer;
@@ -10,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.Objects;
@@ -183,6 +187,15 @@ public final class Probe {
         output.put("booleanFalse", encoded.contains("\"valueBoolean\":false}"));
     }
 
+    // OPT alone misses Archie's naming strategy and time module. Only serialize
+    // a local constant here. No untrusted input, tracer, exporter or endpoint.
+    private static void readerCompatibility(ObjectNode output) throws Exception {
+        var date = JacksonUtil.getObjectMapper().writeValueAsString(LocalDate.of(2000, 1, 1));
+        output.put("archieIsoDate", "\"2000-01-01\"".equals(date));
+        var state = TraceState.builder().put("reader", "offline").build();
+        output.put("traceStateEqualsGuavaMap", ImmutableMap.of("reader", "offline").equals(state.asMap()));
+    }
+
     public static void main(String[] args) throws Exception {
         var manifest = Files.readAllBytes(Path.of(args[0]));
         var records = JSON.readTree(manifest);
@@ -218,6 +231,7 @@ public final class Probe {
                 if (line.startsWith("VmHWM:")) report.put("processMaxRssKiB", Long.parseLong(line.split("\\s+")[1]));
             }
         }
+        readerCompatibility(report.putObject("readerCompatibility"));
         JSON.writerWithDefaultPrettyPrinter().writeValue(System.out, report);
     }
 }

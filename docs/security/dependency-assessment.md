@@ -1,6 +1,12 @@
 # Dependency and licence assessment
 
-**2026-12-18 UTC · Redistribution remains blocked.** The [CycloneDX 1.6 SBOM](../../validation/readiness/supply/bridge.cdx.json) lists 320 distinct locked components. The [licence report](../../validation/readiness/supply/licences.tsv) records each package URL, use, declaration and review finding. Ten [offline tests](../../validation/readiness/supply/test_inventory.py) passed. The generated SBOM passed the published JSON schema check and both reports reproduced byte for byte. The [repository MIT licence](../../LICENSE) covers project code. It grants no rights to dependency bundles, instruments, terminology or external models.
+**2026-12-18 UTC · Redistribution remains blocked.** The [CycloneDX 1.6 SBOM](../../validation/readiness/supply/bridge.cdx.json) lists 299 distinct locked components. The [licence report](../../validation/readiness/supply/licences.tsv) records each package URL, use, declaration and review finding. Fifteen [offline tests](../../validation/readiness/supply/test_inventory.py) passed. The generated SBOM passed the published JSON schema check and both reports reproduced byte for byte. The [repository MIT licence](../../LICENSE) covers project code. It grants no rights to dependency bundles, instruments, terminology or external models.
+
+## Changes since the first assessment
+
+Revision `0038b74fb0364858ad98e4e394d8eaf59e0b0a88` records the original 320-component inventory and licence findings. The new locks removed 33 package URLs and introduced 12. Removed packages retain their historical findings. In particular, retiring the Refero 24.1.2 test removed `emitter-component` 1.1.2 and two old licence-file references from this inventory. Their previous terms remain unresolved.
+
+The Helsenorge test inputs now include a [143-entry Refero 26.0.14 lock](../../validation/helsenorge/refero/package-lock.json) and an independent [60-entry Structor mapper lock](../../validation/helsenorge/structor/package-lock.json). The mapper uses the same [pinned Structor source](../../validation/helsenorge/structor/replay.mjs). The MIT observation applies to its `web/LICENSE`. The [three profile packages](../../profiles/helsenorge/packages.lock.json) have separate terms. These Helsenorge-specific tests establish no generic form requirement or NHN acceptance.
 
 ## Scope and evidence
 
@@ -9,12 +15,14 @@ The inventory describes locked inputs for the Java library and local workbench, 
 | CycloneDX scope | Count | What was checked locally |
 |---|---:|---|
 | Required | 13 | Seven [core JARs](../../core/dependencies.sha256) matched the ordered [tree](../../core/dependencies.json), direct [POM](../../core/pom.xml) dependencies and SHA-256 pins. Each embedded Maven identity matched its locked coordinates. Six packages in the [web lock](../../web/package-lock.json) supply React, React DOM, scheduler, Lucide and two font families. The scanner followed required dependencies and peers, checked SHA-512 tarballs and compared installed package files to archive members. |
-| Optional | 78 | All 77 [reader JARs](../../comparison/java/runtime.tsv) matched SHA-256 pins. The report retains their POM licence strings. The OET reader uses lxml 6.1.1. Its installed version and licence metadata matched, with the wheel digest taken from the [Python lock](../../scripts/schema-requirements.txt). Treat enabled reader stacks as runtime dependencies for any deployment assessment. |
-| Excluded from runtime | 229 | Includes web tooling, type packages, [contract generation](../../contracts/typescript/package-lock.json), [comparison npm](../../comparison/typescript/package-lock.json), [Ehrtslib](../../comparison/typescript/source.json), [NuGet](../../comparison/dotnet/packages.lock.json), six further Python packages, [four instance JARs](../../validation/instances/openehr/runtime.tsv), the [HL7 validator](../../scripts/hl7-validator.lock.json), [FHIR definitions](../../formats/validation/packages.lock.json), [SDC](../../scripts/hl7-sdc-extensions.lock.json) and the isolated Helsenorge checks. |
+| Optional | 77 | All 77 [reader JARs](../../comparison/java/runtime.tsv) matched SHA-256 pins. One is already counted in the core. The remaining 76 plus the OET reader's [lxml 6.1.1](../../scripts/schema-requirements.txt) make 77 optional-only components. Treat enabled readers as runtime dependencies for deployment review. |
+| Excluded from runtime | 209 | Includes web tooling, type packages, [contract generation](../../contracts/typescript/package-lock.json), [comparison npm](../../comparison/typescript/package-lock.json), [Ehrtslib](../../comparison/typescript/source.json), [NuGet](../../comparison/dotnet/packages.lock.json), six further Python packages, [four instance JARs](../../validation/instances/openehr/runtime.tsv), the [HL7 validator](../../scripts/hl7-validator.lock.json), [FHIR definitions](../../formats/validation/packages.lock.json), [SDC](../../scripts/hl7-sdc-extensions.lock.json) and the isolated Helsenorge checks. |
 
-The Helsenorge-specific entries cover the [three locked packages](../../profiles/helsenorge/packages.lock.json), [Refero harness](../../validation/helsenorge/refero/package-lock.json), [second renderer lock](../../validation/helsenorge/refero/structor/package-lock.json) and [Structor mapper source](../../validation/helsenorge/structor/replay.mjs). The MIT observation for Structor comes from `web/LICENSE` in the pinned source. These tests establish no generic form requirement or NHN acceptance.
+### Identity and verification limits
 
-The optional cache check also verified the instance JARs, Ehrtslib and Structor source digests, validator digest and 16 distinct FHIR tarballs and their manifest declarations. It compared all seven installed Python distributions to the selected versions and declarations. The non-runtime npm entries use lock metadata, except for the two type packages checked with the web build. The nine NuGet entries use [observed declarations](../../comparison/results/dotnet.json). The NuGet lock's `contentHash` differs from the digest of the signed archive. The SBOM carries it as a separate property. This check does not restore NuGet or verify wheel bytes.
+- **Java.** The core and readers share exactly the same SHA-256 for Jackson Annotations 2.22. The SBOM preserves both declaration strings under `bridge:declared-license:core` and `bridge:declared-license:reader-java`. Only the exact Maven label `The Apache Software License, Version 2.0` is accepted as an alias for `Apache-2.0` on an overlap. Different hashes or incompatible terms stop generation. Jackson Core and Databind remain distinct at 2.22.4 in the core and 2.18.13 and 3.1.8 in the readers. Among the 77 reader and four instance archives, 55 included matching Maven identity properties and 20 included a direct POM licence declaration that the scanner compared to the lock. The remaining declarations rely on [Maven resolution evidence](../../comparison/java/lock.py).
+- **npm.** The Linux cache check verified SHA-512 tarballs and manifest identities and declarations for 139 of 177 distinct packages across all five locks, including fast-xml-parser 5.12.1. Only lock metadata was available for 38 optional platform packages. The scanner checked both referenced licence files against reviewed SHA-256 values. It reads archives without installing or executing dependencies.
+- **Other inputs.** The optional check verified Ehrtslib and Structor source digests, the validator digest and 16 distinct FHIR tarballs and their manifest declarations. It compared all seven installed Python distributions to the selected versions and declarations. The nine NuGet entries use [observed declarations](../../comparison/results/dotnet.json). NuGet's `contentHash` differs from the digest of the signed archive. The SBOM carries it as a separate property. This check does not restore NuGet or verify Python wheel bytes.
 
 ## Licence findings and required review
 
@@ -22,14 +30,14 @@ These are review categories, with one primary finding per component. A passing r
 
 | Finding | Count | Review before distribution |
 |---|---:|---|
-| Missing declaration | 4 | Obtain terms for the exact [Norwegian and NHN context packages](../research/helsenorge-packages.md), `emitter-component` 1.1.2 in the Structor test lock and the complete validator CLI bundle. The CLI contains many embedded notices. A root licence file for one embedded library cannot establish coverage of the bundle. |
+| Missing declaration | 3 | Obtain terms for the exact [Norwegian and NHN context packages](../research/helsenorge-packages.md) and the complete validator CLI bundle. The CLI contains many embedded notices. A root licence file for one embedded library cannot establish coverage of the bundle. |
 | Conflict | 1 | The [DotnetOpenEhr.Terminology notices](../../comparison/dotnet/NOTICES.md) conflict with the package declaration and underlying terminology terms. Keep the comparison package out of shipments pending clarification. |
-| File reference | 4 | The two versions each of fhirpath and @lhncbc/ucum-lhc refer to LICENSE.md. Review attribution, redistribution, endorsement limits and any included LOINC or UCUM content separately. |
+| File reference | 2 | Preserve the full `LICENSE.md` for fhirpath 5.2.3 and the prominent owner notice, conditions and disclaimer for @lhncbc/ucum-lhc 7.1.10. Review endorsement limits and any included [LOINC or UCUM content](../research/licensing-analysis.md) separately. |
 | Embedded material | 7 | Check all three Jackson Core versions, repackaged Apache Commons Validator, Lucide's MIT Feather subset alongside ISC, lxml native libraries and bundled resources, and DotnetOpenEhr.Bmm.Rm schemas. Follow the [core notice inventory](../../core/NOTICES.md) for numerical code, licence text and attribution. |
 | Font | 2 | Preserve OFL 1.1 terms and copyright notices. The built Inter and IBM Plex Mono WOFF2 files matched the installed originals. |
 | Content | 14 | Thirteen HL7 tarball manifests declare CC0-1.0 and the draft SDF package declares MIT. Check third-party resources, territorial restrictions and [terminology rights](../research/licensing-analysis.md) individually. |
-| Other terms | 38 | Review the precise text, including MPL, CDDL, GPL with exceptions, EPL, ambiguous BSD labels and multi-licence strings. No licence option was selected automatically. |
-| Notices | 250 | Preserve applicable copyright, permission, licence, change and NOTICE files. For itu and networknt the JAR scan used embedded POM declarations. Obtain the full applicable texts before bundling. |
+| Other terms | 37 | Review the precise text, including MPL, CDDL, GPL with exceptions, EPL, ambiguous BSD labels and multi-licence strings. No licence option was selected automatically. |
+| Notices | 233 | Preserve applicable copyright, permission, licence, change and NOTICE files. The itu and networknt scans used embedded POM declarations. Jackson JSR310 2.18.13 includes only a short Apache licence reference. Obtain the full applicable texts before bundling. |
 
 The [Vite notice builder](../../web/vite.config.ts) includes two `devOptional` type packages, @types/react and csstype, alongside the six production packages. The scanner verified all eight installed trees and the complete ordered licence block in the built JavaScript. This cannot establish coverage of additional code injected by build tools.
 
@@ -57,13 +65,19 @@ python3 validation/instances/openehr/validate.py --fetch-only
 bash comparison/typescript/prepare.sh
 python3 formats/validation/validate.py --fetch-only
 python3 validation/helsenorge/packages.py --fetch
+npm ci --prefix contracts/typescript --ignore-scripts --no-audit --no-fund
+npm ci --prefix validation/helsenorge/refero --ignore-scripts --no-audit --no-fund
+npm ci --prefix validation/helsenorge/structor --ignore-scripts --no-audit --no-fund
 ```
 
 Download the official [CycloneDX 1.6 schema](https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json) and [SPDX vocabulary](https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/spdx.schema.json) into a private directory named by `CDX_SCHEMA_DIR`. The [verifier](../../validation/readiness/supply/verify.py) pins both files by SHA-256 from the 2026-12-18 retrieval. The schema check uses the existing locked jsonschema and referencing packages with a local registry. Then run offline.
 
 ```sh
-python3 -B validation/readiness/supply/inventory.py --check --verify-bundle --verify-optional --schema "$CDX_SCHEMA_DIR"
+python3 -B validation/readiness/supply/inventory.py --check --verify-bundle --verify-optional \
+  --schema "$CDX_SCHEMA_DIR" --npm-archives "${npm_config_cache:-$HOME/.npm}" "$COMPARISON_CACHE/npm-cache"
 ```
+
+If the renderer or mapper uses a separate private npm cache, append its directory to `--npm-archives`. This mode checks the first cached copy of each package and fails on a missing tarball unless npm marks it optional with an OS or CPU restriction.
 
 After reviewing a lock change, replace `--check` with `--write` to regenerate the two reports. Review their diffs and any new obligations. The [generator](../../validation/readiness/supply/inventory.py) refuses inconsistent runtime locks, unexpected runtime declarations, malformed hashes and conflicting identities. The default check detects stale reports without opening external caches.
 

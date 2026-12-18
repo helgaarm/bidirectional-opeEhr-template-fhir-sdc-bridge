@@ -6,7 +6,7 @@
   "xmlbeans": "3.1.0",
   "schemaRelease": "ITS-XML 1.0.2",
   "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
-  "baseRuntimeLockSha256": "dc9436a4d1394965307a515ec8f445ee791790c9bc7fc94cec8c00bcd18da5eb",
+  "baseRuntimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
   "extraRuntimeLockSha256": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
   "cases": {
     "medicines": {

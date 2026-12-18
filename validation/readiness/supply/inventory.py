@@ -7,7 +7,7 @@ import csv
 import json
 import os
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import re
 from urllib.parse import quote
@@ -22,7 +22,7 @@ NPM = {
     "comparison/typescript": "comparison",
     "contracts/typescript": "contracts",
     "validation/helsenorge/refero": "refero-test",
-    "validation/helsenorge/refero/structor": "structor-test",
+    "validation/helsenorge/structor": "structor-mapper",
 }
 # Observed declarations checked against local artefacts in verification mode.
 CORE = {
@@ -180,7 +180,7 @@ def web_runtime(packages):
     return seen
 
 
-def npm(directory, use, check):
+def npm(directory, use, check, archives=None):
     root = read(directory + "/package.json")
     lock = read(directory + "/package-lock.json")
     packages = lock["packages"]
@@ -203,6 +203,9 @@ def npm(directory, use, check):
         require(entry["resolved"] == url, "Unexpected npm registry or tarball")
         require(entry["integrity"].startswith("sha512-"), "Expected SHA-512 integrity")
         pkg = Package("npm", name, version, sha512(entry["integrity"][7:]), entry.get("license"))
+        if archives is not None:
+            platform_only = entry.get("optional") and (entry.get("os") or entry.get("cpu"))
+            archives.check(pkg, platform_only)
         role = use
         if use == "web":
             role = "web-tool" if entry.get("dev") else "web-types" if entry.get("devOptional") else "web"
@@ -222,7 +225,7 @@ def others(check):
             for row in csv.DictReader(source, delimiter="\t"):
                 pkg = jar(row["jar"], row["sha256"], row["declaredLicences"])
                 if check:
-                    verify.file(cache / folder / row["jar"], pkg.digest)
+                    verify.reader(pkg, cache / folder / row["jar"])
                 yield pkg, use
 
     for line in (ROOT / "scripts/schema-requirements.txt").read_text().splitlines():
@@ -253,7 +256,7 @@ def others(check):
     digest = re.search(r'^const archiveHash = "([a-f0-9]{64})"$', replay, re.M)[1]
     if check:
         verify.structor(poc / f"structor-{revision[:7]}.tar.gz", digest, revision)
-    yield Package("github", "structor", revision, digest, "MIT", "helsenorge"), "structor-test"
+    yield Package("github", "structor", revision, digest, "MIT", "helsenorge"), "structor-mapper"
 
     hl7 = read("scripts/hl7-validator.lock.json")
     cli = hl7["validator"]
@@ -274,21 +277,41 @@ def others(check):
         yield pkg, "helsenorge-data" if entry in profiles else "fhir-data"
 
 
+def combine(ref, sources):
+    """Coalesce identical inputs and preserve the reviewed Maven alias on overlaps."""
+    distinct = set(sources.values())
+    labels = []
+    if len(distinct) > 1:
+        # Only this exact POM spelling is equivalent to the core's Apache ID.
+        # Equality still checks digest, coordinates and classifier.
+        distinct = {replace(p, licence="Apache-2.0")
+                    if p.ecosystem == "maven" and p.licence == "The Apache Software License, Version 2.0"
+                    else p for p in distinct}
+        require(len(distinct) == 1, "Conflicting digest or licence for " + ref)
+        labels = [{"name": "bridge:declared-license:" + role, "value": p.licence}
+                  for role, p in sorted(sources.items())]
+    pkg = distinct.pop()
+    component = pkg.component(set(sources))
+    component["properties"].extend(labels)
+    return pkg, component
+
+
 def render(records):
-    packages, roles = {}, {}
+    packages = {}
     for package, role in records:
         expected = 128 if package.ecosystem in {"npm", "nuget"} else 64
         require(re.fullmatch("[a-f0-9]+", package.digest) and len(package.digest) == expected, "Invalid digest")
         require(not re.search(r"[\t\r\n]", package.licence or ""), "Invalid declaration")
         ref = package.purl
-        require(packages.setdefault(ref, package) == package, "Conflicting digest or licence for " + ref)
-        roles.setdefault(ref, set()).add(role)
+        sources = packages.setdefault(ref, {})
+        require(sources.setdefault(role, package) == package, "Conflicting input within " + role)
     components, rows, findings = [], ["purl\tuses\tdeclaration\tfinding"], Counter()
     for ref in sorted(packages):
-        pkg = packages[ref]
-        components.append(pkg.component(roles[ref]))
+        sources = packages[ref]
+        pkg, component = combine(ref, sources)
+        components.append(component)
         findings[pkg.finding()] += 1
-        rows.append("\t".join([ref, ",".join(sorted(roles[ref])), pkg.licence or "-", pkg.finding()]))
+        rows.append("\t".join([ref, ",".join(sorted(sources)), pkg.licence or "-", pkg.finding()]))
     # One component per line keeps lock diffs local. No clock or random serial.
     head = {"$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
             "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
@@ -309,13 +332,19 @@ def main():
     parser.add_argument("--verify-runtime", action="store_true", help="Inspect JARs and npm archives and installation")
     parser.add_argument("--verify-bundle", action="store_true", help="Also check built notices and fonts")
     parser.add_argument("--verify-optional", action="store_true", help="Check reader and validation caches")
+    parser.add_argument("--npm-archives", type=Path, nargs="+", metavar="CACHE",
+                        help="Inspect every available lock tarball in these npm caches")
     parser.add_argument("--schema", type=Path, help="Directory containing pinned CycloneDX and SPDX schemas")
     args = parser.parse_args()
     runtime = args.verify_runtime or args.verify_bundle or args.write
     optional = args.verify_optional or args.write
     records = list(core(runtime))
+    archives = verify.NpmArchives(args.npm_archives) if args.npm_archives else None
     for directory, role in NPM.items():
-        records.extend(npm(directory, role, runtime))
+        records.extend(npm(directory, role, runtime, archives))
+    if archives:
+        print(f"Verified {len(archives.checked)} npm archives. "
+              f"{len(archives.absent)} platform options use lock evidence only.")
     records.extend(others(optional))
     if args.verify_bundle:
         verify.bundle(ROOT / "web", [p for p, use in records if use in {"web", "web-types"}])
