@@ -15,7 +15,10 @@ parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', '
                                        'validate-conversion', 'explain', 'inspect-r4', 'reverse',
                                        'verify-reverse', 'export-opt', 'explain-reverse', 'reuse', 'inspect-fhir',
                                        'reverse-fhir', 'verify-reverse-fhir', 'export-opt-fhir', 'explain-reverse-fhir',
-                                       'clinical-data', 'data-header', 'sdc', 'sdc-verify', 'sdc-export', 'sdc-explain'])
+                                       'clinical-data', 'data-header', 'sdc', 'sdc-verify', 'sdc-export', 'sdc-explain',
+                                       'semantic-discover', 'semantic-explain', 'semantic-draft', 'semantic-review',
+                                       'semantic-export', 'semantic-verify', 'semantic-request', 'semantic-assess',
+                                       'semantic-sample', 'semantic-simulate'])
 parser.add_argument('arguments', nargs='*')
 args = parser.parse_args()
 paths = []
@@ -57,7 +60,8 @@ if args.command != 'build':
     suites = ['ContractTests', 'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
               'ArchetypeReuseTests', 'ReverseTests', 'VersionedFhirTests', 'ResponseDataTests', 'CompositionDataTests',
               'ClinicalDataTests', 'SdcAqlTests', 'SdcPopulationTests', 'SdcExpressionTests',
-              'SdcObservationTests', 'SdcStatementTests']
+              'SdcObservationTests', 'SdcStatementTests', 'SemanticIndexTests', 'SemanticTerminologyTests',
+              'SemanticAdviceTests', 'SemanticBridgeTests']
     mains = ['org.openehr.bridge.' + name for name in (suites if args.command == 'test' else ['Main'])]
     for main in mains:
         run = subprocess.run(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,

@@ -1,8 +1,8 @@
 # Developer onboarding
 
-Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 6. Later milestones, merges and releases require authorization.
+Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 7. Later milestones, merges and releases require authorization.
 
-1. Check out `milestone-6/sdc-integration` or its reviewed successor. The draft builds on the unmerged Milestone 5 work.
+1. Check out `milestone-7/semantic-mapping` or its reviewed successor. The draft builds on the unmerged Milestone 6 work.
 2. Use Java 21, Python 3, Node 24 and .NET SDK 10.0.405 for the tested toolchain. Core acquisition also needs curl. The old PoC uses Node 22 or later.
 3. Run `python3 scripts/core.py --fetch test` once to acquire seven pinned runtime JARs. Subsequent runs omit `--fetch`. Use `--m2 PATH` for an existing verified cache. The helper invokes the JDK compiler module directly and needs no Maven installation.
 4. Follow the [canonical contract guide](../specifications/canonical-model-v1.md) to validate, assess, regenerate definitions and run independent schema and cross-language checks. Install the hash-locked Python test requirements in a Python 3.12 Linux x86-64 virtual environment; the supplied wheel hashes are platform-specific.
@@ -14,6 +14,7 @@ Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md).
 9. Run the [Milestone 4 guide](milestone4-formats.md) and [multi-release checks](../research/milestone4-validation.md). The [formats workflow](../../.github/workflows/formats.yml) explicitly downloads a pinned EHRbase temperature model into a private temporary directory for the reader tests. Keep that model and its derivatives outside the checkout.
 10. Run the [synthetic data walkthrough](milestone5-data.md) and [instance checks](../research/milestone5-validation.md). Keep the exact mapping, context, model and decimal-preserving data bytes together. Never substitute patient records.
 11. Run the [SDC walkthrough](milestone6-sdc.md), [cross-language examples](../../examples/sdc-clients/) and [validator checks](../research/milestone6-validation.md). Keep FHIR transaction previews in private temporary storage. Never submit them to a server.
+12. Run the [semantic mapping walkthrough](milestone7-semantic.md) and [offline checks](../research/milestone7-validation.md). Review the exact definitions, competing alternatives, decision digest and existing consumer before changing a test mapping. Keep the synthetic approval fixture separate from any governance process.
 
 The canonical CI workflow uses pinned action commits, a hashed Java runtime classpath, a locked TypeScript compiler and hash-locked Python dependencies. It compiles all three contract representations. Separate workflows exercise the discovery PoC, independent base R4 validation and reverse model checks.
 

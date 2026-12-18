@@ -1,6 +1,6 @@
 # Support matrix
 
-Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-conversion.md), [R4 reverse](../tutorials/milestone3-reverse.md), [expanded formats](../tutorials/milestone4-formats.md), [data conversion](../tutorials/milestone5-data.md) and [SDC](../tutorials/milestone6-sdc.md) guides. The Node PoC remains a separate historical experiment.
+Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-conversion.md), [R4 reverse](../tutorials/milestone3-reverse.md), [expanded formats](../tutorials/milestone4-formats.md), [data conversion](../tutorials/milestone5-data.md), [SDC](../tutorials/milestone6-sdc.md) and [semantic review](../tutorials/milestone7-semantic.md) guides. The Node PoC remains a separate historical experiment.
 
 | Capability | Current status | Future gate |
 |---|---|---|
@@ -10,7 +10,8 @@ Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-c
 | R4 Questionnaire JSON → canonical form | [Guarded R4 4.0.1 import](../mappings/questionnaire-import.md), all 16 item types inventoried, behaviour retained without execution | Custom profiles, release detection and XML |
 | R4 → proposed generic answer storage | [Draft OPT XML v1](../../validation/reverse/) checked with ITS-XML 1.0.2, XMLBeans and EHRbase. English, Bokmål or Nynorsk wrappers for a single-language source. Strict blocked. | Clinical entry role, missingness, units, semantics and full authoring validation |
 | R4 → draft ADL2 entry | [ADL 2.0.6, RM 1.1.0](../../validation/archetype/), EVALUATION subtree via Archie with separate Ehrtslib readback | Clinical review, governance and compilation of a complete model |
-| Reuse existing archetypes | [Explicit scoped references](../mappings/archetype-reuse.md) to supplied WT 2.3. Example proposals blocked. | Approved mappings, discovery, assembly and complete template validation |
+| Reuse existing archetypes | [Local discovery](../mappings/semantic-index.md) of selected archetype paths in 1–8 WT 2.3 files. [Review-only rules](../mappings/semantic-review.md) with a single target template and separate digest. | Direct CKM or ADL library search, template assembly, clinical authorization and validation |
+| Question code evidence | [R4 4.0.1 ConceptMap subset](../mappings/semantic-terminology.md), case-sensitive versioned identity, directional evidence, withheld conflicts | Reviewed clinical crosswalks, answer binding validation, terminology service and licensing |
 | OPT XML v1 → R4/R4B/R5 | [ITS-XML 1.0.2 and typed bindings](../mappings/opt-import.md). Separate existence, occurrences, collection counts, per-unit limits and local options. | Broader RM roles, constraints and clinical validation |
 | Standalone ADL and OPT2 → R4/R4B/R5 | [EVALUATION subset](../mappings/adl-import.md) for ADL 1.4 and 2.0.6. Experimental single-entry operational text. | Component resolution, specialisation, slots, overlays and XML v2 |
 | OET authoring → clinical graph and draft form | [OET 1.0.1](../mappings/oet-import.md) dependency inventory. One explicit ADL 1.4 entry and constrained narrowing. | Other dialects, verified editor round trips and general compilation |
@@ -22,9 +23,9 @@ Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-c
 | Direct population and native extraction | [Synthetic R4 responses and draft submission](../mappings/sdc-population.md) with context, policy and [AQL capture](../mappings/sdc-aql.md) for the 4.0.0 route | Authenticated data access, persistent identity, consent, EHR and form server integration |
 | Form behaviour | [Typed FHIRPath subset](../mappings/sdc-expressions.md), launch Patient, root variables, initial values, read-only calculations and conditional enablement for flat Boolean and integer items on both editions | Other types, nesting, renderer, general FHIRPath, CQL, queries and expression translation |
 | Model round trips | [Three earlier trips](../research/roundtrip-results.md) and [three direct OPT readbacks](../research/milestone4-validation.md) show structural and semantic losses | No equivalence established. Clinical and behavioural verification needed. |
-| AI suggestions and approval workflow | Proposed only | Opt-in provider and accountable clinical review |
+| AI suggestions and approval workflow | [Local opt-in ranking interface](../mappings/semantic-advice.md), synthetic provider, checked replies and separate human decision record. No external model call. | Evaluated provider, isolation, reviewer identity and clinical sign-off |
 | Helsenorge profile | Public research only | Pinned implementation baseline and integration validation |
-| CLI | `scripts/core.py` for canonical, WT, FHIR reuse and local SDC commands. `scripts/formats.py` for additional definition formats, SDC review and replay-verified export. `scripts/data.py` for synthetic data and verified export. | Stable production interface |
+| CLI | `scripts/core.py` for canonical, WT, FHIR reuse, local SDC and semantic commands. `scripts/formats.py` for additional definition formats, SDC review and replay-verified export. `scripts/data.py` for synthetic data and verified export. | Stable production interface |
 | REST/OpenAPI and web workbench | Not implemented | Approved stable core contracts |
 | Java/Node/.NET | Executed native comparison, canonical DTOs, Java embedded conversion and Node/.NET process examples | Production SDK packaging and application integration |
 | Docker/CDR integration | Not implemented | Supported Composition path and synthetic full-stack demonstration |

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "equipment-catalog",
+  "version": "1.0.0",
+  "author": "bridge-synthetic-tests",
+  "effectiveFrom": "2026-12-18",
+  "templates": [
+    {
+      "templateId": "bridge_demo.en.v1",
+      "sha256": "a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+      "bindings": [
+        {
+          "path": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0002]/value",
+          "evidence": "Synthetic inspection test, Boolean element at0002.",
+          "synonyms": [
+            "Equipment inspection",
+            "Has the equipment been checked?"
+          ],
+          "concept": {
+            "system": "https://example.org/bridge/CodeSystem/equipment",
+            "version": "1.0.0",
+            "code": "inspected",
+            "display": "Equipment checked"
+          }
+        },
+        {
+          "path": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0003]/value",
+          "evidence": "Synthetic inspection test, text element at0003.",
+          "synonyms": [
+            "Inspection comments",
+            "Any comments on the inspection?"
+          ],
+          "concept": {
+            "system": "https://example.org/bridge/CodeSystem/equipment",
+            "version": "1.0.0",
+            "code": "comment",
+            "display": "Comment"
+          }
+        }
+      ]
+    }
+  ]
+}

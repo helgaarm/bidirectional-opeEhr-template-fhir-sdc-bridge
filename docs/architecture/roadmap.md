@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through Milestone 6 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. SDC-1 to SDC-3 cover the [local synthetic examples](../tutorials/milestone6-sdc.md). Clinical approval, live retrieval, general expression handling and full profile conformance remain open. SEM-1 is proposed for Milestone 7 and awaits authorization.
+Work through Milestone 7 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. SEM-1 and SEM-2 cover [local definition review](../tutorials/milestone7-semantic.md). Live terminology, clinical approval, authenticated governance and provider evaluations remain open. The Milestone 8 workbench awaits authorization.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -25,8 +25,8 @@ Work through Milestone 6 is authorized. The [current status](../../PROJECT_STATU
 | P1 SDC-1 | 6 | [Population policy](../mappings/sdc-population.md), edit checks, stale and conflicting records, [offline AQL capture](../mappings/sdc-aql.md) and explicit contexts | DATA-2 |
 | P1 SDC-2 | 6 | Native openEHR submission, [SDC 3 and 4 Observations](../mappings/sdc-observations.md), [SDC 4 MedicationStatement and unconfirmed Condition](../mappings/sdc-statements.md), provenance and checks | DATA-2 |
 | P1 SDC-3 | 6 | [Typed expression subset](../mappings/sdc-expressions.md), scoped bindings, session tests and [independent behavioural probes](../research/sdc-fhirpath-validation.md). Unsupported expressions stop the step. | FW-2 |
-| P1 SEM-1 | 7 | Archetype discovery and terminology candidate evidence; proposed/verified/unresolved states and human approval | Registry; terminology licensing |
-| P2 SEM-2 | 7 | Optional AI interface with no patient data by default; injection tests; approved mappings work without provider | SEM-1 |
+| P1 SEM-1 | 7 | [Supplied WT discovery and terminology evidence](../mappings/semantic-review.md), unresolved and ambiguous alternatives, explicit decisions and replayable engineering rules | Existing reuse planner and synthetic assertions |
+| P2 SEM-2 | 7 | [Optional local ranking](../mappings/semantic-advice.md), minimized features, injection controls and [provider-independent replay](../research/milestone7-validation.md) | SEM-1 |
 | P1 WEB-1 | 8 | React/TypeScript upload, trees, source/target inspection, mapping review, reports and download; bounded local processing | Stable library/API |
 | P1 WEB-2 | 8 | SDC renderer selection after behaviour evaluation; visible unsupported features; end-to-end conversion and review tests | SDC-1/2/3 |
 | P1 NO-1 | 9 | Isolated Helsenorge profile locked to documented packages; Bokmål/Nynorsk/English, unresolved access gaps explicit | Evidence and owner profile choice |

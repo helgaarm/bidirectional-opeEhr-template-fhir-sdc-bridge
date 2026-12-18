@@ -1,0 +1,192 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "packages": [
+    {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+    },
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    }
+  ],
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "fixtures": {
+    "cases": 4,
+    "fatal": 0,
+    "error": 0,
+    "warning": 9,
+    "information": 0
+  },
+  "controls": {
+    "cases": 3,
+    "fatal": 0,
+    "error": 3,
+    "warning": 8,
+    "information": 0
+  },
+  "limitProbes": {
+    "cases": 2,
+    "fatal": 0,
+    "error": 0,
+    "warning": 6,
+    "information": 0
+  },
+  "cases": [
+    {
+      "case": "concept-map",
+      "kind": "fixture",
+      "validatedBytesSha256": "e4ac4b7fa8aa8bf9bb3dd333f0017ee91804376e84760118fbf515412c978041",
+      "matchedExpectation": true,
+      "messages": {
+        "warning/dom-6": 1,
+        "warning/unknown-source-system": 1,
+        "warning/unknown-target-system": 1
+      }
+    },
+    {
+      "case": "reuse-demo-questionnaire",
+      "kind": "fixture",
+      "validatedBytesSha256": "5b72ccd008675e95507cf793f4c54a8062c7854b5f50faaff0d05da91751c333",
+      "matchedExpectation": true,
+      "messages": {
+        "warning/dom-6": 1,
+        "warning/terminology": 1
+      }
+    },
+    {
+      "case": "reuse-temperature-questionnaire",
+      "kind": "fixture",
+      "validatedBytesSha256": "c3030486d6deae70d1aee4f27a9971f82f2c440e8014663a8437757b925f5ee3",
+      "matchedExpectation": true,
+      "messages": {
+        "warning/dom-6": 1,
+        "warning/terminology": 1
+      }
+    },
+    {
+      "case": "history-questionnaire",
+      "kind": "fixture",
+      "validatedBytesSha256": "4a53a62c464291d45db504a579a7a3cf6cd842e76e496892ef485a35d635468d",
+      "matchedExpectation": true,
+      "messages": {
+        "warning/dom-6": 1,
+        "warning/terminology": 1
+      }
+    },
+    {
+      "case": "missing-equivalence",
+      "kind": "negative",
+      "validatedBytesSha256": "392d6f28e38f3a4d099271e98e940cd4ae2218978456b57c879d9bf0e7922e41",
+      "expectedErrors": [
+        {
+          "id": "Validation_VAL_Profile_Minimum",
+          "expression": "ConceptMap.group[0].element[0].target[0]"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": {
+        "error/Validation_VAL_Profile_Minimum": 1,
+        "warning/dom-6": 1,
+        "warning/unknown-source-system": 1,
+        "warning/unknown-target-system": 1
+      }
+    },
+    {
+      "case": "narrower-without-comment",
+      "kind": "negative",
+      "validatedBytesSha256": "b2fee7d325d0d435c452531331a1831a53357034fe3c8f95d5ac434ff581a01a",
+      "expectedErrors": [
+        {
+          "id": "http://hl7.org/fhir/StructureDefinition/ConceptMap#cmd-1",
+          "expression": "ConceptMap.group[0].element[0].target[0]"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": {
+        "error/http://hl7.org/fhir/StructureDefinition/ConceptMap#cmd-1": 1,
+        "warning/dom-6": 1,
+        "warning/unknown-source-system": 1,
+        "warning/unknown-target-system": 1
+      }
+    },
+    {
+      "case": "changed-equivalence",
+      "kind": "limit-probe",
+      "validatedBytesSha256": "3c8347fd410c844a3a1cb32133daf1c741d35282e49c1d3b5e7fa19771753e06",
+      "matchedExpectation": true,
+      "messages": {
+        "warning/dom-6": 1,
+        "warning/unknown-source-system": 1,
+        "warning/unknown-target-system": 1
+      }
+    },
+    {
+      "case": "wrong-source-version",
+      "kind": "limit-probe",
+      "validatedBytesSha256": "19b2cfd7e22366c5708e5095123692cdb02336227e0aa692531d106acb08ddc3",
+      "matchedExpectation": true,
+      "messages": {
+        "warning/dom-6": 1,
+        "warning/unknown-source-system": 1,
+        "warning/unknown-target-system": 1
+      }
+    },
+    {
+      "case": "duplicate-link",
+      "kind": "negative",
+      "validatedBytesSha256": "88469a86da2f0d528b46c3d35d1f12bd0de5a5dad18e7a66a3873c32d53dbfd0",
+      "expectedErrors": [
+        {
+          "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+          "expression": "Questionnaire"
+        }
+      ],
+      "matchedExpectation": true,
+      "messages": {
+        "error/http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2": 1,
+        "warning/dom-6": 1,
+        "warning/terminology": 1
+      }
+    }
+  ]
+}

@@ -15,11 +15,11 @@ public final class ArchetypeReuse {
     private static final JsonNodeFactory JSON = JsonNodeFactory.instance;
     private static final String VERSION = "0.1.0";
     private static final String INTENT = "review-existing-template";
-    private static final Map<String,String> TYPES = Map.of("boolean","DV_BOOLEAN", "text","DV_TEXT",
+    static final Map<String,String> TYPES = Map.of("boolean","DV_BOOLEAN", "text","DV_TEXT",
             "string","DV_TEXT", "integer","DV_COUNT", "quantity","DV_QUANTITY");
-    private static final Set<String> ROOT_FIELDS = Set.of("resourceType","id","url","version","language",
+    static final Set<String> ROOT_FIELDS = Set.of("resourceType","id","url","version","language",
             "name","title","status","experimental","item");
-    private static final String ARCHETYPE = "[a-z][a-z0-9_]*\\.v[1-9][0-9]*";
+    static final String ARCHETYPE = "[a-z][a-z0-9_]*\\.v[1-9][0-9]*";
     private static final String LOCAL = "at[0-9]{4}";
 
     private final ObjectNode result = JSON.objectNode().put("schemaVersion",VERSION)
@@ -31,6 +31,7 @@ public final class ArchetypeReuse {
     private final Map<String,JsonNode> byLink = new HashMap<>(), projectedValues = new HashMap<>();
     private final Set<String> ruleIds = new HashSet<>(), questions = new HashSet<>(), values = new HashSet<>();
     private final Map<String,String> groups = new HashMap<>(), parents = new HashMap<>();
+    private final Map<String,String> dataParents = new HashMap<>();
     private final FhirR4Importer.Result source;
     private final WebTemplateImporter.Result target;
     private final String sourceHash;
@@ -161,6 +162,7 @@ public final class ArchetypeReuse {
         clinicalGroups.removeFirst(); // The composition is locked once in the mapping header.
         require(formGroups.size() == clinicalGroups.size(), "CONTEXT_MISMATCH");
         verifyPath(node,clinicalGroups);
+        checkDataParents(node,clinicalGroups);
         to.put("archetypeId",clinicalGroups.getFirst().get("archetypeId").textValue());
         var sourceGroups = from.putArray("groups");
         var targetGroups = to.putArray("groups");
@@ -183,6 +185,24 @@ public final class ArchetypeReuse {
         ref.set("source",from.put("formId",id(item)).put("pointer",pointer(item)));
         ref.set("target",to.put("clinicalId",id(node)).put("pointer",pointer(node)));
         return ref;
+    }
+
+    // The Web Template can omit the single-valued data container from its visible tree.
+    // Sibling answers under one entry or event cannot name different containers in their paths.
+    private void checkDataParents(JsonNode node, List<JsonNode> ancestors) {
+        for (int i = 0; i < ancestors.size(); i++) {
+            String parent = ancestors.get(i).get("path").textValue();
+            var next = i + 1 < ancestors.size() ? ancestors.get(i + 1) : node;
+            String child = next.get("path").textValue();
+            String container = child.substring(0, child.indexOf('/', parent.length() + 1));
+            require(container.equals(dataParents.computeIfAbsent(parent, k -> container)), "DATA_PARENT_CONFLICT");
+        }
+    }
+
+    /** Discovery uses the same per-path grammar as the final whole-template check. */
+    static String scopeProblem(JsonNode node, List<JsonNode> parents) {
+        try { verifyPath(node,parents); return null; }
+        catch (Blocked refusal) { return refusal.code; }
     }
 
     /** Recognize only direct EVALUATION data and OBSERVATION event data in the supplied tree. */
@@ -266,17 +286,17 @@ public final class ArchetypeReuse {
                 .put("modelSha256",Bridge.sha256(Conversions.compact(model)));
     }
 
-    private static ObjectNode formScope(JsonNode item) {
+    static ObjectNode formScope(JsonNode item) {
         return JSON.objectNode().put("linkId",item.get("linkId").textValue())
                 .put("required",item.path("required").asBoolean()).put("repeats",item.path("repeats").asBoolean());
     }
 
-    private static ObjectNode clinicalScope(JsonNode node) {
+    static ObjectNode clinicalScope(JsonNode node) {
         return JSON.objectNode().put("nodeId",node.get("nodeId").textValue())
                 .put("rmClass",node.get("rmClass").textValue()).set("occurrences",node.get("occurrences"));
     }
 
-    private static List<JsonNode> ancestors(JsonNode node, Map<String,JsonNode> index) {
+    static List<JsonNode> ancestors(JsonNode node, Map<String,JsonNode> index) {
         var path = new ArrayList<JsonNode>();
         while (node.has("parentId")) {
             node = index.get(node.get("parentId").textValue());
@@ -305,7 +325,11 @@ public final class ArchetypeReuse {
     }
 
     private static boolean absolute(JsonNode value) {
-        try { return text(value) && URI.create(value.textValue()).isAbsolute(); }
+        try {
+            if (!text(value)) return false;
+            URI uri = URI.create(value.textValue());
+            return uri.isAbsolute() && (uri.getRawAuthority() == null || !uri.getRawAuthority().contains("@"));
+        }
         catch (IllegalArgumentException ex) { return false; }
     }
 
