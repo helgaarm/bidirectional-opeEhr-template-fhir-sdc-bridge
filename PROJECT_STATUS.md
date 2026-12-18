@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, Norwegian CKM chemistry and validation follow-up.** The [private assessment](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) builds on [draft PR #15](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/15). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
+**Current milestone — 10, Norwegian CKM chemistry defaults.** The [history investigation](docs/research/norwegian-chemistry-defaults.md) builds on [draft PR #16](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/16). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
 
 ## Completed work
 
@@ -19,6 +19,12 @@
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
 
 ## Test results
+
+### Clinical chemistry history on 2026-12-18
+
+Two independent captures of [22 public CKM responses](validation/norway/chemistry-sources.json) reproduced the [same redacted comparison](validation/norway/chemistry-history.json). The public files already diverge. The earlier draft has a different integer with no unit specified at the selector for 2. Earlier rule 4 resembles later 6 locally but differs in a higher named group. The earlier OPT returned HTTP 404. The six historical ADL files leave the clinical values and effective domains unresolved. No defaults applied, no chemistry Questionnaire generated.
+
+All 62 Norwegian offline tests, nine OPT review tests, six reader tests and eight projection tests passed. Java, Node and .NET reproduced 84 synthetic parsing outcomes. JAXP and lxml agreed on 12 XML controls. The full Archie comparison, 38-source replay, seven OPTs and private review package reproduced. The offline readiness suite and clean builds passed. Both refusal gates returned 2. See [the history replay](validation/norway/README.md#compare-the-two-chemistry-revisions) and [ADR 0016](docs/adr/0016-ckm-review-package.md).
 
 ### Clinical chemistry and R4 warning review on 2026-12-18
 
@@ -115,6 +121,6 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Obtain steward evidence on chemistry magnitudes 2 and 6, effective inherited constraints, permitted units, proportion subtypes, event identity and default intent. Resolve missing context in self-registration and SYSVAK before any data mapping. Review the 34 external binding occurrences, translation quality and model rights. Keep CKM derivatives private.
+Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry. Resolve missing context in self-registration and SYSVAK before any data mapping. Review the 34 external binding occurrences, translation quality and model rights. Keep CKM derivatives private.
 
 Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, rebuild against a reviewed patched base, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

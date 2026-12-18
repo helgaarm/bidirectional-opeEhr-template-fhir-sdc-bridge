@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
-/** Structural check of a pinned archive only. No graph export, dependency lookup or term text output. */
+/** Structural check of pinned ADLs only. No graph export, dependency lookup or term text output. */
 public final class ArchieAudit {
     private static final Pattern MARKER = Pattern.compile(
             "(?s)^\\s*\\*.*\\([a-zA-Z]{2,3}(?:[-_][a-zA-Z]{2,4})?\\)\\s*$");

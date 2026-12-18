@@ -94,3 +94,26 @@ Start at the generated `README.md`. Confirm the final `package-evidence.json` ex
 | `review.json` and `package-evidence.json` | Original and package checks. The latter records digests of every other file in the directory, plus the independent validation results and controls. |
 
 The private copies are outside the conversion contract. The original envelope remains the input to `scripts/formats.py verify`. Never replace its target with a copy or reuse review links for patient data. Keep them out of the workbench, Git, remote validators and distribution bundles. The [package decision](../../docs/adr/0016-ckm-review-package.md) explains the reserved identifiers and blocked clinical scope.
+
+## Compare the two chemistry revisions
+
+The [history comparison](../../docs/research/norwegian-chemistry-defaults.md) is separate from both the seven-OPT replay and the original 38 sources selected by `--all`. Use a new private subdirectory of `$work` outside Git. Prepare Python 3.12 with the locked lxml wheel, JDK 21 and the [verified comparison cache](../../docs/tutorials/milestone4-formats.md) including the six XML schemas. Set `COMPARISON_CACHE` to its absolute path. For the number controls also put Node 24 and .NET SDK 10.0.405 on `PATH`.
+
+```sh
+set -eu
+umask 077
+no=validation/norway
+work=$(mktemp -d)
+python3 -IB "$no/acquire.py" --cache "$work/chemistry" --chemistry
+# Disconnect before replay.
+python3 -IB "$no/chemistry_history.py" --cache "$work/chemistry"
+python3 -IB "$no/locale/schema_probe.py"
+python3 -IB "$no/locale/check.py"
+python3 -IB -m unittest discover -s "$no" -v
+```
+
+The [closed request inventory](chemistry-sources.json) covers revision metadata, status, the two OETs, OPT availability, language controls, required archetype lists, file-set URL responses and six ADL assets. A fresh acquisition verifies 19 HTTP 200 responses, two 400s and one 404 with pinned bodies. No returned URL is followed. Acquisition reuses existing matching files. Offline replay verifies their contents against the recorded requests. Only acquisition into a new directory retests HTTP status and request headers.
+
+The two dependency lists arrived in different row orders across captures. For these lists only, the [comparison](chemistry_sources.py) checks the compact JSON bytes, five distinct expected IDs and the SHA-256 of all rows restored to first-capture order. Every other response requires byte identity. Neither check edits the saved input. Keep every response private, including metadata and error bodies. If a request fails, changes or begins to return a previously missing file, stop and review the new snapshot separately.
+
+The [offline check](chemistry_history.py) requires the original package evidence, the request inventory and [redacted comparison](chemistry-history.json) to agree. Use `--report` only for separate inspection of proposed metadata. It never updates the evidence. The two locale scripts use invented tokens and no clinical models. CI runs those controls and synthetic regression tests. Reproducing this particular history requires the private downloads. No script writes a corrected template, selects a value or creates a form.
