@@ -29,7 +29,7 @@ def snapshot(path, target):
         output.write(data)
 
 
-def replay(m2, work, source, result):
+def replay(m2, work, source, result, fhir="4.0.1"):
     # Compile the seven-JAR core separately. No SDK or alternative Jackson on its classpath.
     if any(os.pathsep in str(p) for p in (m2, work)):
         raise SystemExit("Unexpected path separator")
@@ -38,8 +38,9 @@ def replay(m2, work, source, result):
                                  cwd=ROOT, text=True, stderr=subprocess.PIPE, timeout=60).strip()
     sources = sorted((ROOT / "core/src/main/java").rglob("*.java"))
     subprocess.run([*JAVAC, "-d", core, "-cp", cp, *sources], cwd=ROOT, check=True, capture_output=True, timeout=90)
+    command = ["verify-reverse"] if fhir == "4.0.1" else ["verify-reverse-fhir", fhir]
     check = subprocess.run(["java", "-Xmx256m", "-cp", str(core) + os.pathsep + cp,
-                            "org.openehr.bridge.Main", "verify-reverse", source, result],
+                            "org.openehr.bridge.Main", *command, source, result],
                            cwd=ROOT, capture_output=True, timeout=90)
     if check.returncode or json.loads(check.stdout).get("replayVerified") is not True:
         raise SystemExit("Reverse conversion replay failed")

@@ -104,8 +104,7 @@ public final class FhirR4Exporter {
             issue(modelId, "items", "NO_SUPPORTED_ITEMS", "/form/items", true);
             return new Result(null, List.of(), List.copyOf(issues));
         }
-        var q = JSON.objectNode().put("resourceType", "Questionnaire").put("status", "draft")
-                .put("experimental", true).put("language", language).put("title", title);
+        var q = draft(language, title);
         q.set("item", items);
         return new Result(q, List.copyOf(mappings), List.copyOf(issues));
     }
@@ -182,7 +181,17 @@ public final class FhirR4Exporter {
         return text;
     }
 
-    private static boolean validText(String text) {
+    static ObjectNode draft(String language, String title) {
+        return JSON.objectNode().put("resourceType", "Questionnaire").put("status", "draft")
+                .put("experimental", true).put("language", language).put("title", title);
+    }
+
+    static ObjectNode item(String link, String type, String text, boolean required, boolean repeats) {
+        return JSON.objectNode().put("linkId", link).put("type", type)
+                .put("text", text).put("required", required).put("repeats", repeats);
+    }
+
+    static boolean validText(String text) {
         return text != null && !text.isBlank() && text.codePoints().noneMatch(c ->
                 (Character.isISOControl(c) && c != '\r' && c != '\n' && c != '\t') || c == 0xfffe || c == 0xffff);
     }
@@ -214,8 +223,7 @@ public final class FhirR4Exporter {
             boolean required = form.node.path("required").asBoolean();
             boolean repeats = form.node.path("repeats").asBoolean();
             constraints(source, repeats);
-            var item = JSON.objectNode().put("linkId", link).put("type", type)
-                    .put("text", text).put("required", required).put("repeats", repeats);
+            var item = item(link, type, text, required, repeats);
             mappings.add(new Mapping(source.id(), form.id(), link, type));
             if (type.equals("group")) {
                 var nested = items(form.id(), source.id(), level + 1);

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <id>urn:example:bridge:inspection</id>
+  <name>Equipment inspection</name>
+  <definition xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.inspection.v0">
+    <Rule path="/data[at0001]/items[at0002]" min="1" max="1"/>
+  </definition>
+</template>

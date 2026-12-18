@@ -2,6 +2,8 @@
 
 **Milestone 3 · FHIR 4.0.1 JSON · canonical model 0.1.0**
 
+Milestone 4 also reads supported primitive translation extensions on `_title` and `_text` into canonical labels. Primitive metadata still excludes the affected scope from generic storage. The [multilingual test](../../formats/test_projection.py) checks all three labels and verifies that all three form items remain excluded. See the [R4B/R5 release rules](fhir-versions.md).
+
 The [Java importer](../../core/src/main/java/org/openehr/bridge/FhirR4Importer.java) reads a standalone form definition. The result contains a [canonical form](../specifications/canonical-model-v1.md), source evidence, diagnostics and a set of form IDs excluded from storage proposals. Clinical nodes and bindings start empty. A separate [storage policy](../../mappings/openehr/r4-generic-storage.json) governs which eligible items can become draft openEHR structures.
 
 To inspect a synthetic form locally, run the following from the project root with the locked dependencies installed. The JSON result includes the original field contents. Keep that output out of diagnostic logs.

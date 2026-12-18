@@ -2,7 +2,9 @@
 
 **Milestone 0 assessment, 2026-12-18.** This is a feasibility assessment, not a support claim. The reference comparison uses openEHR RM 1.1.0 and AOM2 in AM 2.3.0, FHIR R4 4.0.1 and the published SDC 4.0.0 trial-use guide. BASE 1.2.0 supplies reference and interval definitions. Each source format still needs its own version and effective constraints. A Web Template may already have collapsed RM layers or lost source rules. R4B, R5 and earlier SDC releases need separate checks.
 
-**Implemented boundary.** Only a Web Template 2.3 subset is exercised in the [PoC](../../poc/bridge.mjs). It projects COMPOSITION, OBSERVATION, EVALUATION, CLUSTER and EVENT wrappers to groups, plain DV_TEXT to string and DV_BOOLEAN to boolean. A narrow DV_QUANTITY shape is preview-only with local checks. [Response projection](../../poc/response.mjs) yields values at known paths, with at most one instance per group. No other row below claims implementation. No operational template, complete Composition or SDC conformance follows from this projection.
+For current executable coverage see the [versioned support matrix](../specifications/support-matrix.md) and [clinical projection rules](definition-forms.md).
+
+**Milestone 0 experiment.** Only a Web Template 2.3 subset is exercised in the [PoC](../../poc/bridge.mjs). It projects COMPOSITION, OBSERVATION, EVALUATION, CLUSTER and EVENT wrappers to groups, plain DV_TEXT to string and DV_BOOLEAN to boolean. A narrow DV_QUANTITY shape is preview-only with local checks. [Response projection](../../poc/response.mjs) yields values at known paths, with at most one instance per group. No other row below claims implementation. No operational template, complete Composition or SDC conformance follows from this projection.
 
 ## Reading a row
 

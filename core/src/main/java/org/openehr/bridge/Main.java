@@ -6,7 +6,27 @@ import java.nio.file.Path;
 public final class Main {
     public static void main(String[] args) {
         try {
-            if(args.length==5 && args[0].equals("reuse")) {
+            if (args.length == 3 && args[0].equals("inspect-fhir")) {
+                var imported = VersionedFhir.inspect(JsonIO.read(Path.of(args[2])), args[1]);
+                System.out.write(Conversions.compact(JsonIO.MAPPER.valueToTree(imported)));
+            } else if (args.length == 5 && args[0].equals("reverse-fhir")) {
+                var result = VersionedFhir.convert(JsonIO.read(Path.of(args[2])), args[1], args[3], args[4]);
+                System.out.write(Conversions.compact(result));
+                if (result.at("/report/status").asText().equals("blocked")) System.exit(3);
+            } else if (args.length == 4 && (args[0].equals("verify-reverse-fhir")
+                    || args[0].equals("export-opt-fhir") || args[0].equals("explain-reverse-fhir"))) {
+                byte[] source = JsonIO.read(Path.of(args[2])), result = JsonIO.read(Path.of(args[3]));
+                if (args[0].equals("verify-reverse-fhir")) {
+                    boolean valid = VersionedFhir.verify(source, args[1], result);
+                    System.out.println("{\"replayVerified\":" + valid + ",\"clinicalEquivalence\":\"not-assessed\"}");
+                    if (!valid) System.exit(2);
+                } else {
+                    String output = args[0].equals("export-opt-fhir")
+                            ? VersionedFhir.exportOpt(source, args[1], result)
+                            : VersionedFhir.explain(source, args[1], result);
+                    System.out.write(output.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+            } else if(args.length==5 && args[0].equals("reuse")) {
                 var result = ArchetypeReuse.plan(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])),
                         JsonIO.read(Path.of(args[3])), args[4]);
                 System.out.write(Conversions.compact(result));

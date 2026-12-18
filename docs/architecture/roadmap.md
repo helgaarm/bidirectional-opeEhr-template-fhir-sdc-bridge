@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through Milestone 3 is authorized. The [comparison](../comparison/decision.md), [canonical foundation](../specifications/canonical-model-v1.md), [forward projection](../tutorials/milestone2-conversion.md) and [reverse experiment](../tutorials/milestone3-reverse.md) are implemented within the [documented limits](../../PROJECT_STATUS.md). REV-2 supports reviewing references and validating unmanaged drafts. No mapping has clinical approval. REV-3 detects [round-trip losses](../research/roundtrip-results.md). Behavioural equivalence is untested. Later milestones remain backlog.
+Work through Milestone 4 is authorized. The [current status](../../PROJECT_STATUS.md) and [support matrix](../specifications/support-matrix.md) record implementation limits. FORMAT-1 and FORMAT-2 cover the [tested definition subsets](../tutorials/milestone4-formats.md). Broader model compilation, complete SDC conformance and clinical approval remain open. The next proposed work is DATA-1. Later milestones remain backlog.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -17,8 +17,8 @@ Work through Milestone 3 is authorized. The [comparison](../comparison/decision.
 | P0 REV-1 | 3 | Import independently authored R4 Questionnaire; unresolved clinical semantics remain unresolved; no label-derived clinical archetypes | FW-2 |
 | P0 REV-2 | 3 | Check reuse against supplied models, require reviewed mappings, evaluate generic answer storage, generate draft templates and entries and check them independently. Actual adoption requires clinical approval. | REV-1, TECH-1 and clinical review |
 | P0 REV-3 | 3 | Semantic comparison independent of preserved source, presentation and behaviour comparisons separately; adversarial same-label cases | REV-2 |
-| P1 FORMAT-1 | 4 | OPT1.4 import/export using independently tested libraries; record lost authoring details in flattened input | REV-3 |
-| P1 FORMAT-2 | 4 | ADL1.4/2 and OET adapters only after parser licence and semantics spikes; OPT2 maturity decision; cross-version FHIR isolation | FORMAT-1 |
+| P1 FORMAT-1 | 4 | Typed OPT XML v1 import, independent XSD checks and direct XML readback. Output remains the scoped generic draft. | REV-3 |
+| P1 FORMAT-2 | 4 | Standalone ADL, one OET binding, diagnostic OPT2 text, explicit FHIR releases, static R4 SDC checks, translated labels and reported constraint losses. Revisit general compilation when component resolution is validated. | FORMAT-1 |
 | P0 DATA-1 | 5 | Explicit versioned item↔path mappings, repetition identity, typed values and null semantics; no invented clinical context | IR-2; FW-2 |
 | P0 DATA-2 | 5 | Composition↔QuestionnaireResponse with execution-context schema; validate against matching OPT and Questionnaire | DATA-1; supported OPT |
 | P1 DATA-3 | 5 | FLAT/canonical JSON adapters; XML only with entity/resource-limit tests; retrieval adapters separate from conversion | DATA-2 |

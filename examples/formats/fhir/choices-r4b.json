@@ -1,0 +1,85 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "choices-r4b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Questionnaire|4.3.0"
+    ]
+  },
+  "language": "en",
+  "url": "https://example.org/fhir/Questionnaire/choices-r4b",
+  "version": "2.0.0",
+  "title": "Choosing a visit format",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "format",
+      "text": "How would you like to meet?",
+      "type": "open-choice",
+      "required": true,
+      "answerOption": [
+        {
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "in-person",
+            "display": "In person"
+          }
+        },
+        {
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "phone",
+            "display": "By phone"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "call",
+      "text": "What time can we call?",
+      "type": "string",
+      "enableWhen": [
+        {
+          "question": "format",
+          "operator": "=",
+          "answerCoding": {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "phone",
+            "display": "By phone"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "channel",
+      "text": "How should we confirm a booking?",
+      "type": "choice",
+      "answerValueSet": "https://example.org/fhir/ValueSet/channel|2.0"
+    },
+    {
+      "linkId": "comments",
+      "text": "Other requests",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "nb"
+              },
+              {
+                "url": "content",
+                "valueString": "Andre ønsker"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "text"
+    }
+  ]
+}

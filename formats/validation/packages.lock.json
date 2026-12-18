@@ -1,0 +1,41 @@
+{
+  "packages": [
+    {
+      "name": "hl7.fhir.r4b.core",
+      "version": "4.3.0",
+      "sha256": "56ade6affa774053e8e514d480944568705d93d9252e264888ee224907fe40e7"
+    },
+    {
+      "name": "hl7.fhir.r5.core",
+      "version": "5.0.0",
+      "sha256": "74b27cd1bfce9e80eaceac431edf230b0945a443564fbf5512f82e5fa50a80d4"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.2.0",
+      "sha256": "e02fc6eff0f37c1611a35aa93ef9aaa3b55ab7371a5c96f4d2a5834106a13170"
+    }
+  ],
+  "sdc": [
+    {
+      "name": "hl7.fhir.uv.sdc",
+      "version": "3.0.0",
+      "sha256": "be5c3f0a7f82e072b40739e05fb68f3e58e44c9bd040cd901b1b55c62f23dca2",
+      "definitions": {
+        "StructureDefinition-sdc-questionnaire-calculatedExpression.json": "927dab792ac29544f459ca2ddc440133d571f73a966747f1ec4307643385f3bc",
+        "StructureDefinition-sdc-questionnaire-initialExpression.json": "e1a3f47c9bc3dae7fff65a710632543a4336d4520b82d4c2a297390835f75979",
+        "StructureDefinition-sdc-questionnaire-itemExtractionContext.json": "5980d9c20112eddf66d4980ae25530035d2803ff1949263f0055172bfd43b1cd"
+      }
+    },
+    {
+      "name": "hl7.fhir.uv.sdc",
+      "version": "4.0.0",
+      "sha256": "d785be8474c7ec7988e32e326430d9ca4aeb2cac4a1f195022e4d6f7dc5c5291",
+      "definitions": {
+        "StructureDefinition-sdc-questionnaire-calculatedExpression.json": "085c2b6ba9826dfc17d4bde42027e979432a2925c6080a662c01d037d31a52a1",
+        "StructureDefinition-sdc-questionnaire-initialExpression.json": "2e03a8f7425e0af772880d5a60a3113c8f9a6df41b2658ac053602e9d4ea0d10",
+        "StructureDefinition-sdc-questionnaire-definitionExtract.json": "986520fed95b48fc79fa81f1a5ce27f63c5ca6fc57ff2abf8ce905819802f8af"
+      }
+    }
+  ]
+}

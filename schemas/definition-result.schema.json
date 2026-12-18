@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:definition-result:0.1.1",
+  "title": "Definition projection and review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","request","canonical","report","evidence","manifest"],
+  "properties": {
+    "schemaVersion": {"const":"0.1.1"},
+    "request": {
+      "type":"object", "additionalProperties":false,
+      "required":["format","version","mode","date","language"],
+      "properties": {
+        "format":{"enum":["opt14","adl14","adl2","opt2","oet"]},
+        "version":{"$ref":"#/$defs/release"},
+        "mode":{"enum":["strict","extended"]},
+        "date":{"$ref":"#/$defs/date"},
+        "language":{"type":"string","maxLength":64}
+      }
+    },
+    "canonical":{"$ref":"urn:openehr-fhir-bridge:canonical-model:0.1.0"},
+    "evidence": {
+      "type":"array", "minItems":1, "maxItems":2,
+      "items":{
+        "type":"object", "additionalProperties":false, "required":["sourceId","sha256","utf8"],
+        "properties":{
+          "sourceId":{"$ref":"#/$defs/id"}, "sha256":{"$ref":"#/$defs/hash"},
+          "utf8":{"type":"string","minLength":1,"maxLength":1048576}
+        }
+      }
+    },
+    "questionnaire":{
+      "type":"object","additionalProperties":false,
+      "required":["resourceType","status","experimental","language","title","item"],
+      "properties":{
+        "resourceType":{"const":"Questionnaire"}, "status":{"const":"draft"}, "experimental":{"const":true},
+        "language":{"type":"string","minLength":1}, "title":{"type":"string","minLength":1},
+        "_title":{"type":"object"}, "item":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"object"}}
+      }
+    },
+    "manifest":{
+      "type":"object","additionalProperties":false,"required":["nodes"],
+      "properties":{"nodes":{"type":"array","minItems":1,"maxItems":1024,"items":{"$ref":"#/$defs/node"}}}
+    },
+    "report":{
+      "type":"object","additionalProperties":false,
+      "required":["id","engineVersion","mappingPolicy","date","source","target","mode","status","canonicalSha256","coverage","losses","reviewRequired","validation","conformanceClaims"],
+      "properties":{
+        "id":{"type":"string","pattern":"^definition-[0-9a-f]{32}$"},
+        "engineVersion":{"const":"definition-forms-0.1.1"},
+        "mappingPolicy":{"const":{"id":"definition-forms","version":"0.1.1","sha256":"b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8"}},
+        "date":{"$ref":"#/$defs/date"},
+        "source":{"$ref":"urn:openehr-fhir-bridge:canonical-model:0.1.0#/$defs/Source"},
+        "target":{
+          "type":"object","additionalProperties":false,"required":["format","version"],
+          "properties":{"format":{"const":"FHIR-Questionnaire"},"version":{"$ref":"#/$defs/release"},"sha256":{"$ref":"#/$defs/hash"}}
+        },
+        "mode":{"enum":["strict","extended"]}, "status":{"enum":["review","blocked"]},
+        "canonicalSha256":{"$ref":"#/$defs/hash"},
+        "coverage":{
+          "type":"object","additionalProperties":false,"required":["structural","semantic"],
+          "properties":{
+            "semantic":{"const":{"status":"not-assessed"}},
+            "structural":{
+              "type":"object","additionalProperties":false,"required":["total","projected","metadataOnly","formItems"],
+              "properties":{
+                "total":{"$ref":"#/$defs/count"},"projected":{"$ref":"#/$defs/count"},
+                "metadataOnly":{"$ref":"#/$defs/count"},"formItems":{"$ref":"#/$defs/count"}
+              }
+            }
+          }
+        },
+        "losses":{"type":"array","minItems":1,"maxItems":16384,"items":{
+          "type":"object","additionalProperties":false,"required":["sourceId","property","pointer","required","document","code"],
+          "properties":{
+            "sourceId":{"$ref":"#/$defs/id"}, "property":{"type":"string","maxLength":256},
+            "code":{"type":"string","pattern":"^[A-Z0-9_]+$","maxLength":128},
+            "pointer":{"type":"string","maxLength":4096}, "required":{"type":"boolean"},
+            "document":{"enum":["source","canonical"]}
+          }
+        }},
+        "reviewRequired":{"const":["entry-purpose","null-policy","repetition","context","terms","units","behaviour"]},
+        "validation":{"const":{"target":"not-run"}}, "conformanceClaims":{"const":[]}
+      }
+    }
+  },
+  "if":{"properties":{"report":{"properties":{"status":{"const":"blocked"}}}}},
+  "then":{"properties":{
+    "questionnaire":false,
+    "manifest":{"properties":{"nodes":{"items":{"properties":{"disposition":{"const":"metadata-only"}}}}}},
+    "report":{"properties":{
+      "target":{"properties":{"sha256":false}},
+      "coverage":{"properties":{"structural":{"properties":{"projected":{"const":0},"formItems":{"const":0}}}}}
+    }}
+  }},
+  "else":{"required":["questionnaire"],"properties":{
+    "request":{"properties":{"mode":{"const":"extended"}}},
+    "report":{"properties":{"mode":{"const":"extended"},"target":{"required":["sha256"]},
+      "coverage":{"properties":{"structural":{"properties":{"projected":{"minimum":1},"formItems":{"minimum":1}}}}}}}
+  }},
+  "$defs":{
+    "id":{"$ref":"urn:openehr-fhir-bridge:canonical-model:0.1.0#/$defs/Id"},
+    "hash":{"type":"string","pattern":"^[a-f0-9]{64}$","maxLength":64},
+    "count":{"type":"integer","minimum":0,"maximum":1024},
+    "date":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "release":{"enum":["4.0.1","4.3.0","5.0.0"]},
+    "node":{
+      "type":"object","additionalProperties":false,
+      "required":["sourceId","rmClass","pointer","disposition"],
+      "properties":{
+        "sourceId":{"$ref":"#/$defs/id"},"rmClass":{"$ref":"#/$defs/id"},
+        "pointer":{"type":"string","maxLength":2048},"path":{"type":"string","maxLength":2048},
+        "disposition":{"enum":["projected","metadata-only"]},"formId":{"$ref":"#/$defs/id"},
+        "linkId":{"type":"string","pattern":"^oe-[a-f0-9]{32}$"},"classification":{"enum":["structural","conditional"]}
+      },
+      "if":{"properties":{"disposition":{"const":"projected"}}},
+      "then":{"required":["formId","linkId","classification"]},
+      "else":{"properties":{"formId":false,"linkId":false,"classification":false}}
+    }
+  }
+}

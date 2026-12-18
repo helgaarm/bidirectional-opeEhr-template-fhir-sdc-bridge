@@ -2,11 +2,12 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 3 adds FHIR R4 Questionnaire import and draft openEHR models.** A local Java library links clinical structure to form items in both directions. Extended conversion can propose an OPT XML v1 template and a separate ADL2 entry for review. Strict mode blocks generic storage. Existing archetype references require explicit reviewed mappings. The experiments exposed changes to required answers, codes and clinical structure even in valid output. Use synthetic definitions only.
+**Milestone 4 adds versioned definition conversion.** Inspect selected OPT, ADL and OET models, project review drafts to FHIR R4, R4B or R5 and read independently authored forms from those releases. A separate inspector checks selected STU 3 and STU 4 SDC extensions on R4. Strict mode blocks conversion where clinical equivalence is unproved. Extended drafts can lose codes and constraints even when they pass independent validation. Use synthetic definitions only.
 
 ## Start here
 
 - [Project status, tests and limitations](PROJECT_STATUS.md)
+- [Milestone 4 walkthrough](docs/tutorials/milestone4-formats.md), [mapping rules](docs/mappings/definition-forms.md), [SDC checks](docs/mappings/sdc-versions.md) and [measured results](docs/research/milestone4-validation.md)
 - [Reverse guide](docs/tutorials/milestone3-reverse.md), [existing model review](docs/mappings/archetype-reuse.md), [independent OPT checks](validation/reverse/), [candidate archetypes](validation/archetype/) and [round-trip differences](docs/research/roundtrip-results.md)
 - [Conversion guide](docs/tutorials/milestone2-conversion.md), [mapping rules](docs/mappings/web-template-r4.md), [Java/Node/.NET examples](examples/integration/) and [independent R4 validation](docs/research/milestone2-validation.md)
 - [Executed Java/TypeScript/.NET comparison](docs/comparison/decision.md) and [ADR 0005](docs/adr/0005-milestone1-java-contract-core.md)
@@ -51,6 +52,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 3 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
+There is no production API, web workbench, general-purpose bidirectional converter or CDR integration yet. No real patient data or production credentials are needed. The owner authorized work through Milestone 4 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

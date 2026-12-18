@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — Milestone 3
+## Unreleased — Milestone 4
+
+Added [versioned model readers and projectors](docs/tutorials/milestone4-formats.md) for bounded OPT XML v1, ADL 1.4, ADL 2.0.6, experimental single-entry OPT2 text and OET 1.0.1. Added R4B and R5 import and draft storage, explicit release controls, source replay, local coded options, translations, occurrence constraints and static R4 SDC 3.0.0 and 4.0.0 review. [Three direct OPT round trips](docs/research/milestone4-validation.md) retain required and repeat flags on the tested items. All three lose a versioned item code. No clinical approval or SDC runtime is included.
+
+## Milestone 3
 
 Added a bounded R4 Questionnaire importer, explicit review of references to existing clinical models and a draft answer storage strategy. The local CLI and Java library now produce review reports, loss manifests and unmanaged OPT XML v1 drafts. A separate tool generates draft ADL2 entries. Added [independent checks and round-trip results](docs/research/roundtrip-results.md), synthetic forms, tampering tests and Java, Node and .NET reverse examples. Strict generic conversion blocks. All clinical proposals remain unapproved.
 

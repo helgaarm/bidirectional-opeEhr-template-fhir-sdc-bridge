@@ -166,7 +166,7 @@ def prepare_sources(cache, lock, fetch):
         else:
             check(fetch, f"Missing {relative}. Populate the cache with --fetch.")
             data = subprocess.check_output([
-                "curl", "-qfsS", "--proto", "=https", "--max-time", "60",
+                "curl", "-qfsS", "--proto", "=https", "--max-time", "60", "--retry", "3",
                 "--max-filesize", "2000000", url,
             ])
         check(digest(data) == lock["pins"][relative]["sha256"], f"Hash mismatch for {relative}")
