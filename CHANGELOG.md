@@ -2,7 +2,9 @@
 
 ## Unreleased — Milestone 11
 
-Added [ClinicalModel and ClinicalSample 0.3.0](docs/specifications/clinical-model.md). Use `inspect-clinical` for the revision and structural row budget and `check-clinical` for typed synthetic occurrences. Three examples exercise event ownership, point and interval time, collection and value absence, count ranges and per-unit precision. Both writers refuse this version and report the affected paths. Earlier versions retain their own checks.
+Added [bidirectional definition review](docs/mappings/scoped-review.md) between ClinicalModel 0.3.0, a constrained openEHR OPT XML v1 subset and FHIR R4 Questionnaires checked against SDC STU4. Inspect, import, project, transfer and replay exact pairs offline. [The results](docs/research/scoped-validation.md) cover four Questionnaires, four generated OPTs, two independent inputs and refusal of a family-history constraint in both formats. Extended mode requires a pinned companion for return. Strict mode refuses external dependencies.
+
+Added [ClinicalModel and ClinicalSample 0.3.0](docs/specifications/clinical-model.md). Use `inspect-clinical` for the revision and structural row budget and `check-clinical` for typed synthetic occurrences. Three examples exercise event ownership, point and interval time, collection and value absence, count ranges and per-unit precision. Both original paired writers refuse this version and report the affected paths. Earlier versions retain their own checks.
 
 Added [independent clinical authoring](docs/specifications/authoring-model.md) in Java with generated Java, TypeScript and .NET contracts. A clinical definition can supply a custom form or request a proposed layout. The review path generates paired R4 and OPT drafts, exposes losses and compares revisions directly. Three synthetic pairs passed structural checks with one offline language warning. The fourth case preserves its unsupported measurement constraints in the source and withholds both targets.
 

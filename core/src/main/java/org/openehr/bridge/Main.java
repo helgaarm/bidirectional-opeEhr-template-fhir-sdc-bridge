@@ -4,8 +4,52 @@ import java.nio.file.Path;
 
 /** Local experimental commands. All output is explicit stdout; no logging or remote IO. */
 public final class Main {
+    private static byte[] input(String path) throws java.io.IOException {
+        return JsonIO.read(Path.of(path));
+    }
+
+    private static int scoped(String[] args) throws java.io.IOException {
+        if (args.length == 4 && args[1].equals("verify")) {
+            boolean valid = ScopedMappings.verify(input(args[2]), input(args[3]));
+            System.out.println("{\"replayVerified\":" + valid + ",\"semanticEquivalence\":\"not-assessed\"}");
+            return valid ? 0 : 2;
+        }
+        if (args.length == 5 && args[1].equals("extract")) {
+            System.out.write(ScopedMappings.extract(input(args[2]), input(args[3]), args[4]));
+            return 0;
+        }
+        if (args.length == 7 && args[1].equals("extract-transfer")) {
+            System.out.write(ScopedMappings.extractTransfer(input(args[2]), input(args[3]), args[4], input(args[5]), args[6]));
+            return 0;
+        }
+        if (args.length == 9 && args[1].equals("transfer") && !args[8].equals("clinical-order"))
+            throw new IllegalArgumentException("arguments");
+        var result = switch (args.length) {
+            case 5 -> args[1].equals("inspect") ? ScopedMappings.inspect(input(args[4]), args[2], args[3]) : null;
+            case 6 -> switch (args[1]) {
+                case "project" -> ScopedMappings.project(input(args[5]), args[2], args[3], args[4]);
+                case "import" -> ScopedMappings.importModel(input(args[5]), null, null, args[2], args[3], args[4]);
+                default -> null;
+            };
+            case 7 -> args[1].equals("project")
+                    ? ScopedMappings.project(input(args[5]), args[2], args[3], args[4], args[6]) : null;
+            case 8, 9 -> {
+                if (args.length == 8 && args[1].equals("import"))
+                    yield ScopedMappings.importModel(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4]);
+                if (!args[1].equals("transfer")) yield null;
+                var layout = args.length == 9 ? args[8] : args[2].equals("opt") ? "authored" : "clinical";
+                yield ScopedMappings.transfer(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4], layout);
+            }
+            default -> null;
+        };
+        if (result == null) throw new IllegalArgumentException("arguments");
+        System.out.write(Conversions.compact(result));
+        return "blocked".equals(result.at("/report/status").asText()) ? 3 : 0;
+    }
+
     public static void main(String[] args) {
         try {
+            if (args.length > 0 && args[0].equals("scoped")) System.exit(scoped(args));
             if ((args.length == 4 || args.length == 5) && args[0].equals("author")) {
                 var draft = Authoring.project(JsonIO.read(Path.of(args[1])), args[2], args[3],
                         args.length == 5 ? args[4] : "authored");

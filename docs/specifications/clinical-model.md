@@ -93,7 +93,7 @@ Specify both precision and `precisionMode`, or neither. Exact scale three accept
 
 The [Bokmål example](../../examples/clinical-models/episode-review.json) and the Nynorsk example are explicit new author revisions. `author-diff` can compare them with their 0.2.0 predecessors by stable IDs. It classifies changes to scope, time, collection, absence, measurement and presentation. A changed ID appears as deletion and addition. Equality never establishes semantic equivalence. A 0.1.0 import or a 0.2.0 definition needs authored decisions for every new requirement. Changing the version string alone fails validation.
 
-Neither paired writer currently implements 0.3.0 scopes. The report locates unsupported policies in the definition. Strict and extended modes both withhold the Questionnaire and OPT. To review the explicit refusal, use this example.
+For an opt-in review of both directions, see [scoped mappings](../mappings/scoped-review.md). The original `author` command continues to locate unsupported policies and withhold both outputs for 0.3.0 in strict and extended modes. To review that refusal, run the following commands.
 
 ```sh
 set -eu
@@ -126,4 +126,4 @@ python3 -IB validation/authoring/verify.py --standards
 
 The Python test's `--report` prints proposed [evidence](../../validation/authoring/constraints.json) for inspection. It never replaces the file. Change the [schema generator](../../scripts/clinical-schemas.py) first when evolving the contracts. Regenerate with that script and [generate-contracts.py](../../scripts/generate-contracts.py), then inspect all differences. Preserve released versions.
 
-The last verification command replays only the [earlier drafts](../research/authoring-validation.md). The new definitions have no exported target to check with HL7 or openEHR tools. Engineering tests cannot establish independent clinical validation.
+The last verification command replays only the [earlier drafts](../research/authoring-validation.md). Follow the [separate standards and round-trip checks](../research/scoped-validation.md#reproduction) for the opt-in 0.3.0 mappings. Engineering tests cannot establish clinical validation.

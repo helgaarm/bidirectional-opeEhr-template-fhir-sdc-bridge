@@ -41,9 +41,18 @@ jobs:
           python3 scripts/validate-reverse-opt.py --fetch-only
           bash comparison/typescript/prepare.sh
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions --fetch-only
+          curl -qfsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 2097152 --retry 2 \
+            https://packages.fhir.org/hl7.fhir.uv.extensions.r4/5.3.0-ballot-tc1 \
+            -o .cache/hl7/hl7.fhir.uv.extensions.r4-5.3.0-ballot-tc1.tgz
+          echo '5f5d1e88052d615453e6b7a1eb4f885df36590f14b52974e5860485d16819bd9  .cache/hl7/hl7.fhir.uv.extensions.r4-5.3.0-ballot-tc1.tgz' | sha256sum -c -
 
       - name: Validate independent authoring outputs with HL7 and the openEHR SDK
         run: python3 -IB validation/authoring/verify.py --standards
+
+      - name: Reproduce scoped mappings and check the exact drafts against R4, SDC and OPT
+        run: |
+          python3 -IB validation/authoring/verify_scoped.py --stage "$RUNNER_TEMP/scoped-targets"
+          python3 -IB validation/authoring/validate_scoped.py --check "$RUNNER_TEMP/scoped-targets"
 
       - name: Check independent forms and selected SDC definitions using the HL7 validator
         run: |

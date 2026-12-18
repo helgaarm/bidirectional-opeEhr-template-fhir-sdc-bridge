@@ -579,4 +579,51 @@ public final class Contracts {
         String clinicalSha256,
         List<CareOccurrence> occurrences
     ) {}
+
+    public record ScopedUnitLimit(
+        String code,
+        Integer precision,
+        String precisionMode,
+        AuthorLimit lower,
+        AuthorLimit upper
+    ) {}
+
+    public record ScopedLink(
+        String key,
+        String id,
+        String definition,
+        String subject,
+        String timing,
+        String scopeId,
+        CareScope scope,
+        List<AuthorTerm> terms,
+        CareAbsence absence,
+        String label,
+        CareCollection collection,
+        List<CareUnit> units,
+        CareCount countRange,
+        Integer presentMin,
+        List<ScopedUnitLimit> unitLimits
+    ) {}
+
+    public record ScopedManifest(
+        String schemaVersion,
+        String policy,
+        String origin,
+        String format,
+        String layout,
+        String modelId,
+        String nativeSha256,
+        String clinicalSha256,
+        String definitionSha256,
+        List<String> context,
+        List<ScopedLink> links,
+        String version,
+        List<AuthorItem> presentation,
+        List<AuthorBinding> bindings,
+        List<AuthorCondition> rules,
+        List<String> itemOrder,
+        List<String> bindingOrder,
+        List<String> ruleOrder
+    ) {}
 }

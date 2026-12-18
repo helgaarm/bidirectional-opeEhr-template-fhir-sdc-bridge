@@ -1,6 +1,6 @@
 # Clinical constraints in independent authoring 0.3.0
 
-**The [definition](../../schemas/clinical-model.schema.json) states what a [synthetic sample](../../schemas/clinical-sample.schema.json) must supply.** The [paired draft writers](../adr/0018-independent-authoring.md) accept only 0.2.0. Projection of 0.3.0 is unavailable. Future mappings would require a reviewed target model, explicit bindings and independent checks.
+**The [definition](../../schemas/clinical-model.schema.json) states what a [synthetic sample](../../schemas/clinical-sample.schema.json) must supply.** The [paired draft writers](../adr/0018-independent-authoring.md) accept only 0.2.0. [Scoped review](../mappings/scoped-review.md) adds a separate policy for 0.3.0. It requires explicit declarations on return. See the [native limits and refusal cases](scoped-validation.md).
 
 ## Whose observation, and when?
 

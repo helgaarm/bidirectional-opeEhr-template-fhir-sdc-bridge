@@ -15,26 +15,37 @@ final class AuthoringOpt {
     private final Map<String, String> paths = new LinkedHashMap<>();
     private final JsonNode clinical;
     private final String language;
+    private final boolean scoped;
     private int nextCode = 2;
 
     static Result project(JsonNode clinicalSource, String digest) {
         if (!"0.2.0".equals(clinicalSource.path("schemaVersion").textValue())) throw refused();
-        var draft = new AuthoringOpt(clinicalSource, digest);
+        return new AuthoringOpt(clinicalSource, digest, false).render();
+    }
+
+    // Only the scoped mapping coordinator accounts for the external clinical constraints.
+    static String scopedDraft(JsonNode clinicalSource, String digest) {
+        if (!ClinicalRules.applies(clinicalSource)) throw refused();
+        return new AuthoringOpt(clinicalSource, digest, true).render().xml();
+    }
+
+    private Result render() {
         OptDraftExporter.Result result;
         try {
-            result = OptDraftExporter.export(draft.model);
+            result = scoped ? OptDraftExporter.exportScopedDraft(model) : OptDraftExporter.export(model);
         } catch (IllegalArgumentException | IllegalStateException ex) {
             throw refused();
         }
         if (result.xml() == null || !result.issues().isEmpty()) throw refused();
-        return new Result(result.xml(), result.templateId(), Collections.unmodifiableMap(draft.paths));
+        return new Result(result.xml(), result.templateId(), Collections.unmodifiableMap(paths));
     }
 
     private static IllegalArgumentException refused() {
         return new IllegalArgumentException("AUTHORING_OPT_UNSUPPORTED");
     }
 
-    private AuthoringOpt(JsonNode source, String digest) {
+    private AuthoringOpt(JsonNode source, String digest, boolean scoped) {
+        this.scoped = scoped;
         clinical = source.path("clinical");
         language = source.path("language").asText();
         String title = source.path("title").asText();
@@ -64,14 +75,16 @@ final class AuthoringOpt {
             String parent = clinical.get(i).path("parentId").asText("");
             children.computeIfAbsent(parent, key -> new ArrayList<>()).add(i);
         }
-        append("", dataPath);
+        append("", dataPath, null);
         if (paths.size() != clinical.size()) throw refused();
     }
 
-    private void append(String parent, String parentPath) {
+    private void append(String parent, String parentPath, JsonNode collection) {
         var siblings = children.getOrDefault(parent, List.of());
         // Only ITEM_TREE.items may be absent. Each present CLUSTER needs a nonempty collection.
         boolean exists = !parent.isEmpty() || siblings.stream().anyMatch(i -> clinical.get(i).at("/occurs/min").asInt() > 0);
+        if (collection != null && (!collection.path("required").asBoolean() || collection.at("/count/min").asInt() < 1))
+            throw refused();
         for (int index : siblings) {
             var source = clinical.get(index);
             String id = source.path("id").asText();
@@ -81,18 +94,25 @@ final class AuthoringOpt {
             var item = node("item-" + id, group ? "CLUSTER" : "ELEMENT", index, code, source.path("label").asText());
             item.set("occurrences", source.path("occurs").deepCopy());
             connect(item, parent.isEmpty() ? "data" : "item-" + parent, "items", path, exists ? 1 : 0);
+            if (collection != null) ((ObjectNode) item.get("cardinality")).setAll((ObjectNode) collection.get("count"));
             if (!group) {
                 String rm = switch (source.path("valueType").asText()) {
                     case "boolean" -> "DV_BOOLEAN";
                     case "text" -> "DV_TEXT";
                     case "count" -> "DV_COUNT";
+                    case "quantity" -> {
+                        if (!scoped) throw refused();
+                        yield "DV_QUANTITY";
+                    }
                     default -> throw refused();
                 };
                 path += "/value";
-                connect(node("value-" + id, rm, index, null, null), "item-" + id, "value", path, 1);
+                // A missing value still needs an RM null flavour. Never infer one from an authored absence.
+                int valueMin = scoped && ClinicalRules.nullable(source) ? 0 : 1;
+                connect(node("value-" + id, rm, index, null, null), "item-" + id, "value", path, valueMin);
             }
             paths.put(id, path);
-            if (group) append(id, path);
+            if (group) append(id, path, scoped ? source.get("collection") : null);
         }
     }
 

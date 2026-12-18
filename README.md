@@ -2,7 +2,9 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 11 · [Check a clinical definition directly](docs/specifications/clinical-model.md).** ClinicalModel 0.3.0 defines whose observation it is, when it occurred, which values can be absent and what each unit permits. Check [synthetic examples](examples/clinical-samples/) against [their definitions](examples/clinical-models/) without choosing a form or storage format. The [results](validation/authoring/constraints.json) show why the current writers withhold both targets.
+**Milestone 11 · [Map through ClinicalModel 0.3.0](docs/mappings/scoped-review.md).** Start with a [clinical definition](examples/clinical-models/) or a supported [independent OPT or R4 Questionnaire](examples/scoped-inputs/) with explicit declarations. Transfer in either direction and inspect what the native format carries, which rules need a companion and why a [family-history example](examples/clinical-models/family-history.json) is refused. [Eight synthetic drafts passed native checks](docs/research/scoped-validation.md). Clinical and behavioural equivalence remain unverified.
+
+[Check synthetic occurrences directly](docs/specifications/clinical-model.md) to test event identity, time, absence and unit constraints independently of a form or storage format. Strict mode and the earlier paired writers withhold both 0.3.0 targets.
 
 For **[paired draft generation with 0.2.0](docs/specifications/authoring-model.md)**, request a proposed view from the [clinical-only example](examples/authoring/clinical-only.json) or [author a separate form](examples/authoring/symptom-history.json). [Three pairs passed structural checks](docs/research/authoring-validation.md). A fourth definition retains unsupported measurement constraints. No automatic migration or clinical approval.
 

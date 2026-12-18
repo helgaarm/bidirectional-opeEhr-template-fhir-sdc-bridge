@@ -105,7 +105,7 @@ public final class Authoring {
     }
 
     /** Copy explicit identities and occurrences. Never parse label text or infer workflow. */
-    private static ObjectNode proposeView(JsonNode source) {
+    static ObjectNode proposeView(JsonNode source) {
         ObjectNode proposed = source.deepCopy();
         for (var field : source.get("clinical")) {
             String id = field.get("id").textValue();
@@ -144,7 +144,7 @@ public final class Authoring {
         }
     }
 
-    private static JsonNode sorted(JsonNode input) {
+    static JsonNode sorted(JsonNode input) {
         if (input.isArray()) {
             var array = JsonIO.MAPPER.createArrayNode();
             input.forEach(child -> array.add(sorted(child)));

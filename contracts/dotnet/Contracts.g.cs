@@ -1035,3 +1035,91 @@ public sealed record ClinicalSample
     [JsonPropertyName("occurrences")]
     public required CareOccurrence[] Occurrences { get; init; }
 }
+
+public sealed record ScopedUnitLimit
+{
+    [JsonPropertyName("code")]
+    public required string Code { get; init; }
+    [JsonPropertyName("precision"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Precision { get; init; }
+    [JsonPropertyName("precisionMode"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PrecisionMode { get; init; }
+    [JsonPropertyName("lower"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorLimit? Lower { get; init; }
+    [JsonPropertyName("upper"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorLimit? Upper { get; init; }
+}
+
+public sealed record ScopedLink
+{
+    [JsonPropertyName("key")]
+    public required string Key { get; init; }
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("definition")]
+    public required string Definition { get; init; }
+    [JsonPropertyName("subject")]
+    public required string Subject { get; init; }
+    [JsonPropertyName("timing")]
+    public required string Timing { get; init; }
+    [JsonPropertyName("scopeId")]
+    public required string ScopeId { get; init; }
+    [JsonPropertyName("scope"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareScope? Scope { get; init; }
+    [JsonPropertyName("terms"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorTerm[]? Terms { get; init; }
+    [JsonPropertyName("absence"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareAbsence? Absence { get; init; }
+    [JsonPropertyName("label"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Label { get; init; }
+    [JsonPropertyName("collection"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareCollection? Collection { get; init; }
+    [JsonPropertyName("units"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareUnit[]? Units { get; init; }
+    [JsonPropertyName("countRange"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareCount? CountRange { get; init; }
+    [JsonPropertyName("presentMin"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PresentMin { get; init; }
+    [JsonPropertyName("unitLimits"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ScopedUnitLimit[]? UnitLimits { get; init; }
+}
+
+public sealed record ScopedManifest
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("policy")]
+    public required string Policy { get; init; }
+    [JsonPropertyName("origin")]
+    public required string Origin { get; init; }
+    [JsonPropertyName("format")]
+    public required string Format { get; init; }
+    [JsonPropertyName("layout")]
+    public required string Layout { get; init; }
+    [JsonPropertyName("modelId")]
+    public required string ModelId { get; init; }
+    [JsonPropertyName("nativeSha256")]
+    public required string NativeSha256 { get; init; }
+    [JsonPropertyName("clinicalSha256"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ClinicalSha256 { get; init; }
+    [JsonPropertyName("definitionSha256"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DefinitionSha256 { get; init; }
+    [JsonPropertyName("context")]
+    public required string[] Context { get; init; }
+    [JsonPropertyName("links")]
+    public required ScopedLink[] Links { get; init; }
+    [JsonPropertyName("version"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Version { get; init; }
+    [JsonPropertyName("presentation"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorItem[]? Presentation { get; init; }
+    [JsonPropertyName("bindings"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorBinding[]? Bindings { get; init; }
+    [JsonPropertyName("rules"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorCondition[]? Rules { get; init; }
+    [JsonPropertyName("itemOrder"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? ItemOrder { get; init; }
+    [JsonPropertyName("bindingOrder"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? BindingOrder { get; init; }
+    [JsonPropertyName("ruleOrder"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? RuleOrder { get; init; }
+}

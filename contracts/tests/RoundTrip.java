@@ -26,6 +26,7 @@ public final class RoundTrip {
                 case "authoring" -> AuthoringModel.class;
                 case "clinical-models" -> ClinicalModel.class;
                 case "clinical-samples" -> ClinicalSample.class;
+                case "scoped-manifests" -> ScopedManifest.class;
                 default -> throw new IllegalArgumentException("Unknown fixture family");
             };
             JsonNode input = mapper.readTree(Path.of(arg).toFile());

@@ -6,6 +6,8 @@ The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts
 
 [Scoped clinical definitions](../adr/0019-scoped-clinical-model.md) add a second, target-independent validation path. The [0.3.0 checker](../specifications/clinical-model.md) follows explicit clinical parent occurrences and event scopes. The 0.2.0 draft adapters refuse these contracts.
 
+[ADR 0020](../adr/0020-scoped-mappings.md) adds opt-in [bidirectional review](../mappings/scoped-review.md). Native readers consume a draft independently. A pinned manifest supplies the extra clinical declarations. Transfers traverse the validated 0.3.0 definition and re-read the output before returning it. [Independent validation](../research/scoped-validation.md) runs outside the conversion engine.
+
 ## Design boundary
 
 openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.

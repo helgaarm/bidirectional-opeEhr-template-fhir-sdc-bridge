@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 11, independent clinical authoring.** [ClinicalModel and ClinicalSample 0.3.0](docs/specifications/clinical-model.md) support direct clinical constraint checks. The [0.2.0 paired drafts](docs/research/authoring-validation.md) remain separate. Earlier [Norwegian CKM context work](docs/research/norwegian-question-context.md) remains private where required. Production, distribution, clinical use and live service integration remain blocked.
+**Current milestone — 11, bidirectional definition review.** [ClinicalModel and ClinicalSample 0.3.0](docs/specifications/clinical-model.md) support direct clinical constraint checks. The [opt-in CLI](docs/mappings/scoped-review.md) transfers synthetic definitions through that model in both directions. The [0.2.0 paired drafts](docs/research/authoring-validation.md) remain separate. Earlier [Norwegian CKM context work](docs/research/norwegian-question-context.md) remains private where required. Production, distribution, clinical use and live service integration remain blocked.
 
 ## Completed work
 
@@ -17,13 +17,21 @@
 | 8 | [React workbench](docs/tutorials/milestone8-workbench.md), [local server](web/server/README.md), [form preview](docs/mappings/workbench-renderer.md), [mapping decisions](docs/mappings/workbench-review.md), [model comparison](docs/mappings/workbench-comparison.md), downloads and [validation](docs/research/milestone8-validation.md) |
 | 9 | [Helsenorge R4 drafts](docs/tutorials/milestone9-helsenorge.md), [authoring comparisons](docs/mappings/helsenorge-authoring.md), [Norwegian terminology and translations](docs/research/norwegian-modelling.md), [workbench](docs/mappings/helsenorge-panel.md), [QR checks](docs/mappings/helsenorge-response.md), [Task inspection](docs/mappings/helsenorge-tasks.md), [three clients](examples/helsenorge-clients/) and [validation](docs/research/milestone9-validation.md) |
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
-| 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/) and [three scoped model and sample pairs](validation/authoring/constraints.json) |
+| 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json) and [bidirectional mapping evidence](validation/authoring/scoped-evidence.json) |
 
 ## Test results
 
+### Bidirectional mappings on 2026-12-18
+
+Three neutral definitions each produced a Questionnaire and an OPT. An independent R4 Questionnaire and an independent XML template each produced the opposite format via 0.3.0. [All eight drafts](docs/research/scoped-validation.md) returned the complete declaration tree with a pinned companion. The new direct transfers matched the two individual steps. Family history permits absent details in a required group and was withheld on both sides. Strict mode withheld all projections. No source reconstruction or clinical equivalence was claimed.
+
+HL7 Validator 7.0.10 found no errors on the four outputs under R4 or the SDC 4.0.0 Questionnaire profile. Each run reported four offline terminology warnings. SDC added two informational slice messages. The independent R4 input had two warnings. All five OPTs passed ITS-XML and XMLBeans and produced SDK Web Templates. [Changed bounds, conditions, units and XML constraints](validation/authoring/scoped-standards.json) demonstrate the need for direct readback.
+
+All 26 Java suites passed, including 1,190 mapping, 162 FHIR and 180 OPT checks for this policy. Eight schema tests, four validator controls and 21 transport fixtures passed across Java, TypeScript with Node and .NET as applicable. The earlier paired evidence, the private Norwegian replay and 102 Norwegian tests passed. The [readiness assessment](validation/readiness/assessment.json) reproduced. Both release refusal gates returned 2.
+
 ### Clinical context, time, absence and measurement constraints on 2026-12-18
 
-All three [synthetic examples](examples/clinical-models/) passed [direct sample checks](validation/authoring/constraints.json). A relative's event must fall inside its declared history period. False, zero, omitted fields, explicit empty fields and versioned absence codes remain distinct. A repeated reading can require a specific number of decimal places in one unit and a different range in another. [Both draft writers withhold these definitions](docs/research/clinical-constraints.md). No scoped model was converted into a Questionnaire or OPT.
+The original three [synthetic examples](examples/clinical-models/) passed [direct sample checks](validation/authoring/constraints.json). A relative's event must fall inside its declared history period. False, zero, omitted fields, explicit empty fields and versioned absence codes remain distinct. A repeated reading can require a specific number of decimal places in one unit and a different range in another. [Both original paired writers withhold these definitions](docs/research/clinical-constraints.md).
 
 All 23 Java suites passed, including 439 scoped model checks, 173 time checks and 247 quantity checks. Seven schema tests and seven Python comparisons passed. All 17 transport fixtures passed Java, TypeScript with Node and .NET. The three earlier R4 and OPT pairs reproduced with the same one offline English language warning. The 38-source Norwegian snapshot, 102 offline tests, readiness checks and two clean builds passed. Production and distribution safeguards each returned 2 as expected.
 
@@ -116,6 +124,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0020](docs/adr/0020-scoped-mappings.md) requires external declarations for the missing clinical meaning and independent readback of the native structure. A hash alone cannot establish the trustworthiness of supplied declarations. The fixed OPT EVALUATION wrapper is provisional. The ballot extension package is isolated to offline validation. Neither the mappings nor the reports authorize clinical records.
+
 [ADR 0019](docs/adr/0019-scoped-clinical-model.md) keeps clinical scopes, interval boundaries and value policies in the intermediate model. Samples use a version and digest independent of form wording. Synthetic reference IDs cannot verify clinical provenance or identity. No migration, equivalence claim, timeline inference or clinical approval follows.
 
 [ADR 0018](docs/adr/0018-independent-authoring.md) separates new neutral authoring from the previous 0.1.0 import contracts. A changed clinical subject can leave the Questionnaire unchanged. The OPT can detect a changed clinical digest without expressing the subject. Reviewers need the source and manifest. No implicit import migration or clinical write is authorized.
@@ -146,7 +156,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Prioritize [reviewed target mappings and explicit migration](docs/architecture/roadmap.md). Test whether independently authored models can supply all required declarations. Keep each unsupported constraint blocked until both writers preserve it and independent checks confirm the result. Avoid inferring a clinical role from a proposed view.
+Next, examine the [optional collection and response cases](docs/architecture/roadmap.md) against independently documented clinical requirements. Keep the family-history model intact. Verify how a present child with coded absence survives each response implementation before authorizing an instance mapping. Review the pin source and any broader native grammar separately.
 
 Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry.
 

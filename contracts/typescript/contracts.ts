@@ -589,3 +589,50 @@ export interface ClinicalSample {
   clinicalSha256: string;
   occurrences: Array<CareOccurrence>;
 }
+
+export interface ScopedUnitLimit {
+  code: string;
+  precision?: number;
+  precisionMode?: "exact" | "maximum";
+  lower?: AuthorLimit;
+  upper?: AuthorLimit;
+}
+
+export interface ScopedLink {
+  key: string;
+  id: AuthorId;
+  definition: string;
+  subject: "patient" | "relative" | "respondent";
+  timing: "current" | "historical" | "event";
+  scopeId: AuthorId;
+  scope?: CareScope;
+  terms?: Array<AuthorTerm>;
+  absence?: CareAbsence;
+  label?: AuthorText;
+  collection?: CareCollection;
+  units?: Array<CareUnit>;
+  countRange?: CareCount;
+  presentMin?: number;
+  unitLimits?: Array<ScopedUnitLimit>;
+}
+
+export interface ScopedManifest {
+  schemaVersion: "1.0.0";
+  policy: "scoped-review/1.0.0";
+  origin: "projection" | "independent";
+  format: "sdc" | "opt";
+  layout: "authored" | "clinical-order" | "clinical";
+  modelId: AuthorId;
+  nativeSha256: string;
+  clinicalSha256?: string;
+  definitionSha256?: string;
+  context: Array<"subject" | "event-time" | "occurrence-identity" | "recorded-time" | "missingness" | "respondent" | "performer" | "encounter" | "protocol" | "state" | "provenance">;
+  links: Array<ScopedLink>;
+  version?: string;
+  presentation?: Array<AuthorItem>;
+  bindings?: Array<AuthorBinding>;
+  rules?: Array<AuthorCondition>;
+  itemOrder?: Array<AuthorId>;
+  bindingOrder?: Array<AuthorId>;
+  ruleOrder?: Array<AuthorId>;
+}

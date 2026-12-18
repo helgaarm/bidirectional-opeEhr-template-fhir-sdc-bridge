@@ -2,6 +2,8 @@
 
 **Accepted for Milestone 11 synthetic engineering on 18 December 2026.** Clinical mappings, clinical use, distribution and production architecture remain subject to independent review.
 
+[ADR 0020](0020-scoped-mappings.md) adds a separate review policy after these refusals. The original `author` entry point retains the behaviour below.
+
 The [context review](../research/norwegian-question-context.md) found repeated entries where a mandatory owner and its value had different existence requirements. The [chemistry history](../research/norwegian-chemistry-defaults.md) exposed conflicting magnitudes and missing unit domains. The [standards comparison](../research/clinical-constraints.md) shows how a form, a stored entry and an observation can assign time and participants differently. Neither a label nor a neighbouring code resolves these choices.
 
 ## Decision

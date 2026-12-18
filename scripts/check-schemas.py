@@ -17,7 +17,7 @@ MODELS = ("boolean", "temperature", "questionnaire")
 REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
 CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model",
-             "clinical-model", "clinical-sample")
+             "clinical-model", "clinical-sample", "scoped-manifest")
 
 
 def load(path):
@@ -63,6 +63,19 @@ class SchemaTests(unittest.TestCase):
             Draft202012Validator.check_schema(schema)
             # An empty registry has no external retrieval callback.
             cls.validators[name] = Draft202012Validator(schema, registry=Registry())
+
+    def test_scoped_mapping_contracts(self):
+        contract = self.validators["scoped-manifest"]
+        for fmt, suffix in (("opt", "opt"), ("sdc", "json")):
+            with self.subTest(fmt=fmt):
+                record = load(EXAMPLES / "scoped-manifests" / f"independent-{fmt}.json")
+                contract.validate(record)
+                self.assertEqual(record["nativeSha256"], digest(EXAMPLES / "scoped-inputs" / f"independent.{suffix}"))
+                for extra in ({"origin": "projection"}, {"model": {}}, {"nativeSha256": "0" * 65},
+                              {"policy": "scoped-review/2.0.0"}, {"links": []}, {"format": "r5"}):
+                    self.assertFalse(contract.is_valid({**record, **extra}))
+                record["links"][0]["valueType"] = "boolean"
+                self.assertFalse(contract.is_valid(record))
 
     def test_examples_and_local_evidence(self):
         registry = load(REGISTRY)

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "activity-window",
+  "version": "1.0.0",
+  "status": "draft",
+  "language": "en",
+  "title": "Synthetic activity window",
+  "context": [
+    "subject",
+    "event-time",
+    "occurrence-identity",
+    "provenance"
+  ],
+  "clinical": [
+    {
+      "id": "window",
+      "kind": "group",
+      "label": "Reporting period",
+      "definition": "Period covered by the synthetic activity report.",
+      "subject": "patient",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "scopeId": "window",
+      "scope": {
+        "requires": [
+          "provenance"
+        ],
+        "effective": {
+          "kind": "interval",
+          "precision": "day",
+          "zone": "none",
+          "startInclusive": true,
+          "endInclusive": false
+        }
+      },
+      "collection": {
+        "required": true,
+        "count": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    },
+    {
+      "id": "outing",
+      "parentId": "window",
+      "kind": "group",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 1,
+        "max": 3
+      },
+      "label": "Activity",
+      "definition": "One reported activity on a day inside the reporting period.",
+      "scopeId": "outing",
+      "scope": {
+        "requires": [
+          "provenance"
+        ],
+        "effective": {
+          "kind": "point",
+          "precision": "day",
+          "zone": "none"
+        },
+        "withinParent": true
+      },
+      "collection": {
+        "required": true,
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "id": "outside",
+      "parentId": "outing",
+      "kind": "field",
+      "label": "Outdoors",
+      "definition": "Whether this reported activity took place outdoors.",
+      "subject": "patient",
+      "timing": "event",
+      "scopeId": "outing",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "valueType": "boolean",
+      "absence": {
+        "allowEmpty": false
+      }
+    }
+  ],
+  "presentation": [],
+  "bindings": [],
+  "rules": []
+}

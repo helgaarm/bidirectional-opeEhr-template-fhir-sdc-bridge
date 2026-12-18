@@ -26,7 +26,7 @@ public final class SchemaChecks {
             Map.entry("reverse", "reverse-result"), Map.entry("versioned-reverse", "versioned-reverse-result"),
             Map.entry("semantic-catalog", "semantic-catalog"), Map.entry("semantic-review", "semantic-review"),
             Map.entry("semantic-discovery", "semantic-discovery"), Map.entry("authoring", "authoring-model"),
-            Map.entry("clinical-sample", "clinical-sample"));
+            Map.entry("clinical-sample", "clinical-sample"), Map.entry("scoped-manifest", "scoped-manifest"));
     private static final ObjectMapper READER = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
             .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(64).build())
@@ -69,6 +69,7 @@ public final class SchemaChecks {
             String version = switch (name) {
                 case "authoring-model" -> "0.2.0";
                 case "clinical-model", "clinical-sample" -> ClinicalRules.VERSION;
+                case "scoped-manifest" -> "1.0.0";
                 default -> "0.1.0";
             };
             String id = "urn:openehr-fhir-bridge:" + name + ":" + version;
