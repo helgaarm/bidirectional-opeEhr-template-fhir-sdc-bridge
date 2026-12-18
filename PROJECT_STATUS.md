@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, Norwegian CKM chemistry defaults.** The [history investigation](docs/research/norwegian-chemistry-defaults.md) builds on [draft PR #16](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/16). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
+**Current milestone — 10, Norwegian CKM question context.** The [self-registration and SYSVAK review](docs/research/norwegian-question-context.md) builds on [draft PR #17](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/17). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
 
 ## Completed work
 
@@ -19,6 +19,12 @@
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
 
 ## Test results
+
+### Self-registration and SYSVAK on 2026-12-18
+
+The [private replay](validation/norway/README.md#review-question-context-privately) accounts for all 60 elements in the two pinned OPTs. All 29 projected questions and their options are unchanged. Eighteen adjacent notes and seven group notes identify the 31 withheld elements. No answers, defaults, approved bindings or ACTION transitions were added. The prior package still reproduces, including the original 42 warnings.
+
+All 102 Norwegian offline tests, nine OPT review tests, six reader tests and eight projection tests passed. HL7 Validator 7.0.10 accepted both new drafts and four local dictionaries in eight positive checks with no errors or warnings. Of 11 controls, a syntactically valid misplaced note passed HL7 and failed the bridge location check as expected. Both pages passed offline Chromium 156 desktop, mobile and print checks. The readiness suite and clean builds passed. Production and distribution refusal gates both returned 2. See [redacted results](validation/norway/context-evidence.json).
 
 ### Clinical chemistry history on 2026-12-18
 
@@ -97,6 +103,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0017](docs/adr/0017-ckm-question-context.md) limits the display notes to separate private copies. Twelve authoring selectors miss a higher name. One allowed value does not require a value to be present. All 34 external answer assertions remain unverified. No clinical data mapping or rights clearance follows.
+
 [ADR 0016](docs/adr/0016-ckm-review-package.md) keeps private package identifiers independent of terminology mappings and limits narrative additions to separate copies. Clinical use, distribution and automatic correction remain blocked.
 
 [ADR 0015](docs/adr/0015-opt-review.md) scopes review links to exact OPT bytes and XML locations. The original clinical paths stay visible. Names, links, unverified terms and candidate default matches convey no data mapping authority.
@@ -121,6 +129,8 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry. Resolve missing context in self-registration and SYSVAK before any data mapping. Review the 34 external binding occurrences, translation quality and model rights. Keep CKM derivatives private.
+Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry.
+
+Follow the [clinical review checklist](docs/research/norwegian-question-context.md#what-must-be-settled-before-a-data-mapping) before any data mapping. Confirm the named branches and absence rules, 34 external answer assertions, SYSVAK event identity, workflow and timing, translation quality and rights. Keep CKM derivatives private.
 
 Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, rebuild against a reviewed patched base, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

@@ -117,3 +117,28 @@ The [closed request inventory](chemistry-sources.json) covers revision metadata,
 The two dependency lists arrived in different row orders across captures. For these lists only, the [comparison](chemistry_sources.py) checks the compact JSON bytes, five distinct expected IDs and the SHA-256 of all rows restored to first-capture order. Every other response requires byte identity. Neither check edits the saved input. Keep every response private, including metadata and error bodies. If a request fails, changes or begins to return a previously missing file, stop and review the new snapshot separately.
 
 The [offline check](chemistry_history.py) requires the original package evidence, the request inventory and [redacted comparison](chemistry-history.json) to agree. Use `--report` only for separate inspection of proposed metadata. It never updates the evidence. The two locale scripts use invented tokens and no clinical models. CI runs those controls and synthetic regression tests. Reproducing this particular history requires the private downloads. No script writes a corrected template, selects a value or creates a form.
+
+## Review question context privately
+
+Use the [two-draft comparison](../../docs/research/norwegian-question-context.md) to examine 31 omitted elements in self-registration and SYSVAK. Use the same locked environment and caches as for [the original package](#verify-the-private-review-package). Prepare the optional screen check before disconnecting with Node 24, `npm ci --prefix web` and a local Chromium executable. The comparison itself requires no browser.
+
+```sh
+set -eu
+umask 077
+no=validation/norway
+work=$(mktemp -d)
+python3 -IB "$no/acquire.py" --cache "$work" --templates
+# Disconnect before replay. Keep the source files and both output directories private.
+python3 -IB -m unittest discover -s "$no"
+python3 -IB "$no/test_review_package.py" --hl7
+python3 -IB "$no/verify_package.py" --cache "$work" --output "$work/private-review"
+python3 -IB "$no/verify_context.py" --cache "$work" --package "$work/private-review" --output "$work/context"
+cmp "$no/context-evidence.json" "$work/context/context-evidence.json"
+BRIDGE_CHROMIUM=/usr/bin/chromium node "$no/check_pages.mjs" "$work/context"
+```
+
+An existing verified cache and complete original private package can be reused. Start at the `verify_context.py` step in that case. Omit `--output` for a full check without writing files. Use `--report` separately to inspect proposed redacted metadata after a deliberate change. An export requires an exact match to [the checked-in record](context-evidence.json) and a new directory outside the checkout. The manifest is written last. Discard any incomplete export.
+
+Read the private `README.md` first. Open `1078.60.859.html` for self-registration or `1078.60.900.html` for SYSVAK on the same offline host. Check the group and adjacent notes, then inspect the matching `*.context.json` trace and the original envelope before interpreting an omission. The static pages cannot accept responses. The optional [browser test](check_pages.mjs) checks the locked page and Questionnaire bytes, item order, visible counts, disabled interactions, absence of requests and width at 1280, 360 and 720 pixels. It also tests A4 generation in memory.
+
+Keep the pages, traces, drafts and dictionaries outside Git and all online services. None of the review links may be used for clinical data. A passing validator cannot establish that a note belongs beside a particular question. See [ADR 0017](../../docs/adr/0017-ckm-question-context.md) for the additional checks.

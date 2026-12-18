@@ -88,7 +88,7 @@ def resources(targets, dictionaries):
     return inputs
 
 
-def validate(targets: dict[str, bytes], dictionaries: dict[str, bytes], work: Path) -> dict:
+def validate(targets: dict[str, bytes], dictionaries: dict[str, bytes], work: Path, *, display_probes=()) -> dict:
     """Use the verified offline cache once in a fresh, private working directory."""
     require(work.is_absolute() and not work.is_symlink() and not any(work.iterdir())
             and not work.stat().st_mode & 0o077, 'Expected empty private work directory')
@@ -123,6 +123,15 @@ def validate(targets: dict[str, bytes], dictionaries: dict[str, bytes], work: Pa
         (work / file).write_bytes(raw)
         records[file] = {'case': name, 'ckmId': cid, 'validatedBytesSha256': digest(raw)}
         expected[file] = check
+    for name, data, rule in display_probes:
+        file = name + '.json'
+        require(re.fullmatch(r'display-[a-z]+', name) and file not in records and not (work / file).exists(),
+                'Invalid display control')
+        (work / file).write_bytes(data)
+        expected[file] = (('error', 'invariant', HL7['BASE'] + 'Questionnaire#' + rule,
+                           'Questionnaire.item[0].item[0]') if rule else None)
+        records[file] = {'case': name, 'validatedBytesSha256': digest(data), 'bridgeAccepted': False,
+                         'expectedInvariant': rule}
     subprocess.run(['java', '-Xmx2g', f'-Duser.home={work}', f'-Djava.io.tmpdir={work}',
                     '-jar', HL7['JAR'], '-version', '4.0.1', '-tx', 'n/a', '-no-http-access',
                     '-allow-example-urls', 'true', '-ig', loaded.name, '-output', 'local.json', *records],

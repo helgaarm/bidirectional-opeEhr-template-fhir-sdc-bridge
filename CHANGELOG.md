@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 10
 
+Added [private context notes](docs/research/norwegian-question-context.md) for self-registration and SYSVAK with two offline Bokmål pages. The notes account for all 31 omitted elements. All 29 questions and their options remain unchanged. The bridge detects a misplaced note that passes base R4 validation. Clinical use and redistribution remain blocked.
+
 Traced [chemistry defaults 2 and 6](docs/research/norwegian-chemistry-defaults.md) across two CKM drafts and six archetype versions. Added offline XML and number-parsing checks for the possible tenfold discrepancy. The intended values remain unconfirmed. Conversion behaviour is unchanged.
 
 Added an [offline chemistry comparison](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) and [private R4 review package](validation/norway/README.md#verify-the-private-review-package). Two source discrepancies keep chemistry blocked. Six separate copies and four scoped dictionaries passed base R4 checks without warnings. The package traces missing sibling context for 18 questions and preserves the original results.

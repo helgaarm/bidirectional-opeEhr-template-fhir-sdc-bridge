@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_r4_review import example
+import context_display
 import verify_package as check
 from verify_package import package_validator as validator, r4_review as r4
 
@@ -18,11 +19,16 @@ def hl7():
     q, systems, _ = r4.enrich(raw, result, [])
     with TemporaryDirectory() as work:
         report = validator.validate({'1078.60.1': r4.compact(q)},
-                                    {k: r4.compact(v) for k, v in systems.items()}, Path(work))
-    for part, size in (('standalone', 5), ('local', 4)):
+                                    {k: r4.compact(v) for k, v in systems.items()}, Path(work),
+                                    display_probes=context_display.display_probes())
+    for part, size in (('standalone', 5), ('local', 10)):
         cases = report[part]['cases']
         check.require(len(cases) == size and all(c['matchedExpectation'] for c in cases), 'HL7 check failed')
-    print('Verified synthetic Questionnaire, both dictionaries and all five controls.')
+    probes = [c for c in report['local']['cases'] if 'bridgeAccepted' in c]
+    check.require(len(probes) == 6 and not any(c['bridgeAccepted'] for c in probes)
+                  and [c['case'] for c in probes if c['expectedInvariant'] is None] == ['display-misplaced'],
+                  'Changed display control count or disposition')
+    print('Verified synthetic Questionnaire, both dictionaries and 11 controls including a misplaced note.')
 
 
 class PackageTests(unittest.TestCase):
