@@ -13,12 +13,17 @@ final class ScopedReview {
 
     ScopedReview(String operation, String format, String mode, String date, String layout, byte[] input,
                  String companionHash) {
+        this(operation, format, mode, date, layout, input, companionHash, ScopedManifest.POLICY, "");
+    }
+
+    ScopedReview(String operation, String format, String mode, String date, String layout, byte[] input,
+                 String companionHash, String policy, String evidence) {
         sdc = format.equals("sdc");
         var digest = Bridge.sha256(input);
-        var key = String.join("|", ScopedManifest.POLICY, operation, format, mode, date, layout, digest, companionHash);
+        var key = String.join("|", policy, operation, format, mode, date, layout, digest, companionHash) + evidence;
         report = JsonIO.MAPPER.createObjectNode()
                 .put("id", "scoped-" + Bridge.sha256(key.getBytes(java.nio.charset.StandardCharsets.UTF_8)))
-                .put("policy", ScopedManifest.POLICY).put("operation", operation).put("format", format)
+                .put("policy", policy).put("operation", operation).put("format", format)
                 .put("standard", sdc ? "FHIR R4 4.0.1 / SDC 4.0.0 review subset" : "openEHR OPT XML v1 review subset")
                 .put("clinicalVersion", ClinicalRules.VERSION).put("mode", mode).put("layout", layout)
                 .put("date", date).put("sourceSha256", digest).put("status", "blocked")
@@ -37,6 +42,17 @@ final class ScopedReview {
         String outcome = report.get("id").asText() + "|" + code + "|" + path;
         report.put("id", "scoped-" + Bridge.sha256(outcome.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         issue(code, path, switch (code) {
+            case "ABSENCE_POLICY_REQUIRED" -> "These structural alternatives need the full absence manifest.";
+            case "RESERVED_MARKER" -> "A clinical name or ID conflicts with a technical marker. Review the original declaration.";
+            case "OPTIONAL_COLLECTION_REQUIRED", "MULTIPLE_OPTIONAL_COLLECTIONS", "SINGLE_INHERITED_CHILD",
+                 "SINGLE_BOOLEAN_ONLY", "OTHER_NULLABLE_FIELD", "EMPTY_REQUIRED_COLLECTION" ->
+                    "This review requires one optional collection with a single inherited Boolean child and no other nullable fields.";
+            case "AUTHORED_VIEW_UNSUPPORTED" -> "This mapping cannot preserve an authored view. The original definition is unchanged.";
+            case "ALTERNATIVE_COUNT" -> "Each group occurrence requires exactly one native alternative, including absent details.";
+            case "MARKER_MUST_BE_TRUE" -> "Technical markers require true. Only a clinical answer may supply false.";
+            case "CONTEXT_LOCK", "SAMPLE_LOCK", "DATA_LOCK", "BINDING_LOCK" ->
+                    "Recheck the pinned context, occurrence order and exact revisions of the native files and manifest.";
+            case "SAMPLE_ORDER" -> "Supply occurrences in depth-first model order. No identity or order is inferred.";
             case "FHIR_EMPTY_GROUP" -> "A required R4 group needs a child. The collection can be absent or empty.";
             case "STRICT_REQUIRES_NATIVE" -> "This model requires event scope and absence declarations outside the native format.";
             case "OPT_COLLECTION" -> "A CLUSTER needs a present nonempty items collection. No stronger requirement was substituted.";
@@ -75,6 +91,10 @@ final class ScopedReview {
     }
 
     void account(JsonNode model, JsonNode manifest) {
+        account(model, manifest, null);
+    }
+
+    void account(JsonNode model, JsonNode manifest, JsonNode branch) {
         String origin = manifest.get("origin").asText();
         report.put("origin", origin).put("layout", manifest.get("layout").asText())
                 .put("comparison", origin.equals("projection") ? "manifest-assisted" : "independently-supplied-declarations");
@@ -102,6 +122,8 @@ final class ScopedReview {
         var bindings = report.putArray("nativeBindings");
         int i = 0;
         for (var node : model.get("clinical")) {
+            boolean owner = branch != null && node.get("id").equals(branch.get("groupId"));
+            boolean alternative = branch != null && node.get("id").equals(branch.get("fieldId"));
             var link = manifest.get("links").get(i);
             String path = "/clinical/" + i++;
             bindings.addObject().put("path", path).put("id", node.get("id").asText()).put("key", link.get("key").asText());
@@ -112,9 +134,9 @@ final class ScopedReview {
                     case "parentId" -> "combined";
                     case "label" -> sdc && !proposed ? "companion" : "native";
                     case "id", "definition", "subject", "timing", "scopeId", "scope", "terms" -> "companion";
-                    case "collection" -> sdc ? "companion" : "native";
-                    case "absence" -> sdc ? "companion" : "combined";
-                    case "occurs" -> sdc && link.has("presentMin") ? "combined" : "native";
+                    case "collection" -> owner ? "combined" : sdc ? "companion" : "native";
+                    case "absence" -> sdc && !alternative ? "companion" : "combined";
+                    case "occurs" -> alternative || sdc && link.has("presentMin") ? "combined" : "native";
                     case "countRange" -> sdc ? "native" : "companion";
                     case "units" -> sdc ? "combined" : "companion";
                     default -> throw new IllegalArgumentException("UNACCOUNTED_PROPERTY");
@@ -125,7 +147,12 @@ final class ScopedReview {
                 issue("EVENT_SCOPE", path + "/scope", "The subject role, effective time, any recording time and interval containment stay external.");
             if (node.has("terms"))
                 issue("UNVERIFIED_TERMS", path + "/terms", "The companion preserves unverified terminology assertions. No target coding was inferred.");
-            if (node.has("absence") && ClinicalRules.nullable(node))
+            if (owner) issue("COLLECTION_ALTERNATIVES", path + "/collection", sdc
+                    ? "Exactly one answer per group is a companion rule. Omission is never evidence of absence."
+                    : "One ELEMENT per CLUSTER represents the selected state. Marker truth requires a separate check.");
+            if (alternative)
+                issue("EXPLICIT_STATE", path + "/absence", "A clinical Boolean preserves false. A marker requires true and its exact pinned state or reason. No terminology or null flavour was inferred.");
+            else if (node.has("absence") && ClinicalRules.nullable(node))
                 issue("ABSENCE", path + "/absence", sdc
                         ? "An optional answer cannot encode required field presence or the permitted absence states. Check presentMin and absence."
                         : "Independent value existence is optional. A missing value does not supply a valid null flavour or justify an empty ELEMENT.");
@@ -156,7 +183,8 @@ final class ScopedReview {
         // Only controlled identifiers, hashes and counters go into Markdown. No model prompts or free text.
         for (var name : List.of("id", "operation", "mode", "policy", "date", "layout", "modelId", "modelVersion",
                 "clinicalVersion", "sourceSha256", "definitionSha256", "nativeSha256", "manifestSha256",
-                "targetFormat", "targetNativeSha256", "targetManifestSha256")) {
+                "targetFormat", "targetNativeSha256", "targetManifestSha256", "definitionNativeSha256",
+                "contextSha256", "sampleSha256", "sourceDataSha256", "targetDataSha256", "targetContextSha256")) {
             if (report.has(name)) text.append("- ").append(name).append(" `")
                     .append(report.get(name).asText()).append("`\n");
         }

@@ -17,6 +17,8 @@ foreach (string arg in args)
         "clinical-models" => typeof(ClinicalModel),
         "clinical-samples" => typeof(ClinicalSample),
         "scoped-manifests" => typeof(ScopedManifest),
+        "absence-manifests" => typeof(AbsenceManifest),
+        "absence-contexts" => typeof(AbsenceContext),
         _ => throw new ArgumentException("Unknown fixture family")
     };
     var input = JsonNode.Parse(File.ReadAllBytes(arg));

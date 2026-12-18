@@ -91,6 +91,8 @@ Specify both precision and `precisionMode`, or neither. Exact scale three accept
 
 ## Versioning, refusal and validation
 
+The [explicit absence policy](../mappings/explicit-absence.md) maps the unmodified family-history model and sample in both directions. One selected alternative represents a clinical Boolean or a declared marker. The child’s versioned reason still requires a field occurrence. An absent collection has none. This policy changes neither the 0.3.0 schema nor the original writers.
+
 The [Bokmål example](../../examples/clinical-models/episode-review.json) and the Nynorsk example are explicit new author revisions. `author-diff` can compare them with their 0.2.0 predecessors by stable IDs. It classifies changes to scope, time, collection, absence, measurement and presentation. A changed ID appears as deletion and addition. Equality never establishes semantic equivalence. A 0.1.0 import or a 0.2.0 definition needs authored decisions for every new requirement. Changing the version string alone fails validation.
 
 For an opt-in review of both directions, see [scoped mappings](../mappings/scoped-review.md). The original `author` command continues to locate unsupported policies and withhold both outputs for 0.3.0 in strict and extended modes. To review that refusal, run the following commands.

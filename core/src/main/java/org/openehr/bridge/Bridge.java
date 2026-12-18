@@ -25,7 +25,8 @@ public final class Bridge {
             case "model" -> modelChecks(input, errors);
             case "authoring" -> AuthoringGraph.check(input, errors);
             case "clinical-sample" -> errors.add(new Diagnostic("CLINICAL_DEFINITION_REQUIRED", ""));
-            case "scoped-manifest" -> errors.add(new Diagnostic("NATIVE_ARTIFACT_REQUIRED", ""));
+            case "scoped-manifest", "absence-manifest", "absence-context" ->
+                    errors.add(new Diagnostic("NATIVE_ARTIFACT_REQUIRED", ""));
             case "registry" -> registryChecks(input, errors);
             case "report" -> reportChecks(input, errors);
             default -> throw new IllegalArgumentException("unknown-kind");

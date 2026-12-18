@@ -37,8 +37,10 @@ jobs:
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
           python3 scripts/core.py --fetch build
-          python3 -IB scripts/prepare-xml-cache.py opt
+          python3 -IB scripts/prepare-xml-cache.py instances
           python3 scripts/validate-reverse-opt.py --fetch-only
+          python3 -IB validation/instances/openehr/validate.py --fetch-only
+          python3 -IB validation/instances/rmxml/check.py --fetch-only
           bash comparison/typescript/prepare.sh
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions --fetch-only
           curl -qfsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 2097152 --retry 2 \
@@ -53,6 +55,11 @@ jobs:
         run: |
           python3 -IB validation/authoring/verify_scoped.py --stage "$RUNNER_TEMP/scoped-targets"
           python3 -IB validation/authoring/validate_scoped.py --check "$RUNNER_TEMP/scoped-targets"
+
+      - name: Validate family-history drafts, response and ITEM_TREE with explicit absence
+        run: |
+          python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_absence.py --check "$RUNNER_TEMP/absence-targets"
 
       - name: Check independent forms and selected SDC definitions using the HL7 validator
         run: |

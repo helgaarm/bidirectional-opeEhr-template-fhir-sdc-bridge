@@ -626,4 +626,46 @@ public final class Contracts {
         List<String> bindingOrder,
         List<String> ruleOrder
     ) {}
+
+    public record AbsenceMarker(
+        String id,
+        String key,
+        String state,
+        Integer reasonIndex
+    ) {}
+
+    public record AbsenceBranch(
+        String groupId,
+        String fieldId,
+        CareCollection collection,
+        AuthorOccurrences occurs,
+        CareAbsence absence,
+        List<AbsenceMarker> markers
+    ) {}
+
+    public record AbsenceManifest(
+        String schemaVersion,
+        String policy,
+        String modelId,
+        String clinicalSha256,
+        String definitionSha256,
+        List<String> context,
+        ScopedManifest structure,
+        AbsenceBranch branch
+    ) {}
+
+    public record AbsenceRow(
+        String id,
+        CareContext context
+    ) {}
+
+    public record AbsenceContext(
+        String schemaVersion,
+        String policy,
+        String format,
+        String manifestSha256,
+        String nativeSha256,
+        String sampleSha256,
+        List<AbsenceRow> rows
+    ) {}
 }

@@ -12,23 +12,23 @@ import static org.openehr.bridge.ScopedManifest.require;
 public final class ScopedMappings {
     private ScopedMappings() {}
 
-    private static void options(String format, String mode, String date, byte[] input) {
+    static void options(String format, String mode, String date, byte[] input) {
         require(Set.of("sdc", "opt").contains(format) && Set.of("strict", "extended").contains(mode)
                 && date.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}") && LocalDate.parse(date).getYear() > 0
                 && input != null && input.length <= JsonIO.MAX_BYTES, "INVALID_OPTIONS");
     }
 
-    private static ObjectNode read(String format, byte[] bytes) {
+    static ObjectNode read(String format, byte[] bytes) {
         return format.equals("sdc") ? ScopedFhir.read(bytes) : ScopedOpt.read(bytes);
     }
 
-    private static String reason(IllegalArgumentException failure) {
+    static String reason(IllegalArgumentException failure) {
         String code = failure.getMessage();
         // Parser and provider messages may contain identifiers or input bytes.
         return code != null && code.matches("[A-Z][A-Z0-9_]{1,63}") ? code : "INVALID_INPUT";
     }
 
-    private static ObjectNode bounded(ObjectNode result) {
+    static ObjectNode bounded(ObjectNode result) {
         // An XML string can exceed the JSON reader's string limit even in a small envelope.
         try { JsonIO.parse(Conversions.compact(result)); }
         catch (IllegalArgumentException ex) { throw new IllegalArgumentException("REVIEW_SIZE_LIMIT"); }
@@ -53,6 +53,7 @@ public final class ScopedMappings {
                 return review.blocked(error.code(), error.path());
             }
             require(ClinicalRules.applies(model), "SCOPED_DEFINITION_REQUIRED");
+            require(!AbsenceBranch.reserved(model), "ABSENCE_POLICY_REQUIRED");
             review.identity(model);
             if (mode.equals("strict")) return review.blocked("STRICT_REQUIRES_NATIVE", "/context");
             JsonNode target;
@@ -111,6 +112,8 @@ public final class ScopedMappings {
             var facts = read(format, artifact);
             review.nativeFacts(facts, Bridge.sha256(artifact));
             review.report.put("mappingRequired", true);
+            if (AbsenceBranch.reserved(facts))
+                review.issue("ABSENCE_POLICY_REQUIRED", "/nodes", "Technical alternatives require the complete absence manifest.");
             review.issue("MAPPING_REQUIRED", "/context",
                     "Supply explicit identities, definitions, subject roles, effective time, scope ownership and absence policies.");
             review.issue("DOMAINS_REQUIRED", "/clinical", format.equals("sdc")
@@ -138,7 +141,9 @@ public final class ScopedMappings {
             require(digest.equals(expectedManifestSha256), "MANIFEST_LOCK");
             var manifest = JsonIO.parse(companion);
             var facts = read(format, artifact);
+            require(!AbsenceBranch.reserved(facts), "ABSENCE_POLICY_REQUIRED");
             var model = ScopedManifest.join(format, artifact, facts, manifest);
+            require(!AbsenceBranch.reserved(model), "ABSENCE_POLICY_REQUIRED");
             review.identity(model);
             if (mode.equals("strict")) return review.blocked("STRICT_REQUIRES_NATIVE", "/context");
             review.nativeFacts(facts, Bridge.sha256(artifact));

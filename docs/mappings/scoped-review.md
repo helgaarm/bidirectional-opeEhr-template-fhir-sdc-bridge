@@ -89,6 +89,8 @@ The [FHIR reader](../../core/src/main/java/org/openehr/bridge/ScopedFhir.java) a
 
 ## A deliberate refusal
 
+A [separate explicit absence policy](explicit-absence.md) now covers this example with additional technical fields and occurrence context. The ordinary policy refuses the reserved technical IDs and labels to prevent a marker being reclassified as a clinical question.
+
 [Family history](../../examples/clinical-models/family-history.json) permits a relative with no details collection. The [sample](../../examples/clinical-samples/family-history.json) exercises that case. The required R4 group and the OPT CLUSTER would each demand a child. With `clinical-order` selected for SDC, the two paths report `FHIR_EMPTY_GROUP` and `OPT_COLLECTION` at `/clinical/2/collection`. Neither returns a draft or companion. [Activity window](../../examples/clinical-models/activity-window.json) is a separate positive control with mandatory nested collections and a leap day inside a half-open interval.
 
 See [ADR 0020](../adr/0020-scoped-mappings.md), [replay and independent validation](../research/scoped-validation.md) and the [adversarial tests](../../core/src/test/java/org/openehr/bridge/ScopedMappingTests.java).

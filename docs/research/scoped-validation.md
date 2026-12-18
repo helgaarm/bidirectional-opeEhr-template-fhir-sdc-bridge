@@ -2,6 +2,8 @@
 
 **18 December 2026 · Local synthetic engineering.** Four generated Questionnaires and four generated OPTs passed the specified native checks. Each generated pair rejoined to its complete intermediate definition. No clinical binding has been verified. The result depends on the companion. Neither native format can enforce all the declared rules alone.
 
+[A separate follow-up](absence-validation.md) uses explicit alternatives to preserve the family-history case. The original checks and refusals below remain unchanged.
+
 ## What was tested
 
 | Starting point | R4 Questionnaire | OPT XML v1 | Decisive check |

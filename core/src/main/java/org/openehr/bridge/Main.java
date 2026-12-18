@@ -8,6 +8,50 @@ public final class Main {
         return JsonIO.read(Path.of(path));
     }
 
+    private static AbsenceTransfer.Inputs pair(String[] args, int first) throws java.io.IOException {
+        return new AbsenceTransfer.Inputs(input(args[first]), input(args[first + 1]), args[first + 2],
+                input(args[first + 3]), input(args[first + 4]), args[first + 5]);
+    }
+
+    private static int absence(String[] args) throws java.io.IOException {
+        if (args.length == 10 && args[1].equals("extract-transfer")) {
+            System.out.write(AbsenceTransfer.extract(pair(args, 2), input(args[8]), args[9]));
+            return 0;
+        }
+        if (args.length == 8 && args[1].equals("extract-sample")) {
+            System.out.write(AbsenceSamples.extract(input(args[2]), input(args[3]), args[4], input(args[5]),
+                    input(args[6]), args[7]));
+            return 0;
+        }
+        if (args.length == 5 && args[1].equals("extract")) {
+            System.out.write(AbsenceMappings.extract(input(args[2]), input(args[3]), args[4]));
+            return 0;
+        }
+        var result = switch (args.length) {
+            case 6, 7 -> {
+                if (!args[1].equals("project")) yield null;
+                var layout = args.length == 7 ? args[6] : args[2].equals("opt") ? "clinical" : "authored";
+                yield AbsenceMappings.project(input(args[5]), args[2], args[3], args[4], layout);
+            }
+            case 8 -> switch (args[1]) {
+                case "import" -> AbsenceMappings.importModel(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4]);
+                case "encode" -> AbsenceSamples.encode(args[2], args[3], input(args[4]), input(args[5]), args[6], input(args[7]));
+                default -> null;
+            };
+            case 10 -> args[1].equals("decode") ? AbsenceSamples.decode(args[2], args[3], input(args[4]), input(args[5]),
+                    args[6], input(args[7]), input(args[8]), args[9]) : null;
+            case 11, 12 -> {
+                if (!args[1].equals("transfer")) yield null;
+                String layout = args.length == 12 ? args[11] : args[2].equals("opt") ? "authored" : "clinical";
+                yield AbsenceTransfer.transfer(pair(args, 5), args[2], args[3], args[4], layout);
+            }
+            default -> null;
+        };
+        if (result == null) throw new IllegalArgumentException("arguments");
+        System.out.write(Conversions.compact(result));
+        return "blocked".equals(result.at("/report/status").asText()) ? 3 : 0;
+    }
+
     private static int scoped(String[] args) throws java.io.IOException {
         if (args.length == 4 && args[1].equals("verify")) {
             boolean valid = ScopedMappings.verify(input(args[2]), input(args[3]));
@@ -49,6 +93,7 @@ public final class Main {
 
     public static void main(String[] args) {
         try {
+            if (args.length > 0 && args[0].equals("absence")) System.exit(absence(args));
             if (args.length > 0 && args[0].equals("scoped")) System.exit(scoped(args));
             if ((args.length == 4 || args.length == 5) && args[0].equals("author")) {
                 var draft = Authoring.project(JsonIO.read(Path.of(args[1])), args[2], args[3],

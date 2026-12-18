@@ -636,3 +636,45 @@ export interface ScopedManifest {
   bindingOrder?: Array<AuthorId>;
   ruleOrder?: Array<AuthorId>;
 }
+
+export interface AbsenceMarker {
+  id: AuthorId;
+  key: string;
+  state: "collection-absent" | "collection-empty" | "empty" | "reason";
+  reasonIndex?: number;
+}
+
+export interface AbsenceBranch {
+  groupId: AuthorId;
+  fieldId: AuthorId;
+  collection: CareCollection;
+  occurs: AuthorOccurrences;
+  absence: CareAbsence;
+  markers: Array<AbsenceMarker>;
+}
+
+export interface AbsenceManifest {
+  schemaVersion: "1.0.0";
+  policy: "absence-review/1.0.0";
+  modelId: AuthorId;
+  clinicalSha256: string;
+  definitionSha256: string;
+  context: Array<"subject" | "event-time" | "occurrence-identity" | "recorded-time" | "missingness" | "respondent" | "performer" | "encounter" | "protocol" | "state" | "provenance">;
+  structure: ScopedManifest;
+  branch: AbsenceBranch;
+}
+
+export interface AbsenceRow {
+  id: AuthorId;
+  context?: CareContext;
+}
+
+export interface AbsenceContext {
+  schemaVersion: "1.0.0";
+  policy: "absence-sample/1.0.0";
+  format: "sdc" | "opt";
+  manifestSha256: string;
+  nativeSha256: string;
+  sampleSha256: string;
+  rows: Array<AbsenceRow>;
+}

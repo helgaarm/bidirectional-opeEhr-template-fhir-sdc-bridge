@@ -17,7 +17,7 @@ MODELS = ("boolean", "temperature", "questionnaire")
 REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
 CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model",
-             "clinical-model", "clinical-sample", "scoped-manifest")
+             "clinical-model", "clinical-sample", "scoped-manifest", "absence-manifest", "absence-context")
 
 
 def load(path):
@@ -63,6 +63,30 @@ class SchemaTests(unittest.TestCase):
             Draft202012Validator.check_schema(schema)
             # An empty registry has no external retrieval callback.
             cls.validators[name] = Draft202012Validator(schema, registry=Registry())
+
+    def test_absence_evidence(self):
+        shape = self.validators["absence-manifest"]
+        context = self.validators["absence-context"]
+        for fmt in ("opt", "sdc"):
+            with self.subTest(format=fmt):
+                path = EXAMPLES / f"absence-manifests/{fmt}.json"
+                manifest = load(path)
+                side = load(EXAMPLES / f"absence-contexts/{fmt}.json")
+                shape.validate(manifest)
+                context.validate(side)
+                self.validators["scoped-manifest"].validate(manifest["structure"])
+                self.assertEqual(side["manifestSha256"], digest(path))
+                self.assertEqual(side["format"], manifest["structure"]["format"])
+                for key in ("booleanValue", "absentReason", "collectionPresent", "empty", "parentId", "clinicalId"):
+                    altered = deepcopy(side)
+                    altered["rows"][0][key] = True
+                    self.assertFalse(context.is_valid(altered))
+                for index, change in ((0, 0), (1, -1), (1, 16)):
+                    altered = deepcopy(manifest)
+                    altered["branch"]["markers"][index]["reasonIndex"] = change
+                    self.assertFalse(shape.is_valid(altered))
+                del manifest["branch"]["markers"][1]["reasonIndex"]
+                self.assertFalse(shape.is_valid(manifest))
 
     def test_scoped_mapping_contracts(self):
         contract = self.validators["scoped-manifest"]

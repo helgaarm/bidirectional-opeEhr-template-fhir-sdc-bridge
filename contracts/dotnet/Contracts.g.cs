@@ -1123,3 +1123,77 @@ public sealed record ScopedManifest
     [JsonPropertyName("ruleOrder"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? RuleOrder { get; init; }
 }
+
+public sealed record AbsenceMarker
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("key")]
+    public required string Key { get; init; }
+    [JsonPropertyName("state")]
+    public required string State { get; init; }
+    [JsonPropertyName("reasonIndex"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ReasonIndex { get; init; }
+}
+
+public sealed record AbsenceBranch
+{
+    [JsonPropertyName("groupId")]
+    public required string GroupId { get; init; }
+    [JsonPropertyName("fieldId")]
+    public required string FieldId { get; init; }
+    [JsonPropertyName("collection")]
+    public required CareCollection Collection { get; init; }
+    [JsonPropertyName("occurs")]
+    public required AuthorOccurrences Occurs { get; init; }
+    [JsonPropertyName("absence")]
+    public required CareAbsence Absence { get; init; }
+    [JsonPropertyName("markers")]
+    public required AbsenceMarker[] Markers { get; init; }
+}
+
+public sealed record AbsenceManifest
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("policy")]
+    public required string Policy { get; init; }
+    [JsonPropertyName("modelId")]
+    public required string ModelId { get; init; }
+    [JsonPropertyName("clinicalSha256")]
+    public required string ClinicalSha256 { get; init; }
+    [JsonPropertyName("definitionSha256")]
+    public required string DefinitionSha256 { get; init; }
+    [JsonPropertyName("context")]
+    public required string[] Context { get; init; }
+    [JsonPropertyName("structure")]
+    public required ScopedManifest Structure { get; init; }
+    [JsonPropertyName("branch")]
+    public required AbsenceBranch Branch { get; init; }
+}
+
+public sealed record AbsenceRow
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("context"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareContext? Context { get; init; }
+}
+
+public sealed record AbsenceContext
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("policy")]
+    public required string Policy { get; init; }
+    [JsonPropertyName("format")]
+    public required string Format { get; init; }
+    [JsonPropertyName("manifestSha256")]
+    public required string ManifestSha256 { get; init; }
+    [JsonPropertyName("nativeSha256")]
+    public required string NativeSha256 { get; init; }
+    [JsonPropertyName("sampleSha256")]
+    public required string SampleSha256 { get; init; }
+    [JsonPropertyName("rows")]
+    public required AbsenceRow[] Rows { get; init; }
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:absence-context:1.0.0",
+  "title": "AbsenceContext",
+  "description": "Occurrence identities and optional clinical contexts for one exact native sample.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policy",
+    "format",
+    "manifestSha256",
+    "nativeSha256",
+    "sampleSha256",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "policy": {
+      "type": "string",
+      "const": "absence-sample/1.0.0"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "sdc",
+        "opt"
+      ]
+    },
+    "manifestSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "nativeSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sampleSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AbsenceRow"
+      },
+      "minItems": 0,
+      "maxItems": 1024
+    }
+  },
+  "$defs": {
+    "AuthorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])"
+    },
+    "CareTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "start": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "CareContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventId",
+        "subjectId",
+        "subjectRole",
+        "effective"
+      ],
+      "properties": {
+        "eventId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "subjectId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "subjectRole": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "relative",
+            "respondent"
+          ]
+        },
+        "effective": {
+          "$ref": "#/$defs/CareTime"
+        },
+        "recorded": {
+          "$ref": "#/$defs/CareTime"
+        },
+        "respondent": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "performer": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "encounter": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "protocol": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "state": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AuthorId"
+        }
+      }
+    },
+    "AbsenceRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "context": {
+          "$ref": "#/$defs/CareContext"
+        }
+      }
+    }
+  }
+}
