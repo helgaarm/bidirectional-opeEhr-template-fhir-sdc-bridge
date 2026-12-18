@@ -18,7 +18,7 @@ public final class JsonIO {
             .maxStringLength(65536).maxNumberLength(128).build()).build())
         .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
         .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
-    private static final ObjectMapper WEB_TEMPLATE_READER = MAPPER.copy()
+    private static final ObjectMapper DEFINITION_READER = MAPPER.copy()
         .configure(JsonNodeFeature.STRIP_TRAILING_BIGDECIMAL_ZEROES, false);
     public static JsonNode parse(byte[] bytes) {
         JsonNode result = parseWith(bytes, MAPPER);
@@ -28,7 +28,11 @@ public final class JsonIO {
     }
     /** WT constraints use decimal JSON tokens. Keep their exact decimal value and scale. */
     public static JsonNode parseWebTemplate(byte[] bytes) {
-        JsonNode result=parseWith(bytes, WEB_TEMPLATE_READER);
+        return parseDefinition(bytes);
+    }
+    /** Decimal constraints in source definitions retain scale. Counts are checked by the adapter. */
+    public static JsonNode parseDefinition(byte[] bytes) {
+        JsonNode result=parseWith(bytes, DEFINITION_READER);
         decimalBudget(result);
         return result;
     }
@@ -55,8 +59,7 @@ public final class JsonIO {
     private static void unicode(JsonNode node) throws CharacterCodingException {
         if(node.isTextual())checkUnicode(node.textValue());
         if(node.isObject()) {
-            var fields=node.fields();
-            while(fields.hasNext()) { var field=fields.next(); checkUnicode(field.getKey()); unicode(field.getValue()); }
+            for (var field:node.properties()) { checkUnicode(field.getKey()); unicode(field.getValue()); }
         } else if(node.isArray()) for(var child:node)unicode(child);
     }
     private static void checkUnicode(String value) throws CharacterCodingException {

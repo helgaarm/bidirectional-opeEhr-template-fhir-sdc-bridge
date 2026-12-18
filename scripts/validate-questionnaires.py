@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline HL7 checks on local Milestone 2 Questionnaire or conversion JSON files."""
+"""Offline HL7 checks on local R4 Questionnaire or conversion JSON files."""
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -16,6 +16,9 @@ from tempfile import TemporaryDirectory
 
 LOCK = Path(__file__).with_name("hl7-validator.lock.json")
 PIN = json.loads(LOCK.read_bytes())
+SDC_LOCK = LOCK.with_name("hl7-sdc-extensions.lock.json")
+SDC_ARCHIVE = "hl7.fhir.uv.sdc.tgz"
+SDC_DIR = "sdc-extensions"
 BASE = "http://hl7.org/fhir/StructureDefinition/"
 JAR = "validator_cli.jar"
 LIMIT = 1024 * 1024
@@ -36,7 +39,7 @@ def file_digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def artifacts():
+def artifacts(sdc=None):
     cli = PIN["validator"]
     release = "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/"
     yield JAR, release + cli["version"] + "/" + JAR, cli["sha256"]
@@ -46,11 +49,13 @@ def artifacts():
         if name == "hl7.fhir.r4.core":
             url = "https://hl7.org/fhir/R4/hl7.fhir.r4.core.tgz"
         yield name + ".tgz", url, package["sha256"]
+    if sdc is not None:
+        yield SDC_ARCHIVE, "https://hl7.org/fhir/uv/sdc/STU4/package.tgz", sdc["sha256"]
 
 
-def prepare(cache, folder, fetch):
+def prepare(cache, folder, fetch, sdc=None):
     # Only acquisition mode may download. It never consumes a questionnaire.
-    for name, url, expected in artifacts():
+    for name, url, expected in artifacts(sdc):
         source = cache / name
         require(not source.is_symlink(), "Unexpected cache symlink")
         if fetch and not source.exists():
@@ -70,6 +75,19 @@ def prepare(cache, folder, fetch):
             name, version = package["name"], package["version"]
             with tarfile.open(folder / (name + ".tgz"), "r:gz") as archive:
                 archive.extractall(folder / ".fhir/packages" / f"{name}#{version}", filter="data")
+        if sdc is not None:
+            # Load only the two pinned extension definitions. No profile or transitive IG loading.
+            definitions = folder / SDC_DIR
+            definitions.mkdir()
+            with tarfile.open(folder / SDC_ARCHIVE, "r:gz") as archive:
+                for stem in ("calculatedExpression", "initialExpression"):
+                    name = f"StructureDefinition-sdc-questionnaire-{stem}.json"
+                    member = archive.getmember("package/" + name)
+                    require(member.isfile() and member.size <= LIMIT, "Invalid SDC definition")
+                    with archive.extractfile(member) as stream:
+                        raw = stream.read()
+                    require(digest(raw) == sdc["definitions"][name], "SDC definition hash mismatch")
+                    (definitions / name).write_bytes(raw)
 
 
 def unique_object(pairs):
@@ -146,7 +164,7 @@ def summarize(outcome, expected):
         for (severity, key), count in sorted(messages.items())]}
 
 
-def validate(folder, inputs):
+def validate(folder, inputs, sdc=None):
     cases = {}
     for i, (input_hash, q, source_hash) in enumerate(inputs, 1):
         cases[f"input-{i}"] = (q, input_hash, source_hash, None)
@@ -166,9 +184,10 @@ def validate(folder, inputs):
             if source_hash:
                 records[file]["declaredSourceSha256"] = source_hash
 
+    extensions = ["-ig", SDC_DIR] if sdc is not None else []
     subprocess.run(["java", "-Xmx2g", f"-Duser.home={folder}", f"-Djava.io.tmpdir={folder}",
                     "-jar", JAR, "-version", "4.0.1", "-tx", "n/a", "-no-http-access",
-                    "-allow-example-urls", "true", "-output", "results.json", *records],
+                    "-allow-example-urls", "true", *extensions, "-output", "results.json", *records],
                    cwd=folder, timeout=180, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # -output can exit zero with validation errors. Match each OperationOutcome by file.
     result = json.loads((folder / "results.json").read_bytes())
@@ -182,6 +201,7 @@ def validate(folder, inputs):
         records[file].update(summarize(outcome, records[file].get("expectedError")))
     require(not pending, "Missing outcome")
     return {"validator": PIN["validator"], "packages": PIN["packages"], "lockSha256": file_digest(LOCK),
+            **({"sdcExtensions": sdc, "sdcLockSha256": file_digest(SDC_LOCK)} if sdc is not None else {}),
             "fhir": "4.0.1", "http": False, "terminologyServer": False,
             "allowExampleUrls": True, "cases": list(records.values())}
 
@@ -190,19 +210,26 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--cache", type=Path, default=os.environ.get("POC_CACHE", ".cache/hl7"))
     cli.add_argument("--fetch-only", action="store_true", help="Fetch pinned tools only, then stop")
+    cli.add_argument("--sdc-extensions", action="store_true",
+                     help="Include only the SDC 4.0.0 calculatedExpression and initialExpression definitions")
     cli.add_argument("inputs", nargs="*", type=Path)
     args = cli.parse_args()
+    sdc = None
+    if args.sdc_extensions:
+        sdc = json.loads(SDC_LOCK.read_bytes(), object_pairs_hook=unique_object)
+        require(sdc["name"] == "hl7.fhir.uv.sdc" and sdc["version"] == "4.0.0",
+                "Expected the SDC 4.0.0 extension lock")
     if args.fetch_only:
         require(not args.inputs, "Acquisition does not accept inputs")
         args.cache.mkdir(mode=0o700, parents=True, exist_ok=True)
-        prepare(args.cache, None, True)
+        prepare(args.cache, None, True, sdc)
         return 0
-    require(1 <= len(args.inputs) <= 16, "Supply 1 to 16 trusted local Milestone 2 fixtures")
+    require(1 <= len(args.inputs) <= 16, "Supply 1 to 16 trusted local fixtures")
     inputs = [load(path) for path in args.inputs]
     with TemporaryDirectory() as directory:
         folder = Path(directory)
-        prepare(args.cache, folder, False)
-        report = validate(folder, inputs)
+        prepare(args.cache, folder, False, sdc)
+        report = validate(folder, inputs, sdc)
     print(json.dumps(report, indent=2))
     return 0 if all(case["matchedExpectation"] for case in report["cases"]) else 1
 

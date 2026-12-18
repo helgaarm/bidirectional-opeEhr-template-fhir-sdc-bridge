@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Status: Milestone 2 authorized. TECH-1, the experimental IR-1/2/3 foundation and bounded FW-1/2/3 projection are implemented; see [current status](../../PROJECT_STATUS.md), [comparison](../comparison/decision.md), [canonical contract](../specifications/canonical-model-v1.md) and [conversion scope](../tutorials/milestone2-conversion.md) for actual coverage. Strict clinical conversion remains blocked by Web Template incompleteness; later rows remain backlog, not implemented features.
+Work through Milestone 3 is authorized. The [comparison](../comparison/decision.md), [canonical foundation](../specifications/canonical-model-v1.md), [forward projection](../tutorials/milestone2-conversion.md) and [reverse experiment](../tutorials/milestone3-reverse.md) are implemented within the [documented limits](../../PROJECT_STATUS.md). REV-2 supports reviewing references and validating unmanaged drafts. No mapping has clinical approval. REV-3 detects [round-trip losses](../research/roundtrip-results.md). Behavioural equivalence is untested. Later milestones remain backlog.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Status: Milestone 2 authorized. TECH-1, the experimental IR-1/2/3 foundation and
 | P0 FW-2 | 2 | R4 Questionnaire exporter with deterministic linkIds and formally defined extensions or manifest; official validator plus model-derived constraint tests | FW-1 |
 | P0 FW-3 | 2 | CLI inspect/validate/convert with safe local IO, limits, reproducible artefacts and complete reports | FW-2 |
 | P0 REV-1 | 3 | Import independently authored R4 Questionnaire; unresolved clinical semantics remain unresolved; no label-derived clinical archetypes | FW-2 |
-| P0 REV-2 | 3 | Approved archetype reuse, generic questionnaire storage evaluation, candidate draft generation using selected external modelling tooling; independently validate generated RM/AOM/OPT artefacts before building a generic OPT adapter in Milestone 4 | REV-1; TECH-1 validator spike; clinical review |
+| P0 REV-2 | 3 | Check reuse against supplied models, require reviewed mappings, evaluate generic answer storage, generate draft templates and entries and check them independently. Actual adoption requires clinical approval. | REV-1, TECH-1 and clinical review |
 | P0 REV-3 | 3 | Semantic comparison independent of preserved source, presentation and behaviour comparisons separately; adversarial same-label cases | REV-2 |
 | P1 FORMAT-1 | 4 | OPT1.4 import/export using independently tested libraries; record lost authoring details in flattened input | REV-3 |
 | P1 FORMAT-2 | 4 | ADL1.4/2 and OET adapters only after parser licence and semantics spikes; OPT2 maturity decision; cross-version FHIR isolation | FORMAT-1 |

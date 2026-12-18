@@ -1,0 +1,60 @@
+{
+  "id": "current-use-candidate",
+  "status": "proposed",
+  "executable": false,
+  "purpose": "Technical evidence for human clinical review of one synthetic screening question. No approval or terminology equivalence is asserted.",
+  "source": {
+    "path": "examples/reverse/inputs/medication-intake.json",
+    "sha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+    "fhir": "4.0.1",
+    "canonical": "https://example.org/fhir/Questionnaire/medication-intake",
+    "version": "1.0.0",
+    "pointer": "/item/0/item/0",
+    "linkId": "current-use",
+    "coding": {
+      "system": "https://example.org/fhir/CodeSystem/intake",
+      "version": "1.0.0",
+      "code": "current-use"
+    },
+    "type": "boolean",
+    "required": true,
+    "repeats": false
+  },
+  "target": {
+    "archetypeId": "openEHR-EHR-OBSERVATION.medication_screening.v1",
+    "revision": "1.0.3",
+    "adlVersion": "1.4",
+    "lifecycle": "published",
+    "path": "/data[at0022]/events[at0023]/data[at0001]/items[at0027]/value",
+    "elementCode": "at0027",
+    "valueType": "DV_BOOLEAN",
+    "allowedTypes": ["DV_CODED_TEXT", "DV_TEXT", "DV_BOOLEAN"],
+    "eventOccurrences": "0..*",
+    "elementOccurrences": "0..*"
+  },
+  "evidence": {
+    "url": "https://github.com/openEHR/CKM-mirror/blob/c93bac96e1176c2d63f7645e54d0ee0313d790bb/local/archetypes/entry/observation/openEHR-EHR-OBSERVATION.medication_screening.v1.adl",
+    "retrieved": "2026-12-18",
+    "gitBlobSha1": "2984c572fbf47e3a72ce8fbcea7b111f34caddb7",
+    "sha256": "e239b5588cf1367848288bcc095132ea601ea743363b2b5fdbda06ca8dd71f07",
+    "lines": {
+      "purposeAndScope": "131-163",
+      "statusAndRights": "268-280",
+      "definition": "284-310",
+      "localTerm": "452-456",
+      "bindings": "1059-1070"
+    },
+    "licence": {
+      "attribution": "Medication screening questionnaire, © openEHR Foundation, Nasjonal IKT HF",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scope": "Reference only. No model or external terminology is bundled. The source identifies separate SNOMED CT licensing requirements."
+    }
+  },
+  "reviewRequired": [
+    "Confirm that the intended screening purpose and current-use time window fit this history item. Decide how to represent the event, subject and information provider.",
+    "Determine whether a template may narrow both repeating contexts to a single occurrence and select the Boolean alternative for this required question.",
+    "Define how to handle missing and unknown answers independently of false. The target also permits a coded alternative.",
+    "Verify any proposed terminology crosswalk independently. The project-local item code has no asserted binding to this archetype. The published term bindings cover answer codes and omit at0027.",
+    "Review the remaining questions separately. This proposal covers neither the repeating medicine details nor the follow-up request."
+  ]
+}

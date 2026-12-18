@@ -1,0 +1,74 @@
+{
+  "id": "r4-generic-storage",
+  "version": "0.1.0",
+  "status": "draft",
+  "direction": "reverse",
+  "source": {
+    "format": "FHIR-Questionnaire",
+    "version": "4.0.1"
+  },
+  "target": {
+    "format": "openEHR-OPT",
+    "version": "XML-v1",
+    "namespace": "http://schemas.openehr.org/v1"
+  },
+  "scope": "Generic questionnaire answer storage for clinical review. No clinical entry type, code or context is inferred.",
+  "structure": [
+    "COMPOSITION",
+    "EVALUATION",
+    "ITEM_TREE"
+  ],
+  "rules": [
+    {
+      "type": "group",
+      "rmClass": "CLUSTER",
+      "classification": "structural",
+      "loss": "A present cluster must contain a nested item. A presentation group alone does not establish a clinical structure."
+    },
+    {
+      "type": "boolean",
+      "rmClass": "DV_BOOLEAN",
+      "classification": "conditional",
+      "loss": "Only a present boolean is represented. Absence, disablement and null flavours need separate review."
+    },
+    {
+      "type": "string",
+      "rmClass": "DV_TEXT",
+      "classification": "approximate",
+      "loss": "The short answer presentation and the FHIR string domain are not enforced."
+    },
+    {
+      "type": "text",
+      "rmClass": "DV_TEXT",
+      "classification": "conditional",
+      "loss": "Formatting, text length and absence constraints need separate review."
+    },
+    {
+      "type": "integer",
+      "rmClass": "DV_COUNT",
+      "classification": "approximate",
+      "loss": "A count assumes a discrete magnitude. Its allowed domain differs from R4 integer."
+    },
+    {
+      "type": "quantity",
+      "rmClass": "DV_QUANTITY",
+      "classification": "approximate",
+      "loss": "Units, precision and comparator semantics require a separately reviewed mapping."
+    }
+  ],
+  "preconditions": [
+    "The source is explicitly supplied as FHIR R4.",
+    "The target is an unmanaged draft for review.",
+    "A reviewer must determine clinical intent, missingness, subject, timing and appropriate entry type."
+  ],
+  "excluded": "No eligible rule, safety exclusion, display or affected subtree means no target path. Preserve source evidence and report each omission.",
+  "validation": [
+    "Independent XSD and SDK checks on generated examples",
+    "Separate HL7 R4 validation",
+    "Human clinical review required before use"
+  ],
+  "examples": [
+    "examples/reverse/inputs/medication-intake.json",
+    "examples/reverse/inputs/intake-constraints.json"
+  ]
+}

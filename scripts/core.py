@@ -9,9 +9,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--m2', type=Path, default=ROOT / '.cache/m2')
+parser.add_argument('--m2', type=Path, default=os.environ.get('BRIDGE_M2', ROOT / '.cache/m2'))
 parser.add_argument('--fetch', action='store_true', help='Acquire only missing pinned Maven Central JARs')
-parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath', 'inspect', 'convert', 'validate-conversion', 'explain'])
+parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath', 'inspect', 'convert',
+                                       'validate-conversion', 'explain', 'inspect-r4', 'reverse',
+                                       'verify-reverse', 'export-opt', 'explain-reverse', 'reuse'])
 parser.add_argument('arguments', nargs='*')
 args = parser.parse_args()
 paths = []
@@ -25,8 +27,9 @@ for line in (ROOT / 'core/dependencies.sha256').read_text().splitlines():
         temporary = path.with_suffix('.download')
         try:
             subprocess.run(['curl', '-qfsSL', '--proto', '=https', '--proto-redir', '=https',
-                            '--max-time', '120', 'https://repo.maven.apache.org/maven2/' + relative,
-                            '-o', str(temporary)], check=True, timeout=125)
+                            '--retry', '4', '--retry-max-time', '90', '--max-time', '120',
+                            'https://repo.maven.apache.org/maven2/' + relative,
+                            '-o', str(temporary)], check=True, timeout=215)
             if hashlib.sha256(temporary.read_bytes()).hexdigest() != digest:
                 sys.exit('Dependency checksum mismatch')
             temporary.replace(path)
@@ -49,7 +52,9 @@ subprocess.run(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-source'
                check=True, cwd=ROOT, timeout=90)
 if args.command != 'build':
     options = [] if args.command == 'test' else [args.command, *args.arguments]
-    mains = ['org.openehr.bridge.ContractTests', 'org.openehr.bridge.ConversionTests'] if args.command == 'test' else ['org.openehr.bridge.Main']
+    suites = ['ContractTests', 'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
+              'ArchetypeReuseTests', 'ReverseTests']
+    mains = ['org.openehr.bridge.' + name for name in (suites if args.command == 'test' else ['Main'])]
     for main in mains:
         run = subprocess.run(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,
                               main, *options], cwd=ROOT, timeout=90)

@@ -6,7 +6,28 @@ import java.nio.file.Path;
 public final class Main {
     public static void main(String[] args) {
         try {
-            if(args.length==2 && args[0].equals("inspect")) {
+            if(args.length==5 && args[0].equals("reuse")) {
+                var result = ArchetypeReuse.plan(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])),
+                        JsonIO.read(Path.of(args[3])), args[4]);
+                System.out.write(Conversions.compact(result));
+                if (result.path("status").asText().equals("blocked")) System.exit(3);
+            } else if(args.length==2 && args[0].equals("inspect-r4")) {
+                var imported = FhirR4Importer.importQuestionnaire(JsonIO.read(Path.of(args[1])));
+                System.out.write(Conversions.compact(JsonIO.MAPPER.valueToTree(imported)));
+            } else if(args.length==4 && args[0].equals("reverse")) {
+                var result = ReverseConversions.convert(JsonIO.read(Path.of(args[1])), args[2], args[3]);
+                System.out.write(Conversions.compact(result));
+                if (result.at("/report/status").asText().equals("blocked")) System.exit(3);
+            } else if(args.length==3 && args[0].equals("verify-reverse")) {
+                boolean valid = ReverseConversions.verify(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])));
+                System.out.println("{\"replayVerified\":" + valid + ",\"clinicalEquivalence\":\"not-assessed\"}");
+                if (!valid) System.exit(2);
+            } else if(args.length==3 && args[0].equals("export-opt")) {
+                System.out.write(ReverseConversions.exportOpt(JsonIO.read(Path.of(args[1])),
+                        JsonIO.read(Path.of(args[2]))).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            } else if(args.length==3 && args[0].equals("explain-reverse")) {
+                System.out.print(ReverseConversions.explain(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2]))));
+            } else if(args.length==2 && args[0].equals("inspect")) {
                 System.out.println(JsonIO.MAPPER.writeValueAsString(Conversions.inspect(JsonIO.read(Path.of(args[1])))));
             } else if(args.length==4 && args[0].equals("convert")) {
                 var result=Conversions.convert(JsonIO.read(Path.of(args[1])), args[2], args[3]);

@@ -1,0 +1,185 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "packages": [
+    {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+    },
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    }
+  ],
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "sdcExtensions": {
+    "name": "hl7.fhir.uv.sdc",
+    "version": "4.0.0",
+    "sha256": "d785be8474c7ec7988e32e326430d9ca4aeb2cac4a1f195022e4d6f7dc5c5291",
+    "definitions": {
+      "StructureDefinition-sdc-questionnaire-calculatedExpression.json": "085c2b6ba9826dfc17d4bde42027e979432a2925c6080a662c01d037d31a52a1",
+      "StructureDefinition-sdc-questionnaire-initialExpression.json": "2e03a8f7425e0af772880d5a60a3113c8f9a6df41b2658ac053602e9d4ea0d10"
+    }
+  },
+  "sdcLockSha256": "0683f4784bbb857a0cef88d9e210338a3b90b91cf67bc2ee949e4956f40bb9af",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "cases": [
+    {
+      "case": "input-1",
+      "validatedBytesSha256": "2c0b35625e7f39227d24495c1d3a1b02337abf9bc629de4ebe2b99855b519944",
+      "inputSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-2",
+      "validatedBytesSha256": "840a455df3532ed0066e3f82052054b0cc688e1b00425e3853e3c043f3b93cfa",
+      "inputSha256": "faf8f5b182d4e4e79aebc3e02077cfe7948b964859d041d96a9630e775148333",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-3",
+      "validatedBytesSha256": "60b1a489e48e0cda347d51e303ef795e5931ccf568d786dd9000035d1b9cace0",
+      "inputSha256": "5b72ccd008675e95507cf793f4c54a8062c7854b5f50faaff0d05da91751c333",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-4",
+      "validatedBytesSha256": "0ed616276ec9544a3b6a1228804f34a568acb536b79b60acad94f1bb316208bc",
+      "inputSha256": "c3030486d6deae70d1aee4f27a9971f82f2c440e8014663a8437757b925f5ee3",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "duplicate-link",
+      "validatedBytesSha256": "c92e269debdca38898d7526f580fb7f51719ce150062723bf569ca4f67f409af",
+      "expectedError": "que-2",
+      "expectedExpression": "Questionnaire",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "que-2",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "empty-group",
+      "validatedBytesSha256": "ee746a73a49d21500262eda13f6c775c93e4e468c30dafda1e8732e4084e028e",
+      "expectedError": "que-1",
+      "expectedExpression": "Questionnaire.item[0]",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "que-1",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

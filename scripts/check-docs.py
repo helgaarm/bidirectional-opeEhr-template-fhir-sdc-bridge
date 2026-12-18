@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 root = Path(__file__).resolve().parents[1]
 errors = []
 documents = list(root.glob("*.md"))
-for folder in ("docs", "core", "contracts", "comparison"):
+for folder in ("docs", "core", "contracts", "comparison", "validation", "examples"):
     documents.extend(path for path in (root / folder).rglob("*.md")
                      if not {"node_modules", "target", "bin", "obj", ".cache"}.intersection(path.relative_to(root).parts))
 for document in documents:
@@ -23,7 +23,7 @@ for document in documents:
             errors.append(f"{document.relative_to(root)}: missing {target}")
 
 json_files = []
-for folder in ("mappings", "examples", "docs/research/evidence"):
+for folder in ("mappings", "examples", "docs/research/evidence", "validation"):
     json_files.extend((root / folder).rglob("*.json"))
 json_files.extend((root / "schemas").glob("*.json"))
 json_files.extend((root / "comparison/results").glob("*.json"))

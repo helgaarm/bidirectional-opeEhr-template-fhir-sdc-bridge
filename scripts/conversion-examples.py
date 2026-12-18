@@ -7,7 +7,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--m2', type=Path, default=ROOT / '.cache/m2')
+parser.add_argument('--m2', type=Path, default=os.environ.get('BRIDGE_M2', ROOT / '.cache/m2'))
 parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
 core = ['python3', str(ROOT / 'scripts/core.py'), '--m2', str(args.m2)]

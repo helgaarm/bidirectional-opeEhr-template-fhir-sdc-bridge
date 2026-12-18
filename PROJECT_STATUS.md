@@ -1,55 +1,50 @@
 # Project status
 
-Current milestone: **2 — guarded Web Template import and base R4 form projection**. The owner authorized continuing after Milestone 1 and delegated routine revisions and decisions to Bjartur. Astra ultra was retained for implementation, research and review. The experimental implementation is complete locally. No merge, release or package publication has been performed.
+**Milestone 3 — reverse model conversion, ready for technical review.** The owner approved this milestone and delegated routine revisions and decisions to Bjartur. [Draft PR #4](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/4) builds on the unmerged [Milestone 2 draft](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/3). No merge, release, package publication or clinical approval has occurred.
 
 ## Completed work
 
-- Milestone 0 research, source evidence, feasibility, architecture and mapping proposals remain under [docs/research](docs/research/) and [docs/architecture](docs/architecture/). Its Node PoC remains a separate historical experiment.
-- Milestone 1 compared the same 12 OPT XML v1 fixtures through Java, TypeScript and .NET, selected Java against observed library behaviour, and established three canonical/mapping/planning-report schemas and generated contracts. See the [comparison](docs/comparison/decision.md) and [canonical contract](docs/specifications/canonical-model-v1.md).
-- Added separate Java Web Template importer and R4 exporter adapters. The importer retains all clinical nodes, paths, counts, translations, exact decimal constraints and inert field fragments. The exporter consumes the canonical model without reading source payloads.
-- Added deterministic links, a per-source-node manifest, a checksum-locked engineering policy, strict blocking, extended review drafts, structured and human-readable losses, and original-source replay verification.
-- Added local inspect, convert, validate-conversion and explain commands. The Java library remains embeddable. Java, Node and .NET examples exercise the same engine through library/process interfaces.
-- Added synthetic fixtures, golden outputs, adversarial tests, independent schema/content checks, and an offline HL7 validator runner with pinned tools/packages and invariant-specific negative controls.
-- Extended CI with conversion reproduction, schema checks, three-language integration and independent R4 validation.
+| Milestone | Delivered |
+|---|---|
+| 0 | [Research](docs/research/), [architecture proposal](docs/architecture/overview.md), feasibility, mappings and a separate Node proof of concept using a public model with synthetic answers |
+| 1 | [Same-fixture comparison](docs/comparison/decision.md) across Java, TypeScript and .NET, Java reference library, [canonical contracts](docs/specifications/canonical-model-v1.md), generated types and rule selection |
+| 2 | [Web Template 2.3 → R4 4.0.1](docs/tutorials/milestone2-conversion.md), guarded draft projection, exact source replay, loss reports and [independent validation](docs/research/milestone2-validation.md) |
+| 3 | [R4 JSON import](docs/mappings/questionnaire-import.md), [existing model review](docs/mappings/archetype-reuse.md), [draft OPT XML v1](docs/mappings/draft-opt.md), [candidate ADL2 entries](validation/archetype/), CLI, schema, manifests, [integration examples](examples/integration/) and [measured model round trips](docs/research/roundtrip-results.md) |
 
-## Clinical outcome and limits
+## Current scope and clinical findings
 
-The source is a **guarded subset of Web Template 2.3**, evidenced initially by a pinned EHRbase SDK fixture. It is not generic OPT/ADL or universal Web Template support. The target is **base FHIR R4 4.0.1**, draft and experimental, without an SDC profile claim.
+[Run the reverse example](docs/tutorials/milestone3-reverse.md). Strict mode blocks generic storage. Extended mode can propose one unmanaged EVALUATION for selected answers. The source form cannot establish that clinical role. A provisional graph carries unresolved context and draft bindings. The [policy](mappings/openehr/r4-generic-storage.json) includes groups, Boolean, string, text, integer and quantity items with exclusions. The importer inventories all 16 R4 item types. It never executes expressions or derives clinical meaning from labels.
 
-The public temperature fixture retains all 19 source nodes canonically and emits four Questionnaire items: three groups and one quantity. The synthetic measurement fixture emits six of seven nodes; an unsupported mandatory coded question is explicitly omitted. The earlier synthetic source emits four of four nodes. These counts do not measure constraint preservation or clinical equivalence.
+| Synthetic model | Draft result | Returned definition |
+|---|---|---|
+| Medicines you take | 6 of 6 items projected | 6 aligned, 2 extra groups. A code disappeared, two answers became optional, a string became text. |
+| Medicines taken in the past week | 5 of 12 projected. Two required items omitted. A surviving optional count becomes necessary inside a present group. | 4 aligned, 8 dropped, 2 extra groups. The forward guard excluded the unconstrained quantity. |
+| Equipment inspection WT | 4 of 4 nodes projected to R4 | 4 aligned, 12 additions. Two storage roles changed and a mandatory value became optional. |
 
-**Strict conversion blocks all three inputs.** Web Template occurrence counts do not establish RM value existence/cardinality. Clinical context is incomplete and basic Questionnaire items cannot preserve all source constraints. Questions remain optional in the review draft, with source counts and consequences reported. Quantity ranges, precision and unresolved terminology remain canonical metadata with explicit losses. No clinical approval or semantic equivalence is claimed.
+No source bytes were restored to create a returned definition. All three differ in their constraints. No clinical or behavioural equivalence has been established. The [review report](examples/reverse/review.md) and [field differences](docs/research/evidence/model-roundtrips.json) show why technical validation alone is insufficient.
+
+The reuse planner checks scoped mappings against a supplied WT and a separately trusted rule digest. Both bundled proposals block. Only tests use a mock review record. The [published medication screening candidate](mappings/openehr/medication-review.json) is separate, non-executable review evidence. No production archetype, code crosswalk, template restriction or storage strategy has clinical approval.
 
 ## Tests and validation
 
-Executed 2026-12-18 using Java 21.0.13, Node 24.22.3, TypeScript 5.9.3, .NET SDK 10.0.405 / runtime 10.0.16 and Python 3.12.14:
+Executed locally on 2026-12-18 with Java 21.0.13, Python 3.12.14, Node 24.22.3, TypeScript 5.9.3 and .NET SDK 10.0.405.
 
-- **236 existing Java contract checks and 387 new conversion checks passed.** Cases cover constraints, unsupported mandatory/optional nodes, contextual/dependent subtrees, duplicate paths, finite repetition, exact decimals, malformed/resource-limited inputs, stable links, policy tampering and replay tampering.
-- Three synthetic envelopes and their human report reproduced exactly. The public fixture replayed in strict and extended modes.
-- Two independent Python conversion tests passed, covering all three goldens, canonical schemas, source/target/policy hashes, retained source fields, links and **24 invalid shape mutations**. Five existing independent schema tests also passed.
-- Java, Node and .NET conversion clients returned identical summaries and hashes and refused invalid input without disclosing its values or filename. Existing DTO transport checks retained all seven trees; TypeScript checked their literals. .NET builds had zero warnings/errors.
-- **HL7 validator 7.0.10 checked three generated base R4 Questionnaires: zero errors and six warnings.** Each lacked a narrative (dom-6) and had unavailable offline language terminology. Duplicate-link (que-2) and empty-group (que-1) controls failed at expected paths. Two runs produced identical evidence. See the [validation report](docs/research/milestone2-validation.md).
-- The original eight Node PoC tests passed. Their subprocess runner required ordinary process permissions outside the execution sandbox; no clinical data or production privileges were used.
-- Independent bounded adversarial review found no outstanding high-risk conversion bypass. This is not a completed security audit or clinical validation.
+- **1,385 Java checks passed** across contract (236), forward (387), R4 import (352), OPT (44), reuse (65) and reverse integration (301). The optional external temperature test added two checks. The public WT and original three-case R4 evidence also replayed successfully.
+- Six [independent reverse evidence tests](scripts/check-reverse.py) passed, including 15 invalid shape/claim variants, source field and hash checks, and a same-label terminology mutation. Five earlier schema tests, two forward envelope tests, six comparison fixture tests and eight Node discovery tests passed.
+- Java, Node and .NET produced matching hashes and summaries in both directions. Invalid inputs and strict reverse requests were refused. Seven canonical trees survived the three-language transport checks.
+- [HL7 CLI 7.0.10](docs/research/reverse-fhir-validation.md) checked four synthetic R4 inputs and [two returned forms](docs/research/evidence/returned-fhir-validation.json) with zero errors and twelve warnings in total. Each lacked narrative and could not verify language terminology offline. Duplicate link and empty group controls failed as expected. Two pinned SDC 4.0.0 extension definitions were loaded for the inputs.
+- [Three OPTs](validation/reverse/) passed the ITS-XML 1.0.2 XSD, XMLBeans 3.1.0, EHRbase SDK 2.37.0 projection and synthetic graph checks. Twelve negative controls and five refusal tests passed. Nine deliberately changed structures still passed XSD and were caught by the graph checks.
+- [Two ADL2 entries](validation/archetype/) passed Archie 3.13.0 syntax, AOM and RM validation with four negative controls each. Separate Ehrtslib 0.24.0 readback matched 22 objects and 15 local terms. These are entry-only projections.
+- The [reverse workflow](.github/workflows/reverse-validation.yml) repeats the synthetic checks. A hosted download hit HTTP 429 before validation. Maven acquisition now retries temporary failures with bounded delays. Three [offline acquisition tests](validation/reverse/test_acquisition.py) passed, including rejection of changed bytes. See [hosted results](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/4/checks) separately from the local results above.
 
-Hosted CI results are tracked on the branch/PR separately from local checks. Workflow presence alone does not establish execution.
+## Decisions, open questions and risks
 
-## Decisions and authorization
+[ADR 0005](docs/adr/0005-milestone1-java-contract-core.md) records the Java choice, [ADR 0006](docs/adr/0006-guarded-web-template-r4-projection.md) covers the guarded forward subset and [ADR 0007](docs/adr/0007-reverse-draft-boundary.md) separates import, reuse and draft storage. Clinical, architecture, security and licensing decisions remain with the owner. Routine revisions can continue through Bjartur within the approved scope.
 
-[ADR 0005](docs/adr/0005-milestone1-java-contract-core.md) selects Java with shared TypeScript/.NET contracts from comparison evidence. [ADR 0006](docs/adr/0006-guarded-web-template-r4-projection.md) records canonical adapters, guarded draft projection, strict blocking, fixed engineering policy and a separate conversion envelope. M1 planning-report semantics remain unchanged.
-
-Bjartur may handle routine revisions and decisions relayed here. No external account or communication channel is assumed. The owner retains decisions materially affecting clinical meaning, security, licensing or architecture. Merges, releases, publication and Milestone 3 remain subject to owner approval.
+- Clinical reviewers must decide the correct entry class, subject, event and time window, permissible narrowing, missingness and terminology before adopting any candidate. No decision on those issues is needed to run the experiment.
+- General OPT/ADL/OET input, actual template assembly, instance conversion, SDC execution, R4B/R5, Helsenorge, CDR integration, REST and web workbench remain outside this implementation. See the [support matrix](docs/specifications/support-matrix.md).
+- Review evidence is unauthenticated. Local replay binds exact source bytes and the pinned policy. Production review, signatures, access control, security assessment, vulnerability checks, SBOM and [redistribution clearance](docs/research/licensing-analysis.md) remain future gates. Use synthetic data only.
 
 ## Current tasks and next steps
 
-Review the Milestone 2 draft PR, stacked on the unmerged Milestone 1 branch. The next proposed scope is independently authored R4 Questionnaire import with explicit reverse strategies. It must not infer clinically authoritative archetypes from labels or count reconstruction metadata as independent conversion. The [roadmap](docs/architecture/roadmap.md) preserves clinical governance, archetype reuse, richer RM/OPT fidelity and independent reverse validation as prerequisites.
-
-## Known limitations and risks
-
-- No production converter, reverse archetype/template authoring, Composition engine, SDC runtime, renderer, web application, REST API, CDR integration or Helsenorge adapter.
-- Direct exporter calls return diagnostics; the orchestrator is the supported complete reporting path. Schema validity and replay are not clinical truth or independent standards conformance.
-- Engineering policy is fixed implementation metadata, not a clinically approved executable registry. Reviewer authentication/signatures and production governance remain future work.
-- No source reconstruction, behavioural equivalence proof, semantic round trip, automatic terminology verification or expression execution.
-- Public source models and generated derivatives remain outside version control pending attribution/redistribution clearance. Committed fixtures are synthetic.
-- Dependencies and validator packages are checksum-locked; full vulnerability scanning, release SBOM/licence clearance and production security/performance assessment remain outstanding.
-- The M1 comparison covered ADL 1.4-era OPT XML namespace v1. It did not establish arbitrary ADL/OET/OPT2 support. Helsenorge compatibility remains unverified research.
+Review the Milestone 3 draft, especially mandatory omissions and changed constraints. Maintain the [backlog](docs/architecture/roadmap.md) and keep the existing proposals inactive. The recommended next milestone starts with guarded OPT XML v1 import so that original existence, cardinality and occurrence constraints can be compared before Web Template projection. Milestone 4, merges and publication await owner authorization.

@@ -22,7 +22,7 @@ public final class SchemaChecks {
     private static final int MAX_SCHEMA_BYTES = 256 * 1024;
     private static final Map<String, String> SCHEMAS = Map.of(
             "model", "canonical-model", "registry", "mapping-registry", "report", "conversion-report",
-            "conversion", "conversion-result");
+            "conversion", "conversion-result", "reverse", "reverse-result");
     private static final ObjectMapper READER = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
             .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(64).build())

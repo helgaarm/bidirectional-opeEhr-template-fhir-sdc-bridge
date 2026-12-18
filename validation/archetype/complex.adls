@@ -1,0 +1,90 @@
+archetype (adl_version=2.0.6; rm_release=1.1.0; generated)
+    openEHR-EHR-EVALUATION.bridge_draft_faf8f5b182d4e4e7.v0.1.0
+
+language
+    original_language = <[ISO_639-1::en]>
+
+description
+    original_author = <
+        ["generator"] = <"openEHR bridge">
+    >
+    lifecycle_state = <"unmanaged">
+    other_details = <
+        ["canonical_sha256"] = <"ce976df5a2367f2d99cd162b0205b2da36b4cb8f7b23058034fc4f75d86053e1">
+        ["source_sha256"] = <"faf8f5b182d4e4e79aebc3e02077cfe7948b964859d041d96a9630e775148333">
+        ["opt_sha256"] = <"3aa97ca5e6b4b92ac93c14d7366a9e7987d0aa11694f0f1b6cf76195fd9e3ade">
+        ["status"] = <"draft">
+    >
+    details = <
+        ["en"] = <
+            language = <[ISO_639-1::en]>
+            purpose = <"Generated draft for review only. No clinical approval.">
+        >
+    >
+
+definition
+    EVALUATION[id1] matches {    -- Questionnaire responses
+        data existence matches {1} matches {
+            ITEM_TREE[id2] occurrences matches {1} matches {    -- Answers
+                items existence matches {0..1} cardinality matches {1..*; ordered} matches {
+                    CLUSTER[id3] occurrences matches {0..*} matches {    -- Medicines taken on a schedule
+                        items existence matches {1} cardinality matches {1..*; ordered} matches {
+                            ELEMENT[id4] occurrences matches {1} matches {    -- What is the name on the label?
+                                value existence matches {1} matches {
+                                    DV_TEXT[id5] occurrences matches {1}
+                                }
+                            }
+                            ELEMENT[id6] occurrences matches {0..1} matches {    -- How much did you take at the last dose?
+                                value existence matches {1} matches {
+                                    DV_QUANTITY[id7] occurrences matches {1}
+                                }
+                            }
+                        }
+                    }
+                    CLUSTER[id8] occurrences matches {0..*} matches {    -- Medicines taken as needed
+                        items existence matches {1} cardinality matches {1..*; ordered} matches {
+                            ELEMENT[id9] occurrences matches {0..1} matches {    -- How many doses did you take?
+                                value existence matches {1} matches {
+                                    DV_COUNT[id10] occurrences matches {1}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+terminology
+    term_definitions = <
+        ["en"] = <
+            ["id1"] = <
+                text = <"Questionnaire responses">
+                description = <"OPT 1.4 at0000">
+            >
+            ["id2"] = <
+                text = <"Answers">
+                description = <"OPT 1.4 at0001">
+            >
+            ["id3"] = <
+                text = <"Medicines taken on a schedule">
+                description = <"OPT 1.4 at0002">
+            >
+            ["id4"] = <
+                text = <"What is the name on the label?">
+                description = <"OPT 1.4 at0003">
+            >
+            ["id6"] = <
+                text = <"How much did you take at the last dose?">
+                description = <"OPT 1.4 at0004">
+            >
+            ["id8"] = <
+                text = <"Medicines taken as needed">
+                description = <"OPT 1.4 at0005">
+            >
+            ["id9"] = <
+                text = <"How many doses did you take?">
+                description = <"OPT 1.4 at0006">
+            >
+        >
+    >

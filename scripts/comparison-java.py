@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
+from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPRedirectHandler
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +25,25 @@ class NoRedirect(HTTPRedirectHandler):
         raise ValueError("Unexpected Maven Central redirect")
 
 
+def download(relative):
+    """Retry only transient HTTP errors at the same Maven Central URL."""
+    opener = build_opener(NoRedirect())
+    for delay in (2, 4, 8, 16, None):
+        try:
+            with opener.open(CENTRAL + relative, timeout=60) as response:
+                return response.read(32 * 1024 * 1024 + 1)
+        except HTTPError as exc:
+            exc.close()
+            if delay is None or exc.code not in {408, 429, 500, 502, 503, 504}:
+                raise
+            wait = exc.headers.get("Retry-After", "")
+            if wait.isdecimal():
+                if len(wait) > 2 or int(wait) > 60:
+                    raise
+                delay = max(delay, int(wait))
+            time.sleep(delay)
+
+
 def jar(item, repository, fetch):
     relative = item["jar"]
     if not re.fullmatch(r"(?:[A-Za-z0-9][A-Za-z0-9._-]*/)+[A-Za-z0-9._-]+\.jar", relative):
@@ -33,8 +54,7 @@ def jar(item, repository, fetch):
     if not path.exists():
         if not fetch:
             raise SystemExit(f"Missing {relative}. Use --fetch first.")
-        with build_opener(NoRedirect()).open(CENTRAL + relative, timeout=60) as response:
-            content = response.read(32 * 1024 * 1024 + 1)
+        content = download(relative)
         if sha256(content).hexdigest() != item["sha256"]:
             raise ValueError(f"Download digest mismatch: {relative}")
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,18 +1,24 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 
 try
 {
     var classpath = Environment.GetEnvironmentVariable("BRIDGE_CLASSPATH");
-    if (args.Length != 1 || string.IsNullOrEmpty(classpath)) throw new ArgumentException();
+    var reverse = args.Length == 3 && args[0] == "reverse";
+    if ((!reverse && args.Length != 1) || string.IsNullOrEmpty(classpath)) throw new ArgumentException();
+    var path = reverse ? args[1] : args[0];
+    var mode = reverse ? args[2] : "extended";
     var start = new ProcessStartInfo("java")
     {
         UseShellExecute = false,
         RedirectStandardOutput = true,
+        StandardOutputEncoding = Encoding.UTF8,
         RedirectStandardError = true,
         ArgumentList = {
             "-Xmx256m", "-cp", classpath, "org.openehr.bridge.Main",
-            "convert", args[0], "extended", "2026-12-18"
+            reverse ? "reverse" : "convert", path, mode, "2026-12-18"
         }
     };
     using var process = Process.Start(start) ?? throw new InvalidOperationException();
@@ -29,7 +35,16 @@ try
     using var result = JsonDocument.Parse(await output);
     var report = result.RootElement.GetProperty("report");
     var status = report.GetProperty("status").GetString();
-    if (status != "review") throw new InvalidOperationException();
+    if (mode != "extended" || status != "review") throw new InvalidOperationException();
+    var target = reverse ? result.RootElement.GetProperty("opt") : report.GetProperty("target");
+    var targetSha256 = target.GetProperty("sha256").GetString();
+    if (reverse)
+    {
+        var xml = target.GetProperty("xml").GetString() ?? throw new InvalidOperationException();
+        var digest = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(xml)));
+        if (target.GetProperty("status").GetString() != "draft" || digest != targetSha256)
+            throw new InvalidOperationException();
+    }
     var counts = report.GetProperty("coverage").GetProperty("structural");
     Console.WriteLine(JsonSerializer.Serialize(new
     {
@@ -37,7 +52,7 @@ try
         projected = counts.GetProperty("projected").GetInt32(),
         total = counts.GetProperty("total").GetInt32(),
         sourceSha256 = report.GetProperty("source").GetProperty("sha256").GetString(),
-        targetSha256 = report.GetProperty("target").GetProperty("sha256").GetString()
+        targetSha256
     }));
     return 0;
 }

@@ -1,23 +1,26 @@
 # Support matrix
 
-Milestone 2 status: a guarded Web Template 2.3 importer normalizes into the linked canonical model, then a separate exporter produces base R4 drafts with losses. See [conversion guide](../tutorials/milestone2-conversion.md), [mapping scope](../mappings/web-template-r4.md) and [independent validation](../research/milestone2-validation.md). The earlier Node PoC remains a separate historical experiment.
+Milestone 3 supports two bounded definition paths through the canonical model. See the [forward](../tutorials/milestone2-conversion.md) and [reverse](../tutorials/milestone3-reverse.md) guides. The Node PoC remains a separate historical experiment.
 
 | Capability | Current status | Future gate |
 |---|---|---|
 | Web Template → R4 Questionnaire | Java WT 2.3 subset via canonical model; extended review drafts, strict blocked, independent base R4 validation | Richer RM semantics, clinical review and constraint-preserving mappings |
 | Synthetic answers → QuestionnaireResponse | PoC subset only | Full QuestionnaireResponse/model conformance and repeat semantics |
 | QuestionnaireResponse → source-path values | PoC projection, not canonical Composition | Explicit instance mapping, execution context and OPT validation |
-| FHIR → valid openEHR template/archetype | Not implemented | Existing archetype selection or reviewed draft generation |
-| ADL1.4/2, OET, OPT1.4/2 conversion | Research only | Version-specific parsers, licences, fixtures and validators |
+| R4 Questionnaire JSON → canonical form | [Guarded R4 4.0.1 import](../mappings/questionnaire-import.md), all 16 item types inventoried, behaviour retained without execution | Custom profiles, release detection and XML |
+| R4 → proposed generic answer storage | [Draft OPT XML v1](../../validation/reverse/) checked with ITS-XML 1.0.2, XMLBeans and EHRbase. English, Bokmål or Nynorsk wrappers for a single-language source. Strict blocked. | Clinical entry role, missingness, units, semantics and full authoring validation |
+| R4 → draft ADL2 entry | [ADL 2.0.6, RM 1.1.0](../../validation/archetype/), EVALUATION subtree via Archie with separate Ehrtslib readback | Clinical review, governance and compilation of a complete model |
+| Reuse existing archetypes | [Explicit scoped references](../mappings/archetype-reuse.md) to supplied WT 2.3. Example proposals blocked. | Approved mappings, discovery, assembly and complete template validation |
+| General ADL1.4/2, OET, OPT1.4/2 import and export | No general adapter. Only the narrow draft outputs above. | Version-specific parsers, licences, fixtures and validators |
 | R4B/R5 conversion | Research only | Separate version-specific mapping tests |
-| SDC3/4 conformance | Research only; base R4 validity is not SDC conformance | Published profiles, locked extensions and behaviour validation |
+| SDC3/4 conformance | [Two SDC 4.0.0 expression definitions](../research/reverse-fhir-validation.md) loaded in the R4 validation harness. No SDC conformance claim. | Published profiles, operations and behaviour validation |
 | Composition JSON/XML, FLAT, STRUCTURED | Research only | Model-bound instance conversion and independent validation |
 | Clinical resource extraction | Research only | Resource-specific clinical mappings and profiles |
 | Prepopulation, calculations, conditions | Architecture only | Safe runtime and behaviour equivalence evidence |
-| Semantic round trips | Not demonstrated | Independent comparison beyond source metadata |
+| Model round trips | [Three actual trips](../research/roundtrip-results.md) show structural, constraint and semantic losses | No equivalence established. Clinical and behavioural verification needed. |
 | AI suggestions and approval workflow | Proposed only | Opt-in provider and accountable clinical review |
 | Helsenorge profile | Public research only | Pinned implementation baseline and integration validation |
-| CLI | Local inspect, convert, validate-conversion, explain plus canonical validate/assess | Stable production commands and broader formats |
+| CLI | Forward and canonical commands plus `inspect-r4`, `reverse`, `verify-reverse`, `explain-reverse`, `export-opt` and `reuse` | Stable production commands and broader formats |
 | REST/OpenAPI and web workbench | Not implemented | Approved stable core contracts |
 | Java/Node/.NET | Executed native comparison, canonical DTOs, Java embedded conversion and Node/.NET process examples | Production SDK packaging and application integration |
 | Docker/CDR integration | Not implemented | Supported Composition path and synthetic full-stack demonstration |
