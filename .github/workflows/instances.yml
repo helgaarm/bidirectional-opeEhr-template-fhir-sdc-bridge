@@ -27,6 +27,7 @@ jobs:
           python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           python3 scripts/core.py --fetch classpath > /dev/null
+          python3 -IB scripts/prepare-xml-cache.py instances
           python3 validation/instances/openehr/validate.py --fetch-only
           python3 validation/instances/rmxml/check.py --fetch-only
           BRIDGE_M2="$GITHUB_WORKSPACE/.cache/m2" python3 -IB validation/readiness/rights/java/check.py --archives

@@ -33,7 +33,7 @@ python3 -IB "$no/acquire.py" --cache "$work" --all
 python3 -IB "$no/ckm.py" --replay "$work"
 ```
 
-For independent checks prepare the [Java reader cache](../../docs/tutorials/milestone4-formats.md), [SDK cache and offline validator](../../docs/tutorials/runtime-assessment.md). Set `COMPARISON_CACHE`, `BRIDGE_M2` and `POC_CACHE` to their absolute paths. Use the locked virtual environment, JDK 21 and a single-user host with runtime egress disabled after acquisition. The `--templates` option only needs the archive and seven OPT exports. It can run independently of `--all`.
+For independent checks prepare the [Java reader cache](../../docs/tutorials/milestone4-formats.md), [SDK cache and offline validator](../../docs/tutorials/runtime-assessment.md). Set `COMPARISON_CACHE`, `BRIDGE_M2` and `POC_CACHE` to their absolute paths. Use the locked virtual environment, JDK 21 and a single-user host with runtime egress disabled after acquisition. The `--templates` option only needs the archive and seven OPT exports. It can run independently of `--all`. If the specification host is unavailable, use the [official release cache procedure](../reverse/README.md#verify-release-files-from-the-openehr-repository) with the `formats` scope before preparing the readers.
 
 ```sh
 python3 -IB "$no/acquire.py" --cache "$work" --templates

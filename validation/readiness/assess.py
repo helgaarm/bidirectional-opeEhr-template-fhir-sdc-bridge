@@ -183,6 +183,7 @@ def assessment():
     measure = local("performance/evidence.json")
     for path in ("scripts/hl7-validator.lock.json", "validation/readiness/supply/licences.tsv",
                  "scripts/locked_jars.py", "scripts/comparison-java.py", "validation/reverse/test_acquisition.py",
+                 "scripts/prepare-xml-cache.py", "validation/reverse/test_xml_cache.py",
                  "comparison/java/runtime.tsv", "comparison/summary.json", "comparison/typescript/verify.mjs",
                  "validation/instances/openehr/runtime.tsv", "validation/readiness/advisories/baseline.json",
                  "validation/readiness/advisories/scan.py", "web/server/test_server.py",

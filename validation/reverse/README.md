@@ -10,6 +10,20 @@ On 2026-12-18, all three synthetic drafts passed the published XML schema and ex
 
 The constrained fixture retains five of twelve source items. It omits a required coded question. The unconstrained quantity has a decimal magnitude and free-text unit in the SDK output. It lacks the unit list and numeric limits required for the guarded forward quantity adapter. See [draft modelling consequences](../../docs/mappings/draft-opt.md).
 
+## Verify release files from the openEHR repository
+
+The public specification server timed out during the Norwegian CKM follow-up. For CI we verified the same nine schema files from the official [ITS-XML 1.0.2 revision](https://github.com/openEHR/specifications-ITS-XML/tree/f7a937778bf9ea43b01b0f9d8a616e47f35017c1/components/ALL) and [OET 1.0.1 in ITS-XML 2.0.0](https://github.com/openEHR/specifications-ITS-XML/tree/de8b37ba6c9a5e126623a063cafba3b58ebf1107/components/OET/Release-1.0.1). All SHA-256 digests matched the [existing review](../readiness/rights/models/evidence.json) on 18 December 2026. Redistribution remains blocked.
+
+The [optional setup](../../scripts/prepare-xml-cache.py) uses curl and Python 3.12. Choose exactly one scope in a new absolute directory outside the checkout. `opt` fetches the five OPT schemas, `formats` adds the OET schema and `instances` adds the three Composition schemas. The existing readers check all hashes again. Changed bytes fail the run. Only these fixed paths at raw.githubusercontent.com are requested. No model, user-provided URL or redirect selects a download.
+
+```sh
+export COMPARISON_CACHE="$(mktemp -d)/schemas"
+python3 -IB scripts/prepare-xml-cache.py formats
+python3 -IB validation/reverse/test_xml_cache.py -v
+```
+
+Keep this variable set for the subsequent acquisition steps. Skip the first export below when using this option.
+
 ## Reproduce the run
 
 Use Linux, Python 3.12, a JDK 21 with the compiler module and curl. Run from the repository root. Keep both caches in trusted directories. Acquisition uses the [pinned Python dependencies](../../scripts/schema-requirements.txt), [core lock](../../core/dependencies.sha256), [five published schemas](../../comparison/fixtures/sources.lock.json) and the [77-JAR comparison lock](../../comparison/java/runtime.tsv). Only acquisition requires the network. Existing verified caches may be reused.

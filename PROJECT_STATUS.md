@@ -26,6 +26,8 @@ The [seven pinned OPT comparisons](validation/norway/review.json) reproduced the
 
 The XML checker verified 67 fixed names, 37 displayed overrides, 36 scoped options and six unit entries. HL7 Validator 7.0.10 returned zero errors and 42 warnings. Both negative controls failed as intended. All 17 Norwegian evidence tests, three differential trace tests, nine synthetic review tests, six OPT reader tests and eight projection tests passed. The 13 prior projection examples, Java suite, two clean builds, offline readiness checks and both refusal gates reproduced. [Private review commands](validation/norway/README.md#replay-the-opt-review) require the external locked caches.
 
+After CI download timeouts, all nine [openEHR release schemas](validation/reverse/README.md#verify-release-files-from-the-openehr-repository) matched the original locks byte for byte. Three [cache tests](validation/reverse/test_xml_cache.py) cover the allowed files, download failures and path safeguards. Existing readers still verify the incoming files.
+
 ### Norwegian CKM review on 2026-12-18
 
 Matched 349 national and 93 remote ADL files and 75 national OETs to catalogue records. All 250 published national archetypes include Bokmål tables. One incomplete Nynorsk dictionary needs review. All 13 [regression tests](validation/norway/test_ckm.py) passed. The [Archie comparison](validation/norway/archie.json) verified national identifiers and selected language fields after BOM removal for inspection. All direct ADL and OET conversions remain refused for this selection.

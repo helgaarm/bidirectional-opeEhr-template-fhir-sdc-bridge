@@ -35,6 +35,7 @@ jobs:
           python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
+          python3 -IB scripts/prepare-xml-cache.py formats
           python3 scripts/formats.py prepare
           python3 scripts/comparison-fixtures.py --fetch
           bash comparison/typescript/prepare.sh
