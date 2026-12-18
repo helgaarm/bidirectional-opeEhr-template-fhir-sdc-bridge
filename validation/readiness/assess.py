@@ -1,0 +1,209 @@
+"""Reconcile scoped evidence for this milestone. Never issue an approval or process patient files."""
+import argparse
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+RECORD = HERE / "assessment.json"
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("Inconsistent evidence")
+
+
+def fhir_counts(cases):
+    """Separate expected negative cases and source defects from generated instances."""
+    totals = {}
+    for case in cases:
+        kind = case["kind"]
+        require(kind in ("fixture", "negative", "limit-probe", "definition"))
+        require(case["matchedExpectation"] is True)
+        counts = totals.setdefault(kind, Counter(cases=0, errors=0, warnings=0, information=0))
+        counts["cases"] += 1
+        errors = 0
+        for key, count in case["messages"].items():
+            level = key.split("/")[0]
+            require(level in ("warning", "error", "information") and type(count) is int and count > 0)
+            counts[{"warning": "warnings", "error": "errors", "information": "information"}[level]] += count
+            if level == "error":
+                errors += count
+        if kind != "definition":
+            require((errors > 0) == (kind == "negative"))
+    require(totals)
+    return totals
+
+
+def fhir(file):
+    require(file["fhir"] == "4.0.1" and file["http"] is False and file["terminologyServer"] is False)
+    require(file["validator"] == json.loads((ROOT / "scripts/hl7-validator.lock.json").read_bytes())["validator"])
+    if "runs" not in file:
+        return fhir_counts(file["cases"])
+    results = {}
+    for run in file["runs"]:
+        key = run.get("check") or run["sdcVersion"]
+        require(key not in results)
+        results[key] = fhir_counts(run["cases"])
+    require(results)
+    return results
+
+
+def digest(path):
+    require(path.is_file() and not path.is_symlink())
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def source_digest():
+    """Bind the review to selected implementation files without capturing build caches or user data."""
+    sources = {}
+    for pattern in ("core/src/main/**/*.java", "profiles/helsenorge/src/**/*.java", "profiles/helsenorge/*.json",
+                    "formats/java/*.java", "formats/core/*.java", "formats/oet/reader.py", "schemas/*.json",
+                    "mappings/**/*.json", "scripts/core.py", "scripts/formats.py", "scripts/data.py",
+                    "scripts/helsenorge.py", "web/server/Workbench.java", "web/server/serve.py", "web/src/**/*.ts",
+                    "web/src/**/*.tsx", "web/src/**/*.css", "web/vite.config.ts", "web/package-lock.json"):
+        entries = {p.relative_to(ROOT).as_posix(): digest(p) for p in ROOT.glob(pattern)}
+        require(entries)
+        sources.update(entries)
+    return sha256(json.dumps(sources, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def instances(rows, sdk):
+    require(sdk["clinicalApproval"] is False and sdk["scope"] == "synthetic-instances")
+    by_case = {}
+    for name in ("medicines", "measurements"):
+        sample = sdk["cases"][name]
+        require(sample["compositionSha256"] == digest(ROOT / "examples/data" / name / "composition.json"))
+        require(sample["optXsd"] == sample["xmlbeans"] == "valid")
+        original = sample["original"]
+        require(original["rmViolations"] == original["templateViolations"] == 0)
+        require(all(original[key] == "matched" for key in ("readback", "directOpt", "numericPolicy")))
+        controls = sample["controls"].values()
+        require(len(controls) == {"medicines": 8, "measurements": 7}[name])
+        missed = [c for c in controls if c["rmViolations"] == c["templateViolations"] == 0]
+        require(all(any(c[key] != "matched" for key in ("directOpt", "numericPolicy", "readback")) for c in missed))
+        by_case[name] = {"controls": len(controls), "undetectedBySdk": len(missed)}
+    paths = {(r["case"], r["from"], r["via"]) for r in rows}
+    expected = {(name, src, dst) for name in by_case for src in ("response", "response-xml")
+                for dst in ("composition", "composition-xml", "flat")}
+    expected.update((name, "composition", "response") for name in by_case)
+    require(paths == expected and len(rows) == len(paths))
+    for r in rows:
+        folder = ROOT / "examples/data" / r["case"]
+        source = {"response": "response.json", "response-xml": "response.xml", "composition": "composition.json"}
+        require(r["sourceSha256"] == digest(folder / source[r["from"]]))
+        require(r["contextSha256"] == digest(folder / "context.json"))
+        require(r["mappingSha256"] == digest(folder / "mapping.json"))
+        require(r["sourceReconstruction"] is False and r["clinicalEquivalence"] == "not-assessed"
+                and r["behaviour"] == "not-assessed" and r["normalizedValuesAndStructure"] == "matched")
+        require(r["sourceBytesEqual"] is (r["sourceSha256"] == r["returnedSha256"]))
+    return {"matched": len(rows), "byteIdentical": sum(r["sourceBytesEqual"] for r in rows),
+            "clinicalEquivalence": "not-assessed", "sdk": sdk["ehrbaseSdk"], "openEhrControls": by_case}
+
+
+def dependency_counts(osv, severity, bom):
+    active = {}
+    for hit in osv["matches"]:
+        for scope in hit["scopes"]:
+            if scope != "baseline":
+                active.setdefault(scope, set()).update(hit["ids"])
+    ids = set().union(*active.values())
+    grades = {r["id"]: r["severity"] for r in csv.DictReader(severity.splitlines(), delimiter="\t")}
+    require(set(grades) == ids and set(active) <= set(osv["entries"]))
+    components = bom["components"]
+    require(bom["bomFormat"] == "CycloneDX" and bom["specVersion"] == "1.6")
+    require(len(components) == len({item["bom-ref"] for item in components}))
+    require(osv["entries"]["core"] + osv["entries"]["web"] == sum(c["scope"] == "required" for c in components))
+    return {"sbomCoverage": bom["compositions"][0]["aggregate"], "scopeCounts": Counter(c["scope"] for c in components),
+            "osvAsOf": osv["checkedAt"], "matchedAdvisories": len(ids),
+            "severity": Counter(grades[code] for code in ids),
+            "advisoriesByScope": {k: len(active.get(k, ())) for k in sorted(osv["entries"]) if k != "baseline"}}
+
+
+def assessment():
+    hashes = {}
+
+    def evidence(path, raw=False):
+        data = (ROOT / path).read_bytes()
+        hashes[path] = sha256(data).hexdigest()
+        return data.decode() if raw else json.loads(data)
+
+    def read(path):
+        return evidence("validation/" + path)
+
+    def local(path):
+        return read("readiness/" + path)
+
+    models = evidence("docs/research/evidence/model-roundtrips.json")["cases"]
+    require(sorted(m["case"] for m in models) == ["complex", "forward", "intake"])
+    require(all(m["sourceReconstruction"] == "not-used" and m["semanticEquivalence"] == "unproven"
+                and m["behaviouralEquivalence"] == "not-tested" for m in models))
+    measure = local("performance/evidence.json")
+    for path in ("scripts/hl7-validator.lock.json", "validation/readiness/supply/licences.tsv",
+                 "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
+                 "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",
+                 "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py"):
+        hashes[path] = digest(ROOT / path)
+    per_case = len(measure["collectionsByJvm"]) * measure["samplesPerCasePerJvm"]
+    require(per_case > 0 and len(measure["cases"]) == 7 and
+            all(item["calls"] == per_case for item in measure["cases"].values()))
+    evidence("core/dependencies.sha256", raw=True)
+    require(measure["coreLockSha256"] == hashes["core/dependencies.sha256"] and measure["mode"] == "sample")
+    rebuild = local("rebuild-evidence.json")
+    evidence("examples/conversion/generated-measurements.json")
+    require(rebuild["matched"] is True and rebuild["cleanDirectories"] == 2
+            and rebuild["exampleSha256"] == hashes["examples/conversion/generated-measurements.json"])
+    inventory = dependency_counts(local("advisories/osv.json"),
+                                  evidence("validation/readiness/advisories/severity.tsv", raw=True),
+                                  local("supply/bridge.cdx.json"))
+    generic = {name: fhir(read(name + "/fhir/evidence.json"))
+               for name in ("instances", "workbench", "sdc", "semantic")}
+    hn = {"sdf": fhir(read("helsenorge/fhir/evidence.json")),
+          "editor": fhir(read("helsenorge/fhir/authoring-evidence.json"))}
+    return {
+        "schemaVersion": 1, "asOf": "2026-12-18", "scope": "synthetic-offline-engineering",
+        "selectedSourceSha256": source_digest(),
+        "productionReady": False, "clinicalApproval": False, "releaseAuthorized": False,
+        "clinicalReview": {"status": "independent-review-required", "counterexamples": [
+            "event-after-authorship", "historical-time-in-separate-provenance",
+            "current-use-and-retained-names", "conflicting-history-context"]},
+        "openRequirements": ["qualified-independent-clinical-review", "secure-operating-environment",
+                             "content-and-redistribution-rights", "supported-deployment-and-capacity",
+                             "per-mapping-conformance-and-owner-approval"],
+        "modelTrips": [{k: m[k] for k in ("case", "direction", "sourceNodes", "aligned", "added", "dropped",
+                                          "byteEqual", "semanticEquivalence")} for m in models],
+        "instanceTrips": instances(read("instances/roundtrip.json"), read("instances/openehr/evidence.json")),
+        "baseAndSelectedProfiles": generic,
+        "expressionChecks": len(read("sdc/expressions/evidence.json")["checks"]),
+        "optionalHelsenorge": {"status": "review-only", "nhnAcceptance": "unverified", **hn},
+        "dependencies": inventory,
+        "benchmarkCalls": len(measure["cases"]) * per_case,
+        "rebuildScope": rebuild["scope"], "evidenceSha256": hashes,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    opt = parser.add_mutually_exclusive_group()
+    opt.add_argument("--check", action="store_true", help="Compare recorded evidence without claiming readiness")
+    opt.add_argument("--require-production", action="store_true", help="Exit 2 for this blocked assessment")
+    args = parser.parse_args()
+    try:
+        result = assessment()
+        data = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
+        if args.check or args.require_production:
+            require(RECORD.read_bytes() == data)
+            print("Engineering record reproduced. Production use and release are blocked.")
+            return 2 if args.require_production else 0
+        sys.stdout.buffer.write(data)
+        return 0
+    except (OSError, KeyError, TypeError, ValueError, IndexError):
+        sys.exit("Evidence missing, changed or inconsistent. Review it before refreshing the record.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

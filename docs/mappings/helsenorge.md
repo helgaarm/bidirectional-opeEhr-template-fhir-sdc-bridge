@@ -1,6 +1,6 @@
 # Helsenorge R4 form mapping and review policy 1.1.0
 
-Select this profile explicitly for Helsenorge. Structor authoring conventions, Refero behaviour and Helsenorge integration examples are specific to this service. Neither Norwegian language, terminology, country nor a national base profile activates these checks.
+Select this profile explicitly for Helsenorge. Structor authoring conventions, Refero behaviour and the [Skjema sender example](helsenorge-tasks.md#skjema-test-client) are specific to this service. Neither Norwegian language, terminology, country nor a national base profile activates these checks.
 
 The optional [profile](../../profiles/helsenorge/) accepts synthetic JSON with explicitly selected FHIR R4 4.0.1. See the [policy](../../profiles/helsenorge/policy.json), [source review](../research/helsenorge.md), [translation schema](../../schemas/helsenorge-translations-1.0.schema.json), [ADR](../adr/0013-helsenorge-review.md) and [CLI](../tutorials/milestone9-helsenorge.md). These local restrictions are deliberately narrower than some upstream contracts.
 

@@ -39,6 +39,6 @@ The base Questionnaire targets are R4 **4.0.1**, R4B **4.3.0** and R5 **5.0.0** 
 
 openEHR RM, ADL/AM, ITS-REST, ITS-XML and Web Template versions are separate identifiers. The PoC's exact source fixture/version is locked in its provenance. Research of a standard or a library supporting it does not establish bridge support.
 
-## Not a production product
+## Deployment boundary
 
-There is no claim of complete openEHR, FHIR, SDC, Helsenorge or clinical conformance, no real patient data validation, and no evidence yet of arbitrary semantic round-trip equivalence. Unimplemented API, renderer, authentication and deployment documentation remain backlog items rather than fictitious working interfaces.
+The [Milestone 10 assessment](../research/milestone10-readiness.md) permits local synthetic evaluation only. The [loopback API](../../web/server/README.md), [limited preview](../mappings/workbench-renderer.md) and [offline SDK exercise](../tutorials/runtime-assessment.md) have distinct boundaries. Authentication, live CDR exchange, production deployment, independent clinical validation and general semantic equivalence remain open. Follow the [operations guide](../tutorials/operations.md) and inspect the [clinical counterexamples](../clinical/review.md).

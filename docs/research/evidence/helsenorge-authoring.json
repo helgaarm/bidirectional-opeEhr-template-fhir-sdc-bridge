@@ -139,11 +139,13 @@
   "repositories": [
     {
       "source": "helsenorge/structor",
+      "scope": "helsenorge-only",
       "url": "https://github.com/helsenorge/structor/tree/d177a787cb1dd718094296f07e85e97526e3f55a",
       "use": "Questionnaire import and export helpers"
     },
     {
       "source": "helsenorge/refero",
+      "scope": "helsenorge-only",
       "url": "https://github.com/helsenorge/refero/tree/97cbc4080996cc1a965c61c2f257305fe1ac1ce1",
       "use": "Renderer source comparison for 26.0.14"
     },
@@ -165,10 +167,27 @@
     {
       "source": "helgaarm/skjemaoppgave-testklient",
       "url": "https://github.com/helgaarm/skjemaoppgave-testklient/tree/c45c7ab359123d06dd2e5ca8d041402bc19675d3",
-      "use": "Attached-form Task example, source only"
+      "scope": "helsenorge-only",
+      "commitDate": "2026-12-12",
+      "gitBlobs": {
+        "README.md": "855bae7313ede74fad0d92b5db813e4cf8512d21",
+        "docs/integrasjonsguide.md": "148cab7bb94dd3a7481c8e9407c6741f4da33525"
+      },
+      "use": "Shared Skjema sender example for catalogue Tasks and attached forms, source only"
+    },
+    {
+      "source": "helsenorge/skjemaoppgave-testklient",
+      "url": "https://github.com/helsenorge/skjemaoppgave-testklient/tree/33947de67626b06757f4023725d9d114bad2dbd6",
+      "scope": "helsenorge-only",
+      "commitDate": "2026-12-15",
+      "gitBlobs": {
+        "README.md": "3bff136977c2105c9d888a97c744f9477be24e43"
+      },
+      "use": "Helsenorge sender example and submission receipt, source only"
     },
     {
       "source": "helgaarm/ekstern-skemaoppgave-testklient",
+      "scope": "helsenorge-only",
       "url": "https://github.com/helgaarm/ekstern-skemaoppgave-testklient/tree/2e14bd32fe78a944d6e6fdea42beb2b510ee2eee",
       "use": "External filler example, source only"
     }

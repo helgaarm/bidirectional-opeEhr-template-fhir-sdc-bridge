@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 9, Norwegian modelling evidence and optional Helsenorge interoperability.** Revised in [draft PR #10](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/10) on the [Milestone 9 branch](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/milestone-9/norwegian-interoperability) based on [Milestone 8 draft PR #9](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/9). No merge, release, clinical approval, NHN connection or submission.
+**Current milestone — 10, production readiness assessment.** Local synthetic use only. [Engineering evidence](docs/research/milestone10-readiness.md) is available on the [Milestone 10 branch](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/milestone-10/production-readiness), based on the revised [Milestone 9 draft PR #10](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/10). Independent clinical validation remains open. No merge, release, clinical approval, NHN connection or submission.
 
 ## Completed work
 
@@ -16,8 +16,17 @@
 | 7 | [Semantic walkthrough](docs/tutorials/milestone7-semantic.md), [local archetype search](docs/mappings/semantic-index.md), [directional terminology](docs/mappings/semantic-terminology.md), [review and rule export](docs/mappings/semantic-review.md), [optional local suggestions](docs/mappings/semantic-advice.md), [three clients](examples/semantic-clients/) and [test evidence](docs/research/milestone7-validation.md) |
 | 8 | [React workbench](docs/tutorials/milestone8-workbench.md), [local server](web/server/README.md), [form preview](docs/mappings/workbench-renderer.md), [mapping decisions](docs/mappings/workbench-review.md), [model comparison](docs/mappings/workbench-comparison.md), downloads and [validation](docs/research/milestone8-validation.md) |
 | 9 | [Helsenorge R4 drafts](docs/tutorials/milestone9-helsenorge.md), [authoring comparisons](docs/mappings/helsenorge-authoring.md), [Norwegian terminology and translations](docs/research/norwegian-modelling.md), [workbench](docs/mappings/helsenorge-panel.md), [QR checks](docs/mappings/helsenorge-response.md), [Task inspection](docs/mappings/helsenorge-tasks.md), [three clients](examples/helsenorge-clients/) and [validation](docs/research/milestone9-validation.md) |
+| 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
 
 ## Test results
+
+On 2026-12-18 the Milestone 10 checks passed locally. They include 10 inventory, six advisory, 10 security, eight clinical characterization, six benchmark, five runtime and six evidence tests. Two clean builds agreed. The host and Docker SDK rehearsal passed with zero HL7 errors and five warnings. The seven performance cases reproduced their expected bytes in 4,200 calls. All 14 data paths matched normalized values, six matched bytes. The 5,095 generic Java checks, 2,055 profile checks, eight profile integration tests and the instance, workbench, expression, SDC and discovery validator evidence replayed after the core Jackson update.
+
+### Milestone 9 baseline
+
+All 14 push and pull request workflow runs passed on revision `0d6bd0e`. Structor, Refero, [Skjema](docs/mappings/helsenorge-tasks.md#skjema-test-client) and Helsenorge repository conventions apply only to the optional service. Generic Norwegian processing requires none of them.
+
+The [Skjema follow-up](validation/helsenorge/test_profile.py) adds a ninth integration test. Generic R4 inspection refuses both catalogue Tasks and the request Bundle. It retains the same `skjema-id` system as metadata on a standalone Nynorsk Questionnaire. Explicit Helsenorge review recognizes the Task route and leaves catalogue resolution open. No client code or access rules were imported.
 
 On 2026-12-18 the [local profile](docs/research/milestone9-validation.md) passed 2,055 Java checks and eight schema, CLI, workflow and client tests. The 5,095 generic Java checks, 25 frontend tests, 12 loopback tests and eight Helsenorge Chromium scenarios passed. All three language variants reproduced the expected bytes. Client reports matched across Java, Node.js and .NET.
 
@@ -48,6 +57,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0014](docs/adr/0014-readiness-evidence.md) separates evidence from approval. The clinical review packet documents conflicting history context, medicine answers, event timing and carried-forward provenance. The base 13 packages returned no OSV matches after the core patch. Forty advisories remain in optional readers and tooling. The 320-component inventory is incomplete. SDK checks missed eight mutations. Retain independent checks and review all losses.
+
 [ADR 0013](docs/adr/0013-helsenorge-review.md) isolates Structor, Refero and Helsenorge repository conventions within the selected Helsenorge profile and keeps version checks, language evidence and exact replay local. Current NHN acceptance rules, QR canonical and itemControl conflicts, published slicing defects, deployed renderer behaviour, terminology rights and bilingual review remain unresolved. Strict Helsenorge export, profile assertions, catalogue access, real submissions and automatic clinical mapping remain disabled.
 
 [ADR 0012](docs/adr/0012-local-workbench.md) keeps the synthetic UI on loopback over existing converters. Review edits stay separate from generated output. Reader checks and hashes do not replace independent validation. The browser compares proposed clinical nodes on openEHR return and actual Questionnaire JSON on FHIR return. Full behavioural and clinical equivalence remain unresolved.
@@ -64,6 +75,6 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 ## Current tasks and next steps
 
-Review the [walkthrough](docs/tutorials/milestone9-helsenorge.md), [published defects](docs/research/helsenorge-validation.md) and [behavioural limits](docs/research/helsenorge-refero.md). Bjartur coordinates routine revisions. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
+Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-[Milestone 10](docs/architecture/roadmap.md) is approved for a production readiness assessment covering security, performance, licensing, independent clinical validation and operational readiness. Any live integration requires verified contracts and separate authorization. Merges, releases and package publication require explicit approval.
+Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, remediate affected dependency sets, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

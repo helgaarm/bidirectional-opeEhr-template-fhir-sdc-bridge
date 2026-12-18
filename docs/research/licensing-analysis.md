@@ -2,11 +2,15 @@
 
 **Keep the repository's [MIT licence](../../LICENSE) unchanged.** Copyright © 2026 Armann Helgason. Preserve its copyright and permission notice in copies or substantial portions. A licence for a conversion program does not settle the rights to the models, questionnaire text, terminology, logos or examples it reads or writes.
 
-## Milestone 9 Norwegian review
+## Milestone 10 distribution review
+
+The [inventory and licence queue](../security/dependency-assessment.md) covers 320 locked components across three scopes. Four have missing declarations, four require a referenced licence file and one NuGet package has conflicting terms. Resolve notices, bundled dependencies, content and terminology rights for the exact artefacts under consideration. Keep the assessment image and dependencies local. Distribution is unapproved.
+
+## Milestone 9 Helsenorge review
 
 The [profile](../../profiles/helsenorge/) adds no runtime dependency. Keep the [package inventory](helsenorge-packages.md) separate from distributed software. The npm SDF manifest states MIT. The two context package manifests do not establish redistribution rights. Do not distribute the downloaded archives or assume a clinical terminology licence. The [public ADL 1.4 sample](norwegian-modelling.md) states CC BY-SA 4.0. Tests report only counts and identity metadata. All committed localized form examples are original synthetic material.
 
-[Refero 26.0.14](helsenorge-refero.md) is MIT and isolated to the validation harness. Its dependencies include libraries with separate terminology notices. Any distribution of the harness dependencies or reused content needs a separate review. Keep third-party bundles out of the workbench and obtain rights before translating licensed displays.
+[Refero 24.1.2 and 26.0.14](helsenorge-refero.md) and the reviewed [Structor web source](helsenorge-structor.md) declare MIT. Keep them isolated to Helsenorge validation. Their dependencies include libraries with separate terminology notices. Any distribution of the harness dependencies or reused content needs a separate review. Keep third-party bundles out of the workbench and obtain rights before translating licensed displays.
 
 ## Milestone 8 browser build
 

@@ -32,9 +32,9 @@ Work through the Milestone 10 assessment is authorized. See [current status](../
 | P1 HN-1 | 9 | [Isolated policy and package locks](../research/helsenorge-packages.md), [Norwegian evidence](../research/norwegian-modelling.md) and [translation checks](../mappings/helsenorge.md) | Generic R4 projection, form identities and source evidence |
 | P1 HN-2 | 9 | [Bokmål, Nynorsk and English demo](../mappings/helsenorge-panel.md), versioned response checks, Task inspection, [authoring comparisons](../mappings/helsenorge-authoring.md) and [independent tests](../research/milestone9-validation.md) | HN-1, WEB-1/2 |
 | P0 HN-GATE | Before any NHN delivery | Confirm accepted profiles, reconcile defects, check actual filler, access, transport, clinical wording and terminology rights. No delivery approved. | Owner and NHN |
-| P0 PROD-1 | 10 | Security, performance, dependency and licence scans, SBOM, reproducible container builds, offline package locking | Supported feature matrix |
-| P0 PROD-2 | 10 | EHRbase/FHIR validator/renderer Docker demonstration; synthetic end-to-end store/retrieve/prepopulate, independent clinical review | DATA/SDC/WEB |
-| P0 PROD-3 | 10 | Conformance claims reviewed per feature, operational runbooks, release readiness review; owner approval before release | PROD-1/2 |
+| P0 PROD-1 | 10 | [Security](../security/engineering-assessment.md), [performance](../research/performance-assessment.md), [inventory](../security/dependency-assessment.md), [advisories](../security/advisory-scan.md) and local rebuilds measured. Remediation and independent review pending. | Supported feature matrix |
+| P0 PROD-2 | 10 | [Synthetic Docker prefill](../tutorials/runtime-assessment.md) uses SQLite, EHRbase SDK, HL7 and preview checks. [Clinical review packet](../clinical/review.md) prepared. Live CDR testing and qualified review pending. | DATA/SDC/WEB |
+| P0 PROD-3 | 10 | [Operational guide](../tutorials/operations.md) and [scoped assessment](../research/milestone10-readiness.md) available. Deployment and release blocked. | PROD-1/2 and owner approval |
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
 

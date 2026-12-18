@@ -11,6 +11,18 @@ python3 scripts/helsenorge.py task examples/helsenorge/tasks/attached.json --rel
 
 The [workshop example](../../examples/helsenorge/tasks/attached.json) contains a Task and three separate Questionnaires. In the JSON report, `task.taskPointer` locates the Task at `/entry/0/resource`. Its focus identifies the Nynorsk form at `task.focusPointer` = `/entry/2/resource`. The Bokmål and English forms remain visible in `task.variants`. The inspector leaves the language choice open. The samples deliberately omit production context including owner, requester, access metadata and deadlines. Never submit them.
 
+## Skjema test client
+
+The shared [Skjema repository](https://github.com/helgaarm/skjemaoppgave-testklient/blob/c45c7ab359123d06dd2e5ca8d041402bc19675d3/README.md#L1-L7) illustrates a sender for **Helsenorge only**. Its receipt concerns a Task submission. Receiving a completed QuestionnaireResponse requires a separate flow. The bridge reads synthetic files offline and never invokes this client.
+
+| Context | What the bridge does |
+|---|---|
+| Generic R4 Questionnaire import | Preserves a supplied `Questionnaire.identifier` as metadata, even if its system is `http://helsenorge.no/fhir/skjema-id`. No catalogue lookup or Task routing follows. The generic Questionnaire inspector refuses a Task or a request Bundle. |
+| Explicit Helsenorge Task review | Interprets `Task.focus.identifier` using the routes below. A catalogue identifier remains unresolved. A reference to an attachment can locate a form in this specific Bundle. |
+| [Skjema sender validation](https://github.com/helgaarm/skjemaoppgave-testklient/blob/c45c7ab359123d06dd2e5ca8d041402bc19675d3/docs/integrasjonsguide.md#L39-L67) | The client requires active definitions at sending and describes a local maximum of 100 Questionnaires. The bridge reviews drafts and limits attached forms to 32. Neither limit defines Norwegian policy. The client’s submission and representation checks cannot authorize access in the bridge. |
+
+The [external-filler example](https://github.com/helgaarm/ekstern-skemaoppgave-testklient/blob/2e14bd32fe78a944d6e6fdea42beb2b510ee2eee/README.md#L1-L7) illustrates another Helsenorge workflow. It launches an external form using `Task.instantiatesUri`. This inspector blocks that route.
+
 ## How a request identifies a form
 
 [NHN Task, revision 124](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/742948883) describes `Task.focus.type` = `Questionnaire`. [Forms resources, revision 70](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1008369665) distinguishes two catalogue identifiers. [Sending a form request, revision 21](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1758822401) puts all attached language variants in the same Bundle and references one.

@@ -29,6 +29,13 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def generic_inspector():
+    # Deliberately exclude the optional Helsenorge module from the classpath.
+    jars = call([sys.executable, "scripts/core.py", "classpath"], check=True).stdout.decode().rstrip("\n")
+    cp = os.pathsep.join((str(ROOT / ".cache/core/classes"), jars))
+    return ["java", "-Xmx256m", "-cp", cp, "org.openehr.bridge.Main", "inspect-r4"]
+
+
 class Profile(unittest.TestCase):
     def test_manifests(self):
         schema = read(ROOT / "schemas/helsenorge-translations-1.0.schema.json")
@@ -59,19 +66,44 @@ class Profile(unittest.TestCase):
         self.assertEqual(read(EX / "translations.json")["webTemplateSha256"], sha256((EX / "follow-up.json").read_bytes()).hexdigest())
 
     def test_generic_r4_keeps_norwegian_forms_independent(self):
-        # The class path here deliberately excludes the optional Helsenorge module.
-        jars = call([sys.executable, "scripts/core.py", "classpath"], check=True).stdout.decode().rstrip("\n")
-        cp = os.pathsep.join((str(ROOT / ".cache/core/classes"), jars))
+        inspect = generic_inspector()
         for lang in ("nb", "nn"):
             source = EX / lang / "questionnaire.json"
-            result = call(["java", "-Xmx256m", "-cp", cp, "org.openehr.bridge.Main", "inspect-r4", source],
-                          check=True)
+            result = call([*inspect, source], check=True)
             model = json.loads(result.stdout)["model"]
             self.assertEqual(model["metadata"]["language"], lang)
             self.assertEqual(model["sources"][0]["sha256"], sha256(source.read_bytes()).hexdigest())
             self.assertNotIn("maxLength", model["form"]["items"][-1])
             for token in (b"helsenorge", b"structor", b"refero", b"authoring_", b"sdf_"):
                 self.assertNotIn(token, result.stdout.lower())
+
+    def test_skjema_routes_require_explicit_helsenorge_review(self):
+        inspect = generic_inspector()
+        tasks = EX / "tasks"
+        for name in ("blankett-nummer", "skjema-id", "attached"):
+            with self.subTest(name=name):
+                rejected = call([*inspect, tasks / (name + ".json")])
+                self.assertEqual((rejected.returncode, rejected.stdout), (2, b""))
+
+        # The same identifier on a standalone Questionnaire is metadata, never Task.focus.
+        source = tasks / "skjema-id.json"
+        identifier = read(source)["focus"]["identifier"]
+        form = read(tasks / "attached.json")["entry"][2]["resource"]
+        with TemporaryDirectory() as work:
+            path = Path(work) / "skjema.json"
+            path.write_text(json.dumps(form | {"identifier": [identifier]}))
+            result = json.loads(call([*inspect, path], check=True).stdout)
+            self.assertEqual(result["model"]["metadata"]["language"], "nn")
+            envelope = next(c for c in result["model"]["constructs"] if c["id"] == "q-envelope")
+            self.assertEqual(json.loads(envelope["payload"])["identifier"], [identifier])
+            self.assertNotIn("task", result)
+            self.assertNotIn("policy", result)
+            self.assertFalse(any(i["code"].startswith("TASK_") for i in result["issues"]))
+
+        review = json.loads(call([*TOOL, "task", source, *OPTIONS], check=True).stdout)
+        self.assertEqual(review["task"]["route"], "skjema-id")
+        self.assertIn("TASK_CATALOGUE_UNRESOLVED", {i["code"] for i in review["issues"]})
+        self.assertFalse(review["profileAsserted"] or review["policy"]["capabilities"]["submit"])
 
     def test_structor_replay(self):
         cases = EX / "authoring"

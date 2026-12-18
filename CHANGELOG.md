@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Milestone 10
+
+Added the [production readiness assessment](docs/research/milestone10-readiness.md), safety counterexamples, clinical review packet, security controls, performance sample, CycloneDX inventory, licence and advisory checks, clean rebuild comparison and an offline [Docker rehearsal](docs/tutorials/runtime-assessment.md). Updated the Java core’s Jackson parser and databind from 2.22.1 to 2.22.4 and restricted launcher diagnostics and dependency acquisition. Refresh the locked core cache with `python3 scripts/core.py --fetch build`.
+
+**No production release.** Use only synthetic data. The [remaining findings](docs/security/advisory-scan.md) include optional readers and historical tooling. Independent clinical review remains open.
+
 ## Unreleased — Milestone 9
 
 Helsenorge policy 1.1.0 adds [Structor comparison](docs/mappings/helsenorge-authoring.md), replayable authoring examples, two Refero test versions and explicit Boolean intent findings. The checks are specific to Helsenorge. Generic Norwegian-language conversions run independently.

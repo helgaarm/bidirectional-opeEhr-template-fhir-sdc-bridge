@@ -1,0 +1,166 @@
+{
+  "mode": "sample",
+  "coreLockSha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
+  "runtime": {
+    "java": "21.0.13+9-1-deb13u2-Debian",
+    "vm": "OpenJDK 64-Bit Server VM",
+    "os": "Linux",
+    "arch": "amd64",
+    "availableProcessors": 4,
+    "maxHeapBytes": 259522560
+  },
+  "javaOptions": [
+    "-Xms256m",
+    "-Xmx256m",
+    "-XX:+UseSerialGC"
+  ],
+  "warmupsPerCasePerJvm": 100,
+  "samplesPerCasePerJvm": 200,
+  "collectionsByJvm": [
+    59,
+    59,
+    59
+  ],
+  "cases": {
+    "inspect": {
+      "bytes": {
+        "input": 3341,
+        "inputSha256": "c95abe5710e003ec4dbe976f20e8a84752fea72bca59c9338e25c64b0f8cc308",
+        "output": 1628,
+        "outputSha256": "13287d0a07f1e1bacced29122236437786e2027b4b6f7ac2de283f14165a3434"
+      },
+      "calls": 600,
+      "totalNs": 7433005783,
+      "p50Ns": 8198471,
+      "p95Ns": 36983395,
+      "maxNs": 163267051,
+      "callsPerSecond": 80.721,
+      "p50NsByJvm": [
+        6386967,
+        10442033,
+        9927205
+      ],
+      "meanThreadAllocatedBytes": 2455533
+    },
+    "forward": {
+      "bytes": {
+        "input": 3341,
+        "inputSha256": "c95abe5710e003ec4dbe976f20e8a84752fea72bca59c9338e25c64b0f8cc308",
+        "output": 22074,
+        "outputSha256": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3"
+      },
+      "calls": 600,
+      "totalNs": 13546686607,
+      "p50Ns": 15247645,
+      "p95Ns": 57446939,
+      "maxNs": 375495937,
+      "callsPerSecond": 44.291,
+      "p50NsByJvm": [
+        11104088,
+        21868327,
+        16551434
+      ],
+      "meanThreadAllocatedBytes": 3937604
+    },
+    "reverse": {
+      "bytes": {
+        "input": 1404,
+        "inputSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+        "output": 34456,
+        "outputSha256": "b833e687478b67da49fb97a7f8f54d0ac37821f42f60dbf166a747c4121022e4"
+      },
+      "calls": 600,
+      "totalNs": 15782441730,
+      "p50Ns": 17124717,
+      "p95Ns": 61026497,
+      "maxNs": 422654587,
+      "callsPerSecond": 38.017,
+      "p50NsByJvm": [
+        12320403,
+        22673937,
+        18037835
+      ],
+      "meanThreadAllocatedBytes": 3875882
+    },
+    "response-new-plan": {
+      "bytes": {
+        "input": 1560,
+        "inputSha256": "cab43024fa22989ba9c202c1d0d86927d59780771bcf2d3141ab5c86d40e463a",
+        "output": 6697,
+        "outputSha256": "b1500446e17c770c84fa0d1992b600aa513cedf4972e1659ebac310f34f2ee52"
+      },
+      "calls": 600,
+      "totalNs": 17767494400,
+      "p50Ns": 18602409,
+      "p95Ns": 65071330,
+      "maxNs": 1185506394,
+      "callsPerSecond": 33.77,
+      "p50NsByJvm": [
+        14537698,
+        22841457,
+        20687589
+      ],
+      "meanThreadAllocatedBytes": 4465151
+    },
+    "response-2": {
+      "bytes": {
+        "input": 1560,
+        "inputSha256": "cab43024fa22989ba9c202c1d0d86927d59780771bcf2d3141ab5c86d40e463a",
+        "output": 6697,
+        "outputSha256": "b1500446e17c770c84fa0d1992b600aa513cedf4972e1659ebac310f34f2ee52"
+      },
+      "calls": 600,
+      "totalNs": 715930627,
+      "p50Ns": 282751,
+      "p95Ns": 5798951,
+      "maxNs": 30565815,
+      "callsPerSecond": 838.07,
+      "p50NsByJvm": [
+        280808,
+        312405,
+        265766
+      ],
+      "meanThreadAllocatedBytes": 261657
+    },
+    "response-16": {
+      "bytes": {
+        "input": 4468,
+        "inputSha256": "9fd4829d3297c9adb46f729af7033033f4cc6324ad4ff2f926594947a3a9be7e",
+        "output": 30140,
+        "outputSha256": "6090c8425ee46334cd150c545bb55550d78e2e585330e3d1b3167d101bf751b7"
+      },
+      "calls": 600,
+      "totalNs": 2356666443,
+      "p50Ns": 990675,
+      "p95Ns": 15711856,
+      "maxNs": 124697064,
+      "callsPerSecond": 254.597,
+      "p50NsByJvm": [
+        931317,
+        1116272,
+        964986
+      ],
+      "meanThreadAllocatedBytes": 1257167
+    },
+    "response-64": {
+      "bytes": {
+        "input": 17164,
+        "inputSha256": "81588f123701f97df57900c8751519c2d44193b196b56f989fe45d26df7f5b2a",
+        "output": 110758,
+        "outputSha256": "a88f19397739ad59daadce17faa05a8b46a0e4423019b2ddca2c075830bd7a95"
+      },
+      "calls": 600,
+      "totalNs": 9312419900,
+      "p50Ns": 10249035,
+      "p95Ns": 39876716,
+      "maxNs": 196619467,
+      "callsPerSecond": 64.43,
+      "p50NsByJvm": [
+        7739960,
+        12058904,
+        10925270
+      ],
+      "meanThreadAllocatedBytes": 4880602
+    }
+  }
+}

@@ -42,6 +42,12 @@ jobs:
           python3 validation/sdc/aql/validate.py
       - name: Compare JSON, XML and FLAT paths with no source restoration
         run: python3 validation/instances/roundtrip.py
+      - name: Rehearse the isolated synthetic prefill with the SDK and HL7 validator
+        run: |
+          export POC_CACHE="$RUNNER_TEMP/bridge-hl7"
+          python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --fetch-only
+          python3 -B deployment/test_runtime.py -v
+          python3 -B deployment/runtime.py --docker
 
   responses:
     runs-on: ubuntu-24.04

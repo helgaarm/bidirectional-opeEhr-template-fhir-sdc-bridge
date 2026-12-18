@@ -1,5 +1,9 @@
 # Security and privacy
 
+## Milestone 10 assessment
+
+Use the [engineering checks and threat boundaries](engineering-assessment.md), [dependency and licence inventory](dependency-assessment.md), [advisory results](advisory-scan.md) and [local operations procedure](../tutorials/operations.md) together. Run untrusted readers only inside a separately reviewed isolation boundary. The current evidence covers synthetic engineering tests on trusted hosts. Patient use, network services and release remain blocked under [ADR 0014](../adr/0014-readiness-evidence.md).
+
 ## Milestone 9 Helsenorge boundary
 
 Use only synthetic models, translations and responses. The optional [profile](../mappings/helsenorge.md) rejects access metadata and external prefill or routing endpoints for form generation. Task inspection checks local identifiers only. A Task finding confers no authority. Additional review files and the original form can contain private text or security metadata. Even a redacted report may have linkable hashes. Protect source files, local caches and downloads.
