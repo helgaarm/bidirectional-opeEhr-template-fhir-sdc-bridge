@@ -96,6 +96,38 @@
     "status": "review"
   },
   {
+    "case": "medicines-opt",
+    "reader": "opt14",
+    "sourceSha256": "3aa97ca5e6b4b92ac93c14d7366a9e7987d0aa11694f0f1b6cf76195fd9e3ade",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "06c8ac0c7dcd1ec149d13aaae12d65db78f97fe7add614010377bd1a83430f80",
+    "structural": {
+      "total": 11,
+      "projected": 8,
+      "metadataOnly": 3,
+      "formItems": 6
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
+    "case": "medicines-adl",
+    "reader": "adl2",
+    "sourceSha256": "f5ff41262364861558c325357974b07a6add11275d4aeaef1399487943457dd1",
+    "dependencySha256": null,
+    "version": "4.0.1",
+    "targetSha256": "e2f2ac7ce04276a01c4d747e398b81503dd5a143cca206bbec1f94254750f6cb",
+    "structural": {
+      "total": 10,
+      "projected": 7,
+      "metadataOnly": 3,
+      "formItems": 5
+    },
+    "semantic": "not-assessed",
+    "status": "review"
+  },
+  {
     "case": "bound",
     "reader": "oet",
     "sourceSha256": "e3876e0681c52ee835031ebd692919da45aebed937d4066cfba49a1628a77cb4",

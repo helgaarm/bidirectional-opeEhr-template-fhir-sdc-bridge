@@ -21,6 +21,8 @@ MATRIX = (
     ("coded", "opt14", "06-codes", "4.0.1", ""),
     ("legacy", "adl14", "adl/inspection.adl", "4.0.1", ""),
     ("translated", "adl2", "adl/inspection.adls", "4.0.1", "en"),
+    ("medicines-opt", "opt14", "examples/reverse/generated-complex.json", "4.0.1", ""),
+    ("medicines-adl", "adl2", "validation/archetype/complex.adls", "4.0.1", ""),
     ("bound", "oet", "oet/inspection.oet", "4.3.0", ""),
     ("bokmal", "adl2", "adl/inspection.adls", "4.3.0", "nb"),
     ("operational", "opt2", "adl/inspection.opt", "5.0.0", ""),
@@ -89,6 +91,16 @@ def clinical(case, doc):
                 any(r["code"] == "OET_ENTRY_TITLE_FROM_DEPENDENCY" for r in doc["report"]["losses"]), case)
     if case == "operational":
         require(any(r["code"] == "OPT2_EMPTY_MAP_AMBIGUITY" for r in doc["report"]["losses"]), case)
+    if case.startswith("medicines-"):
+        # Both M3 projections model the same entry. A bare dose quantity must
+        # never become an answer just because a different syntax was chosen.
+        code = "OPT_UNCONSTRAINED_QUANTITY" if case == "medicines-opt" else "QUANTITY_WITHOUT_EXPLICIT_UNITS"
+        require({code, "COUNT_DOMAIN_NARROWER"} <= {loss["code"] for loss in doc["report"]["losses"]
+                                                        if loss["required"]}, case)
+        require([n["disposition"] for n in doc["manifest"]["nodes"]
+                 if n["rmClass"] == "DV_QUANTITY"] == ["metadata-only"], case)
+        require([(q["type"], q["required"]) for q in form if q["type"] != "group"]
+                == [("text", True), ("integer", False)], case)
     if case in ("translated", "bokmal", "nynorsk"):
         language = doc["questionnaire"]["language"]
         require(not form[2]["required"] and form[2]["repeats"] and "extension" not in form[2]
@@ -145,7 +157,12 @@ def generate(runtime, write):
     readback(runtime, write)
     ids, rows = [], []
     for case, kind, file, version, lang in MATRIX:
-        source = SYNTHETIC(file) if kind == "opt14" else (HERE / file).read_bytes()
+        if case == "medicines-opt":
+            source = json.loads((ROOT / file).read_bytes())["opt"]["xml"].encode()
+        elif case == "medicines-adl":
+            source = (ROOT / file).read_bytes()
+        else:
+            source = SYNTHETIC(file) if kind == "opt14" else (HERE / file).read_bytes()
         dep = (HERE / "adl/inspection.adl").read_bytes() if kind == "oet" else None
         doc = runtime.convert(kind, source, version, "extended", DATE, lang, dep)
         links = clinical(case, doc)

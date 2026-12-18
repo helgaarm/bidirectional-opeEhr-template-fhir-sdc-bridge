@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:openehr-fhir-bridge:definition-result:0.1.0",
+  "$id": "urn:openehr-fhir-bridge:definition-result:0.1.1",
   "title": "Definition projection and review",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion","request","canonical","report","evidence","manifest"],
   "properties": {
-    "schemaVersion": {"const":"0.1.0"},
+    "schemaVersion": {"const":"0.1.1"},
     "request": {
       "type":"object", "additionalProperties":false,
       "required":["format","version","mode","date","language"],
@@ -47,8 +47,8 @@
       "required":["id","engineVersion","mappingPolicy","date","source","target","mode","status","canonicalSha256","coverage","losses","reviewRequired","validation","conformanceClaims"],
       "properties":{
         "id":{"type":"string","pattern":"^definition-[0-9a-f]{32}$"},
-        "engineVersion":{"const":"definition-forms-0.1.0"},
-        "mappingPolicy":{"const":{"id":"definition-forms","version":"0.1.0","sha256":"821bbfd13b4dc03e6367f148a495a70214c7e2569c5f464b0aa7ff7f67e03e3d"}},
+        "engineVersion":{"const":"definition-forms-0.1.1"},
+        "mappingPolicy":{"const":{"id":"definition-forms","version":"0.1.1","sha256":"b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8"}},
         "date":{"$ref":"#/$defs/date"},
         "source":{"$ref":"urn:openehr-fhir-bridge:canonical-model:0.1.0#/$defs/Source"},
         "target":{

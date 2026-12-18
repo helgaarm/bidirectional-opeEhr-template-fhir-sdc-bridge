@@ -12,7 +12,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
  * This API consumes trusted reader results, never reparses XML or ADL and performs no clinical approval.
  */
 public final class ClinicalForms {
-    public static final String POLICY_SHA256 = "821bbfd13b4dc03e6367f148a495a70214c7e2569c5f464b0aa7ff7f67e03e3d";
+    public static final String POLICY_SHA256 = "b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8";
     public record Result(ObjectNode canonical, ObjectNode questionnaire, List<ConversionIssue> losses) {}
     record Count(int min, Integer max) {
         boolean repeats() { return max == null || max > 1; }
@@ -209,7 +209,14 @@ public final class ClinicalForms {
             if (options.isEmpty()) return reject(value, "NO_CLOSED_LOCAL_CODES");
             issue(value, "terminology", "LOCAL_ANSWER_SCOPE_IN_MANIFEST", true);
         } else if (!nested(value).isEmpty()) return reject(value, "COMPLEX_VALUE_CHILDREN");
-        if (type.equals("quantity")) issue(value, "quantity", "UNITS_RANGE_AND_PRECISION_NOT_ENFORCED", true);
+        if (type.equals("quantity")) {
+            if (policy.required("quantityRequiresExplicitUnits").asBoolean()
+                    && value.at("/quantity/units").isEmpty()) {
+                issue(value, "quantity", "QUANTITY_WITHOUT_EXPLICIT_UNITS", true);
+                return List.of();
+            }
+            issue(value, "quantity", "UNITS_RANGE_AND_PRECISION_NOT_ENFORCED", true);
+        }
         if (type.equals("integer")) issue(value, "range", "COUNT_DOMAIN_NARROWER", true);
         issue(n, "existence", "VALUE_PRESENCE_IS_NOT_NULL_POLICY", true);
         return List.of(new Plan(n, value, type, new Count(min, max), options, List.of()));

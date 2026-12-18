@@ -22,9 +22,10 @@ OPT = runpy.run_path(str(ROOT / "scripts/validate-reverse-opt.py"))
 OET = runpy.run_path(str(FORMATS / "oet/reader.py"))
 SDC = runpy.run_path(str(FORMATS / "sdc/reader.py"))
 POLICY = ROOT / "mappings/openehr/definition-forms.json"
-PIN = "821bbfd13b4dc03e6367f148a495a70214c7e2569c5f464b0aa7ff7f67e03e3d"
+PIN = "b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8"
 LIMIT = 1024 * 1024
-ENGINE = "definition-forms-0.1.0"
+VERSION = "0.1.1"
+ENGINE = "definition-forms-" + VERSION
 READERS = {"opt14": "openEHR-OPT", "oet": "openEHR-OET", "adl14": "openEHR-ADL",
            "adl2": "openEHR-ADL", "opt2": "openEHR-OPT"}
 TARGETS = ("4.0.1", "4.3.0", "5.0.0")
@@ -195,7 +196,7 @@ class Runtime:
         params = {"format": kind, "version": target, "language": language, "mode": mode, "date": day}
         identity = compact([ENGINE, PIN, params, [s["sha256"] for s in sources]])
         report = {"id": "definition-" + digest(identity)[:32], "engineVersion": ENGINE,
-                  "mappingPolicy": {"id": "definition-forms", "version": "0.1.0", "sha256": PIN},
+                  "mappingPolicy": {"id": "definition-forms", "version": VERSION, "sha256": PIN},
                   "date": day, "source": sources[0], "target": {"format": "FHIR-Questionnaire", "version": target},
                   "mode": mode, "status": "review" if q else "blocked", "canonicalSha256": digest(compact(model)),
                   "coverage": {"structural": {"total": len(nodes), "projected": len(bound),
@@ -203,7 +204,7 @@ class Runtime:
                                "semantic": {"status": "not-assessed"}},
                   "losses": losses, "reviewRequired": decode(self.policy)["review"],
                   "validation": {"target": "not-run"}, "conformanceClaims": []}
-        result = {"schemaVersion": "0.1.0", "request": params, "canonical": model, "manifest": {"nodes": nodes},
+        result = {"schemaVersion": VERSION, "request": params, "canonical": model, "manifest": {"nodes": nodes},
                   "report": report, "evidence": evidence}
         if q:
             report["target"]["sha256"] = digest(compact(q))
@@ -227,7 +228,7 @@ def explain(result):
     report = result["report"]
     stats = report["coverage"]["structural"]
     text = ["# Clinical model projection review", "",
-            f"Run `{report['id']}` on {report['date']} with {ENGINE} and policy 0.1.0.",
+            f"Run `{report['id']}` on {report['date']} with {ENGINE} and policy {VERSION}.",
             f"Source {result['request']['format']} ({report['source']['version']}) to FHIR {report['target']['version']}.",
             f"Mode {report['mode']}. Result **{report['status']}**.",
             f"Source SHA-256 `{report['source']['sha256']}`.", "",

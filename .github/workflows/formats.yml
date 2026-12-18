@@ -78,7 +78,7 @@ jobs:
             "$POC_CACHE/hl7.fhir.uv.sdc.tgz" "$POC_CACHE/hl7.fhir.r4.core.tgz" \
             > "$RUNNER_TEMP/inventory.json"
           cmp formats/sdc/inventory.json "$RUNNER_TEMP/inventory.json"
-      - name: Validate 11 projections and three XML readbacks against their FHIR releases
+      - name: Validate 13 projections and three XML readbacks against their FHIR releases
         run: python3 formats/check_outputs.py --hl7
       - name: Validate source forms and selected SDC definitions
         run: |

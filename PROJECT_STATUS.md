@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 4, expanded model formats.** Ready for technical review on [milestone-4/expanded-formats](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/milestone-4/expanded-formats), stacked on [Milestone 3 draft PR #4](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/4). Use synthetic definitions only. No merge, release, package publication or clinical approval has occurred.
+**Current milestone — 4, expanded model formats.** Ready for technical review in [draft PR #5](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/5), stacked on [Milestone 3 draft PR #4](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/4). Use synthetic definitions only. No merge, release, package publication or clinical approval has occurred.
 
 ## Completed work
 
@@ -16,7 +16,7 @@
 
 - [OPT XML v1](docs/mappings/opt-import.md) keeps object occurrences, attribute existence and collection cardinality separate. The public temperature model has 32 constraint objects. Five contribute to four draft items. Two wrappers and 25 exclusions remain in the clinical graph. The differing template identifiers are recorded.
 - [ADL 1.4 and ADL 2.0.6](docs/mappings/adl-import.md) admission covers selected standalone EVALUATION entries. Operational ADL2 text is experimental and limited to a component-free entry. [OET 1.0.1](docs/mappings/oet-import.md) supports unresolved authoring inventory and one explicit dependency binding. No general template compiler exists.
-- Draft forms support selected terms, local coded options, English, Bokmål and Nynorsk labels and guarded repetition. A required 2..4 group emits both bounds. An optional 0..2 question preserves its cap in metadata and reports the missing enforcement. Unit-specific constraints remain in the graph.
+- Draft forms support selected terms, local coded options, English, Bokmål and Nynorsk labels and guarded repetition. A required 2..4 group emits both bounds. An optional 0..2 question preserves its cap in metadata and reports the missing enforcement. Unit-specific constraints remain in the graph. A quantity without explicit units remains visible in the graph and is excluded from the form across readers.
 - The [three direct XML readbacks](formats/validation/evidence/readback.json) preserve required and repeat flags and text on 12 aligned questions and groups. All three lose a versioned code, add two groups and change link IDs. One string becomes text. This differs from the earlier Web Template path, which made two answers optional on the same R4 intake.
 - Strict mode blocks these clinical projections. Extended output can be partial. Structural coverage counts contributing nodes, never verified clinical mappings. Semantic and behavioural equivalence remain unestablished. The [support matrix](docs/specifications/support-matrix.md) distinguishes each route.
 
@@ -26,7 +26,7 @@ Local runs on 2026-12-18 used Java 21, Python 3.12, Node 24, TypeScript 5.9.3 an
 
 - 1,835 Java core checks passed, including 450 versioned FHIR checks. Five canonical schema tests, two forward and six reverse tests passed. Java, Node and .NET produced matching conversion summaries and digests in all four integration examples.
 - Six OPT, ten OET, 14 SDC, five validation-runner and eight projection tests passed. The ADL reader passed 287 checks. Independent Ehrtslib readback matched 40 objects and 35 labels across five inputs, with normalization and operational-text warnings.
-- [HL7 Validator 7.0.10](docs/research/milestone4-validation.md) checked 11 projected forms and three readbacks with zero errors, 31 warnings and 20 information messages. [Eight source checks](docs/research/fhir-versions-validation.md) had zero errors, 12 warnings and seven information messages. All 39 controls produced expected results. Missing narratives, unverified language terminology and local codes without system URIs require review.
+- [HL7 Validator 7.0.10](docs/research/milestone4-validation.md) checked 13 projected forms and three readbacks with zero errors, 35 warnings and 20 information messages. [Eight source checks](docs/research/fhir-versions-validation.md) had zero errors, 12 warnings and seven information messages. All 39 controls produced expected results. Missing narratives, unverified language terminology and local codes without system URIs require review.
 - The R4B and R5 appointment drafts passed source replay, ITS-XML 1.0.2, XMLBeans and EHRbase SDK projection. The SDK checked root identity and template ID. Full constraint equivalence remains outside that check.
 
 ## Decisions, open questions and risks
