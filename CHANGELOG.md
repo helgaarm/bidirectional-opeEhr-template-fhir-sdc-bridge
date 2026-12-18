@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 10
 
+Indexed [Norwegian CKM variants](docs/research/norwegian-ckm.md) with offline source review, independent Archie comparisons, seven operational template checks and a partial Bokmål R4 draft rehearsal. No change to conversion rules.
+
 Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. Four Ubuntu security notices remain open in the pinned base.
 
 Corrected the runtime classification of six Python dependencies and generated separate [workbench inventories](docs/security/dependency-assessment.md#workbench-configurations) for the base and reader-enabled configurations.

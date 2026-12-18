@@ -26,6 +26,10 @@ jobs:
           python-version: '3.12'
       - name: Select a private cache for openEHR libraries and public test inputs
         run: echo "COMPARISON_CACHE=$RUNNER_TEMP/bridge-formats" >> "$GITHUB_ENV"
+      - name: Check the Norwegian CKM indexes and refusal controls offline
+        run: |
+          python3 -IB validation/norway/ckm.py --check
+          python3 -IB validation/norway/test_ckm.py -v
       - name: Acquire pinned readers, schemas and comparison fixtures
         run: |
           python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
