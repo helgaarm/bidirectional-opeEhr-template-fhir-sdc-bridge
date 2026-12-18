@@ -6,7 +6,17 @@ import java.nio.file.Path;
 public final class Main {
     public static void main(String[] args) {
         try {
-            if ((args.length == 8 && args[0].equals("clinical-data"))
+            if (args.length > 0 && (args[0].equals("sdc") || args[0].startsWith("sdc-"))) {
+                try {
+                    System.out.write(SdcBridge.command(args));
+                } catch (Exception error) {
+                    String code = error.getMessage();
+                    if (!(error instanceof IllegalArgumentException) || code == null || !code.matches("[A-Z0-9_]{3,70}"))
+                        code = "SDC_INVALID_REQUEST";
+                    System.out.print("{\"status\":\"blocked\",\"code\":\"" + code + "\"}");
+                    System.exit(3);
+                }
+            } else if ((args.length == 8 && args[0].equals("clinical-data"))
                     || (args.length == 6 && args[0].equals("data-header") && args[1].equals("composition"))) {
                 try {
                     var engine = new ClinicalData(JsonIO.read(Path.of(args[2])), JsonIO.read(Path.of(args[3])),

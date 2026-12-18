@@ -57,6 +57,10 @@ jobs:
           bash scripts/check-contracts.sh
           bash scripts/check-conversion-integrations.sh
           bash scripts/check-data-clients.sh
+          bash scripts/check-sdc-clients.sh
+
+      - name: Verify all local SDC routes, schemas, replay and refusals
+        run: python3 validation/sdc/test_runtime.py -v
 
       # Read committed observations. Only synthetic comparison fixtures are regenerated.
       - name: Verify comparison evidence and synthetic fixtures

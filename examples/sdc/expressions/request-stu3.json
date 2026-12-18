@@ -1,0 +1,96 @@
+{
+  "sdcVersion": "3.0.0",
+  "phase": "initialize",
+  "launch": {
+    "patient": {"resourceType": "Patient", "id": "synthetic-demo", "active": false}
+  },
+  "questionnaire": {
+    "resourceType": "Questionnaire",
+    "id": "packet-request",
+    "url": "https://example.org/fhir/Questionnaire/packet-request",
+    "version": "1.0.0",
+    "status": "draft",
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext",
+        "extension": [
+          {
+            "url": "name",
+            "valueCoding": {"system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext", "code": "patient"}
+          },
+          {"url": "type", "valueCode": "Patient"}
+        ]
+      },
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/variable",
+        "valueExpression": {
+          "name": "requested",
+          "language": "text/fhirpath",
+          "expression": "%resource.item.where(linkId = 'packets').answer.value"
+        }
+      }
+    ],
+    "item": [
+      {
+        "linkId": "active",
+        "type": "boolean",
+        "text": "Is the demo record active?",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+            "valueExpression": {"language": "text/fhirpath", "expression": "%patient.active"}
+          }
+        ]
+      },
+      {"linkId": "packets", "type": "integer", "text": "Requested packets"},
+      {"linkId": "spares", "type": "integer", "text": "Spare packets"},
+      {
+        "linkId": "total",
+        "type": "integer",
+        "text": "Total packets",
+        "readOnly": true,
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+            "valueExpression": {
+              "language": "text/fhirpath",
+              "expression": "%requested + %resource.item.where(linkId = 'spares').answer.value"
+            }
+          }
+        ]
+      },
+      {
+        "linkId": "combined",
+        "type": "boolean",
+        "text": "Combine packets?",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-enableWhenExpression",
+            "valueExpression": {
+              "language": "text/fhirpath",
+              "expression": "%resource.item.where(linkId = 'total').answer.value > 1"
+            }
+          }
+        ]
+      },
+      {
+        "linkId": "review",
+        "type": "boolean",
+        "text": "Review the inactive demo record?",
+        "enableWhen": [{"question": "active", "operator": "=", "answerBoolean": false}]
+      }
+    ]
+  },
+  "response": {
+    "resourceType": "QuestionnaireResponse",
+    "id": "packet-request-response",
+    "questionnaire": "https://example.org/fhir/Questionnaire/packet-request|1.0.0",
+    "status": "in-progress",
+    "subject": {"reference": "Patient/synthetic-demo"},
+    "authored": "2026-01-02T10:00:00Z",
+    "item": [
+      {"linkId": "packets", "text": "Requested packets", "answer": [{"valueInteger": 2}]},
+      {"linkId": "spares", "text": "Spare packets", "answer": [{"valueInteger": 0}]}
+    ]
+  }
+}

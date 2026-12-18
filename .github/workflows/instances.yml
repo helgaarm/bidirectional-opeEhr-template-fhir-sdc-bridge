@@ -39,6 +39,7 @@ jobs:
           python3 validation/instances/openehr/validate.py
           python3 validation/instances/flat/check.py
           python3 validation/instances/rmxml/check.py
+          python3 validation/sdc/aql/validate.py
       - name: Compare JSON, XML and FLAT paths with no source restoration
         run: python3 validation/instances/roundtrip.py
 

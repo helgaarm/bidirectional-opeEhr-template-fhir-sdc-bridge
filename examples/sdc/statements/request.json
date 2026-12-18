@@ -1,0 +1,342 @@
+{
+  "sdcVersion": "4.0.0",
+  "questionnaire": {
+    "resourceType": "Questionnaire",
+    "id": "synthetic-statements",
+    "url": "https://example.org/fhir/Questionnaire/synthetic-statements",
+    "version": "1.0.0",
+    "status": "active",
+    "experimental": true,
+    "subjectType": [
+      "Patient"
+    ],
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm",
+        "valueCoding": {
+          "system": "http://hl7.org/fhir/version-algorithm",
+          "code": "semver"
+        }
+      }
+    ],
+    "item": [
+      {
+        "linkId": "medication",
+        "text": "Patient report of medication use",
+        "type": "group",
+        "required": true,
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+            "extension": [
+              {
+                "url": "definition",
+                "valueCanonical": "http://hl7.org/fhir/StructureDefinition/MedicationStatement"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtractValue",
+            "extension": [
+              {
+                "url": "definition",
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.subject"
+              },
+              {
+                "url": "expression",
+                "valueExpression": {
+                  "language": "text/fhirpath",
+                  "expression": "%resource.subject"
+                }
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtractValue",
+            "extension": [
+              {
+                "url": "definition",
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.informationSource"
+              },
+              {
+                "url": "expression",
+                "valueExpression": {
+                  "language": "text/fhirpath",
+                  "expression": "%resource.source"
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "linkId": "medicine",
+            "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.medication[x]",
+            "text": "Which medication are you reporting?",
+            "type": "reference",
+            "required": true
+          },
+          {
+            "linkId": "use-status",
+            "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.status",
+            "text": "What is the status of your medication use?",
+            "type": "choice",
+            "required": true,
+            "answerOption": [
+              {
+                "valueCoding": {
+                  "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                  "version": "4.0.1",
+                  "code": "active"
+                }
+              },
+              {
+                "valueCoding": {
+                  "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                  "version": "4.0.1",
+                  "code": "stopped"
+                }
+              },
+              {
+                "valueCoding": {
+                  "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                  "version": "4.0.1",
+                  "code": "unknown"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "use-time",
+            "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.effective[x]",
+            "text": "When did you take this medication?",
+            "type": "dateTime",
+            "required": true
+          }
+        ]
+      },
+      {
+        "linkId": "condition",
+        "text": "Patient report of an unconfirmed problem",
+        "type": "group",
+        "required": true,
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+            "extension": [
+              {
+                "url": "definition",
+                "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Condition"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtractValue",
+            "extension": [
+              {
+                "url": "definition",
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/Condition#Condition.subject"
+              },
+              {
+                "url": "expression",
+                "valueExpression": {
+                  "language": "text/fhirpath",
+                  "expression": "%resource.subject"
+                }
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtractValue",
+            "extension": [
+              {
+                "url": "definition",
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/Condition#Condition.asserter"
+              },
+              {
+                "url": "expression",
+                "valueExpression": {
+                  "language": "text/fhirpath",
+                  "expression": "%resource.source"
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "linkId": "problem",
+            "definition": "http://hl7.org/fhir/StructureDefinition/Condition#Condition.code.text",
+            "text": "Which problem are you reporting?",
+            "type": "string",
+            "required": true
+          },
+          {
+            "linkId": "verification",
+            "definition": "http://hl7.org/fhir/StructureDefinition/Condition#Condition.verificationStatus.coding",
+            "text": "How has this problem been verified?",
+            "type": "choice",
+            "required": true,
+            "answerOption": [
+              {
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                  "version": "4.0.1",
+                  "code": "unconfirmed"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "clinical-status",
+            "definition": "http://hl7.org/fhir/StructureDefinition/Condition#Condition.clinicalStatus.coding",
+            "text": "What is the current status of this problem?",
+            "type": "choice",
+            "required": true,
+            "answerOption": [
+              {
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                  "version": "4.0.1",
+                  "code": "active"
+                }
+              },
+              {
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                  "version": "4.0.1",
+                  "code": "inactive"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "onset",
+            "definition": "http://hl7.org/fhir/StructureDefinition/Condition#Condition.onset[x]",
+            "text": "When did this problem start?",
+            "type": "dateTime",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "response": {
+    "resourceType": "QuestionnaireResponse",
+    "id": "synthetic-statements-42",
+    "meta": {
+      "versionId": "3"
+    },
+    "questionnaire": "https://example.org/fhir/Questionnaire/synthetic-statements|1.0.0",
+    "status": "completed",
+    "subject": {
+      "reference": "Patient/synthetic-042"
+    },
+    "authored": "2026-12-04T15:30:00+01:00",
+    "author": {
+      "reference": "Practitioner/synthetic-17"
+    },
+    "source": {
+      "reference": "Patient/synthetic-042"
+    },
+    "item": [
+      {
+        "linkId": "medication",
+        "text": "Patient report of medication use",
+        "item": [
+          {
+            "linkId": "medicine",
+            "text": "Which medication are you reporting?",
+            "answer": [
+              {
+                "valueReference": {
+                  "reference": "Medication/synthetic-a"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "use-status",
+            "text": "What is the status of your medication use?",
+            "answer": [
+              {
+                "valueCoding": {
+                  "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                  "version": "4.0.1",
+                  "code": "active"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "use-time",
+            "text": "When did you take this medication?",
+            "answer": [
+              {
+                "valueDateTime": "2026-12-03T09:00:00+01:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "linkId": "condition",
+        "text": "Patient report of an unconfirmed problem",
+        "item": [
+          {
+            "linkId": "problem",
+            "text": "Which problem are you reporting?",
+            "answer": [
+              {
+                "valueString": "Synthetic symptom gamma"
+              }
+            ]
+          },
+          {
+            "linkId": "verification",
+            "text": "How has this problem been verified?",
+            "answer": [
+              {
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                  "version": "4.0.1",
+                  "code": "unconfirmed"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "clinical-status",
+            "text": "What is the current status of this problem?",
+            "answer": [
+              {
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                  "version": "4.0.1",
+                  "code": "active"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "onset",
+            "text": "When did this problem start?",
+            "answer": [
+              {
+                "valueDateTime": "2026-11-10T16:20:00+01:00"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "context": {
+    "subject": "Patient/synthetic-042",
+    "source": "Patient/synthetic-042",
+    "author": "Practitioner/synthetic-17",
+    "authored": "2026-12-04T15:30:00+01:00",
+    "responseId": "synthetic-statements-42",
+    "responseVersion": "3"
+  }
+}
