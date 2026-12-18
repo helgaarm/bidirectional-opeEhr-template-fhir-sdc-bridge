@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-18",
+  "tool": "HL7 FHIR Validator CLI",
+  "version": "7.0.10",
+  "java": "OpenJDK 21.0.13",
+  "node": "24.22.3",
+  "fhir": "4.0.1",
+  "validation": "Base R4, local Questionnaire required, HTTP and terminology server disabled",
+  "cases": [
+    {
+      "name": "subset",
+      "sourceSha256": "a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+      "coverage": {
+        "nodes": 4,
+        "groups": 2,
+        "questions": 2,
+        "omitted": 0,
+        "errors": 0,
+        "warnings": 1
+      },
+      "outputSha256": {
+        "questionnaire": "06cd233c85c0bbb5595cdcee22d5befdc8b0eb7107d849ebc903532d71b99cf0",
+        "response": "13f846c6726d61258f9ec43a209a46e292e950bea327e1160b2fa7e58f236614"
+      }
+    },
+    {
+      "name": "preview",
+      "sourceSha256": "d14c4b011bdee846c5a5da173a7746e580c701a01b626af4a01866d12c690cef",
+      "coverage": {
+        "nodes": 19,
+        "groups": 3,
+        "questions": 1,
+        "omitted": 15,
+        "errors": 17,
+        "warnings": 8
+      },
+      "outputSha256": {
+        "questionnaire": "bc3a050adb9f52830aa2a1da69dce891c73b3d528de342e3e0e1882ff06294d9",
+        "response": "24ca342a7431346bba32fc5dc76beb6faaeb27b1b31d231d3e367e899750d403"
+      }
+    }
+  ],
+  "results": {
+    "resources": 4,
+    "errors": 0,
+    "warnings": 6,
+    "notes": 0,
+    "warningCounts": {
+      "dom-6": 4,
+      "offline BCP 47 language check unavailable": 2
+    }
+  },
+  "negativeControl": {
+    "mutation": "Replaced the synthetic quantity answer with valueBoolean true",
+    "errors": 1,
+    "warnings": 1,
+    "notes": 0,
+    "diagnostic": "Answer value must be of the type Quantity not boolean"
+  }
+}

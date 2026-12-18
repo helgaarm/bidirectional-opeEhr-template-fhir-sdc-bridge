@@ -1,0 +1,8 @@
+*.json text eol=lf
+*.mjs text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.yml text eol=lf
