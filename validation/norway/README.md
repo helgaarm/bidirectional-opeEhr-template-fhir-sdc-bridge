@@ -68,3 +68,29 @@ python3 -IB scripts/formats.py explain opt14 "$work/859.opt" "$work/859-review.j
 ```
 
 Use `--report` on the comparison script to review a changed metadata proposal separately. Never refresh expectations automatically. For the seven pinned OPTs, compare the order, displays, local answer scope, missing siblings, defaults, constraints, negative controls and exact target hashes. The snapshot checker's literal name comparisons do not implement a general path language.
+
+## Verify the private review package
+
+The [chemistry and warning assessment](../../docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) requires the same seven OPTs, the pinned archive and the three offline caches above. Use a private working directory on a trusted single-user Linux host. The full replay repeats the original conversion, XSD, SDK, XML inspection and HL7 checks. Do not supply any patient data. The option below writes only to a new directory outside the checkout after checking [all expected evidence](package-evidence.json).
+
+```sh
+umask 077
+no=validation/norway
+python3 -IB -m unittest discover -s "$no" -v
+python3 -IB "$no/test_review_package.py" --hl7
+python3 -IB "$no/verify_package.py" --cache "$work" --output "$work/private-review"
+```
+
+The first command uses only the checkout and installed libraries. The second exercises the pinned validator with synthetic definitions. The third runs the full comparison. Omit `--output` for verification alone. Use `--report` only to inspect proposed metadata separately after an intentional change. It never replaces expectations. Check the two conditional tenfold results, scope identities, exact original and new file hashes, all diagnostic locations and the positive and negative validator outcomes before accepting a change.
+
+Start at the generated `README.md`. Confirm the final `package-evidence.json` exists and matches the committed record. Treat a missing manifest or hash mismatch as a failed export. Keep the directory private, with its original provenance and source attribution.
+
+| Private files | Purpose |
+|---|---|
+| `1078.60.*.json` and matching Markdown summaries | Original review envelopes with the complete source and all losses. Read these first. |
+| `1078.60.678.trace.json` | Candidate ancestry, alternative matches, competing name tests, omitted constraints and matched OET and OPT locations. No chemistry form is produced. |
+| Other `*.trace.json` | Exact question and sibling references, unresolved local terms, dictionary scopes and the original coding warning paths. XML and option positions use one-based indexes. HL7 diagnostic indexes start at zero. |
+| `Questionnaire-*.json` and `CodeSystem-*.json` | Separate review copies and private definitions. Resolve the system and version together using only these files. Do not send them to a terminology service or dereference any identifier. |
+| `review.json` and `package-evidence.json` | Original and package checks. The latter records digests of every other file in the directory, plus the independent validation results and controls. |
+
+The private copies are outside the conversion contract. The original envelope remains the input to `scripts/formats.py verify`. Never replace its target with a copy or reuse review links for patient data. Keep them out of the workbench, Git, remote validators and distribution bundles. The [package decision](../../docs/adr/0016-ckm-review-package.md) explains the reserved identifiers and blocked clinical scope.

@@ -216,13 +216,19 @@ def differential_trace(xml, nodes, names):
     return trace
 
 
-def check(raw: bytes, result: dict) -> dict:
-    """Check an already pinned, schema-validated source and its review envelope."""
+def local_xml(raw: bytes):
+    """Strip only the verified OPT element namespace from a pinned source."""
     xml = etree.fromstring(raw, etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True))
     require(not xml.getroottree().docinfo.doctype, 'Unexpected DTD')
     for element in xml.iter():
         require(etree.QName(element).namespace == NS, 'Unexpected OPT namespace')
         element.tag = etree.QName(element).localname
+    return xml
+
+
+def check(raw: bytes, result: dict) -> dict:
+    """Check an already pinned, schema-validated source and its review envelope."""
+    xml = local_xml(raw)
     root = xml.find('definition')
     digest = sha256(raw).hexdigest()
     model = result['canonical']

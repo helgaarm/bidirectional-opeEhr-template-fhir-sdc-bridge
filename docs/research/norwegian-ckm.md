@@ -79,9 +79,51 @@ The counts cover 34 questions and 38 groups. Multiple diagnostics can apply to o
 
 Only 18 of 46 ELEMENTs supply questions. Of the 28 withheld, 19 have external code sets, six have constrained text, and one each has a duration, date-time or ordinal constraint. **Seventeen of the 18 choices have a missing sibling owner** with mandatory existence and positive occurrences. Its value can be optional. Check `OPT_OMITTED_SIBLING_OWNER` for each affected question. The draft cannot stand alone as a screening instrument.
 
-**Clinical chemistry.** The specialized root `at0000.1`, two laboratory OBSERVATION occurrences at one path and template differential constraints prevent projection. The independent snapshot trace matched 13 literal name conditions to eight candidate locations. Seven path shapes each match nine possible owners without name tests. The remaining path matches two. The [trace](../../validation/norway/review.json) records one candidate per path after the name tests and applies none of the five quantity, two proportion or one date-time defaults. All five quantity constraints lack explicit unit lists. A unit in a default does not establish an allowed domain. Review specialization, effective constraints and the intended use of defaults before considering a mapping.
+**Clinical chemistry.** The specialized root `at0000.1`, two laboratory OBSERVATION occurrences at one path and template differential constraints prevent projection. The independent snapshot trace matched 13 literal name conditions to eight candidate locations. Seven selectors share one bare path with nine possible owners without name tests. The remaining path matches two. The [trace](../../validation/norway/review.json) records one candidate per path after the name tests and applies none of the five quantity, two proportion or one date-time defaults. All five quantity constraints lack explicit unit lists. A unit in a default does not establish an allowed domain. Review specialization, effective constraints and the intended use of defaults before considering a mapping.
 
 **Validation.** The [XML comparison](../../validation/norway/review_items.py) independently reconstructed the expected form hierarchy, links, labels, scoped options and quantity domains from these pinned sources. [HL7 Validator 7.0.10](../../scripts/hl7-validator.lock.json) examined each exact R4 4.0.1 Questionnaire. There were **zero errors and 42 warnings**, six for missing narrative and 36 `TERMINOLOGY_TX_SYSTEM_NO_CODE` warnings on local answer options. No code system URI was invented. The duplicate link and empty group controls failed with `que-2` and `que-1` respectively. These checks cover base structure with HTTP and the terminology server disabled. SDC conformance, clinical interpretation, Norwegian language quality and data round trips remain unverified. Follow the [offline procedure](../../validation/norway/README.md#replay-the-opt-review) for the private envelopes.
+
+### Clinical chemistry safety review
+
+**Keep 1078.60.678 asset 2 blocked.** Two defaults could differ by a factor of ten. We compared the [national OET mirror member](../../validation/norway/templates.tsv) identified by the [asset 2 OET record](https://arketyper.no/ckm/rest/v1/templates/1078.60.678/oet?asset-version=2) with the [asset 2 OPT](https://arketyper.no/ckm/rest/v1/templates/1078.60.678/opt?asset-version=2). We checked the archive hash, individual file hashes, template UUID and root. The OET still fails the available schema. Its declared original language is absent. The OPT declares Bokmål. Neither fact establishes a numeric locale.
+
+The [authoring check](../../validation/norway/chemistry_oet.py) compares the roles, declared archetypes, fixed names and rule paths literally, including the named sibling and clone order. Each of the eight OET defaults has one OPT differential at a matching location. Seven have explicit type hints in the OET. Numbering follows the OPT constraint attributes in document order. The results below give the candidate ELEMENT and value nodes in that exact OPT.
+
+| Ordinal | Candidate nodes | Type | Comparison and remaining risk |
+|---|---|---|---|
+| 1 | opt-79 → opt-80 | Quantity | Magnitude and unit text agree. Allowed units remain unspecified. |
+| **2** | **opt-94 → opt-95** | Quantity | **The OPT has the OET digits without the comma.** |
+| 3 | opt-128 → opt-129 | Proportion | Percentage token agrees with the numerator only. |
+| 4 | opt-143 → opt-144 | Proportion | Same limitation. Neither result constrains a proportion subtype. |
+| 5 | opt-179 → opt-180 | Quantity | Magnitude and unit text agree. Allowed units remain unspecified. |
+| **6** | **opt-194 → opt-195** | Quantity | **The OPT has the OET digits without the comma.** |
+| 7 | opt-270 → opt-271 | Date-time | Text agrees. The field belongs to a repeating specimen cluster. Another possible occurrence lacks a fixed ancestor name. |
+| 8 | opt-360 → opt-361 | Quantity | Magnitude and unit text agree. Allowed units remain unspecified. |
+
+For 2 and 6 the OET token has one digit after a comma. Exact decimal arithmetic gives an OPT magnitude **ten times** the OET magnitude **if** the comma marks a decimal place. Neither intent nor the cause of the discrepancy is established. All five quantity suffixes agree with the OPT default units, but no candidate quantity lists allowed units or bounds. No value was selected, corrected or applied.
+
+The [occurrence check](../../validation/norway/chemistry.py) accounts for 407 objects on 145 distinct paths. Of these objects, 393 share a path with another object. The specialized root `at0000.1` has a different label from `at0000`. Only one of five dependency IDs has a corresponding declared integrity digest in the archive. Parent constraints and specialization remain unverified.
+
+The two OBSERVATION occurrences share a path. The unnamed `opt-11` allows 0..* occurrences and the named `opt-259` allows 0..1. Each has separate event data, state and protocol. The `events` attribute can be absent. When present its collection count is 1..*, while the EVENT object permits 0..*. For ordinal 7 the name test matches `opt-270` exactly. The missing name restriction on the other branch leaves `opt-22` possible in instance data. Neither identifies event time. The trace covers both specimen dates and all nine result owners, including the two constrained text answers without defaults. Required ELEMENTs `opt-15` and `opt-263` in the respective data trees allow absent values.
+
+**Evidence needed to reconsider conversion.** Obtain a reconciled, versioned source pair or a documented decision from the responsible model steward on the two magnitudes and intended default behaviour. Establish effective specialization, unit and proportion domains, repeated result identity and timing with qualified clinical review. A matching literal path alone cannot answer these questions. Keep every default and all chemistry questions withheld until re-evaluation.
+
+### Private R4 review copies
+
+On 18 December 2026 the [private package replay](../../validation/norway/README.md#verify-the-private-review-package) matched all original hashes. It generated six separate partial drafts and four local CodeSystems. There is no change to either converter policy. See [ADR 0016](../adr/0016-ckm-review-package.md) for identity and scope. The [redacted evidence](../../validation/norway/package-evidence.json) contains file hashes, affected question IDs, comparison flags and independent validator outcomes.
+
+| Check on the same six drafts | Original opt-review | Private copies |
+|---|---:|---:|
+| Groups / questions | 38 / 34 | 38 / 34 |
+| Missing narrative warnings | 6 | 0 |
+| Missing answer coding system warnings | 36 | 0 |
+| Base R4 errors | 0 | 0 |
+| Clinical equivalence | Unassessed | Unassessed |
+
+- **Narratives.** Each draft has a Bokmål review warning, the tree and answer choices, mandatory or optional status, repetition and applicable cautions about the source. Each list includes the source displays and definitions. Clinical wording needs independent approval.
+- **Local answers.** Self-registration uses 36 options, six distinct code strings and ten scoped concepts across four dictionaries. Two strings each have three different displays. The package supplies one private, versioned list per contributing archetype occurrence. All 34 option occurrences with external assertions retain unresolved source pointers. No approved external or national terminology mapping follows.
+- **Missing context.** The [sibling comparison](../../validation/norway/owner_context.py) found 13 omitted external-code owners and four omitted constrained-text owners beside 17 self-registration questions. The affected SYSVAK question has a sibling with two external options. All 18 owners are required in their respective structures, with optional values. Private traces include dictionary pointers for all 15 external code occurrences. No value or default was populated.
+- **Independent validation.** HL7 Validator 7.0.10 checked the six exact R4 4.0.1 copies and four CodeSystems individually, then all six copies with just the four derived systems loaded locally. The only message for each positive case was the validator's success information. The duplicate link, empty group, invalid code and incorrect display controls each produced the expected error. An absent dictionary produced only `UNKNOWN_CODESYSTEM` information. The verifier rejects it on any positive case. HTTP and the external terminology server were disabled throughout. A clean R4 check cannot establish SDC behaviour, clinical equivalence, external terminology validity or rights.
 
 ## Sources, reproducibility and limits
 
