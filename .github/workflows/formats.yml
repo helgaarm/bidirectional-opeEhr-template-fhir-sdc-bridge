@@ -51,7 +51,7 @@ jobs:
       - name: Check typed OPT, ADL with second parser and OET dependency guards
         run: |
           python3 formats/opt/test_reader.py -v
-          python3 -IB validation/norway/test_differentials.py -v
+          python3 -IB -m unittest discover -s validation/norway -v
           python3 -IB -m unittest discover -s formats/opt -p 'test_*_review.py' -v
           python3 formats/adl/check.py --independent
           node validation/helsenorge/terminology.mjs
@@ -97,6 +97,8 @@ jobs:
           cmp formats/sdc/inventory.json "$RUNNER_TEMP/inventory.json"
       - name: Validate 13 projections and three XML readbacks against their FHIR releases
         run: python3 formats/check_outputs.py --hl7
+      - name: Check synthetic private dictionaries and R4 refusal controls offline
+        run: python3 -IB validation/norway/test_review_package.py --hl7
       - name: Validate source forms and selected SDC definitions
         run: |
           runner=formats/validation/validate.py

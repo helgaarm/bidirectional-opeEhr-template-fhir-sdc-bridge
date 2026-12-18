@@ -25,6 +25,8 @@ The default hierarchy begins at one COMPOSITION. Its content can include SECTION
 
 An explicit [review option](../adr/0015-opt-review.md) adds singleton OBSERVATION roots, scoped ACTION descriptions, fixed name presentation and review of named sibling clusters. It retains four-digit versions on matching terminology identifiers. See [the per-template evidence](../research/norwegian-ckm.md#opt-in-review-results). Template differentials block both policies.
 
+For seven pinned Norwegian definitions only, a [separate offline assessment](../adr/0016-ckm-review-package.md) compares original warnings with six derived R4 review copies. The clinical chemistry report traces all eight differentials and possible competing locations. Neither policy imports these local dictionaries as clinical mappings or applies the source defaults.
+
 The current projection subset uses the declared ISO_639-1 language and expects openEHR-EHR archetype identifiers whose RM class agrees with the constrained root. Each supported archetype root starts at `at0000`. Other specializations require review.
 
 The reader records diagnostic codes and source locations without copying source values into losses. It excludes unsafe branches and their descendants. An unsafe value or defining code also withholds the owning ELEMENT. Examples include the following.
