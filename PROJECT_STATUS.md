@@ -1,6 +1,6 @@
 # Project status
 
-**Milestone 3 — reverse model conversion, ready for technical review.** The owner approved this milestone and delegated routine revisions and decisions to Bjartur. The branch `milestone-3/questionnaire-openehr` builds on the unmerged [Milestone 2 draft](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/3). No merge, release, package publication or clinical approval has occurred.
+**Milestone 3 — reverse model conversion, ready for technical review.** The owner approved this milestone and delegated routine revisions and decisions to Bjartur. [Draft PR #4](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/4) builds on the unmerged [Milestone 2 draft](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/3). No merge, release, package publication or clinical approval has occurred.
 
 ## Completed work
 
@@ -35,7 +35,7 @@ Executed locally on 2026-12-18 with Java 21.0.13, Python 3.12.14, Node 24.22.3, 
 - [HL7 CLI 7.0.10](docs/research/reverse-fhir-validation.md) checked four synthetic R4 inputs and [two returned forms](docs/research/evidence/returned-fhir-validation.json) with zero errors and twelve warnings in total. Each lacked narrative and could not verify language terminology offline. Duplicate link and empty group controls failed as expected. Two pinned SDC 4.0.0 extension definitions were loaded for the inputs.
 - [Three OPTs](validation/reverse/) passed the ITS-XML 1.0.2 XSD, XMLBeans 3.1.0, EHRbase SDK 2.37.0 projection and synthetic graph checks. Twelve negative controls and five refusal tests passed. Nine deliberately changed structures still passed XSD and were caught by the graph checks.
 - [Two ADL2 entries](validation/archetype/) passed Archie 3.13.0 syntax, AOM and RM validation with four negative controls each. Separate Ehrtslib 0.24.0 readback matched 22 objects and 15 local terms. These are entry-only projections.
-- The [reverse workflow](.github/workflows/reverse-validation.yml) repeats the synthetic checks. Hosted results are available on the branch and PR separately from the local results above.
+- The [reverse workflow](.github/workflows/reverse-validation.yml) repeats the synthetic checks. A hosted download hit HTTP 429 before validation. Maven acquisition now retries temporary failures with bounded delays. Three [offline acquisition tests](validation/reverse/test_acquisition.py) passed, including rejection of changed bytes. See [hosted results](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/4/checks) separately from the local results above.
 
 ## Decisions, open questions and risks
 

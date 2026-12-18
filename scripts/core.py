@@ -27,8 +27,9 @@ for line in (ROOT / 'core/dependencies.sha256').read_text().splitlines():
         temporary = path.with_suffix('.download')
         try:
             subprocess.run(['curl', '-qfsSL', '--proto', '=https', '--proto-redir', '=https',
-                            '--max-time', '120', 'https://repo.maven.apache.org/maven2/' + relative,
-                            '-o', str(temporary)], check=True, timeout=125)
+                            '--retry', '4', '--retry-max-time', '90', '--max-time', '120',
+                            'https://repo.maven.apache.org/maven2/' + relative,
+                            '-o', str(temporary)], check=True, timeout=215)
             if hashlib.sha256(temporary.read_bytes()).hexdigest() != digest:
                 sys.exit('Dependency checksum mismatch')
             temporary.replace(path)

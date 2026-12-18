@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Select a cache outside the checkout
         run: echo "COMPARISON_CACHE=$RUNNER_TEMP/bridge-validation" >> "$GITHUB_ENV"
+      - name: Test bounded offline acquisition controls
+        run: python3 validation/reverse/test_acquisition.py -v
 
       - name: Acquire pinned validation tools and build the core
         run: |
