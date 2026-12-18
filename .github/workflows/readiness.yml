@@ -47,6 +47,11 @@ jobs:
         run: |
           python3 -B validation/readiness/supply/test_inventory.py -v
           python3 -B validation/readiness/supply/inventory.py --check --verify-bundle
+          python3 -m venv --without-pip "$RUNNER_TEMP/probe"
+          python3 -m pip --python "$RUNNER_TEMP/probe/bin/python" --isolated --disable-pip-version-check \
+            install --no-index --find-links "$RUNNER_TEMP/wheels" --only-binary=:all: \
+            --require-hashes -r scripts/schema-requirements.txt
+          "$RUNNER_TEMP/probe/bin/python" -IB validation/readiness/supply/probe_readers.py
           python3 -IB -m unittest discover -s validation/readiness/advisories -v
           bash scripts/check-rights.sh
       - name: Exercise local security controls and clinical counterexamples

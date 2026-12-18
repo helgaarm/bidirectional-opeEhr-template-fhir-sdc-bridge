@@ -186,6 +186,7 @@ def assessment():
                  "comparison/java/runtime.tsv", "comparison/summary.json", "comparison/typescript/verify.mjs",
                  "validation/instances/openehr/runtime.tsv", "validation/readiness/advisories/baseline.json",
                  "validation/readiness/advisories/scan.py", "web/server/test_server.py",
+                 "scripts/formats.py", "web/server/serve.py", "web/server/examples.json",
                  "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
                  "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
                  "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",

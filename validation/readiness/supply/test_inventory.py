@@ -38,10 +38,45 @@ class InventoryTests(unittest.TestCase):
                          {"@fontsource-variable/inter", "@fontsource/ibm-plex-mono",
                           "react", "react-dom", "lucide-react", "scheduler"})
         self.assertTrue(all(c["licenses"] and c["hashes"] for c in required))
-        self.assertEqual(sum(c["scope"] == "optional" for c in rows), 77)
+        self.assertEqual(sum(c["scope"] == "optional" for c in rows), 83)
+        self.assertEqual(sum(c["scope"] == "excluded" for c in rows), 203)
         self.assertTrue(all(c["scope"] == "excluded" for c in rows if c["name"] in {
             "@types/react", "csstype", "structor", "@helsenorge/refero", "validator_cli"}))
         self.assertTrue(all("hashes" not in c for c in rows if c["purl"].startswith("pkg:nuget/")))
+
+    def test_workbench_modes_require_only_their_own_inputs(self):
+        registry = {c["purl"]: c for c in inv.read("validation/readiness/supply/bridge.cdx.json")["components"]}
+        for mode, sizes in (("base", (13, 37)), ("formats", (96, 43))):
+            report = inv.read(f"validation/readiness/supply/workbench-{mode}.cdx.json")
+            self.assertEqual(report["compositions"][0]["aggregate"], "incomplete")
+            rows = report["components"]
+            self.assertEqual(len({c["bom-ref"] for c in rows}), len(rows))
+            self.assertTrue(all(c["scope"] == "required" for c in rows))
+            refs = {c["purl"] for c in rows if "purl" in c}
+            self.assertEqual((len(refs), len(rows) - len(refs)), sizes)
+            scopes = {"required", "optional"} if mode == "formats" else {"required"}
+            self.assertEqual(refs, {p for p, c in registry.items() if c["scope"] in scopes})
+            self.assertEqual({c["name"] for c in rows if c.get("purl", "").startswith("pkg:pypi/")},
+                             set(inv.PYTHON) if mode == "formats" else set())
+            for item in rows:
+                if "purl" in item:
+                    self.assertEqual(item["hashes"], registry[item["purl"]]["hashes"])
+                    roles = {p["value"] for p in item["properties"] if p["name"] == "bridge:use"}
+                    allowed = {"core", "web"}
+                    if mode == "formats":
+                        allowed.update(("reader-java", "reader-python"))
+                    self.assertTrue(roles and roles <= allowed)
+                elif item["bom-ref"].startswith("example:"):
+                    self.assertEqual(item["hashes"][0]["content"], sha256((inv.ROOT / item["name"]).read_bytes()).hexdigest())
+                else:
+                    self.assertEqual(mode, "formats")
+                    self.assertTrue(item["bom-ref"].startswith("reader-xsd:"))
+                    self.assertNotIn("licenses", item)
+
+    def test_workbench_rejects_untrusted_example_locations(self):
+        for bad in ("../outside.json", "/etc/passwd", "web/../README.md"):
+            with patch.object(inv, "read", return_value={"example": bad}), self.assertRaises(ValueError):
+                list(inv.workbench_files(False))
 
     def test_shared_annotations_and_distinct_parsers(self):
         rows = inv.read("validation/readiness/supply/bridge.cdx.json")["components"]

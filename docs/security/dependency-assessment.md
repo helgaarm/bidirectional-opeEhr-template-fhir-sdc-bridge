@@ -1,6 +1,6 @@
 # Dependency and licence assessment
 
-**2026-12-18 UTC · Redistribution remains blocked.** The [CycloneDX 1.6 SBOM](../../validation/readiness/supply/bridge.cdx.json) lists 299 distinct locked components. The [licence report](../../validation/readiness/supply/licences.tsv) records each package URL, use, declaration and review finding. Fifteen [offline tests](../../validation/readiness/supply/test_inventory.py) passed. The generated SBOM passed the published JSON schema check and both reports reproduced byte for byte. The [repository MIT licence](../../LICENSE) covers project code. It grants no rights to dependency bundles, instruments, terminology or external models.
+**2026-12-18 UTC · Redistribution remains blocked.** The [CycloneDX 1.6 SBOM](../../validation/readiness/supply/bridge.cdx.json) lists 299 distinct locked components. The [licence report](../../validation/readiness/supply/licences.tsv) records each package URL, use, declaration and review finding. Seventeen [offline tests](../../validation/readiness/supply/test_inventory.py) passed. The lock and two workbench SBOMs passed the published JSON schema check. All three inventories and the licence report reproduced byte for byte. The [repository MIT licence](../../LICENSE) covers project code. It grants no rights to dependency bundles, instruments, terminology or external models.
 
 The [licensing follow-up](licensing-follow-up.md) verified all 280 registry components against the pinned archives. The [image inventory](image-inventory.md) separately covers the offline demonstration. These checks retain the original manifest findings.
 
@@ -17,8 +17,34 @@ The inventory describes locked inputs for the Java library and local workbench, 
 | CycloneDX scope | Count | What was checked locally |
 |---|---:|---|
 | Required | 13 | Seven [core JARs](../../core/dependencies.sha256) matched the ordered [tree](../../core/dependencies.json), direct [POM](../../core/pom.xml) dependencies and SHA-256 pins. Each embedded Maven identity matched its locked coordinates. Six packages in the [web lock](../../web/package-lock.json) supply React, React DOM, scheduler, Lucide and two font families. The scanner followed required dependencies and peers, checked SHA-512 tarballs and compared installed package files to archive members. |
-| Optional | 77 | All 77 [reader JARs](../../comparison/java/runtime.tsv) matched SHA-256 pins. One is already counted in the core. The remaining 76 plus the OET reader's [lxml 6.1.1](../../scripts/schema-requirements.txt) make 77 optional-only components. Treat enabled readers as runtime dependencies for deployment review. |
-| Excluded from runtime | 209 | Includes web tooling, type packages, [contract generation](../../contracts/typescript/package-lock.json), [comparison npm](../../comparison/typescript/package-lock.json), [Ehrtslib](../../comparison/typescript/source.json), [NuGet](../../comparison/dotnet/packages.lock.json), six further Python packages, [four instance JARs](../../validation/instances/openehr/runtime.tsv), the [HL7 validator](../../scripts/hl7-validator.lock.json), [FHIR definitions](../../formats/validation/packages.lock.json), [SDC](../../scripts/hl7-sdc-extensions.lock.json) and the isolated Helsenorge checks. |
+| Optional | 83 | All 77 [reader JARs](../../comparison/java/runtime.tsv) matched SHA-256 pins. One is shared with the core. All seven [Python wheels](../../scripts/schema-requirements.txt) are used by format readers. |
+| Excluded from runtime | 203 | Includes web tooling, type packages, [contract generation](../../contracts/typescript/package-lock.json), [comparison npm](../../comparison/typescript/package-lock.json), [Ehrtslib](../../comparison/typescript/source.json), [NuGet](../../comparison/dotnet/packages.lock.json), [four instance JARs](../../validation/instances/openehr/runtime.tsv), the [HL7 validator](../../scripts/hl7-validator.lock.json), [FHIR definitions](../../formats/validation/packages.lock.json), [SDC](../../scripts/hl7-sdc-extensions.lock.json) and the isolated Helsenorge checks. |
+
+### Workbench configurations
+
+| Locked inputs | Required packages | Files |
+|---|---|---|
+| [Base workbench](../../validation/readiness/supply/workbench-base.cdx.json) | 13 | 37 examples served on loopback |
+| [Workbench with `--formats`](../../validation/readiness/supply/workbench-formats.cdx.json) | 96 including the 13 base packages | The same 37 examples and six [external XML schemas](model-rights.md) used on demand |
+
+The [server](../../web/server/serve.py) uses the Python standard library in its base loader. The [optional loader](../../scripts/formats.py) imports jsonschema, referencing and lxml. In an isolated CPython 3.12 environment we observed all seven locked distributions at module load. The earlier inventory counted six of them only as test dependencies. All seven were already included in the OSV queries under `schema-checks`. Enabling the readers also brings in 76 additional Java archives. Jackson Annotations is shared and counted once. Core and reader classpaths stay separate.
+
+These inventories cover locked runtime inputs. Each includes the hashes of the [37 static examples](../../web/server/examples.json) and excludes test-only packages, including the Helsenorge renderer and mapper. The presence of Helsenorge examples confers no service access or national requirement. Neither inventory describes an entire deployed host. Check the actual binaries, generated [build outputs](../../validation/readiness/rebuild-evidence.json), browser, compiled dependencies and Python environment before distribution. A shared Python installation loaded two extra optional packages, idna and webcolors, during the local check. Use the dedicated environment below to avoid relying on additional packages.
+
+The [import probe](../../validation/readiness/supply/probe_readers.py) checks the loader boundaries in a fresh environment. It does not open a server, convert data or enumerate every possible dynamic import. Prepare `wheels` as in the [wheel audit](licensing-follow-up.md#verification-and-handoff) and run offline with a recent pip supporting `--python`.
+
+```sh
+set -eu
+umask 077
+probe=$(mktemp -d)
+python3 -m venv --without-pip "$probe"
+python3 -m pip --python "$probe/bin/python" --isolated --disable-pip-version-check \
+  install --no-index --find-links "$wheels" --only-binary=:all: --require-hashes \
+  -r scripts/schema-requirements.txt
+"$probe/bin/python" -IB validation/readiness/supply/probe_readers.py
+```
+
+All 14 loopback tests passed with the optional readers in that environment. Use the [server instructions](../../web/server/README.md) for the cache preparation and tests. The [image inventory](image-inventory.md) covers a different program, the one-shot SDK and validator demonstration. Do not add together the counts from these overlapping scopes.
 
 ### Identity and verification limits
 
@@ -81,7 +107,7 @@ python3 -B validation/readiness/supply/inventory.py --check --verify-bundle --ve
 
 If the renderer or mapper uses a separate private npm cache, append its directory to `--npm-archives`. This mode checks the first cached copy of each package and fails on a missing tarball unless npm marks it optional with an OS or CPU restriction.
 
-After reviewing a lock change, replace `--check` with `--write` to regenerate the two reports. Review their diffs and any new obligations. The [generator](../../validation/readiness/supply/inventory.py) refuses inconsistent runtime locks, unexpected runtime declarations, malformed hashes and conflicting identities. The default check detects stale reports without opening external caches.
+After reviewing a lock change, replace `--check` with `--write` to regenerate the three inventories and licence report. Review their diffs and any new obligations. The [generator](../../validation/readiness/supply/inventory.py) refuses inconsistent runtime locks, unexpected runtime declarations, malformed hashes and conflicting identities. The default check detects stale reports without opening external caches.
 
 ## Remaining release gates
 

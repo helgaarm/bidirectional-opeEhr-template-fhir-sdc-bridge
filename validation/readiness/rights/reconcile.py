@@ -56,6 +56,20 @@ def reviews(rows, reports):
             for ref, (finding, action) in sorted(actual.items())]
 
 
+def workbench(report, bom, readers):
+    require(report["compositions"][0]["aggregate"] == "incomplete")
+    scopes = {"required", "optional"} if readers else {"required"}
+    wanted = {c["purl"]: c["hashes"] for c in bom["components"] if c["scope"] in scopes}
+    rows = report["components"]
+    require(len(rows) == len({r["bom-ref"] for r in rows}) and all(r["scope"] == "required" for r in rows))
+    require({c["purl"]: c["hashes"] for c in rows if "purl" in c} == wanted)
+    files = Counter(c["bom-ref"].split(":", 1)[0] for c in rows if c["type"] == "file")
+    require(files == ({"example": 37, "reader-xsd": 6} if readers else {"example": 37}))
+    require(len(rows) == len(wanted) + sum(files.values()))
+    return {"packages": len(wanted), "examples": files["example"], "externalSchemas": files["reader-xsd"],
+            "coverage": "incomplete"}
+
+
 def reconcile(evidence):
     """Read through the assessment's digest recorder. No network or cache access."""
     base = "validation/readiness/"
@@ -66,6 +80,10 @@ def reconcile(evidence):
     for extra in ("image/layers.py", "image/notices.py", "validator/members.tsv", "reconcile.py"):
         evidence(path + extra, raw=True)
     bom = evidence(base + "supply/bridge.cdx.json")
+    for source in ("supply/inventory.py", "supply/probe_readers.py"):
+        evidence(base + source, raw=True)
+    modes = {mode: workbench(evidence(base + f"supply/workbench-{mode}.cdx.json"), bom, mode == "formats")
+             for mode in ("base", "formats")}
     rows = list(csv.DictReader(evidence(base + "supply/licences.tsv", raw=True).splitlines(), delimiter="\t"))
     require(len(rows) == len(bom["components"]) and {c["purl"] for c in bom["components"]} == {r["purl"] for r in rows})
     require(reports["npm"]["redistributionApproved"] is False)
@@ -83,6 +101,7 @@ def reconcile(evidence):
         "registryArchiveChecks": match_archives(bom, reports),
         "priorityFindings": reviews(rows, reports),
         "externalModelAndSchemaFiles": len(reports["models"]["assets"]),
+        "workbenchInputs": modes,
         "syntheticImage": {
             "id": image["imageId"], "componentCount": len(output["components"]),
             "coverage": "incomplete", "ubuntuPackages": len(packages),

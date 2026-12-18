@@ -22,9 +22,9 @@
 
 ### Licensing and inventory follow-up on 2026-12-18
 
-All 280 registry archive checks matched the lock inventory. All 64 [rights and image tests](scripts/check-rights.sh), nine readiness tests and seven [clinical input checks](docs/clinical/independent-inputs.md) passed. The six targeted licence findings retain explicit actions. We reviewed 23 model and schema files separately. The expanded OSV scan matched zero current versions out of 421. Independent review is still required for all four counterexamples. A source-only index covers 13 scenarios.
+All 280 registry archive checks matched the lock inventory. All 64 [rights and image tests](scripts/check-rights.sh), 17 inventory tests, ten readiness tests and seven [clinical input checks](docs/clinical/independent-inputs.md) passed. The six targeted licence findings retain explicit actions. We reviewed 23 model and schema files separately. The expanded OSV scan matched zero current versions out of 421. Independent review is still required for all four counterexamples. A source-only index covers 13 scenarios.
 
-The [local image](docs/security/image-inventory.md) contains 245 components. Two uncached builds matched a third single build, which passed the isolated SDK and HL7 exercise with zero errors and five warnings. Both CycloneDX inventories passed schema checks. Canonical published four security notices covering five installed package versions. The shadow notice is high severity. Both production and distribution gates return 2 on this reviewed snapshot.
+The [local image](docs/security/image-inventory.md) contains 245 components. Two uncached builds matched a third single build, which passed the isolated SDK and HL7 exercise with zero errors and five warnings. All four CycloneDX inventories passed schema checks. The [two workbench configurations](docs/security/dependency-assessment.md#workbench-configurations) require 13 and 96 locked packages respectively. All 14 loopback tests passed in the isolated seven-wheel environment. Canonical published four security notices covering five installed package versions. The shadow notice is high severity. Both production and distribution gates return 2 on this reviewed snapshot.
 
 ### Security follow-up on 2026-12-18
 

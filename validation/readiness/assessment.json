@@ -140,8 +140,8 @@
     "registryComponentsChecked": 280,
     "sbomCoverage": "incomplete",
     "scopeCounts": {
-      "excluded": 209,
-      "optional": 77,
+      "excluded": 203,
+      "optional": 83,
       "required": 13
     },
     "severity": {}
@@ -199,6 +199,20 @@
       "ubuntuPackages": 145,
       "usnPackageCandidates": 5,
       "usnThresholdCoverage": 83
+    },
+    "workbenchInputs": {
+      "base": {
+        "coverage": "incomplete",
+        "examples": 37,
+        "externalSchemas": 0,
+        "packages": 13
+      },
+      "formats": {
+        "coverage": "incomplete",
+        "examples": 37,
+        "externalSchemas": 6,
+        "packages": 96
+      }
     }
   },
   "evidenceSha256": {
@@ -213,6 +227,7 @@
     "docs/research/evidence/model-roundtrips.json": "4b83232a21485b335562ecf36db148fd633d99ea8add021b2f1579af628b7b8a",
     "examples/conversion/generated-measurements.json": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3",
     "scripts/comparison-java.py": "952b70a2566ac9396c61963315c2b95501d3b780b569bae54b129d49c74e9c99",
+    "scripts/formats.py": "7181bf14902de422d967992b4a2d7c2026169cbcb877b1bdb7054056b346509e",
     "scripts/hl7-validator.lock.json": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
     "scripts/locked_jars.py": "2698ea02eb9f9d09006f62e851248a890d6898d971471de47ad274441314df99",
     "validation/helsenorge/fhir/authoring-evidence.json": "7967494d8c22cfd36542e9972833af2c40e6a9c0b9f249f9d9b5d90e6574389e",
@@ -247,7 +262,7 @@
     "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
     "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
     "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
-    "validation/readiness/rights/reconcile.py": "19bdaea0793f78d73d4805a61cd52dd1b2958484c5e6bea9486d17c3662dec10",
+    "validation/readiness/rights/reconcile.py": "17335c07a89cb1f9220785bae88f84d1d98fe2692cadf58cb286d59b1c02bcdb",
     "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
     "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
     "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
@@ -255,14 +270,20 @@
     "validation/readiness/rights/wheels/evidence.json": "ed07993d6010ec14f679265decddea089e960dbb94344146544558d063356a03",
     "validation/readiness/security/BoundaryChecks.java": "1637c2564b95001c19eb0ac60164b4def9540f4b1d106776838a0d69d100e201",
     "validation/readiness/security/test_controls.py": "680adf237d03d1c3cf855df5ee5fe7193f9f71d84a852b9593cc8f4911a39432",
-    "validation/readiness/supply/bridge.cdx.json": "26a0e41696ade44d9d622cac23990605fe94742c411824206109f28bcf915db7",
-    "validation/readiness/supply/licences.tsv": "58a8cb65fa484845a0cc00979d224a11cce0d544859fa249b81dd44de8fae115",
+    "validation/readiness/supply/bridge.cdx.json": "c6c73e4948b9a7b54597c6e6dc1fbecb05c8217b870aedfebed48c483f0c4751",
+    "validation/readiness/supply/inventory.py": "b17522956633670fc0a060215a69ad961fcc050aea341f9e8a156f5f123526b2",
+    "validation/readiness/supply/licences.tsv": "fa185a5443e229c72c75860372a3c229659974a786bb5454916c30bf7477801d",
+    "validation/readiness/supply/probe_readers.py": "4692fdb6ae986c28215679c0ed323be98ad2c3d93999b11ec1974f44993ca9ac",
+    "validation/readiness/supply/workbench-base.cdx.json": "95650cf6cc62a302a744929b13096b21c3136cdb26820b4c884ddcfabb4e9038",
+    "validation/readiness/supply/workbench-formats.cdx.json": "e242d0b5e02171f0aa065345df3fd94845816ac74b9a51f992c3699fdf55fcad",
     "validation/reverse/evidence.json": "a4a6c75c1aa7be94256f8db1375a23990b9c91b85c0f3f33367fde6035174fc6",
     "validation/reverse/test_acquisition.py": "66606e3ba95e23748dcc14b9b6724fd55f986078d7c80168b90241b7e8d2d4cc",
     "validation/sdc/expressions/evidence.json": "dfb60bb7549af3e0450688305ce3014459557fe48acb4e26a24685fec0914b63",
     "validation/sdc/fhir/evidence.json": "51ac913dc6413da803062b5666b299b600eac09323349a544ec769283d2d047c",
     "validation/semantic/fhir/evidence.json": "90f1db75505a50d555351dbe4772de4f6c9c506435d309c5eee35fa506990c72",
     "validation/workbench/fhir/evidence.json": "8bd720dbaafe1ec57755204882276f213f99807b35991235ba42013d21fe3e7c",
+    "web/server/examples.json": "16cb445159cf127cab8ac8b982429a4f0d1df1d9f0b521051078f4da6c7da6d7",
+    "web/server/serve.py": "8677122d3abc87351bea2ecee384d7491c9f081cdf0906de3cbedb0a6ffc547b",
     "web/server/test_server.py": "7cd09af286c8b54e2d143d309b4abe418ef967bdc425315c5ec7673e7b98d9aa"
   },
   "expressionChecks": 42,

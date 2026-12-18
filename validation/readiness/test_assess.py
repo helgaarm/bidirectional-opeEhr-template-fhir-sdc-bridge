@@ -45,6 +45,19 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(review["registryArchiveChecks"], {"maven": 87, "nuget": 9, "npm": 177, "pypi": 7})
         self.assertEqual(len(review["priorityFindings"]), 6)
         self.assertEqual(review["syntheticImage"]["noticeSeverity"], {"High": 1, "Medium": 3})
+        self.assertEqual(review["workbenchInputs"]["base"]["packages"], 13)
+        self.assertEqual(review["workbenchInputs"]["formats"]["packages"], 96)
+
+    def test_runtime_inputs_cannot_disappear_or_change_scope(self):
+        bom = load("readiness/supply/bridge.cdx.json")
+        for mode in ("base", "formats"):
+            report = load(f"readiness/supply/workbench-{mode}.cdx.json")
+            rows = report["components"]
+            for altered in (rows[1:], rows[:-1], rows + rows[:1],
+                            [{**rows[0], "hashes": []}, *rows[1:]],
+                            [{**rows[0], "scope": "excluded"}, *rows[1:]]):
+                with self.assertRaises(ValueError):
+                    assess.RIGHTS["workbench"]({**report, "components": altered}, bom, mode == "formats")
 
     def test_licence_and_archive_joins_fail_closed(self):
         join = assess.RIGHTS

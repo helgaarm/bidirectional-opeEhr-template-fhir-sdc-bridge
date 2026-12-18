@@ -26,7 +26,7 @@ The [local Docker run](../tutorials/runtime-assessment.md) uses in-memory storag
 
 ### Licence and distribution evidence
 
-Keep the [manifest inventory](../security/dependency-assessment.md) separate from [observed image contents](../security/image-inventory.md). A comparison-only dependency can appear in an exercise image. Validate embedded identifiers in their own scopes, reconcile the six original priority findings against their exact package versions and retain governing files in local builds. An archive digest can verify bytes but cannot establish permission to redistribute. Use separate explicit refusals for production and distribution. The [review inputs](../clinical/independent-inputs.md) omit observed results so independent reviewers can record expectations first.
+Keep the [manifest inventory](../security/dependency-assessment.md) separate from [observed image contents](../security/image-inventory.md). Record the [base and reader-enabled workbenches](../security/dependency-assessment.md#workbench-configurations) separately. Treat Python libraries imported by the optional readers as runtime dependencies when enabled. A comparison-only dependency can appear in an exercise image. Validate embedded identifiers in their own scopes, reconcile the six original priority findings against their exact package versions and retain governing files in local builds. An archive digest can verify bytes but cannot establish permission to redistribute. Use separate explicit refusals for production and distribution. The [review inputs](../clinical/independent-inputs.md) omit observed results so independent reviewers can record expectations first.
 
 ## Consequences
 
