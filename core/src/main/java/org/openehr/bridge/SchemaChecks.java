@@ -25,7 +25,7 @@ public final class SchemaChecks {
             "conversion", "conversion-result", "reverse", "reverse-result",
             "versioned-reverse", "versioned-reverse-result",
             "semantic-catalog", "semantic-catalog", "semantic-review", "semantic-review",
-            "semantic-discovery", "semantic-discovery");
+            "semantic-discovery", "semantic-discovery", "authoring", "authoring-model");
     private static final ObjectMapper READER = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
             .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(64).build())
@@ -64,7 +64,8 @@ public final class SchemaChecks {
             byte[] bytes = in.readNBytes(MAX_SCHEMA_BYTES + 1);
             if (bytes.length > MAX_SCHEMA_BYTES) throw new IOException();
             var document = READER.readTree(bytes);
-            String id = "urn:openehr-fhir-bridge:" + name + ":0.1.0";
+            String version = name.equals("authoring-model") ? "0.2.0" : "0.1.0";
+            String id = "urn:openehr-fhir-bridge:" + name + ":" + version;
             if (!id.equals(document.path("$id").textValue())
                     || !Dialects.getDraft202012().getId().equals(document.path("$schema").textValue())
                     || !"object".equals(document.path("type").textValue())

@@ -681,3 +681,127 @@ public sealed record ConversionReport
     [JsonPropertyName("reconstruction"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Reconstruction { get; init; }
 }
+
+public sealed record AuthorOccurrences
+{
+    [JsonPropertyName("min")]
+    public required int Min { get; init; }
+    [JsonPropertyName("max")]
+    public required int? Max { get; init; }
+}
+
+public sealed record AuthorLimit
+{
+    [JsonPropertyName("value")]
+    public required string Value { get; init; }
+    [JsonPropertyName("inclusive")]
+    public required bool Inclusive { get; init; }
+}
+
+public sealed record AuthorUnit
+{
+    [JsonPropertyName("symbol")]
+    public required string Symbol { get; init; }
+    [JsonPropertyName("precision"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Precision { get; init; }
+    [JsonPropertyName("lower"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorLimit? Lower { get; init; }
+    [JsonPropertyName("upper"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorLimit? Upper { get; init; }
+}
+
+public sealed record AuthorTerm
+{
+    [JsonPropertyName("system")]
+    public required string System { get; init; }
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+    [JsonPropertyName("code")]
+    public required string Code { get; init; }
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+}
+
+public sealed record AuthorNode
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("parentId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ParentId { get; init; }
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("label")]
+    public required string Label { get; init; }
+    [JsonPropertyName("definition")]
+    public required string Definition { get; init; }
+    [JsonPropertyName("subject")]
+    public required string Subject { get; init; }
+    [JsonPropertyName("timing")]
+    public required string Timing { get; init; }
+    [JsonPropertyName("occurs")]
+    public required AuthorOccurrences Occurs { get; init; }
+    [JsonPropertyName("valueType"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ValueType { get; init; }
+    [JsonPropertyName("units"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorUnit[]? Units { get; init; }
+    [JsonPropertyName("terms"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AuthorTerm[]? Terms { get; init; }
+}
+
+public sealed record AuthorItem
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("parentId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ParentId { get; init; }
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("label")]
+    public required string Label { get; init; }
+}
+
+public sealed record AuthorBinding
+{
+    [JsonPropertyName("clinicalId")]
+    public required string ClinicalId { get; init; }
+    [JsonPropertyName("presentationId")]
+    public required string PresentationId { get; init; }
+}
+
+public sealed record AuthorCondition
+{
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("sourceId")]
+    public required string SourceId { get; init; }
+    [JsonPropertyName("targetId")]
+    public required string TargetId { get; init; }
+    [JsonPropertyName("expected")]
+    public required bool Expected { get; init; }
+}
+
+public sealed record AuthoringModel
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+    [JsonPropertyName("language")]
+    public required string Language { get; init; }
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+    [JsonPropertyName("context")]
+    public required string[] Context { get; init; }
+    [JsonPropertyName("clinical")]
+    public required AuthorNode[] Clinical { get; init; }
+    [JsonPropertyName("presentation")]
+    public required AuthorItem[] Presentation { get; init; }
+    [JsonPropertyName("bindings")]
+    public required AuthorBinding[] Bindings { get; init; }
+    [JsonPropertyName("rules")]
+    public required AuthorCondition[] Rules { get; init; }
+}

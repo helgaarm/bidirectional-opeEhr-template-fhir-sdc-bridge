@@ -4,6 +4,7 @@ Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-c
 
 | Capability | Current status | Future gate |
 |---|---|---|
+| Independent definition → R4 and OPT | [Authoring 0.2.0](authoring-model.md). Clinical-only or separately authored forms, explicit bindings, three scalar types, repeated groups, local Boolean condition, revision comparison and [structural readback](../research/authoring-validation.md). | Preserve full event and absence semantics, support constrained quantities and finite bounds, validate clinical meaning and establish explicit migration from imported models. |
 | Web Template → R4 Questionnaire | Java WT 2.3 subset via canonical model; extended review drafts, strict blocked, independent base R4 validation | Richer RM semantics, clinical review and constraint-preserving mappings |
 | Completed R4 4.0.1 QuestionnaireResponse | [JSON](../mappings/instance-response.md) and [XML](../mappings/instance-xml.md) in both directions. Two pinned agreements, typed answers, nested groups and repeated values. | Other forms, versions, answer types, profiles, behaviours and identity checks |
 | QuestionnaireResponse ↔ Composition | [Mapping and occurrence trace](../mappings/clinical-data.md) with explicit execution context. One draft EVALUATION, independent fixture checks and [14 trips](../research/milestone5-validation.md). | Clinical roles, additional entries, observation history, null flavours and terminology |

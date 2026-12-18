@@ -379,4 +379,75 @@ public final class Contracts {
         String presentation,
         String reconstruction
     ) {}
+
+    public record AuthorOccurrences(
+        int min,
+        Integer max
+    ) {}
+
+    public record AuthorLimit(
+        String value,
+        boolean inclusive
+    ) {}
+
+    public record AuthorUnit(
+        String symbol,
+        Integer precision,
+        AuthorLimit lower,
+        AuthorLimit upper
+    ) {}
+
+    public record AuthorTerm(
+        String system,
+        String version,
+        String code,
+        String status
+    ) {}
+
+    public record AuthorNode(
+        String id,
+        String parentId,
+        String kind,
+        String label,
+        String definition,
+        String subject,
+        String timing,
+        AuthorOccurrences occurs,
+        String valueType,
+        List<AuthorUnit> units,
+        List<AuthorTerm> terms
+    ) {}
+
+    public record AuthorItem(
+        String id,
+        String parentId,
+        String kind,
+        String label
+    ) {}
+
+    public record AuthorBinding(
+        String clinicalId,
+        String presentationId
+    ) {}
+
+    public record AuthorCondition(
+        String kind,
+        String sourceId,
+        String targetId,
+        boolean expected
+    ) {}
+
+    public record AuthoringModel(
+        String schemaVersion,
+        String id,
+        String version,
+        String status,
+        String language,
+        String title,
+        List<String> context,
+        List<AuthorNode> clinical,
+        List<AuthorItem> presentation,
+        List<AuthorBinding> bindings,
+        List<AuthorCondition> rules
+    ) {}
 }

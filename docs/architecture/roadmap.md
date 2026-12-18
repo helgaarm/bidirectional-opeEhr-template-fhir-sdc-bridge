@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through the Milestone 10 assessment is authorized. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
+The owner approved the Milestone 11 independent authoring experiment. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -35,6 +35,10 @@ Work through the Milestone 10 assessment is authorized. See [current status](../
 | P0 PROD-1 | 10 | [Security](../security/engineering-assessment.md), [performance](../research/performance-assessment.md), [inventory](../security/dependency-assessment.md), [advisories](../security/advisory-scan.md) and local rebuilds measured. Remediation and independent review pending. | Supported feature matrix |
 | P0 PROD-2 | 10 | [Synthetic Docker prefill](../tutorials/runtime-assessment.md) uses SQLite, EHRbase SDK, HL7 and preview checks. [Clinical review packet](../clinical/review.md) prepared. Live CDR testing and qualified review pending. | DATA/SDC/WEB |
 | P0 PROD-3 | 10 | [Operational guide](../tutorials/operations.md) and [scoped assessment](../research/milestone10-readiness.md) available. Deployment and release blocked. | PROD-1/2 and owner approval |
+| P0 IR-4 | 11 | [Neutral authoring](../specifications/authoring-model.md) with explicit role, timing, units, constraints, separate view and typed condition, additive language contracts and independent editing | IR-1 |
+| P0 IR-5 | 11 | [Generate and re-read both review drafts](../research/authoring-validation.md). Confirm target identity, report every scoped loss and withhold unsafe pairs. | IR-4 |
+| P0 IR-6 | Follow-up | Represent mandatory elements with absent values, event identity and timing. Test per-unit ranges and finite counts independently before widening the writers. | IR-5 |
+| P1 IR-7 | Follow-up | Define an explicit reviewed migration from 0.1.0 import evidence, with revision-specific source references, constraints, behaviour and loss checks on international and national models. | IR-6 |
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
 

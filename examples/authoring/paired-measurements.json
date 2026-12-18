@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "0.2.0",
+  "id": "paired-measurements",
+  "version": "1.0.0",
+  "status": "draft",
+  "language": "nn",
+  "title": "Gjentekne målingar",
+  "context": [
+    "subject",
+    "event-time",
+    "occurrence-identity",
+    "missingness",
+    "provenance"
+  ],
+  "clinical": [
+    {
+      "id": "reading",
+      "kind": "group",
+      "label": "Måling",
+      "definition": "Kvar måling har sitt eige måletidspunkt.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "id": "mass",
+      "parentId": "reading",
+      "kind": "field",
+      "label": "Kroppsvekt",
+      "definition": "Syntetisk test av fleire einingar med ulike krav til presisjon.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "valueType": "quantity",
+      "units": [
+        {
+          "symbol": "g",
+          "precision": 0,
+          "lower": {
+            "value": "0",
+            "inclusive": false
+          },
+          "upper": {
+            "value": "1000000",
+            "inclusive": false
+          }
+        },
+        {
+          "symbol": "kg",
+          "precision": 3,
+          "lower": {
+            "value": "0.000",
+            "inclusive": false
+          },
+          "upper": {
+            "value": "1000.000",
+            "inclusive": false
+          }
+        }
+      ]
+    }
+  ],
+  "presentation": [
+    {
+      "id": "occasion",
+      "kind": "group",
+      "label": "Ny måling"
+    },
+    {
+      "id": "weight",
+      "parentId": "occasion",
+      "kind": "question",
+      "label": "Kva vekt vart målt?"
+    }
+  ],
+  "bindings": [
+    {
+      "clinicalId": "reading",
+      "presentationId": "occasion"
+    },
+    {
+      "clinicalId": "mass",
+      "presentationId": "weight"
+    }
+  ],
+  "rules": []
+}

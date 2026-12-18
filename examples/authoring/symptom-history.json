@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "0.2.0",
+  "id": "symptom-history",
+  "version": "1.0.0",
+  "status": "draft",
+  "language": "en",
+  "title": "Symptom history",
+  "context": [
+    "subject",
+    "respondent",
+    "event-time",
+    "missingness",
+    "provenance"
+  ],
+  "clinical": [
+    {
+      "id": "personal",
+      "kind": "group",
+      "label": "Personal history",
+      "definition": "Participant report about the person being assessed.",
+      "subject": "patient",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "id": "in-family",
+      "kind": "field",
+      "label": "Relative reported a symptom",
+      "definition": "Respondent indicates that a relative has previously had the symptom. This is not a diagnosis.",
+      "subject": "relative",
+      "timing": "historical",
+      "occurs": {
+        "min": 0,
+        "max": 1
+      },
+      "valueType": "boolean",
+      "terms": [
+        {
+          "system": "urn:example:synthetic:interview",
+          "version": "1",
+          "code": "family-report",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "in-person",
+      "parentId": "personal",
+      "kind": "field",
+      "label": "Previous symptom",
+      "definition": "Respondent indicates that the person being assessed has previously had the symptom.",
+      "subject": "patient",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "valueType": "boolean"
+    },
+    {
+      "id": "detail",
+      "parentId": "personal",
+      "kind": "field",
+      "label": "Description from respondent",
+      "definition": "Optional narrative describing the person's own symptom.",
+      "subject": "patient",
+      "timing": "historical",
+      "occurs": {
+        "min": 0,
+        "max": 1
+      },
+      "valueType": "text"
+    }
+  ],
+  "presentation": [
+    {
+      "id": "intro",
+      "kind": "display",
+      "label": "Answer about yourself first and then about your relatives."
+    },
+    {
+      "id": "you",
+      "kind": "group",
+      "label": "About you"
+    },
+    {
+      "id": "you-symptom",
+      "parentId": "you",
+      "kind": "question",
+      "label": "Has this happened before?"
+    },
+    {
+      "id": "explanation",
+      "parentId": "you",
+      "kind": "question",
+      "label": "How would you describe it?"
+    },
+    {
+      "id": "relatives",
+      "kind": "group",
+      "label": "About your relatives"
+    },
+    {
+      "id": "family-symptom",
+      "parentId": "relatives",
+      "kind": "question",
+      "label": "Has this happened before?"
+    }
+  ],
+  "bindings": [
+    {
+      "clinicalId": "in-person",
+      "presentationId": "you-symptom"
+    },
+    {
+      "clinicalId": "detail",
+      "presentationId": "explanation"
+    },
+    {
+      "clinicalId": "in-family",
+      "presentationId": "family-symptom"
+    }
+  ],
+  "rules": [
+    {
+      "kind": "enable-when-boolean",
+      "sourceId": "you-symptom",
+      "targetId": "explanation",
+      "expected": true
+    }
+  ]
+}

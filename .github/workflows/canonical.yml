@@ -46,6 +46,8 @@ jobs:
       - name: Check schemas, fixtures and evidence references
         run: |
           python3 scripts/check-schemas.py -v
+          python3 -IB validation/authoring/test_validate.py -v
+          python3 -IB validation/authoring/verify.py
           python3 scripts/conversion-examples.py
           python3 scripts/check-conversion-schema.py -v
           python3 scripts/check-reverse.py -v

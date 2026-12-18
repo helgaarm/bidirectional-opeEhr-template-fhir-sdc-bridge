@@ -385,3 +385,78 @@ export interface ConversionReport {
   presentation?: "not-assessed" | "verified" | "partial" | "failed";
   reconstruction?: "not-assessed" | "verified" | "partial" | "failed";
 }
+
+export type AuthorId = string;
+
+export type AuthorText = string;
+
+export interface AuthorOccurrences {
+  min: number;
+  max: number | null;
+}
+
+export interface AuthorLimit {
+  value: string;
+  inclusive: boolean;
+}
+
+export interface AuthorUnit {
+  symbol: string;
+  precision?: number;
+  lower?: AuthorLimit;
+  upper?: AuthorLimit;
+}
+
+export interface AuthorTerm {
+  system: string;
+  version: string;
+  code: string;
+  status: "proposed" | "unresolved";
+}
+
+export interface AuthorNode {
+  id: AuthorId;
+  parentId?: AuthorId;
+  kind: "field" | "group";
+  label: AuthorText;
+  definition: string;
+  subject: "patient" | "relative" | "respondent" | "unspecified";
+  timing: "event" | "current" | "historical" | "unspecified";
+  occurs: AuthorOccurrences;
+  valueType?: "boolean" | "text" | "count" | "quantity";
+  units?: Array<AuthorUnit>;
+  terms?: Array<AuthorTerm>;
+}
+
+export interface AuthorItem {
+  id: AuthorId;
+  parentId?: AuthorId;
+  kind: "group" | "question" | "display";
+  label: AuthorText;
+}
+
+export interface AuthorBinding {
+  clinicalId: AuthorId;
+  presentationId: AuthorId;
+}
+
+export interface AuthorCondition {
+  kind: "enable-when-boolean";
+  sourceId: AuthorId;
+  targetId: AuthorId;
+  expected: boolean;
+}
+
+export interface AuthoringModel {
+  schemaVersion: "0.2.0";
+  id: AuthorId;
+  version: string;
+  status: "draft";
+  language: "en" | "nb" | "nn";
+  title: AuthorText;
+  context: Array<"subject" | "respondent" | "event-time" | "occurrence-identity" | "missingness" | "provenance" | "encounter" | "protocol" | "state">;
+  clinical: Array<AuthorNode>;
+  presentation: Array<AuthorItem>;
+  bindings: Array<AuthorBinding>;
+  rules: Array<AuthorCondition>;
+}

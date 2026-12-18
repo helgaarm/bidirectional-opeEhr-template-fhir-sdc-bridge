@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "0.2.0",
+  "id": "episode-review",
+  "version": "1.0.0",
+  "status": "draft",
+  "language": "nb",
+  "title": "Egenrapporterte episoder",
+  "context": [
+    "subject",
+    "respondent",
+    "event-time",
+    "occurrence-identity",
+    "missingness",
+    "provenance"
+  ],
+  "clinical": [
+    {
+      "id": "episode",
+      "kind": "group",
+      "label": "Rapportert episode",
+      "definition": "Én episode slik personen beskriver den.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 0,
+        "max": null
+      }
+    },
+    {
+      "id": "rest",
+      "parentId": "episode",
+      "kind": "field",
+      "label": "I hvile",
+      "definition": "Personen var i hvile da episoden startet.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "valueType": "boolean"
+    },
+    {
+      "id": "pauses",
+      "parentId": "episode",
+      "kind": "field",
+      "label": "Antall pauser",
+      "definition": "Antall pauser personen tok under episoden.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 0,
+        "max": 1
+      },
+      "valueType": "count"
+    },
+    {
+      "id": "activity",
+      "parentId": "episode",
+      "kind": "field",
+      "label": "Aktivitet",
+      "definition": "Personens beskrivelse av aktiviteten ved start.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 0,
+        "max": 1
+      },
+      "valueType": "text"
+    }
+  ],
+  "presentation": [
+    {
+      "id": "episode-card",
+      "kind": "group",
+      "label": "Beskriv én episode om gangen"
+    },
+    {
+      "id": "resting",
+      "parentId": "episode-card",
+      "kind": "question",
+      "label": "Var du i hvile?"
+    },
+    {
+      "id": "activity-detail",
+      "parentId": "episode-card",
+      "kind": "question",
+      "label": "Hva gjorde du da det startet?"
+    },
+    {
+      "id": "number-of-breaks",
+      "parentId": "episode-card",
+      "kind": "question",
+      "label": "Hvor mange pauser tok du?"
+    }
+  ],
+  "bindings": [
+    {
+      "clinicalId": "episode",
+      "presentationId": "episode-card"
+    },
+    {
+      "clinicalId": "rest",
+      "presentationId": "resting"
+    },
+    {
+      "clinicalId": "pauses",
+      "presentationId": "number-of-breaks"
+    },
+    {
+      "clinicalId": "activity",
+      "presentationId": "activity-detail"
+    }
+  ],
+  "rules": [
+    {
+      "kind": "enable-when-boolean",
+      "sourceId": "resting",
+      "targetId": "activity-detail",
+      "expected": false
+    }
+  ]
+}

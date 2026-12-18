@@ -5,9 +5,9 @@ cd "$(dirname "$0")/.."
 python3 scripts/generate-contracts.py --check
 temp="$(mktemp -d)"
 trap 'rm -rf -- "$temp"' EXIT
-shopt -s nullglob
-fixtures=(examples/canonical/*.json examples/registry/*.json examples/reports/*.json)
-[[ ${#fixtures[@]} -ge 4 ]] || exit 1
+# Each contract needs at least one fixture, even if other families have many.
+shopt -s failglob
+fixtures=(examples/canonical/*.json examples/registry/*.json examples/reports/*.json examples/authoring/*.json)
 
 BRIDGE_CLASSPATH=$(python3 scripts/core.py --m2 "${BRIDGE_M2:-.cache/m2}" classpath)
 java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -source 21 -target 21 \
@@ -21,8 +21,9 @@ python3 - "${fixtures[@]}" > "$temp/fixtures.ts" <<'PY'
 import json
 from pathlib import Path
 import sys
-types = {"canonical": "ModelPackage", "registry": "MappingRegistry", "reports": "ConversionReport"}
-print('import type { ModelPackage, MappingRegistry, ConversionReport } from "./contracts";')
+types = {"canonical": "ModelPackage", "registry": "MappingRegistry", "reports": "ConversionReport",
+         "authoring": "AuthoringModel"}
+print('import type { ' + ', '.join(types.values()) + ' } from "./contracts";')
 for index, path in enumerate(map(Path, sys.argv[1:])):
     literal = json.dumps(json.loads(path.read_text(encoding="utf8")), allow_nan=False)
     print(f"const example{index}: {types[path.parent.name]} = {literal};")

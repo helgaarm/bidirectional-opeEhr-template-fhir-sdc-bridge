@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Milestone 11
+
+Added [independent clinical authoring](docs/specifications/authoring-model.md) in Java with generated Java, TypeScript and .NET contracts. A clinical definition can supply a custom form or request a proposed layout. The review path generates paired R4 and OPT drafts, exposes losses and compares revisions directly. Three synthetic pairs passed structural checks with one offline language warning. The fourth case preserves its unsupported measurement constraints in the source and withholds both targets.
+
 ## Unreleased — Milestone 10
 
 Added [private context notes](docs/research/norwegian-question-context.md) for self-registration and SYSVAK with two offline Bokmål pages. The notes account for all 31 omitted elements. All 29 questions and their options remain unchanged. The bridge detects a misplaced note that passes base R4 validation. Clinical use and redistribution remain blocked.

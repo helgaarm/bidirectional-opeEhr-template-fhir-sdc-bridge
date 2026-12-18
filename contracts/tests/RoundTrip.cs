@@ -13,6 +13,7 @@ foreach (string arg in args)
         "canonical" => typeof(ModelPackage),
         "registry" => typeof(MappingRegistry),
         "reports" => typeof(ConversionReport),
+        "authoring" => typeof(AuthoringModel),
         _ => throw new ArgumentException("Unknown fixture family")
     };
     var input = JsonNode.Parse(File.ReadAllBytes(arg));

@@ -42,6 +42,9 @@ jobs:
           bash comparison/typescript/prepare.sh
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions --fetch-only
 
+      - name: Validate independent authoring outputs with HL7 and the openEHR SDK
+        run: python3 -IB validation/authoring/verify.py --standards
+
       - name: Check independent forms and selected SDC definitions using the HL7 validator
         run: |
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions \

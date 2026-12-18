@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Draft 2020-12 checks on the fixed synthetic Milestone 1 examples."""
+"""Offline Draft 2020-12 checks on synthetic canonical definitions and review records."""
 
 from copy import deepcopy
 import hashlib
@@ -16,7 +16,7 @@ REGISTRY = EXAMPLES / "registry/draft.json"
 MODELS = ("boolean", "temperature", "questionnaire")
 REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
-CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report")
+CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model")
 
 
 def load(path):
@@ -129,6 +129,20 @@ class SchemaTests(unittest.TestCase):
             ("/clinical/nodes/4/semantics/terms/0/scope", "system"),
             ("/clinical/nodes/4/semantics/terms/0/status", "verified"),
             ("/form/items/0/answerType", "quantity"),
+        ])
+
+    def test_authoring_shapes(self):
+        validator = self.validators["authoring-model"]
+        for name in ("symptom-history", "episode-review", "paired-measurements", "clinical-only"):
+            model = load(EXAMPLES / f"authoring/{name}.json")
+            validator.validate(model)
+            self.assertFalse(self.validators["canonical-model"].is_valid(model))
+        self.rejects("authoring-model", load(EXAMPLES / "authoring/episode-review.json"), [
+            ("/schemaVersion", "0.1.0"), ("/clinical/1/rmClass", "ELEMENT"),
+            ("/clinical/1/occurs/min", -1), ("/clinical/1/occurs/max", False),
+            ("/clinical/1/valueType", "quantity"), ("/presentation/1/linkId", "rest"),
+            ("/rules/0/expected", "false"), ("/rules/0/kind", "execute"),
+            ("/bindings/0/approved", True), ("/status", "active"),
         ])
 
     def test_invalid_registry_shapes(self):

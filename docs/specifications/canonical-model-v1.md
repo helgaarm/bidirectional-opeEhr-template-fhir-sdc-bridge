@@ -1,5 +1,7 @@
 # Experimental canonical contracts 0.1.0
 
+For a new definition without an existing openEHR or FHIR source use the [independent authoring contract](authoring-model.md). The 0.1.0 import contract remains unchanged.
+
 **Milestone 1 covers definition modelling, mapping review and planning assessments.** A model can represent an independent form with no known clinical graph, a clinical fragment with no form, or both with explicit links. No part of this contract authorizes template conversion, clinical inference or a write to a patient record.
 
 ## Start with the examples

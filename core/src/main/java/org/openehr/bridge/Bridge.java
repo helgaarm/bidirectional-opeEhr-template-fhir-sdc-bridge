@@ -23,6 +23,7 @@ public final class Bridge {
         inspect(input, "", errors);
         switch (kind) {
             case "model" -> modelChecks(input, errors);
+            case "authoring" -> AuthoringGraph.check(input, errors);
             case "registry" -> registryChecks(input, errors);
             case "report" -> reportChecks(input, errors);
             default -> throw new IllegalArgumentException("unknown-kind");

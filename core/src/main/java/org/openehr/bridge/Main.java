@@ -6,7 +6,24 @@ import java.nio.file.Path;
 public final class Main {
     public static void main(String[] args) {
         try {
-            if (args.length > 0 && args[0].startsWith("semantic-")) {
+            if ((args.length == 4 || args.length == 5) && args[0].equals("author")) {
+                var draft = Authoring.project(JsonIO.read(Path.of(args[1])), args[2], args[3],
+                        args.length == 5 ? args[4] : "authored");
+                System.out.write(Conversions.compact(draft));
+                if (draft.at("/report/status").asText().equals("blocked")) System.exit(3);
+            } else if (args.length == 3 && args[0].equals("author-diff")) {
+                System.out.write(Conversions.compact(AuthoringDiff.compare(
+                        JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])))));
+            } else if (args.length == 3 && args[0].equals("verify-authoring")) {
+                boolean valid = Authoring.verify(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])));
+                System.out.println("{\"replayVerified\":" + valid + ",\"clinicalEquivalence\":\"not-assessed\"}");
+                if (!valid) System.exit(2);
+            } else if (args.length == 4 && args[0].equals("export-authoring")) {
+                System.out.write(Authoring.export(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])), args[3]));
+            } else if (args.length == 3 && args[0].equals("explain-authoring")) {
+                System.out.write(Authoring.explain(JsonIO.read(Path.of(args[1])), JsonIO.read(Path.of(args[2])))
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            } else if (args.length > 0 && args[0].startsWith("semantic-")) {
                 try {
                     var output = SemanticCommands.run(args);
                     System.out.write(output.bytes());

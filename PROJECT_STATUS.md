@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, Norwegian CKM question context.** The [self-registration and SYSVAK review](docs/research/norwegian-question-context.md) builds on [draft PR #17](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/17). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
+**Current milestone — 11, independent clinical authoring.** [AuthoringModel 0.2.0](docs/specifications/authoring-model.md) adds a standards-independent starting point. [Paired drafts and measured losses](docs/research/authoring-validation.md) are ready for engineering review. The earlier [Norwegian CKM context work](docs/research/norwegian-question-context.md) remains private where required. Production, distribution, clinical use and live service integration remain blocked.
 
 ## Completed work
 
@@ -17,8 +17,15 @@
 | 8 | [React workbench](docs/tutorials/milestone8-workbench.md), [local server](web/server/README.md), [form preview](docs/mappings/workbench-renderer.md), [mapping decisions](docs/mappings/workbench-review.md), [model comparison](docs/mappings/workbench-comparison.md), downloads and [validation](docs/research/milestone8-validation.md) |
 | 9 | [Helsenorge R4 drafts](docs/tutorials/milestone9-helsenorge.md), [authoring comparisons](docs/mappings/helsenorge-authoring.md), [Norwegian terminology and translations](docs/research/norwegian-modelling.md), [workbench](docs/mappings/helsenorge-panel.md), [QR checks](docs/mappings/helsenorge-response.md), [Task inspection](docs/mappings/helsenorge-tasks.md), [three clients](examples/helsenorge-clients/) and [validation](docs/research/milestone9-validation.md) |
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
+| 11 | [Independent clinical definition](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java) and [four synthetic cases](examples/authoring/) |
 
 ## Test results
+
+### Independent clinical authoring on 2026-12-18
+
+Three [synthetic review pairs](validation/authoring/evidence.json) preserve 10 structural bindings. No clinical binding is verified. The fourth definition passes model validation. The writers refuse its finite count and per-unit constraints. Both outputs are withheld in strict mode. The [standards checks](validation/authoring/standards.json) found zero HL7 errors and one offline English language warning. All three OPTs passed XSD, XMLBeans and SDK projection. All 30 directed comparison controls detected the changes.
+
+The 20 Java suites passed, including 183 authoring checks. Six independent schema tests and five validator harness tests passed. All 11 fixtures passed transport checks across Java, TypeScript with Node and .NET. Two clean local builds matched. The existing 38-source CKM snapshot, 102 Norwegian tests, the separate international ADL probe and the independent SDC fixture were rechecked. Clinical meaning and runtime behaviour remain unverified.
 
 ### Self-registration and SYSVAK on 2026-12-18
 
@@ -103,6 +110,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0018](docs/adr/0018-independent-authoring.md) separates new neutral authoring from the previous 0.1.0 import contracts. A changed clinical subject can leave the Questionnaire unchanged. The OPT can detect a changed clinical digest without expressing the subject. Reviewers need the source and manifest. No implicit import migration or clinical write is authorized.
+
 [ADR 0017](docs/adr/0017-ckm-question-context.md) limits the display notes to separate private copies. Twelve authoring selectors miss a higher name. One allowed value does not require a value to be present. All 34 external answer assertions remain unverified. No clinical data mapping or rights clearance follows.
 
 [ADR 0016](docs/adr/0016-ckm-review-package.md) keeps private package identifiers independent of terminology mappings and limits narrative additions to separate copies. Clinical use, distribution and automatic correction remain blocked.
@@ -128,6 +137,8 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 ## Current tasks and next steps
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
+
+Prioritize independent [absence, occurrence and timing constraints](docs/architecture/roadmap.md). Keep the paired quantity case blocked until both writers preserve its exact domain. Compare reviewed migration proposals against pinned independently authored models. Avoid inferring any clinical role from the default layout.
 
 Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry.
 
