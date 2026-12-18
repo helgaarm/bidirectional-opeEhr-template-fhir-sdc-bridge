@@ -1,0 +1,39 @@
+retrieved_utc	http_status	version_or_note	source_url	sha256_raw_response
+2026-12-18	200	2025-06-13 workshop report	https://openehr.org/press-release-hl7-fhir-openehr-collaboration/	445dcb4a3c2c885cb1fb02cf893b5662c096fe4e063b2b90ccd439b7c95868bc
+2026-12-18	200	2026-01-28 pilot report	https://openehr.org/from-policy-to-practice-implementing-proms-with-openehr-in-switzerland/	419c21d3091b760bc87a060ecc9072c8d0acea4357b9abcf0eaba49780a4c40f
+2026-12-18	200	2022-06-21 vendor post	https://www.better.care/blog-en/introducing-fhir-connect/	28667e6acf6364cdfbff93308235ab8cfad459fdd9ced2ab0a67f4c5062e0795
+2026-12-18	200	QRPH publication index, rolling	https://profiles.ihe.net/QRPH/	d3cd0ace9838b93cba644d7e7a38e98a14956143e6867059c664261805fac37b
+2026-12-18	200	2024-12-19 indexed thesis	https://api.openalex.org/works/W7225222203	0b3cd1e6745bc9a531e374a8e11690a93ea0056696a033981594c74f2af095d6
+2026-12-18	200	IP and licensing, rolling	https://openehr.org/governance/	2cac95e9964342d41ec6b5a10cb5969ad774736890dcf859bca7cf4d45e0265f
+2026-12-18	200	R4 4.0.1	https://hl7.org/fhir/R4/license.html	48e379b2c43c63a06887fc429ac12de21fa1271b506e30f9cc34a7158b36ef81
+2026-12-18	200	R4 4.0.1	https://hl7.org/fhir/R4/codesystem-item-type.html	8077b36c1acaa6a2d1921109d9f6fe05a8934f3e8814384a75d6b7b1a931f396
+2026-12-18	200	R5 5.0.0	https://hl7.org/fhir/R5/codesystem-item-type.html	7f396c21c70513dccecfed18e93125d22b4a02bca14e11c592313fd8212aec24
+2026-12-18	200	R4 4.0.1	https://hl7.org/fhir/R4/questionnaire.html	96a68698a1bae9b4ce00720880fa79976ac06b7364c4ad0a3021947b01051941
+2026-12-18	200	R4 4.0.1	https://hl7.org/fhir/R4/mapping-language.html	e317eb90f567c8a27e4240fb90c1c42da23d095f8bd92ca56297077fc51eb8a6
+2026-12-18	200	R4 4.0.1	https://hl7.org/fhir/R4/structuremap.html	95cc9e5f4f0089b2be9b405d3e9e7d2365aa6d68f961c33f7bd66facfaefc1de
+2026-12-18	200	R4 4.0.1	https://hl7.org/fhir/R4/conceptmap.html	ff7c5391318de29f5913e5d45b7eabe1062d8510cf447859c6c217efbb955ed6
+2026-12-18	200	4.0.0 2026-03-24	https://hl7.org/fhir/uv/sdc/STU4/en/index.html	215090fcbf16ec8e2275fa9238245b3748209f4ed7ec0427a27d45ea586d605d
+2026-12-18	200	4.0.0 2026-03-24	https://hl7.org/fhir/uv/sdc/STU4/en/extraction.html	aa959807e1e79da241560140b683da316043b99e3d0fc7b5383b266b9b3f4c7d
+2026-12-18	200	4.0.0 2026-03-24	https://hl7.org/fhir/uv/sdc/STU4/en/ImplementationGuide-hl7.fhir.uv.sdc.json	49771ed79f998a01539ed516238c56c003ba84da0d78b4af8f9c328f17a92d18
+2026-12-18	200	Member and licensing guidance, rolling	https://www.snomed.org/get-snomed	74b601bf5c29c9f35d9cc54eb3a20f03a9c946b60e0e0dd840c78ee06817760f
+2026-12-18	200	updated 2026-08-06	https://loinc.org/license/	0d38d1907044f9010d947222e82878e47a9791c533e275e1523a13aa5f41a782
+2026-12-18	200	UCUM licence sections 2 and 3	https://ucum.org/license	d48cf5bb4504db14f7bf4a8b1f5c077a7323401bf960f6dc73fd476f7b97005b
+2026-12-18	200	Apache licence 2.0	https://www.apache.org/licenses/LICENSE-2.0	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+2026-12-18	200	CC0 1.0	https://creativecommons.org/publicdomain/zero/1.0/	4b4d86b412bb3ce57a35cc025ed999a2c6ee03f6ad9abdb46326cabd1e9a3295
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/ehrbase/fhir-bridge/git/trees/8324ca803ec3f866b64ebdfdbf97c646af6225e3?recursive=1	39f909882ab59ec36cc3e0ba9ea64e1d9f0d1015d0955d18399f2c955610777b
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/cistec-com/openEHR2FHIRquestionnaire/git/trees/f801fa149005f1ac05c5ffe3ea809745510fc277?recursive=1	6e0eea58c643a5bf0c5a2b032f00395720f4771986dca97d3b26524fd4e3f029
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/openFHIR/openfhir/git/trees/2b0a45c1f1129188fdac0dd4a5a53f156fb24fb4?recursive=1	ceb9431af89ba871f2304b2657ee135db912a283b01cf967f62ede2086b4d1a6
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/openehr-fhir/data-type-mapping-ig/git/trees/f2e891a38982466b2142f223017418a7223636a2?recursive=1	52010a9bed8440546b9c7fc72826107a63bf533cebb5eacb2b35700bd9603ac2
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/openehr-fhir/data-type-mapping-ri/git/trees/048cb618445eeaf1a4956554389fa5e578920cf3?recursive=1	0c1a88e07ae6b424dd6734ad61cc83e9292442f7ff587149cbb6cbee88311502
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/ITCAdvies/sdc-oeb-examples/git/trees/0748886a0337727901c52662aa597aceaa0065b9?recursive=1	509bcc207553a61f18adb60b15620112abfbdea10a74616c15f39e9f8ad89e96
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/hl7-ie/FhirOpenEhrBridge/git/trees/87ff2636f15571e3357e0fc4243a3f774fa37489?recursive=1	bc63e392849f58fb54e40a96d71153b4bf7b3bae124aa0e4ba88e822339c6842
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/openEHR-ch/ch.openehr.fhir.template/git/trees/95998735177e8c5cd847716c06adae84b5350f0e?recursive=1	0d71b9adfd83d7ca28490de94357f16dab760b32ea3bbd2ae514303dfcdade46
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/NUM-Forschungsdatenplattform/num-fhir-bridge/git/trees/90b59335e1b629d9b1e124d8f82d36428551bf85?recursive=1	80c4d2be8f5bfbece72b052af6619846d3352a6c5728e625cf0a6f10a936055f
+2026-12-18	200	Git tree pinned by commit in URL	https://api.github.com/repos/medblocks/openehr-questionnaire/git/trees/a7a94853907474fc0340b6d39c6109dd71e04217?recursive=1	4250938278f7db4b7cfbcaabc4545615a541363792661a8f21888baace4a803f
+2026-12-18	404	Proposed canonical	https://profiles.ihe.net/QRPH/SDC-OEB/	-
+2026-12-18	404	Draft IG canonical tested with HTTPS	https://hl7.org/fhir/uv/openehr-data-type-mapping/	-
+2026-12-18	500	Thesis link	https://hdl.handle.net/1822/104336	-
+2026-12-18	503	University repository	https://repositorium.uminho.pt/handle/1822/104336	-
+2026-12-18	200	Redirect to sign-in, no content accessed	https://docs.better.care/platform/index.html	-
+2026-12-18	200	Aidbox vendor documentation, rolling	https://www.health-samurai.io/docs/aidbox/reference/aidbox-forms-reference/generating-questionnaire-from-openehr-template.md	68d03ba18a3f762c81bb0b8acf8a1c56b3398c6e7d4abeb068b08042befdd193
+2026-12-18	200	Aidbox vendor documentation, rolling	https://www.health-samurai.io/docs/aidbox/overview/licensing-and-support.md	54e0cf5ef3b02267b8c3f9f6c2f0afe5942f3688c6147293eabe5b5c6d7b1e16

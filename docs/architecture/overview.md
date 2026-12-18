@@ -1,0 +1,216 @@
+# Architecture proposal — Milestone 0
+
+Status: **proposed, not approved or implemented**. This document describes a target architecture, not the proof of concept's capabilities. See [current status](../../PROJECT_STATUS.md).
+
+## Design boundary
+
+openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.
+
+Use separate, linked intermediate models: a clinical constraint graph (CCG), a form and behaviour model (FBM), and a versioned binding manifest. A clinical data instance model refers to the same bindings but has a separate validation lifecycle. A single generic tree would blur clinical semantics, form ordering and answer-instance repetition.
+
+The deterministic engine reads explicit mappings and immutable version locks. External terminology, model discovery and AI are optional services. Approved suggestions enter the ordinary mapping registry; suggestions never bypass validation or approval. An importer may preserve unknown constructs, but a target cannot be called semantically equivalent unless those constructs are represented and validated in the target's execution environment.
+
+## System context
+
+```mermaid
+flowchart LR
+  Modeler[Clinical modeller] --> Workbench[Bridge workbench]
+  Developer[Integrating system] --> API[Bridge API or library]
+  Workbench --> Core[Deterministic bridge]
+  API --> Core
+  Repo[Approved model and mapping repositories] --> Core
+  Terminology[Configured terminology service] --> Core
+  Core --> Validators[Independent validators]
+  Core --> Artifacts[Models, data, manifests and reports]
+  CDR[openEHR CDR] <--> Adapter[Authenticated data adapter]
+  FHIR[FHIR endpoint] <--> Adapter
+  Adapter <--> Core
+```
+
+## Logical architecture
+
+```mermaid
+flowchart TB
+  In[Versioned source artefact] --> Detect[Detect, bound and validate]
+  Detect --> Import[Format-specific import adapter]
+  Import --> CCG[Clinical constraint graph]
+  Import --> FBM[Form and behaviour model]
+  Import --> Bind[Binding and preservation manifest]
+  CCG <--> Bind
+  FBM <--> Bind
+  CCG --> Transform[Structural and semantic mapping]
+  FBM --> Transform
+  Bind --> Transform
+  Registry[Approved mapping registry] --> Transform
+  Transform --> Export[Version-specific export adapter]
+  Export --> Validate[Target validators]
+  Validate --> Result[Artefacts plus loss and validation reports]
+```
+
+## Component architecture
+
+```mermaid
+flowchart LR
+  Interfaces[CLI / API / Web] --> Orchestrator[Conversion orchestration]
+  Orchestrator --> Imports[openEHR and FHIR importers]
+  Imports --> IR[Linked intermediate models]
+  Orchestrator --> Mapping[Semantic mapping engine]
+  Mapping --> Registry[Versioned mapping repository]
+  Mapping --> Discovery[Archetype discovery service]
+  Mapping --> Terminology[Terminology service]
+  Mapping --> Profiles[Profile management]
+  Mapping --> Structural[Structural transformation]
+  Mapping --> Expressions[Typed expression transformation]
+  IR --> Mapping
+  Mapping --> Exports[openEHR and FHIR exporters]
+  Orchestrator --> Data[Clinical data conversion engine]
+  Data --> Registry
+  Orchestrator --> Validation[Validation engine]
+  Orchestrator --> Comparison[Round-trip comparison engine]
+  Orchestrator --> Loss[Information-loss reporting engine]
+  Suggestions[Optional AI suggestions] --> Review[Human approval]
+  Review --> Registry
+```
+
+These are logical responsibilities, not a demand for twenty deployed microservices. Begin with an embeddable modular library and CLI; introduce worker isolation where independent validators or parsers justify it. Do not create empty packages for future responsibilities.
+
+## Deployment proposal
+
+```mermaid
+flowchart TB
+  Browser[Local React / TypeScript workbench] --> API[Local API host]
+  CLI[CLI] --> Library[Embedded deterministic library]
+  API --> Library
+  Library --> Worker[Bounded parser and validation worker]
+  Library --> Files[Read-only locked profiles and mappings]
+  Worker --> Validator[Java FHIR / openEHR validators]
+  API --> Reports[Explicit user-requested export]
+  Library -. explicit allowlist .-> External[Terminology or clinical data adapter]
+```
+
+No persistent clinical data store by default. Separate model acquisition from offline conversion. A future production deployment must define identity, tenancy, audit retention, secrets and network policies; none is established by the PoC.
+
+## Import and export flows
+
+```mermaid
+flowchart LR
+  ADL[ADL / OPT / OET adapters] --> Clinical[Clinical graph]
+  WT[Web Template adapter] --> Clinical
+  Q[Questionnaire adapter] --> Form[Form model]
+  Clinical <--> Bindings[Mapping manifest]
+  Form <--> Bindings
+  Clinical --> OE[openEHR exporter]
+  Form --> FQ[FHIR Questionnaire exporter]
+  Bindings --> Loss[Per-construct loss accounting]
+  OE --> Loss
+  FQ --> Loss
+```
+
+## Model conversion sequence
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant Bridge
+  participant Adapter
+  participant Registry
+  participant Validator
+  User->>Bridge: Source, versions, mode and profile lock
+  Bridge->>Adapter: Detect and validate source
+  Adapter-->>Bridge: Linked IR and unsupported constructs
+  Bridge->>Registry: Resolve approved versioned rules
+  Registry-->>Bridge: Rules or conflict / missing mapping
+  Bridge->>Bridge: Check preconditions, transform, account for losses
+  alt Blocking construct or unresolved clinical decision
+    Bridge-->>User: Failed report, no successful target
+  else Permitted transformation
+    Bridge->>Adapter: Export target
+    Bridge->>Validator: Independently validate target
+    Validator-->>Bridge: Result with tool and package versions
+    Bridge-->>User: Artefacts, manifest and qualified report
+  end
+```
+
+## Clinical data conversion sequence
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Engine
+  participant Context
+  participant Validator
+  Client->>Engine: Response / Composition + model and mapping lock
+  Engine->>Validator: Source structure and model conformance
+  Engine->>Context: Validate supplied subject, timing and composition context
+  Context-->>Engine: Valid context or missing requirements
+  Engine->>Engine: Resolve repeated instances and typed values
+  Engine->>Engine: Apply approved paths and terminology rules
+  Engine->>Validator: Target RM / OPT or FHIR profile validation
+  Validator-->>Engine: Findings
+  Engine-->>Client: Target only if valid, plus provenance and report
+```
+
+Mapping an individual quantity is not equivalent to creating a Composition. CDR persistence belongs to a separately authorized adapter. Preserve missing vs null vs absent vs openEHR null flavour; never use a default timestamp, composer or subject to disguise missing context.
+
+## Mapping lifecycle
+
+```mermaid
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Proposed: Evidence and tests
+  Proposed --> Reviewed: Clinical and technical review
+  Reviewed --> Approved: Named accountable approval
+  Proposed --> Rejected
+  Reviewed --> Draft: Required changes
+  Approved --> Released: Immutable version and dependencies
+  Released --> Deprecated: Replacement or withdrawn evidence
+  Released --> Draft: New version only
+```
+
+Conflicting active rules are errors unless a profile explicitly selects a rule/version and the override is recorded. Rule priority must not silently choose a clinical interpretation.
+
+## Validation flow
+
+```mermaid
+flowchart LR
+  Bytes[Bounded bytes] --> Syntax[Syntax and format version]
+  Syntax --> Source[Source standard and profile]
+  Source --> IR[IR invariants]
+  IR --> Preconditions[Mapping preconditions and approvals]
+  Preconditions --> Target[Target schema and standard invariants]
+  Target --> Model[Template / QuestionnaireResponse constraints]
+  Model --> Clinical[Clinical review when required]
+  Clinical --> Report[Evidence-bearing validation report]
+```
+
+A JSON Schema pass is necessary where applicable but cannot prove clinical correctness, all FHIR invariants, terminology resolution or SDC behaviour. Validator unavailability produces `not-run` or `blocked`, never `passed`.
+
+## Round-trip comparison
+
+```mermaid
+flowchart TB
+  A[Source A] --> B[Convert to B]
+  B --> A2[Independently convert to A prime]
+  A --> Compare[Compare canonical meanings and observable behaviours]
+  A2 --> Compare
+  Compare --> Diff[Typed differences by equivalence dimension]
+  SourceBlob[Preserved source] --> Rebuild[Reconstruction test only]
+  Rebuild --> Bytes[Separate byte / source reconstruction result]
+```
+
+Compare clinical structure, identifiers, types, occurrence and cardinality, concepts, units, terminology versions, defaults, expressions, ordering, values, provenance and temporal precision independently. A dimension may be `equivalent`, `different`, `not-assessed` or `not-applicable`. Equivalence requires an explicit tested definition; lack of a difference detector is not proof.
+
+## Optional AI workflow
+
+```mermaid
+flowchart LR
+  Model[De-identified model metadata] --> Policy[Opt-in and data policy]
+  Policy --> AI[Optional model provider]
+  AI --> Proposal[Evidence, candidates, uncertainty and rationale]
+  Proposal --> Tests[Deterministic checks]
+  Tests --> Review[Accountable clinical review]
+  Review --> Registry[Approved immutable mapping]
+  Registry --> Core[AI-independent conversion]
+```
+
+Retrieved documents and model descriptions are untrusted content. They cannot modify system policy, execute commands, approve a mapping or authorize data disclosure.

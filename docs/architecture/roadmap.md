@@ -1,0 +1,53 @@
+# Prioritized backlog and milestone gates
+
+Status: proposed. Milestone 0 delivers research and a bounded experiment; approval is required before production architecture commitments or Milestone 1. No full application is included in this milestone.
+
+| Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
+|---|---|---|---|
+| P0 DISC-1 | 0 | Review source evidence, licences, standards dates and unverified claims; independent review of feasibility | Research documents |
+| P0 DISC-2 | 0 | Agree initial formats and version locks, actual clinical scope and validator strategy; approve proposed ADRs | DISC-1 |
+| P0 DISC-3 | 0 | Resolve reuse strategy for existing converters and openEHR/FHIR joint work before implementing overlapping production code | Prior-art review |
+| P0 TECH-1 | 1, before IR contracts | Compare SDK-managed JVM stack, .NET alternatives and Ehrtslib TypeScript on the same model/constraint fixtures; verify licence, dependency resolution, parser errors and independent validation; record pass/fail per format | Owner approval of spike |
+| P0 IR-1 | 1 | Typed clinical graph + form model + binding manifest JSON Schemas; equivalent Java/TypeScript/.NET types; representative positive and invalid instances | Architecture approval; TECH-1 |
+| P0 IR-2 | 1 | Registry rule schema, deterministic selection/conflict detection, immutable versions and approval record; no ambiguous default rule | IR-1 |
+| P0 IR-3 | 1 | Typed diagnostics/loss taxonomy, source coverage ledger, structural and semantic coverage separately; strict rejects unhandled mandatory semantics | IR-1 |
+| P0 FW-1 | 2 | One pinned Web Template variant importer; distinguish metadata, constraints and clinical semantics; boundary and adversarial tests | IR-1/2/3 |
+| P0 FW-2 | 2 | R4 Questionnaire exporter with deterministic linkIds and formally defined extensions or manifest; official validator plus model-derived constraint tests | FW-1 |
+| P0 FW-3 | 2 | CLI inspect/validate/convert with safe local IO, limits, reproducible artefacts and complete reports | FW-2 |
+| P0 REV-1 | 3 | Import independently authored R4 Questionnaire; unresolved clinical semantics remain unresolved; no label-derived clinical archetypes | FW-2 |
+| P0 REV-2 | 3 | Approved archetype reuse, generic questionnaire storage evaluation, candidate draft generation using selected external modelling tooling; independently validate generated RM/AOM/OPT artefacts before building a generic OPT adapter in Milestone 4 | REV-1; TECH-1 validator spike; clinical review |
+| P0 REV-3 | 3 | Semantic comparison independent of preserved source, presentation and behaviour comparisons separately; adversarial same-label cases | REV-2 |
+| P1 FORMAT-1 | 4 | OPT1.4 import/export using independently tested libraries; record lost authoring details in flattened input | REV-3 |
+| P1 FORMAT-2 | 4 | ADL1.4/2 and OET adapters only after parser licence and semantics spikes; OPT2 maturity decision; cross-version FHIR isolation | FORMAT-1 |
+| P0 DATA-1 | 5 | Explicit versioned item↔path mappings, repetition identity, typed values and null semantics; no invented clinical context | IR-2; FW-2 |
+| P0 DATA-2 | 5 | Composition↔QuestionnaireResponse with execution-context schema; validate against matching OPT and Questionnaire | DATA-1; supported OPT |
+| P1 DATA-3 | 5 | FLAT/canonical JSON adapters; XML only with entity/resource-limit tests; retrieval adapters separate from conversion | DATA-2 |
+| P1 SDC-1 | 6 | Prepopulation policy, stale/conflicting data handling, explicit AQL data adapter; standards-compliant FHIR expressions | DATA-2 |
+| P1 SDC-2 | 6 | Extraction contracts for openEHR adapter and selected FHIR resources; SDC mechanisms tested per release, context and provenance | DATA-2 |
+| P1 SDC-3 | 6 | Small typed expression AST, scoped bindings and behavioural tests; untranslated expressions reported | FW-2 |
+| P1 SEM-1 | 7 | Archetype discovery and terminology candidate evidence; proposed/verified/unresolved states and human approval | Registry; terminology licensing |
+| P2 SEM-2 | 7 | Optional AI interface with no patient data by default; injection tests; approved mappings work without provider | SEM-1 |
+| P1 WEB-1 | 8 | React/TypeScript upload, trees, source/target inspection, mapping review, reports and download; bounded local processing | Stable library/API |
+| P1 WEB-2 | 8 | SDC renderer selection after behaviour evaluation; visible unsupported features; end-to-end conversion and review tests | SDC-1/2/3 |
+| P1 NO-1 | 9 | Isolated Helsenorge profile locked to documented packages; Bokmål/Nynorsk/English, unresolved access gaps explicit | Evidence and owner profile choice |
+| P0 PROD-1 | 10 | Security, performance, dependency and licence scans, SBOM, reproducible container builds, offline package locking | Supported feature matrix |
+| P0 PROD-2 | 10 | EHRbase/FHIR validator/renderer Docker demonstration; synthetic end-to-end store/retrieve/prepopulate, independent clinical review | DATA/SDC/WEB |
+| P0 PROD-3 | 10 | Conformance claims reviewed per feature, operational runbooks, release readiness review; owner approval before release | PROD-1/2 |
+
+Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
+
+## Test expansion plan
+
+| Layer | Required evidence before claiming completion |
+|---|---|
+| Mapping | Positive and negative/boundary fixtures for every supported rule; terminology/version mismatches and constraint failures |
+| Structural | Unit, contract, golden/regression, schema and property tests for identifiers, hierarchy, occurrences and deterministic output |
+| Semantic | Clinically reviewed expected interpretations; same-label/different-concept adversaries; explicit unknown results |
+| Behaviour | Expression truth tables, missing/repeated values, temporal precision, enablement and calculation dependency tests |
+| Data | Both round-trip directions; multiple events/entries, repeated groups/answers, units/nulls, context and provenance |
+| Security | Fuzz malformed inputs, excessive depth/size, XML entities, malicious URLs/expressions, prompt injection in optional AI |
+| Runtime | Independent FHIR/openEHR validators with pinned versions; CDR integration and synthetic retrieval/prepopulation |
+| UI | Browser end-to-end accessibility, upload/export, mapping approval, unsupported-feature disclosure and limits |
+| Operations | Performance budgets, cancellation, reproducible builds, SBOM/licence/vulnerability scans and offline validation |
+
+Clinical fixture roadmap: blood pressure, temperature, height/weight/BMI, medication, allergies, symptoms, family/medical history, pregnancy/maternity, repeating observations, multilingual forms, terminology bindings, nested groups, conditional/calculated/populated/extracted values and malformed/unsupported artefacts. Only fixtures actually present in the repository count as implemented coverage.
