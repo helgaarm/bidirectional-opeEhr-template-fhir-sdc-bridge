@@ -1,0 +1,5 @@
+jar	sha256	selectedParent	declaredLicences	licencePom
+org/ehrbase/openehr/sdk/validation/2.37.0/validation-2.37.0.jar	9445413a9be78800c38a3312f9b2504d7b9f62bf73c52ffff152ad32cf4338bf	direct	The Apache License, Version 2.0	org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom
+org/ehrbase/openehr/sdk/serialisation/2.37.0/serialisation-2.37.0.jar	ccb5706ca0d483634514f7a9c07c74988f949a7fa4e5172898ca9857b492e029	direct	The Apache License, Version 2.0	org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom
+org/ehrbase/openehr/sdk/generator-commons/2.37.0/generator-commons-2.37.0.jar	20a1878020a6729c3f6e0df9df71bdc81b2c7d8083bb3ed8d104dfbc8186810a	org.ehrbase.openehr.sdk:serialisation:2.37.0	The Apache License, Version 2.0	org/ehrbase/openehr/sdk/bom/2.37.0/bom-2.37.0.pom
+com/nedap/healthcare/archie/test-rm/3.13.0/test-rm-3.13.0.jar	042df2a021ecf6f64015b255050d7bebb36d4dc806ec53de3bcbb512788e67f7	org.ehrbase.openehr.sdk:serialisation:2.37.0	Apache License, Version 2.0	com/nedap/healthcare/archie/test-rm/3.13.0/test-rm-3.13.0.pom

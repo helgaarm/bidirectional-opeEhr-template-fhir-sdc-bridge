@@ -1,8 +1,8 @@
 # Developer onboarding
 
-Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 4. Later milestones, merges and releases require authorization.
+Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 5. Later milestones, merges and releases require authorization.
 
-1. Check out `milestone-4/expanded-formats` or its reviewed successor. The draft builds on the unmerged Milestone 3 work.
+1. Check out `milestone-5/clinical-data` or its reviewed successor. The draft builds on the unmerged Milestone 4 work.
 2. Use Java 21, Python 3, Node 24 and .NET SDK 10.0.405 for the tested toolchain. Core acquisition also needs curl. The old PoC uses Node 22 or later.
 3. Run `python3 scripts/core.py --fetch test` once to acquire seven pinned runtime JARs. Subsequent runs omit `--fetch`. Use `--m2 PATH` for an existing verified cache. The helper invokes the JDK compiler module directly and needs no Maven installation.
 4. Follow the [canonical contract guide](../specifications/canonical-model-v1.md) to validate, assess, regenerate definitions and run independent schema and cross-language checks. Install the hash-locked Python test requirements in a Python 3.12 Linux x86-64 virtual environment; the supplied wheel hashes are platform-specific.
@@ -12,6 +12,7 @@ Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md).
 7. Reproduce both the [forward](milestone2-conversion.md) and [reverse](milestone3-reverse.md) examples. Run `python3 scripts/check-reverse.py -v` and `bash scripts/check-conversion-integrations.sh` after building the Java classes and installing test tools.
 8. Reproduce the [independent validation workflow](../../.github/workflows/reverse-validation.yml) with a dedicated `COMPARISON_CACHE` outside the checkout. Review [differences](../research/roundtrip-results.md) before changing a golden file or lock.
 9. Run the [Milestone 4 guide](milestone4-formats.md) and [multi-release checks](../research/milestone4-validation.md). The [formats workflow](../../.github/workflows/formats.yml) explicitly downloads a pinned EHRbase temperature model into a private temporary directory for the reader tests. Keep that model and its derivatives outside the checkout.
+10. Run the [synthetic data walkthrough](milestone5-data.md) and [instance checks](../research/milestone5-validation.md). Keep the exact mapping, context, model and decimal-preserving data bytes together. Never substitute patient records.
 
 The canonical CI workflow uses pinned action commits, a hashed Java runtime classpath, a locked TypeScript compiler and hash-locked Python dependencies. It compiles all three contract representations. Separate workflows exercise the discovery PoC, independent base R4 validation and reverse model checks.
 

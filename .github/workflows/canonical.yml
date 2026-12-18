@@ -56,6 +56,7 @@ jobs:
           test "$(dotnet --version)" = '10.0.405'
           bash scripts/check-contracts.sh
           bash scripts/check-conversion-integrations.sh
+          bash scripts/check-data-clients.sh
 
       # Read committed observations. Only synthetic comparison fixtures are regenerated.
       - name: Verify comparison evidence and synthetic fixtures

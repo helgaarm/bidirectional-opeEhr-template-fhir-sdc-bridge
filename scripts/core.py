@@ -14,7 +14,8 @@ parser.add_argument('--fetch', action='store_true', help='Acquire only missing p
 parser.add_argument('command', choices=['build', 'test', 'validate', 'assess', 'classpath', 'inspect', 'convert',
                                        'validate-conversion', 'explain', 'inspect-r4', 'reverse',
                                        'verify-reverse', 'export-opt', 'explain-reverse', 'reuse', 'inspect-fhir',
-                                       'reverse-fhir', 'verify-reverse-fhir', 'export-opt-fhir', 'explain-reverse-fhir'])
+                                       'reverse-fhir', 'verify-reverse-fhir', 'export-opt-fhir', 'explain-reverse-fhir',
+                                       'clinical-data', 'data-header'])
 parser.add_argument('arguments', nargs='*')
 args = parser.parse_args()
 paths = []
@@ -54,7 +55,8 @@ subprocess.run(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-source'
 if args.command != 'build':
     options = [] if args.command == 'test' else [args.command, *args.arguments]
     suites = ['ContractTests', 'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
-              'ArchetypeReuseTests', 'ReverseTests', 'VersionedFhirTests']
+              'ArchetypeReuseTests', 'ReverseTests', 'VersionedFhirTests', 'ResponseDataTests', 'CompositionDataTests',
+              'ClinicalDataTests']
     mains = ['org.openehr.bridge.' + name for name in (suites if args.command == 'test' else ['Main'])]
     for main in mains:
         run = subprocess.run(['java', '-Xmx256m', '-cp', str(build) + os.pathsep + classpath,

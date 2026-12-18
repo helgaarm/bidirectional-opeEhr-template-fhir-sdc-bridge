@@ -1,0 +1,136 @@
+<composition xmlns="http://schemas.openehr.org/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" archetype_node_id="openEHR-EHR-COMPOSITION.bridge_draft_6ce605cf090dac92.v0">
+  <name>
+    <value>Medicines you take</value>
+  </name>
+  <archetype_details>
+    <archetype_id>
+      <value>openEHR-EHR-COMPOSITION.bridge_draft_6ce605cf090dac92.v0</value>
+    </archetype_id>
+    <template_id>
+      <value>bridge-draft-6ce605cf090dac92.v0</value>
+    </template_id>
+    <rm_version>1.1.0</rm_version>
+  </archetype_details>
+  <language>
+    <terminology_id>
+      <value>ISO_639-1</value>
+    </terminology_id>
+    <code_string>en</code_string>
+  </language>
+  <territory>
+    <terminology_id>
+      <value>ISO_3166-1</value>
+    </terminology_id>
+    <code_string>NO</code_string>
+  </territory>
+  <category>
+    <value>event</value>
+    <defining_code>
+      <terminology_id>
+        <value>openehr</value>
+      </terminology_id>
+      <code_string>433</code_string>
+    </defining_code>
+  </category>
+  <composer xsi:type="PARTY_IDENTIFIED">
+    <name>Synthetic recorder</name>
+  </composer>
+  <context>
+    <start_time>
+      <value>2026-12-18T10:00:00+01:00</value>
+    </start_time>
+    <setting>
+      <value>other care</value>
+      <defining_code>
+        <terminology_id>
+          <value>openehr</value>
+        </terminology_id>
+        <code_string>238</code_string>
+      </defining_code>
+    </setting>
+  </context>
+  <content archetype_node_id="openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0" xsi:type="EVALUATION">
+    <name>
+      <value>Questionnaire responses</value>
+    </name>
+    <archetype_details>
+      <archetype_id>
+        <value>openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0</value>
+      </archetype_id>
+      <rm_version>1.1.0</rm_version>
+    </archetype_details>
+    <language>
+      <terminology_id>
+        <value>ISO_639-1</value>
+      </terminology_id>
+      <code_string>en</code_string>
+    </language>
+    <encoding>
+      <terminology_id>
+        <value>IANA_character-sets</value>
+      </terminology_id>
+      <code_string>UTF-8</code_string>
+    </encoding>
+    <subject xsi:type="PARTY_SELF"/>
+    <data archetype_node_id="at0001" xsi:type="ITEM_TREE">
+      <name>
+        <value>Answers</value>
+      </name>
+      <items archetype_node_id="at0002" xsi:type="CLUSTER">
+        <name>
+          <value>Current medicines</value>
+        </name>
+        <items archetype_node_id="at0003" xsi:type="ELEMENT">
+          <name>
+            <value>Are you taking any medicines now?</value>
+          </name>
+          <value xsi:type="DV_BOOLEAN">
+            <value>true</value>
+          </value>
+        </items>
+        <items archetype_node_id="at0004" xsi:type="CLUSTER">
+          <name>
+            <value>Details for one medicine</value>
+          </name>
+          <items archetype_node_id="at0005" xsi:type="ELEMENT">
+            <name>
+              <value>What is the name on the label?</value>
+            </name>
+            <value xsi:type="DV_TEXT">
+              <value>Training product A</value>
+            </value>
+          </items>
+          <items archetype_node_id="at0006" xsi:type="ELEMENT">
+            <name>
+              <value>How do you take this medicine?</value>
+            </name>
+            <value xsi:type="DV_TEXT">
+              <value>Synthetic note A</value>
+            </value>
+          </items>
+        </items>
+        <items archetype_node_id="at0004" xsi:type="CLUSTER">
+          <name>
+            <value>Details for one medicine</value>
+          </name>
+          <items archetype_node_id="at0005" xsi:type="ELEMENT">
+            <name>
+              <value>What is the name on the label?</value>
+            </name>
+            <value xsi:type="DV_TEXT">
+              <value>Training product B</value>
+            </value>
+          </items>
+        </items>
+      </items>
+      <items archetype_node_id="at0007" xsi:type="ELEMENT">
+        <name>
+          <value>Would you like to discuss your medicines at the visit?</value>
+        </name>
+        <value xsi:type="DV_BOOLEAN">
+          <value>false</value>
+        </value>
+      </items>
+    </data>
+  </content>
+</composition>

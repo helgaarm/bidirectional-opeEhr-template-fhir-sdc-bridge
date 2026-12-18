@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "synthetic-medicines",
+  "version": "1.0.0",
+  "status": "test-only",
+  "approval": "unapproved",
+  "fhir": "4.0.1",
+  "questionnaire": "https://example.org/fhir/Questionnaire/medication-intake|1.0.0",
+  "questionnaireSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+  "optFormat": "XML-v1",
+  "templateId": "bridge-draft-6ce605cf090dac92.v0",
+  "optSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e",
+  "rmVersion": "1.1.0",
+  "subjectRole": "PARTY_SELF",
+  "missing": "omit-optional",
+  "repetitions": "ordered-within-parent",
+  "items": [
+    {
+      "linkId": "review",
+      "nodeId": "at0002",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0]/data[at0001]/items[at0002]",
+      "rmClass": "CLUSTER",
+      "required": true,
+      "type": "group",
+      "repeats": false
+    },
+    {
+      "linkId": "current-use",
+      "nodeId": "at0003",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0]/data[at0001]/items[at0002]/items[at0003]/value",
+      "rmClass": "DV_BOOLEAN",
+      "required": true,
+      "type": "boolean",
+      "repeats": false
+    },
+    {
+      "linkId": "medication",
+      "nodeId": "at0004",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0]/data[at0001]/items[at0002]/items[at0004]",
+      "rmClass": "CLUSTER",
+      "required": false,
+      "type": "group",
+      "repeats": true
+    },
+    {
+      "linkId": "medication-name",
+      "nodeId": "at0005",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0]/data[at0001]/items[at0002]/items[at0004]/items[at0005]/value",
+      "rmClass": "DV_TEXT",
+      "required": true,
+      "type": "string",
+      "repeats": false
+    },
+    {
+      "linkId": "medication-notes",
+      "nodeId": "at0006",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0]/data[at0001]/items[at0002]/items[at0004]/items[at0006]/value",
+      "rmClass": "DV_TEXT",
+      "required": false,
+      "type": "text",
+      "repeats": false
+    },
+    {
+      "linkId": "follow-up",
+      "nodeId": "at0007",
+      "path": "/content[openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0]/data[at0001]/items[at0007]/value",
+      "rmClass": "DV_BOOLEAN",
+      "required": false,
+      "type": "boolean",
+      "repeats": false
+    }
+  ]
+}

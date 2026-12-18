@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:instance-mapping:0.1.0",
+  "title": "Synthetic Questionnaire and draft OPT instance mapping",
+  "description": "Structural checks only. DataPlan pins the original mapping bytes by ID and SHA-256, verifies the exact Questionnaire and draft OPT, and checks every link, node, path and cardinality against the replayed model. Schema validation alone cannot establish trust or clinical approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "id", "version", "status", "approval", "fhir",
+    "questionnaire", "questionnaireSha256", "optFormat", "templateId", "optSha256",
+    "rmVersion", "subjectRole", "missing", "repetitions", "items"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "0.1.0"},
+    "id": {"enum": ["synthetic-medicines", "synthetic-measurements"]},
+    "version": {"const": "1.0.0"},
+    "status": {"const": "test-only"},
+    "approval": {"const": "unapproved"},
+    "fhir": {"const": "4.0.1"},
+    "questionnaire": {
+      "description": "Synthetic canonical URL and business version. The fhir field separately declares the FHIR release.",
+      "type": "string",
+      "pattern": "^https://example\\.org/fhir/Questionnaire/[A-Za-z0-9.-]{1,64}\\|[A-Za-z0-9][A-Za-z0-9_.+-]{0,95}$(?![\\s\\S])"
+    },
+    "questionnaireSha256": {"$ref": "#/$defs/Sha256"},
+    "optFormat": {"const": "XML-v1"},
+    "templateId": {
+      "type": "string",
+      "pattern": "^bridge-draft-[a-f0-9]{16}\\.v0$(?![\\s\\S])"
+    },
+    "optSha256": {"$ref": "#/$defs/Sha256"},
+    "rmVersion": {"const": "1.1.0"},
+    "subjectRole": {"const": "PARTY_SELF"},
+    "missing": {"const": "omit-optional"},
+    "repetitions": {"const": "ordered-within-parent"},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/Item"}
+    }
+  },
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "Item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linkId", "nodeId", "path", "rmClass", "required", "type", "repeats"],
+      "properties": {
+        "linkId": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f]+(?: [^\\s\\u0000-\\u001f\\u007f-\\u009f]+)*$(?![\\s\\S])"
+        },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^at(?!000[01])[0-9]{4}$(?![\\s\\S])"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/content\\[openEHR-EHR-EVALUATION\\.bridge_draft_[a-f0-9]{16}\\.v0\\]/data\\[at0001\\](?:/items\\[at(?!000[01])[0-9]{4}\\]){1,16}(?:/value)?$(?![\\s\\S])"
+        },
+        "rmClass": {"type": "string"},
+        "required": {"type": "boolean"},
+        "type": {"type": "string"},
+        "repeats": {"type": "boolean"},
+        "unit": {"const": "cm"},
+        "system": {"const": "http://unitsofmeasure.org"}
+      },
+      "oneOf": [
+        {"properties": {"type": {"const": "group"}, "rmClass": {"const": "CLUSTER"}}},
+        {"properties": {"type": {"const": "boolean"}, "rmClass": {"const": "DV_BOOLEAN"}}},
+        {"properties": {"type": {"enum": ["string", "text"]}, "rmClass": {"const": "DV_TEXT"}}},
+        {"properties": {"type": {"const": "integer"}, "rmClass": {"const": "DV_COUNT"}}},
+        {"properties": {"type": {"const": "quantity"}, "rmClass": {"const": "DV_QUANTITY"}}}
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "group"}}},
+          "then": {"properties": {"path": {"pattern": "\\]$(?![\\s\\S])"}}},
+          "else": {"properties": {"path": {"pattern": "/value$(?![\\s\\S])"}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "quantity"}}},
+          "then": {"required": ["unit", "system"]},
+          "else": {"properties": {"unit": false, "system": false}}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+name: Synthetic clinical instances
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BRIDGE_M2: .cache/m2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Select a private external cache
+        run: echo "COMPARISON_CACHE=$RUNNER_TEMP/bridge-instances" >> "$GITHUB_ENV"
+      - name: Acquire only pinned SDK, XML schema and core dependencies
+        run: |
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          python3 scripts/core.py --fetch classpath > /dev/null
+          python3 validation/instances/openehr/validate.py --fetch-only
+          python3 validation/instances/rmxml/check.py --fetch-only
+      - name: Verify mappings, execution contexts and replay boundaries
+        run: |
+          python3 validation/instances/test_contracts.py -v
+          python3 validation/instances/test_cli.py -v
+          python3 validation/instances/openehr/test_validation.py -v
+      - name: Check synthetic instances with independent SDK and template checks
+        run: |
+          python3 validation/instances/openehr/validate.py
+          python3 validation/instances/flat/check.py
+          python3 validation/instances/rmxml/check.py
+      - name: Compare JSON, XML and FLAT paths with no source restoration
+        run: python3 validation/instances/roundtrip.py
+
+  responses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Acquire locked validator and R4 packages
+        run: |
+          echo "POC_CACHE=$RUNNER_TEMP/bridge-responses" >> "$GITHUB_ENV"
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          python3 scripts/validate-questionnaires.py --cache "$RUNNER_TEMP/bridge-responses" --fetch-only
+      - name: Check XML and JSON responses against the original Questionnaires
+        run: |
+          python3 validation/instances/xml/test_adapter.py -v
+          python3 validation/instances/xml/validate.py
+          python3 validation/instances/fhir/test_check.py -v
+          python3 validation/instances/fhir/check.py > "$RUNNER_TEMP/instance-fhir.json"
+          cmp "$RUNNER_TEMP/instance-fhir.json" validation/instances/fhir/evidence.json

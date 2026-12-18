@@ -1,0 +1,74 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "https://example.org/fhir/Questionnaire/measurement-notes|1.0.0",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/synthetic-1"
+  },
+  "authored": "2026-12-18T10:30:00+01:00",
+  "item": [
+    {
+      "linkId": "reading",
+      "item": [
+        {
+          "linkId": "height",
+          "answer": [
+            {
+              "valueQuantity": {
+                "value": 171.20,
+                "unit": "cm",
+                "system": "http://unitsofmeasure.org",
+                "code": "cm"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "steps",
+          "answer": [
+            {
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "linkId": "remark",
+          "answer": [
+            {
+              "valueString": "Indoor measurement"
+            },
+            {
+              "valueString": "Synthetic record"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "reading",
+      "item": [
+        {
+          "linkId": "height",
+          "answer": [
+            {
+              "valueQuantity": {
+                "value": 172.5,
+                "unit": "cm",
+                "system": "http://unitsofmeasure.org",
+                "code": "cm"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "remark",
+          "answer": [
+            {
+              "valueString": "Second reading"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

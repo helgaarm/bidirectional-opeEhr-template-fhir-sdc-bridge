@@ -6,7 +6,22 @@ import java.nio.file.Path;
 public final class Main {
     public static void main(String[] args) {
         try {
-            if (args.length == 3 && args[0].equals("inspect-fhir")) {
+            if ((args.length == 8 && args[0].equals("clinical-data"))
+                    || (args.length == 6 && args[0].equals("data-header") && args[1].equals("composition"))) {
+                try {
+                    var engine = new ClinicalData(JsonIO.read(Path.of(args[2])), JsonIO.read(Path.of(args[3])),
+                            JsonIO.read(Path.of(args[4])), JsonIO.read(Path.of(args[5])));
+                    var result = args.length == 6 ? engine.header() :
+                            engine.convert(args[1], JsonIO.read(Path.of(args[7])), args[6]);
+                    System.out.write(Conversions.compact(result));
+                } catch (Exception error) {
+                    String code = error.getMessage();
+                    if (!(error instanceof IllegalArgumentException) || code == null || !code.matches("[A-Z_]{3,60}"))
+                        code = "INVALID_LOCAL_REQUEST";
+                    System.out.print("{\"status\":\"blocked\",\"code\":\"" + code + "\"}");
+                    System.exit(3);
+                }
+            } else if (args.length == 3 && args[0].equals("inspect-fhir")) {
                 var imported = VersionedFhir.inspect(JsonIO.read(Path.of(args[2])), args[1]);
                 System.out.write(Conversions.compact(JsonIO.MAPPER.valueToTree(imported)));
             } else if (args.length == 5 && args[0].equals("reverse-fhir")) {
