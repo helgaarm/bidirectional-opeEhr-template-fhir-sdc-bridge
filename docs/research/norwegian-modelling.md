@@ -1,6 +1,6 @@
 # Norwegian modelling and terminology evidence
 
-**Review date 2026-12-18 UTC.** This supplement to the [public-source review](helsenorge.md) covers model identity, form wording, terminology and authorization. The [new ledger](evidence/helsenorge-m9.csv) records the seven additional NHN pages, revisions, edit dates and observed HTML hashes. Use the [earlier research method](helsenorge.md#how-to-verify-these-observations) for replay. These are observed public documents. The revision of a page is separate from a production contract version.
+**Review date 2026-12-18 UTC.** Norwegian model governance and Helsenorge form publication are separate decisions. The [local review policy](../mappings/helsenorge.md) applies only to Helsenorge. Other Norwegian form services may set different requirements. The [metadata ledger](evidence/helsenorge-m9.csv) and [authoring ledger](evidence/helsenorge-authoring.json) record NHN page revisions and hashes. See the [verification method](helsenorge.md#how-to-verify-these-observations).
 
 ## From openEHR terms to a language-specific form
 
@@ -12,6 +12,14 @@ The [offline parser probe](../../validation/helsenorge/terminology.mjs) found **
 
 For a positive end-to-end case, the original [synthetic ADL2 model](../../formats/adl/inspection.adls) has explicit English, Bokmål and Nynorsk terms. The [generic projection](../tutorials/milestone4-formats.md) keeps linkIds stable across languages and places alternate wording in HL7 translation extensions. The [profile](../mappings/helsenorge.md) checks the complete supplied matrix before separating language variants. Matching form titles do not guarantee matching item wording. A missing locale is never synthesized from another language. Retain the original clinical concept, at/id-code, RM path, source release, original language, author attribution and term binding independently of any wording used in the form. See [the walkthrough](../tutorials/milestone9-helsenorge.md).
 
+## Language variants for Helsenorge
+
+[Språkhåndtering, revision 3](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1853784080) calls for the same items across variants. The author translates prompts, help and validation messages even when the application provides translated buttons. When exchanging a translation CSV with Structor, preserve the IDs and row order, check Markdown formatting and edit the primary language in the builder. The bridge uses its own [label manifest](../../examples/helsenorge/translations.json). It does not import the editor's CSV.
+
+[NHN's quality checklist, revision 5](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2009890817) requires Nynorsk for this workflow and encourages English. It calls for proofreading every variant, maximum text lengths and limits on repeated fields. The synthetic [Bokmål example](../../examples/helsenorge/nb/questionnaire.json) has an optional comment with no maximum length. A modeller must choose appropriate bounds. The [authoring comparison](../mappings/helsenorge-authoring.md) flags review needs without inventing limits. These checks cover only part of the checklist. Content quality, clinical review, privacy and the owner's self-declaration remain separate [publication responsibilities](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2028208133).
+
+Keep the language tags as supplied. For example, `nn` and `nn-NO` produced different results in the [Structor test](helsenorge-structor.md). Review any proposed correspondence explicitly. Compare the meaning of each question, condition and coded option in context. A correct code with the wrong translated display can mislead a respondent. Check each copied [Delskjema](helsenorge-structor.md#delskjema-and-provenance) after assembly, including item references and missing translations.
+
 ## Terminology, access and logic
 
 | Public evidence | Bridge treatment |
@@ -22,8 +30,14 @@ For a positive end-to-end case, the original [synthetic ADL2 model](../../format
 | [Endpoint](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051375182), rev 1, and [test-only package](helsenorge-packages.md). SDF endpoint differs from NHN external-prefill-source. | Classify both as blocked. No authentication, retrieval, prefill, submission, extraction or delivery. The [separate SDC exercises](../tutorials/milestone6-sdc.md) imply no NHN server support. |
 | Coding.system beginning with `urn:oid:2.16.578.` | A diagnostic indicates a possible Norwegian identifier. The prefix alone says nothing about ownership, current version, code validity or permissions. Retain system, version, code and any supplied localized display. Keep answer codes separate from item concepts. |
 
-The samples use project-owned synthetic wording and `example.org` codes. No Norwegian SNOMED CT edition, ICD, laboratory value set, Volven tables or licensed translations ship here. Pin the intended CodeSystem version, language reference set, ValueSet expansion and mapping direction with a terminology steward when rights are available. Preserve unresolved or unversioned terms for review. Do not infer equivalence with openEHR local codes. The [generic semantic rules](../mappings/semantic-terminology.md) remain separate from national access policy.
+The clinical examples use synthetic wording and `example.org` codes. The [Structor exports](../../examples/helsenorge/authoring/) also preserve the observed service-area default as evidence. No Norwegian SNOMED CT edition, ICD, laboratory value set, Volven tables or licensed translations ship here. Pin the intended CodeSystem version, language reference set, ValueSet expansion and mapping direction with a terminology steward when rights are available. Preserve unresolved or unversioned terms for review. Do not infer equivalence with openEHR local codes. The [generic semantic rules](../mappings/semantic-terminology.md) remain separate from Helsenorge access policy.
+
+## Prefill and respondent intent
+
+[NHN's item settings, revision 15](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1852604458) allow an enriched, hidden field to control visibility. A form may also copy a value, supply an initial value or receive a context parameter. Record the source, timing, subject, permitted edits and any confirmation separately for each occurrence. A representation check concerns who can act for whom. A hidden flag or default answer cannot establish that authority.
+
+The [prefill example and workflow comparison](helsenorge.md#workflow-boundaries) and [Refero observations](helsenorge-refero.md) show why a typed value alone is insufficient. In the contact example an unchecked Boolean can already carry `false` before interaction. Keep absent, prefilled, renderer-generated and deliberately supplied answers distinguishable. Where yes, no and unanswered have different consequences, consider a clinically reviewed explicit choice without a default. The [response checker](../mappings/helsenorge-response.md) cannot supply evidence of interaction.
 
 ## Outstanding evidence
 
-Confirm NHN's current form and response profiles, itemControl serialization, actor and service metadata, supported SDC extraction edition, approved terminology versions, Structor import and authorized test-filler behaviour. Check [observed Refero differences](helsenorge-refero.md) against that environment before using any answer. No change to generic mappings or live access follows from this study.
+Confirm NHN's current form and response profiles, itemControl serialization, actor and service metadata, supported SDC extraction edition and approved terminology versions. Compare the offline results with an authorized importer and test filler before relying on any answer. No change to generic mappings or live access follows from this study.

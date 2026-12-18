@@ -9,18 +9,13 @@ const forbid = () => {
   throw new Error("Unexpected form action")
 }
 
-// A fresh Refero store and component tree for every synthetic case.
-window.mount = ({ questionnaire, questionnaireResponse, syncQuestionnaireResponse }) => {
-  root?.unmount()
-  const redux = store()
-  window.currentResponse = () => getFormData(redux.getState())?.Content
-  root = createRoot(document.getElementById("test"))
-  root.render(
+function Host({ redux, input }) {
+  // Acknowledge each committed render, including one that leaves the QR unchanged.
+  React.useEffect(() => { window.rendered = true }, [input])
+  return (
     <Provider store={redux}>
       <Refero
-        questionnaire={questionnaire}
-        questionnaireResponse={questionnaireResponse}
-        syncQuestionnaireResponse={syncQuestionnaireResponse}
+        {...input}
         authorized
         loginButton={<></>}
         resources={{}}
@@ -31,6 +26,19 @@ window.mount = ({ questionnaire, questionnaireResponse, syncQuestionnaireRespons
         onCancel={forbid}
         renderCustomActionButtons={() => <></>}
       />
-    </Provider>,
+    </Provider>
   )
+}
+
+// Only the language-switch probe deliberately reuses a tree and its store.
+window.mount = input => {
+  root?.unmount()
+  const redux = store()
+  window.currentResponse = () => getFormData(redux.getState())?.Content
+  root = createRoot(document.getElementById("test"))
+  window.rerender = props => {
+    window.rendered = false
+    root.render(<Host redux={redux} input={props} />)
+  }
+  window.rerender(input)
 }

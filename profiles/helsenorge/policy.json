@@ -1,9 +1,9 @@
 {
   "id": "helsenorge-public-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "release": "4.0.1",
-  "scope": "synthetic-review-only",
+  "scope": "helsenorge-synthetic-review-only",
   "sourcePages": {
     "742948883": 124,
     "743014401": 92,
@@ -11,7 +11,12 @@
     "1758822401": 21,
     "2045444105": 7,
     "2051506267": 2,
-    "2051768325": 3
+    "2051768325": 3,
+    "1853194249": 13,
+    "1853784080": 3,
+    "2009890817": 5,
+    "3976593410": 5,
+    "2028208133": 10
   },
   "packagesSha256": "6c3d9a28259188e3c202033575ef9ff6667c9c82e6ffda1e5528766a0533c81e",
   "capabilities": {
@@ -28,5 +33,12 @@
     "nn",
     "en"
   ],
-  "clinicalEquivalence": "not-assessed"
+  "clinicalEquivalence": "not-assessed",
+  "editorEvidence": {
+    "structorRevision": "d177a787cb1dd718094296f07e85e97526e3f55a",
+    "referoVersions": [
+      "24.1.2",
+      "26.0.14"
+    ]
+  }
 }

@@ -47,6 +47,21 @@ The discretion control uses the extension's fixed coding system and a synthetic 
 
 Seven limit probes returned zero errors. Base R4 accepted the same two Qs missing a name or title. The draft Q check accepted separate `url` and `reference` questions. The draft QR check accepted an unversioned local link, a response labelled Nynorsk retaining Bokmål content and linkage, and `amended` status. These results explain why version, language, item-type and workflow restrictions need separate checks. The [Helsenorge guidance](helsenorge.md) goes beyond the tested draft differentials.
 
+## Helsenorge authoring and preview
+
+On 2026-12-18 UTC the [separate base R4 replay](../../validation/helsenorge/fhir/check_authoring.py) tested the same [fresh Refero response](../../examples/helsenorge/authoring/fresh-response.json) against two synthetic forms. The response omits the form version and language and contains an untouched Boolean. The replay bypasses the bridge's pair check to measure what HL7 can detect. It loads one local form per isolated process with `-questionnaire required` because both forms share the same URL and version.
+
+| Form plus fresh response | R4 errors | Warnings | Separate control replacing the Boolean with a string |
+| --- | ---: | --- | --- |
+| [Original Bokmål draft](../../examples/helsenorge/nb/questionnaire.json) | 0 | Two missing narratives | One `Questionnaire_QR_Item_WrongType` error |
+| [Structor re-export](../../examples/helsenorge/authoring/regional-output.json), first entry | 0 | Two missing narratives and two security coding warnings | One `Questionnaire_QR_Item_WrongType` error |
+
+The [record](../../validation/helsenorge/fhir/authoring-evidence.json) retains the searchset digest and the digest of `entry[0].resource` serialized as compact UTF-8 JSON. Only that Questionnaire was validated from the searchset. Each control also has one missing narrative warning.
+
+The offline validator could not resolve the code system at `Questionnaire.meta.security[0].system` (`UNKNOWN_CODESYSTEM`) and warned about the [extensible SecurityLabels binding](https://hl7.org/fhir/R4/resource-definitions.html#Meta.security) at `Questionnaire.meta.security[0]` (`Terminology_TX_NoValid_13`). The initial review flagged these warnings as unexpected. This replay requires both at those exact paths on that form alone.
+
+These results establish neither access rights nor a deliberate answer. The [renderer observations](helsenorge-refero.md) and [Helsenorge bridge checks](../mappings/helsenorge.md) address those risks separately. No SDF profile was selected for this comparison.
+
 ## Replay
 
 Use a trusted checkout with Python 3.12 and JDK 21. Two local runs on Linux with Python 3.12.14 and OpenJDK 21.0.13 produced byte-identical evidence. The [HL7 acquisition record](milestone2-validation.md#reproduce-the-checks) and package lock identify the public dependencies. Prepare them once from the repository root. Set `POC_CACHE` to override `.cache/hl7`.
@@ -64,6 +79,8 @@ work=$(mktemp -d)
 python3 validation/helsenorge/fhir/test_check.py -v
 python3 validation/helsenorge/fhir/check.py > "$work/helsenorge-fhir.json"
 cmp "$work/helsenorge-fhir.json" validation/helsenorge/fhir/evidence.json
+python3 -B validation/helsenorge/fhir/check_authoring.py > "$work/helsenorge-authoring.json"
+cmp "$work/helsenorge-authoring.json" validation/helsenorge/fhir/authoring-evidence.json
 ```
 
 The checker uses fixed synthetic inputs, an isolated temporary home, a 2 GiB heap and a 180-second timeout per Java process. It uses `-tx n/a -no-http-access -allow-example-urls true`. The [outcome checker](../../validation/sdc/fhir/check.py) matches one OperationOutcome per file, exact error identifiers, paths and counts, and rejects fatal or unrecognized messages. The report contains hashes and categorized findings. Raw diagnostic text and answer values stay out of the record.

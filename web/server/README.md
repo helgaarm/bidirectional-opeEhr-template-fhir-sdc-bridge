@@ -25,7 +25,7 @@ The server snapshots the built index, bundled assets and only the synthetic exam
 
 ## Optional Helsenorge review
 
-The [panel](../../docs/mappings/helsenorge-panel.md) and `op=helsenorge` need no server flag or external package downloads beyond the base build. The worker checks the version-locked local files and runs the [five actions](../../docs/tutorials/milestone9-helsenorge.md). Supply explicit R4 4.0.1. Each Q, QR, Web Template or manifest is limited to 256 KiB. Task or collection and complete report each allow 1 MiB. No routing, authentication or submission is available.
+The [panel](../../docs/mappings/helsenorge-panel.md) and `op=helsenorge` need no server flag or external package downloads beyond the base build. The worker checks the version-locked local files and runs the [Helsenorge review actions](../../docs/tutorials/milestone9-helsenorge.md). Supply explicit R4 4.0.1. Each Q, QR, Web Template or manifest is limited to 256 KiB. The `authoring` action compares the original `source` and edited `reExport` as exact JSON strings, each limited to 256 KiB even for a searchset Bundle. It returns a report and an empty target. The separate `task` input and complete report each allow 1 MiB. No routing, authentication or submission is available.
 
 ## Optional definition readers and candidate archetype export
 

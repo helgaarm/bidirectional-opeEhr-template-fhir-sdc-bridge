@@ -50,6 +50,7 @@
   font-weight: 570;
 }
 .hn-controls label:first-child { flex: 2 1 320px; }
+.hn-controls.hn-pair label { flex: 1 1 220px; }
 .hn-controls :is(select, input:not([type=checkbox])) {
   width: 100%;
   min-width: 0;
@@ -98,6 +99,15 @@
 .hn-tabs button[aria-current] { color: var(--teal); border-color: var(--teal); }
 .hn-card :is(.hn-tabs, .hn-switch) button:focus-visible { outline-offset: -2px; }
 .hn-findings, .hn-files { border-top: 1px solid var(--line); font-size: 13px; }
+.hn-digests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hn-digests div { background: var(--canvas); border-radius: 8px; padding: 12px; }
+.hn-digests dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 580; margin-bottom: 4px; }
+.hn-digests .pill { color: #05685e; background: #dcf1ec; }
 .hn-findings ul { padding: 0; margin: 14px 0; list-style-type: none; }
 .hn-findings li { padding-block: 11px; border-top: 1px solid var(--line); }
 .hn-findings > ul > li {
@@ -135,6 +145,7 @@
   .hn-heading h1 { font-size: 21px; }
   .hn-heading p { font-size: 13px; }
   .hn-heading .hn-switch, .hn-tabs { width: 100%; gap: 1px; }
+  .hn-heading .hn-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hn-heading button, .hn-tabs button { flex: 1 1 auto; font-size: 12px; padding-inline: 2px; gap: 4px; }
   .hn-pad, .hn-head, .hn-findings, .hn-files { padding: 14px; }
   .hn-controls { display: grid; grid-template-columns: minmax(0,1fr); gap: 11px; }

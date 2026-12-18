@@ -7,6 +7,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 CHECK = runpy.run_path(str(HERE / "check.py"))
+AUTHORING = runpy.run_path(str(HERE / "check_authoring.py"))
 DATA = CHECK["DATA"]
 Q, QR = CHECK["Q"], CHECK["QR"]
 digest = CHECK["digest"]
@@ -84,6 +85,50 @@ class Validation(unittest.TestCase):
             self.assertEqual(case["messages"].get("error/" + CHECK["MIN"], 0), expected_count)
             for error in case.get("expectedErrors", []):
                 self.assertRegex(error["expression"], r"^StructureDefinition\.differential\.element\[\d+\]\.slicing$")
+
+
+class Authoring(unittest.TestCase):
+    def test_isolated_forms_same_response_and_exact_mutation(self):
+        evidence = json.loads((HERE / "authoring-evidence.json").read_bytes())
+        self.assertEqual([run["check"] for run in evidence["runs"]], ["original", "reexported"])
+        for run in evidence["runs"]:
+            with TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                staged = AUTHORING["stage"](folder, run["check"])
+                self.assertEqual(list(staged), ["form.json", "fresh.json", "wrong-type.json"])
+                self.assertEqual([case["case"] + ".json" for case in run["cases"]], list(staged))
+                for case in run["cases"]:
+                    file = case["case"] + ".json"
+                    self.assertTrue(case["matchedExpectation"])
+                    self.assertEqual(case["validatedBytesSha256"], digest((folder / file).read_bytes()))
+                    for key, value in staged[file].items():
+                        self.assertEqual(case[key], value)
+                raw = (folder / "fresh.json").read_bytes()
+                self.assertEqual(raw, (DATA / "authoring/fresh-response.json").read_bytes())
+                changed = json.loads(raw)
+                self.assertNotIn("language", changed)
+                self.assertNotIn("|", changed["questionnaire"])
+                changed["item"][0]["item"][0]["item"][0]["answer"] = [{"valueString": "test"}]
+                self.assertEqual(changed, json.loads((folder / "wrong-type.json").read_bytes()))
+
+    def test_security_warnings_must_match_case_id_count_and_location(self):
+        with TemporaryDirectory() as tmp:
+            records = AUTHORING["stage"](Path(tmp), "reexported")
+        expected = records["form.json"]["expectedWarnings"]
+        self.assertNotIn("UNKNOWN_CODESYSTEM", CHECK["RUNNER"]["WARNINGS"])
+        extension = CHECK["HL7"]["BASE"] + "operationoutcome-message-id"
+        issues = [{"severity": "warning", "expression": [path],
+                   "extension": [{"url": extension, "valueCode": code}]} for code, path in expected.items()]
+        verify = AUTHORING["check_warnings"]
+        verify({"issue": issues[::-1]}, expected)
+        for bad in [issues[:-1], issues + issues[-1:],
+                    issues[:-1] + [dict(issues[-1], extension=issues[1]["extension"])],
+                    issues[:-1] + [dict(issues[-1], expression=[Q])],
+                    issues[:-1] + [dict(issues[-1], severity="information")]]:
+            with self.assertRaises(SystemExit):
+                verify({"issue": bad}, expected)
+        with self.assertRaises(SystemExit):
+            verify({"issue": issues}, records["fresh.json"]["expectedWarnings"])
 
 
 if __name__ == "__main__":

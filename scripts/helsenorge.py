@@ -27,7 +27,7 @@ def parse():
     parser = Parser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("test", help="Run offline Java tests including byte-exact reproduction")
-    for name in ("project", "localize", "inspect", "response", "task"):
+    for name in ("project", "localize", "inspect", "response", "task", "authoring"):
         sub = commands.add_parser(name, allow_abbrev=False)
         sub.add_argument("source", type=Path)
         sub.add_argument("--release", required=True, choices=["4.0.1"], action=Once)
@@ -40,6 +40,9 @@ def parse():
             outputs.append("questionnaire")
         if name == "response":
             sub.add_argument("--response", required=True, type=Path, action=Once)
+        if name == "authoring":
+            sub.add_argument("--re-export", required=True, type=Path, action=Once,
+                             help="Questionnaire or Structor searchset after editing for Helsenorge")
         sub.add_argument("--output", choices=outputs, action=Once, help="Default is the complete JSON report")
         sub.add_argument("--verify", type=Path, action=Once, help="Require this exact saved JSON report")
     return parser.parse_args()
@@ -75,7 +78,7 @@ def main():
 
         return subprocess.run([*run, package + "HelsenorgeCli", args.action, args.release, args.mode, args.date,
                                path("source"), path("mapping"), getattr(args, "language", ""), path("response"),
-                               args.output or "report", path("verify")], **options).returncode
+                               args.output or "report", path("verify"), path("re_export")], **options).returncode
 
 
 if __name__ == "__main__":

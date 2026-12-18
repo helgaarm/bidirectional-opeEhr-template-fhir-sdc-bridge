@@ -44,3 +44,5 @@ jobs:
           python3 -B validation/helsenorge/fhir/check.py > "$RUNNER_TEMP/helsenorge-fhir.json"
           cmp "$RUNNER_TEMP/helsenorge-fhir.json" validation/helsenorge/fhir/evidence.json
           bash validation/helsenorge/fhir/check-extra.sh
+          python3 -B validation/helsenorge/fhir/check_authoring.py > "$RUNNER_TEMP/helsenorge-authoring.json"
+          cmp "$RUNNER_TEMP/helsenorge-authoring.json" validation/helsenorge/fhir/authoring-evidence.json

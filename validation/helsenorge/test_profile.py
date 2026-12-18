@@ -53,7 +53,57 @@ class Profile(unittest.TestCase):
         self.assertEqual(policy["packagesSha256"], sha256(lock).hexdigest())
         self.assertEqual([k for k, enabled in policy["capabilities"].items() if enabled], ["generateDraft"])
         self.assertEqual(policy["reviewLocales"], ["nb", "nn", "en"])
+        self.assertEqual(policy["scope"], "helsenorge-synthetic-review-only")
+        self.assertEqual(policy["version"], "1.1.0")
+        self.assertEqual(policy["editorEvidence"]["referoVersions"], ["24.1.2", "26.0.14"])
         self.assertEqual(read(EX / "translations.json")["webTemplateSha256"], sha256((EX / "follow-up.json").read_bytes()).hexdigest())
+
+    def test_generic_r4_keeps_norwegian_forms_independent(self):
+        # The class path here deliberately excludes the optional Helsenorge module.
+        jars = call([sys.executable, "scripts/core.py", "classpath"], check=True).stdout.decode().rstrip("\n")
+        cp = os.pathsep.join((str(ROOT / ".cache/core/classes"), jars))
+        for lang in ("nb", "nn"):
+            source = EX / lang / "questionnaire.json"
+            result = call(["java", "-Xmx256m", "-cp", cp, "org.openehr.bridge.Main", "inspect-r4", source],
+                          check=True)
+            model = json.loads(result.stdout)["model"]
+            self.assertEqual(model["metadata"]["language"], lang)
+            self.assertEqual(model["sources"][0]["sha256"], sha256(source.read_bytes()).hexdigest())
+            self.assertNotIn("maxLength", model["form"]["items"][-1])
+            for token in (b"helsenorge", b"structor", b"refero", b"authoring_", b"sdf_"):
+                self.assertNotIn(token, result.stdout.lower())
+
+    def test_structor_replay(self):
+        cases = EX / "authoring"
+        source, edited = cases / "short-input.json", cases / "short-output.json"
+        run = [*TOOL, "authoring", source, "--re-export", edited, *OPTIONS]
+        before = read(source)
+        self.assertEqual([e["resource"] for e in before["entry"]],
+                         [read(EX / tag / "questionnaire.json") for tag in ("nb", "nn", "en")])
+        result = call(run)
+        self.assertEqual(result.returncode, 2)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["sourceSha256"], sha256(source.read_bytes()).hexdigest())
+        self.assertEqual(report["reExportSha256"], sha256(edited.read_bytes()).hexdigest())
+        self.assertEqual(report["status"], "blocked")
+        self.assertNotIn("questionnaire", report)
+        self.assertEqual([i["code"] for i in report["issues"]].count("AUTHORING_VARIANT_MISSING"), 2)
+        self.assertFalse(report["productionReady"] or report["profileAsserted"])
+        with TemporaryDirectory() as work:
+            saved = Path(work) / "report.json"
+            saved.write_bytes(result.stdout)
+            replay = call([*run, "--verify", saved, "--output", "markdown"])
+            self.assertEqual(replay.returncode, 2)
+            self.assertIn(b"AUTHORING_SECURITY_CHANGED", replay.stdout)
+            self.assertNotIn(b"example.org", replay.stdout)
+            changed = Path(work) / "edited.json"
+            changed.write_bytes(edited.read_bytes() + b"\n")
+            failure = call([*TOOL, "authoring", source, "--re-export", changed, *OPTIONS, "--verify", saved])
+            self.assertEqual((failure.returncode, failure.stdout, failure.stderr), (3, b"", b"HN_REPLAY\n"))
+        for args in ([*TOOL, "authoring", source, *OPTIONS], [*run, "--re-export", edited],
+                     [*run, "--output", "questionnaire"], [*run, "--response", edited]):
+            rejected = call(args)
+            self.assertEqual((rejected.returncode, rejected.stdout), (3, b""))
 
     def test_follow_up_route(self):
         # Construct a separate local case. The checked-in Task refers to a workshop form.

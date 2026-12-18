@@ -1,0 +1,191 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "packages": [
+    {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+    },
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    }
+  ],
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "questionnaire": "required",
+  "runs": [
+    {
+      "check": "original",
+      "explicitProfile": null,
+      "totals": {
+        "fixture": {
+          "cases": 2,
+          "fatal": 0,
+          "error": 0,
+          "warning": 2,
+          "information": 0
+        },
+        "negative": {
+          "cases": 1,
+          "fatal": 0,
+          "error": 1,
+          "warning": 1,
+          "information": 0
+        }
+      },
+      "cases": [
+        {
+          "case": "form",
+          "kind": "fixture",
+          "validatedBytesSha256": "b7baf6914192fb3b4a588f4cbd0d66d787f2275bc4e56c47dcbf6dbee2175213",
+          "expectedWarnings": {
+            "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": "Questionnaire"
+          },
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "fresh",
+          "kind": "fixture",
+          "validatedBytesSha256": "b1700a2321d51b608ff33ad94c876d2218b643d2c9401abd3eca0e36377409f7",
+          "expectedWarnings": {
+            "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": "QuestionnaireResponse"
+          },
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-type",
+          "kind": "negative",
+          "validatedBytesSha256": "d65268e2ec9d893c051a0bf5d25eaaeeef72b6ec68a201f7e7f6df2ba1e6015a",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_WrongType",
+              "expression": "QuestionnaireResponse.item[0].item[0].item[0].answer[0].value.ofType(string)"
+            }
+          ],
+          "expectedWarnings": {
+            "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": "QuestionnaireResponse"
+          },
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_WrongType": 1,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    },
+    {
+      "check": "reexported",
+      "explicitProfile": null,
+      "totals": {
+        "fixture": {
+          "cases": 2,
+          "fatal": 0,
+          "error": 0,
+          "warning": 4,
+          "information": 0
+        },
+        "negative": {
+          "cases": 1,
+          "fatal": 0,
+          "error": 1,
+          "warning": 1,
+          "information": 0
+        }
+      },
+      "cases": [
+        {
+          "case": "form",
+          "kind": "fixture",
+          "validatedBytesSha256": "904eb5dec45152c9c971e8d80af5cdff71405a010ed5bfb0d3cb339802ab6705",
+          "containerSha256": "9a08b872091fc666dd8ce5ccc7e15ce049de04579541625052838906c016eb36",
+          "expectedWarnings": {
+            "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": "Questionnaire",
+            "UNKNOWN_CODESYSTEM": "Questionnaire.meta.security[0].system",
+            "Terminology_TX_NoValid_13": "Questionnaire.meta.security[0]"
+          },
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1,
+            "warning/security-label-binding": 1,
+            "warning/unknown-code-system": 1
+          }
+        },
+        {
+          "case": "fresh",
+          "kind": "fixture",
+          "validatedBytesSha256": "b1700a2321d51b608ff33ad94c876d2218b643d2c9401abd3eca0e36377409f7",
+          "expectedWarnings": {
+            "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": "QuestionnaireResponse"
+          },
+          "matchedExpectation": true,
+          "messages": {
+            "warning/dom-6": 1
+          }
+        },
+        {
+          "case": "wrong-type",
+          "kind": "negative",
+          "validatedBytesSha256": "d65268e2ec9d893c051a0bf5d25eaaeeef72b6ec68a201f7e7f6df2ba1e6015a",
+          "expectedErrors": [
+            {
+              "id": "Questionnaire_QR_Item_WrongType",
+              "expression": "QuestionnaireResponse.item[0].item[0].item[0].answer[0].value.ofType(string)"
+            }
+          ],
+          "expectedWarnings": {
+            "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": "QuestionnaireResponse"
+          },
+          "matchedExpectation": true,
+          "messages": {
+            "error/Questionnaire_QR_Item_WrongType": 1,
+            "warning/dom-6": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -66,3 +66,18 @@ Both commands exit 2 and return blocked reports. The first reports a versioned c
 | Exit status | 0 review, 2 blocked report, 3 invalid invocation/input file, failed verification or refused export. Build or process failure can exit 1. Never consume a failed target. |
 
 See [Java, Node.js and .NET examples](../../examples/helsenorge-clients/), [loopback operation fields](../mappings/workbench-operations.md) and [independent tests](../research/milestone9-validation.md).
+
+## Compare a Structor export
+
+Use this action only for Helsenorge authoring. A Norwegian language tag, Norwegian OID or no-basis profile never selects it. Keep both original files, including the language variants. From the repository root run the following with the core already built.
+
+```bash
+cases=examples/helsenorge/authoring
+python3 scripts/helsenorge.py authoring "$cases/short-input.json" \
+  --re-export "$cases/short-output.json" --release 4.0.1 --mode extended \
+  --date 2026-12-18 --output markdown
+```
+
+Expect exit 2. Only one of three variants survived. The report locates two missing languages and an added access classification. Repeat with `regional-input.json` and `regional-output.json` to see how all translations can survive while technical names and access metadata change. The [authoring specification](../mappings/helsenorge-authoring.md) explains the other examples, including colliding codes in different systems. Keep any module provenance and translation approvals outside the editor.
+
+Try the [captured fresh response](../../examples/helsenorge/authoring/fresh-response.json) with the original Bokmål form using `response`. Expect a missing version in the reference and a warning about Boolean intent. The [HL7 checks](../research/helsenorge-validation.md) explain how the same pair can pass base validation. No comparison authorizes clinical extraction or dispatch.

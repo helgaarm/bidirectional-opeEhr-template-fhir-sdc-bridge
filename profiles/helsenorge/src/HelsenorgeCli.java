@@ -13,9 +13,9 @@ public final class HelsenorgeCli {
 
     public static void main(String[] args) {
         try {
-            if (args.length != 10) throw new IllegalArgumentException();
+            if (args.length != 11) throw new IllegalArgumentException();
             var request = new Helsenorge.Request(args[0], args[1], args[2], args[3], read(args[4]),
-                    read(args[5]), args[6].isEmpty() ? null : args[6], read(args[7]));
+                    read(args[5]), args[6].isEmpty() ? null : args[6], read(args[7]), read(args[10]));
             var report = Helsenorge.run(request);
             byte[] saved = Conversions.compact(report);
             if (!args[9].isEmpty() && !java.util.Arrays.equals(saved, read(args[9]))) {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react"
 import {
-  Braces, ClipboardList, FileSearch, Languages, Layers, ListChecks,
+  Braces, ClipboardList, FileSearch, GitCompareArrows, Languages, Layers, ListChecks,
   LoaderCircle, MessagesSquare, PackageOpen, RefreshCw,
 } from "lucide-react"
 import { QuestionnairePreview } from "../preview/QuestionnairePreview"
@@ -10,7 +10,9 @@ import { languages, release, review, type Language, type Mode, type Request, typ
 import "./panel.css"
 
 type Props = { source?: string; release?: string; mode?: Mode; date: string }
-const workflows = [["Web Template", Layers], ["Questionnaire", ClipboardList], ["Task / Bundle", PackageOpen]] as const
+const workflows = [
+  ["Web Template", Layers], ["Questionnaire", ClipboardList], ["Authoring", GitCompareArrows], ["Task / Bundle", PackageOpen],
+] as const
 type Workflow = typeof workflows[number][0]
 
 // Display strings only. The answer values and reviewed form bytes stay unchanged.
@@ -31,8 +33,9 @@ function Check({ request, children }: { request: Request; children: (result: Rev
       failure => {
         if (!current) return
         const limit = request.action === "task" ? "1 MiB" : "256 KiB"
-        const error = failure instanceof Error && failure.message === "INPUT_LIMIT"
-          ? `Choose a non-empty JSON file up to ${limit}. (INPUT_LIMIT)` : diagnostic(failure)
+        const code = failure instanceof Error && failure.message
+        const error = code === "INPUT_LIMIT" ? `Choose a non-empty JSON file up to ${limit}. (INPUT_LIMIT)`
+          : code === "INVALID_REPLY" ? "The local report could not be verified. (INVALID_REPLY)" : diagnostic(failure)
         setState({ request, error })
       },
     )
@@ -64,7 +67,8 @@ function Response({ form, preview }: { form: Review; preview: string | null }) {
   return <section className="hn-response" aria-label="Response check">
     <div className="hn-card hn-pad">
       <h3>Check a QuestionnaireResponse</h3>
-      <p>{choice === "preview" ? "Enter synthetic answers in Preview. The in-progress draft omits subject and language." :
+      <p>{choice === "untouched" ? "In this synthetic Refero test, the untouched Bokmål form produced false automatically. The response omits the form version and language." :
+        choice === "preview" ? "Enter synthetic answers in Preview. The in-progress draft omits subject and language." :
         "Use a synthetic response for the exact version and language of this form."}</p>
       <form className="hn-controls" onChange={() => submit(undefined)} onSubmit={e => {
         e.preventDefault()
@@ -76,6 +80,7 @@ function Response({ form, preview }: { form: Review; preview: string | null }) {
             <option value="upload">Upload R4 response</option>
             {Object.entries(languages).map(([key, language]) =>
               <option key={key} value={key}>Follow-up example · {language}</option>)}
+            <option value="untouched">Refero example · Untouched form</option>
           </select>
         </label>
         {choice === "upload" && <Upload label="Response file" select={select} />}
@@ -105,7 +110,8 @@ function Output({ result }: { result: Review }) {
     ["Response", MessagesSquare, !!form || action === "inspect"],
     ["Files", Braces, true],
   ] as const
-  const label = action === "task" ? "Task inspection" : target ? "Questionnaire draft" : "Questionnaire review"
+  const label = action === "task" ? "Task inspection" : action === "authoring" ? "Authoring comparison"
+    : target ? "Questionnaire draft" : "Questionnaire review"
   const identity = form && typeof form.url === "string" ? form.url +
     (typeof form.version === "string" ? "|" + form.version : "") : ""
   return <>
@@ -143,7 +149,50 @@ function Output({ result }: { result: Review }) {
   </>
 }
 
-function Inputs({ workflow, active }: { workflow: Workflow; active: Props }) {
+function Authoring({ date, mode = "extended" }: Props) {
+  const [pair, choose] = useState("short")
+  const [source, selectSource] = useState<File>()
+  const [reExport, selectExport] = useState<File>()
+  const [request, submit] = useState<Request>()
+  const sample = useMemo<Request | undefined>(() => {
+    if (pair !== "upload") return { date, mode, action: "authoring",
+      source: { sample: "hn-" + pair + "-input" }, reExport: { sample: "hn-" + pair + "-output" } }
+  }, [date, mode, pair])
+  const check = sample || request
+  return <>
+    <form className="hn-card hn-pad" onChange={() => submit(undefined)} onSubmit={e => {
+      e.preventDefault()
+      if (source && reExport && !sample) submit({ date, mode, action: "authoring", source, reExport })
+    }}>
+      <h3>Compare a form before and after editing</h3>
+      <p>Use an R4 Questionnaire or a Structor searchset Bundle for each file. Inspect attached Task collections separately in Task / Bundle.</p>
+      <div className="hn-controls">
+        <label>Files to compare
+          <select value={pair} onChange={e => { choose(e.target.value); selectSource(undefined); selectExport(undefined) }}>
+            <option value="short">Example · Missing language variants</option>
+            <option value="regional">Example · Regional language tags</option>
+            <option value="versions">Example · Mixed form versions</option>
+            <option value="collision">Example · Same code in two systems</option>
+            <option value="distinct">Example · Distinct option codes</option>
+            <option value="upload">Upload two files</option>
+          </select>
+        </label>
+      </div>
+      {!sample && <div className="hn-controls hn-pair">
+        <Upload label="Original file" select={selectSource} />
+        <Upload label="Re-exported file" select={selectExport} />
+        <button className="btn primary" disabled={!source || !reExport || !!request}>
+          <GitCompareArrows aria-hidden />Compare files
+        </button>
+      </div>}
+      <p>{sample ? "These synthetic examples use saved Structor inputs and outputs. The comparison runs locally." :
+        "Synthetic UTF-8 JSON only · 256 KiB per file. Changing a file clears the report."}</p>
+    </form>
+    {check && <Check request={check}>{result => <Output result={result} />}</Check>}
+  </>
+}
+
+function Inputs({ workflow, active }: { workflow: Exclude<Workflow, "Authoring">; active: Props }) {
   const task = workflow === "Task / Bundle"
   const template = workflow === "Web Template"
   const current = active.release === release && active.source
@@ -236,6 +285,6 @@ export function HelsenorgePanel(active: Props) {
           aria-pressed={workflow === name} onClick={() => choose(name)}><Icon size={16} aria-hidden />{name}</button>)}
       </div>
     </header>
-    <Inputs key={workflow} workflow={workflow} active={active} />
+    {workflow === "Authoring" ? <Authoring {...active} /> : <Inputs key={workflow} workflow={workflow} active={active} />}
   </div>
 }

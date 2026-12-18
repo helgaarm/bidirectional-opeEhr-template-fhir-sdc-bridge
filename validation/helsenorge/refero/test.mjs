@@ -1,8 +1,16 @@
-import { build } from "vite"
+import { build, normalizePath } from "vite"
 import { chromium } from "playwright-core"
 import { readFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
+import { join } from "node:path"
 import assert from "node:assert/strict"
+
+const structor = process.argv[2] === "--structor"
+assert.deepEqual(process.argv.slice(2), structor ? ["--structor"] : [])
+const root = structor ? join(import.meta.dirname, "structor") : import.meta.dirname
+const rendererDir = join(root, "node_modules/@helsenorge/refero")
+const { version } = JSON.parse(await readFile(join(rendererDir, "package.json")))
+assert.equal(version, structor ? "24.1.2" : "26.0.14")
 
 const fixtures = {
   nb: ["b7baf6914192fb3b4a588f4cbd0d66d787f2275bc4e56c47dcbf6dbee2175213", "a459e1ca10f6e2639cc649502c3118e0e3e7d752d7dbb567023162e9c21727c8"],
@@ -10,14 +18,20 @@ const fixtures = {
   en: ["aa57fb048204925c93d2efe8fc0aab5581c7f464f62b9f345b7971847f1875cf", "998d6e7b931e484b662fd844ea5296cdef236fbcf65f14767277e697ef5e3b7b"]
 }
 
-async function readFixture(language, name, digest) {
-  const bytes = await readFile(new URL(`../../../examples/helsenorge/${language}/${name}.json`, import.meta.url))
+async function readFixture(folder, name, digest) {
+  const bytes = await readFile(new URL(`../../../examples/helsenorge/${folder}/${name}.json`, import.meta.url))
   assert.equal(createHash("sha256").update(bytes).digest("hex"), digest, "Unexpected fixture bytes")
-  return JSON.parse(bytes)
+  return bytes.toString("utf8")
 }
 
 // Keep the complete renderer, including its worker and stylesheet, in memory.
 const [bundle] = await build({
+  root,
+  // Resolve the shared host against the optional renderer's own React tree.
+  resolve: structor ? {
+    dedupe: ["@helsenorge/refero", "react", "react-dom", "react-redux", "redux"],
+    alias: { "@helsenorge/datepicker/components/DatePicker/": "@helsenorge/datepicker/components/DatePicker" },
+  } : undefined,
   configFile: false,
   publicDir: false,
   envDir: false,
@@ -29,7 +43,7 @@ const [bundle] = await build({
   define: { "process.env.NODE_ENV": '"production"' },
   build: {
     write: false,
-    lib: { entry: "mount.jsx", formats: ["es"] },
+    lib: { entry: join(import.meta.dirname, "mount.jsx"), formats: ["es"] },
     rolldownOptions: {
       output: { codeSplitting: false },
       onwarn(warning, log) {
@@ -39,6 +53,8 @@ const [bundle] = await build({
     },
   },
 })
+const entry = bundle.output.find(file => file.isEntry)
+assert(entry.moduleIds.includes(normalizePath(join(rendererDir, "refero.es.js"))), "Wrong Refero bundle")
 
 async function openRenderer(browser) {
   const context = await browser.newContext({ offline: true, serviceWorkers: "block" })
@@ -52,7 +68,7 @@ async function openRenderer(browser) {
         script-src 'self' data: blob:; worker-src blob: data:">
       <link rel="stylesheet" href="/style.css"><div id="test"></div>
       <script type="module" src="/mount.js"></script>`]],
-    [origin + "mount.js", ["text/javascript", bundle.output.find(file => file.isEntry).code]],
+    [origin + "mount.js", ["text/javascript", entry.code]],
     [origin + "style.css", ["text/css", bundle.output.find(file => file.fileName.endsWith(".css")).source]],
   ])
   let errors = 0
@@ -109,6 +125,7 @@ function scenarios(q, qr) {
   const fresh = { flag: false, comment: null }
   return [
     { name: "new", initial: fresh },
+    { name: "new-sync", sync: true, initial: fresh },
     { name: "sparse", qr, initial: { flag: true } },
     { name: "sparse-sync", qr, sync: true, initial: { flag: true, comment: null } },
     { name: "missing", qr: missing, initial: { comment: "Test" } },
@@ -148,10 +165,15 @@ function verifyResponse(state, q, qr, expected) {
   assert.equal(items.length, 0)
 }
 
+async function render(page, questionnaire, { qr, sync, reuse, language }) {
+  const input = { questionnaire, questionnaireResponse: qr, syncQuestionnaireResponse: sync, language }
+  await page.evaluate(({ input, reuse }) => reuse ? window.rerender(input) : window.mount(input), { input, reuse })
+  await page.waitForFunction(() => window.rendered && !!window.currentResponse())
+  return page.evaluate(() => window.currentResponse())
+}
+
 async function exercise(page, q, { qr, sync, initial }) {
-  await page.evaluate(input => window.mount(input),
-    { questionnaire: q, questionnaireResponse: qr, syncQuestionnaireResponse: sync })
-  await page.waitForFunction(() => !!window.currentResponse())
+  await render(page, q, { qr, sync })
   const [flag, comment] = leaves(q)
   const box = page.getByRole("checkbox", { name: flag.text, exact: true })
   const text = page.getByRole("textbox", { name: comment.text, exact: true })
@@ -196,15 +218,69 @@ async function exercise(page, q, { qr, sync, initial }) {
   }
 }
 
+async function lifecycle(browser, { nb, en }) {
+  const { q, qr } = nb
+  const regional = JSON.parse(await readFixture("authoring", "regional-output",
+    "9a08b872091fc666dd8ce5ccc7e15ce049de04579541625052838906c016eb36"))
+  const fresh = await readFixture("authoring", "fresh-response",
+    "b1700a2321d51b608ff33ad94c876d2218b643d2c9401abd3eca0e36377409f7")
+  const { page, close } = await openRenderer(browser)
+  for (const form of [q, regional.entry[0].resource]) {
+    const response = await render(page, form, { sync: true })
+    assert.equal(JSON.stringify(response), fresh)
+  }
+  console.log("Bokmål fresh sync matched the saved response before and after Structor re-export")
+
+  const preset = structuredClone(q)
+  delete preset.id
+  preset.url += "-initial"
+  leaves(preset)[0].initial = [{ valueBoolean: true }]
+  const negative = structuredClone(qr)
+  negative.questionnaire = preset.url + "|" + preset.version
+  leaves(negative)[0].answer[0].valueBoolean = false
+  const missing = structuredClone(negative)
+  delete missing.item
+  const blank = structuredClone(negative)
+  delete leaves(blank)[0].answer
+  // Check the displayed state separately. A checked control can lack an answer.
+  for (const { input, sync, flag, checked } of [
+    { flag: true, checked: true },
+    { input: negative, sync: true, flag: false, checked: false },
+    { input: missing, sync: true, flag: true, checked: true },
+    { input: blank, sync: true, flag: null, checked: true },
+  ]) {
+    const state = await render(page, preset, { qr: input, sync })
+    verifyResponse(state, preset, input, { flag, comment: null })
+    assert.equal(await page.getByRole("checkbox").isChecked(), checked)
+  }
+  console.log("Initial true, explicit false, missing items and checked but unanswered item reproduced")
+
+  const english = { qr: en.qr, sync: false, reuse: true }
+  assert.deepEqual(await render(page, q, { qr, sync: false }), qr)
+  assert.deepEqual(await render(page, en.q, english), qr)
+  assert.deepEqual(await render(page, en.q, { ...english, language: "en-GB" }), en.qr)
+  console.log("Same store retained Bokmål until the language prop changed")
+
+  const before = page.workers().length
+  assert.equal(before, structor ? 0 : 1)
+  await exercise(page, q, { initial: { flag: false, comment: null } })
+  if (!page.workers().length) await page.waitForEvent("worker")
+  assert.equal(page.workers().length, 1)
+  console.log("Workers before and after editing", before, page.workers().length)
+  await close()
+}
+
 const browser = await chromium.launch({ executablePath: process.env.BRIDGE_CHROMIUM || "/usr/bin/chromium" })
 try {
-  console.log("Chromium", browser.version())
+  console.log("Refero", version, "Chromium", browser.version())
   let passed = 0
+  const pairs = {}
   for (const [language, [qHash, qrHash]] of Object.entries(fixtures)) {
-    const q = await readFixture(language, "questionnaire", qHash)
-    const qr = await readFixture(language, "response", qrHash)
+    const q = JSON.parse(await readFixture(language, "questionnaire", qHash))
+    const qr = JSON.parse(await readFixture(language, "response", qrHash))
     assert.equal(q.language, language)
     assert.equal(qr.language, language)
+    pairs[language] = { q, qr }
     const renderer = await openRenderer(browser)
     for (const scenario of scenarios(q, qr)) {
       console.log(language, scenario.name)
@@ -213,6 +289,7 @@ try {
     }
     await renderer.close()
   }
+  await lifecycle(browser, pairs)
   console.log(passed, "Refero scenarios passed")
 } finally {
   await browser.close()

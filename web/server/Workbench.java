@@ -127,13 +127,14 @@ public final class Workbench {
     }
 
     private static byte[] helsenorge(JsonNode command) {
-        fields(command, "op", "action", "release", "mode", "date", "source", "mapping", "language", "response");
+        fields(command, "op", "action", "release", "mode", "date", "source", "mapping", "language", "response", "reExport");
         String action = option(command, "action");
         var request = new Helsenorge.Request(action, option(command, "release"), option(command, "mode"),
                 option(command, "date"), document(command.path("source"), action.equals("task") ? JsonIO.MAX_BYTES : DEFINITION),
                 command.has("mapping") ? document(command.get("mapping"), DEFINITION) : null,
                 command.has("language") ? option(command, "language") : null,
-                command.has("response") ? document(command.get("response"), DEFINITION) : null);
+                command.has("response") ? document(command.get("response"), DEFINITION) : null,
+                command.has("reExport") ? document(command.get("reExport"), DEFINITION) : null);
         var report = Helsenorge.run(request);
         byte[] saved = compact(report);
         return reply(saved, report.has("questionnaire") ? new String(Helsenorge.export(request, saved), UTF_8) : "",

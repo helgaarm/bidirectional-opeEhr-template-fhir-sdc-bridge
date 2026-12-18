@@ -19,20 +19,25 @@ import static org.openehr.bridge.JsonIO.MAPPER;
 public final class Helsenorge {
     private Helsenorge() {}
 
-    public static final String ENGINE = "helsenorge-review-1.0.0";
+    public static final String ENGINE = "helsenorge-review-1.1.0";
     static final int LIMIT = 256 * 1024;
     private static final Path PROFILE = Path.of("profiles/helsenorge");
-    private static final String POLICY = "b64e498fbb0a72c312c22978b1ba90bd417b2cd11ff70c54725b801e2dfa3725";
+    private static final String POLICY = "b8cf83e72c85e66e5754545fce32417d1c89ec3c7637aad9b83c5c17b240904d";
 
     public record Request(String action, String release, String mode, String date, byte[] source,
-                          byte[] mapping, String language, byte[] response) {
+                          byte[] mapping, String language, byte[] response, byte[] reExport) {
+        public Request(String action, String release, String mode, String date, byte[] source,
+                       byte[] mapping, String language, byte[] response) {
+            this(action, release, mode, date, source, mapping, language, response, null);
+        }
         public Request {
             boolean prepare = "project".equals(action) || "localize".equals(action);
-            if (action == null || !Set.of("project", "localize", "inspect", "response", "task").contains(action)
+            if (action == null || !Set.of("project", "localize", "inspect", "response", "task", "authoring").contains(action)
                     || !"4.0.1".equals(release) || !("extended".equals(mode) || "strict".equals(mode))
                     || prepare != (mapping != null) || prepare != (language != null)
                     || language != null && !HelsenorgeForms.language(language)
                     || "response".equals(action) != (response != null)
+                    || "authoring".equals(action) != (reExport != null)
                     || date == null || !date.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))
                 throw new IllegalArgumentException("HN_REQUEST");
             try {
@@ -43,6 +48,7 @@ public final class Helsenorge {
             source = snapshot(source, "task".equals(action) ? JsonIO.MAX_BYTES : LIMIT);
             if (mapping != null) mapping = snapshot(mapping, LIMIT);
             if (response != null) response = snapshot(response, LIMIT);
+            if (reExport != null) reExport = snapshot(reExport, LIMIT);
         }
         private static byte[] snapshot(byte[] data, int limit) {
             if (data == null || data.length == 0 || data.length > limit) throw new IllegalArgumentException("HN_SIZE");
@@ -51,6 +57,7 @@ public final class Helsenorge {
         public byte[] source() { return source.clone(); }
         public byte[] mapping() { return mapping == null ? null : mapping.clone(); }
         public byte[] response() { return response == null ? null : response.clone(); }
+        public byte[] reExport() { return reExport == null ? null : reExport.clone(); }
     }
 
     private static ObjectNode policy() {
@@ -100,10 +107,12 @@ public final class Helsenorge {
         report.set("policy", policy());
         if (request.mapping != null) report.put("mappingSha256", sha256(request.mapping));
         if (request.response != null) report.put("responseSha256", sha256(request.response));
+        if (request.reExport != null) report.put("reExportSha256", sha256(request.reExport));
         if (request.language != null) report.put("requestedLanguage", request.language);
         report.put("id", "hn-" + sha256(compact(report)));
         try {
             switch (request.action) {
+                case "authoring" -> HelsenorgeAuthoring.compare(request.source, request.reExport, check);
                 case "task" -> check.include("task", "source", HelsenorgeTasks.inspect(JsonIO.parseDefinition(request.source)));
                 case "inspect", "response" -> {
                     var q = JsonIO.parseDefinition(request.source);
@@ -198,8 +207,15 @@ public final class Helsenorge {
                 .append("Synthetic review only. No profile assertion, clinical approval or submission. ")
                 .append("Independent validation is separate.\n\n");
         for (String field : java.util.List.of("sourceSha256", "mappingSha256", "baseQuestionnaireSha256",
-                "responseSha256", "targetSha256"))
+                "responseSha256", "reExportSha256", "targetSha256"))
             if (report.has(field)) out.append("- ").append(field).append(" ").append(report.get(field).asText()).append('\n');
+        if (report.has("authoring")) {
+            var summary = report.path("authoring");
+            out.append("\nStructor comparison for Helsenorge. Original forms: ")
+                    .append(summary.path("sourceVariants").size()).append(". Re-exported forms: ")
+                    .append(summary.path("reExportVariants").size()).append(".\n")
+                    .append("An editor bundle cannot authorize access or replace a Task submission.\n");
+        }
         if (report.has("projection")) {
             var coverage = report.at("/projection/coverage/structural");
             out.append("\nProjected ").append(coverage.path("projected").asInt())

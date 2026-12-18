@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through Milestone 9 is authorized. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [Norwegian profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. Milestone 10 requires separate authorization.
+Work through the Milestone 10 assessment is authorized. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -29,9 +29,9 @@ Work through Milestone 9 is authorized. See [current status](../../PROJECT_STATU
 | P2 SEM-2 | 7 | [Optional local ranking](../mappings/semantic-advice.md), minimized features, injection controls and [provider-independent replay](../research/milestone7-validation.md) | SEM-1 |
 | P1 WEB-1 | 8 | [Local host](../../web/server/README.md), [model and identifier inspection](../tutorials/milestone8-workbench.md), [semantic review](../mappings/workbench-review.md), reports and exact downloads | M2–M7 contracts |
 | P1 WEB-2 | 8 | [Bounded renderer](../mappings/workbench-renderer.md), [fresh return comparison](../mappings/workbench-comparison.md) and [browser and independent checks](../research/milestone8-validation.md) | SDC-1/2/3 |
-| P1 NO-1 | 9 | [Isolated policy and package locks](../research/helsenorge-packages.md), [Norwegian evidence](../research/norwegian-modelling.md) and [translation checks](../mappings/helsenorge.md) | Generic R4 projection, form identities and source evidence |
-| P1 NO-2 | 9 | [Bokmål, Nynorsk and English demo](../mappings/helsenorge-panel.md), versioned response checks, Task routing and [independent tests](../research/milestone9-validation.md) | NO-1, WEB-1/2 |
-| P0 NO-GATE | Before any NHN delivery | Confirm accepted profiles, reconcile defects, check actual filler, access, transport, clinical wording and terminology rights. No delivery approved. | Owner and NHN |
+| P1 HN-1 | 9 | [Isolated policy and package locks](../research/helsenorge-packages.md), [Norwegian evidence](../research/norwegian-modelling.md) and [translation checks](../mappings/helsenorge.md) | Generic R4 projection, form identities and source evidence |
+| P1 HN-2 | 9 | [Bokmål, Nynorsk and English demo](../mappings/helsenorge-panel.md), versioned response checks, Task inspection, [authoring comparisons](../mappings/helsenorge-authoring.md) and [independent tests](../research/milestone9-validation.md) | HN-1, WEB-1/2 |
+| P0 HN-GATE | Before any NHN delivery | Confirm accepted profiles, reconcile defects, check actual filler, access, transport, clinical wording and terminology rights. No delivery approved. | Owner and NHN |
 | P0 PROD-1 | 10 | Security, performance, dependency and licence scans, SBOM, reproducible container builds, offline package locking | Supported feature matrix |
 | P0 PROD-2 | 10 | EHRbase/FHIR validator/renderer Docker demonstration; synthetic end-to-end store/retrieve/prepopulate, independent clinical review | DATA/SDC/WEB |
 | P0 PROD-3 | 10 | Conformance claims reviewed per feature, operational runbooks, release readiness review; owner approval before release | PROD-1/2 |

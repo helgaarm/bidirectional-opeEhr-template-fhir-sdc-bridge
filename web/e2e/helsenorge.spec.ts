@@ -70,10 +70,25 @@ test("check the exact preview, invalidate edits and flag a different variant on 
     sourceSha256: hash(await raw("nb/questionnaire")) })
   await expect(page.getByText("QR_LANGUAGE_UNAVAILABLE", { exact: true })).toBeVisible()
   await expect(page.getByText("QR_SUBJECT_UNAVAILABLE", { exact: true })).toBeVisible()
+  await expect(page.getByText("QR_BOOLEAN_INTENT_UNVERIFIED", { exact: true })).toBeVisible()
+  await expect(page.getByText(/Refero could set false automatically/)).toBeVisible()
   await button(page, "Preview").click()
   await page.getByLabel("Andre kommentarer").fill("Synthetic comment")
+  await radios.getByLabel("Ikke besvart").check()
   await button(page, "Response").click()
   await expect(button(page, "Response result")).toHaveCount(0)
+  await button(page, "Check response").click()
+  await expect(page.getByText("QR_BOOLEAN_UNANSWERED", { exact: true })).toBeVisible(ready)
+  await expect(page.getByText("QR_BOOLEAN_INTENT_UNVERIFIED", { exact: true })).toHaveCount(0)
+  await page.getByLabel("Response source").selectOption("untouched")
+  await expect(button(page, "Response result")).toHaveCount(0)
+  await expect(page.getByText(/untouched Bokmål form produced false automatically/)).toBeVisible()
+  await button(page, "Check response").click()
+  await expect(page.getByText("QR_QUESTIONNAIRE", { exact: true })).toBeVisible(ready)
+  await expect(page.getByText("QR_BOOLEAN_INTENT_UNVERIFIED", { exact: true })).toBeVisible()
+  expect(JSON.parse(await saved(page, "Response result"))).toMatchObject({
+    status: "blocked", responseSha256: hash(await raw("authoring/fresh-response")),
+  })
   await page.getByLabel("Response source").selectOption("nn")
   await button(page, "Check response").click()
   await expect(page.getByText("QR_LANGUAGE", { exact: true })).toBeVisible(ready)
@@ -148,6 +163,109 @@ test("use the workbench’s R4 source only and reset the panel on model change",
   await expect(page.getByRole("option", { name: "No R4 Questionnaire in workbench" })).toBeDisabled()
   await expect(button(page, "Result JSON")).toHaveCount(0)
   await expect(button(page, "Inspect form")).toBeDisabled()
+})
+
+test("compare synthetic Structor exports with both exact files and all affected locations", async ({ page }) => {
+  await button(page, "Authoring").click()
+  const pair = page.getByLabel("Files to compare")
+  const finding = (code: string) => page.getByRole("listitem").filter({ hasText: code })
+  await expect(finding("AUTHORING_VARIANT_MISSING")).toContainText("source /entry/1/resource/language", ready)
+  await expect(finding("AUTHORING_VARIANT_MISSING")).toContainText("source /entry/2/resource/language")
+  await expect(finding("AUTHORING_SECURITY_CHANGED")).toContainText("reExport /meta/security")
+  await expect(finding("AUTHORING_EXPERIMENTAL_CHANGED")).toBeVisible()
+  for (const name of ["Preview", "Response", "Download draft", "Inspect task"]) {
+    await expect(button(page, name)).toHaveCount(0)
+  }
+  for (const [key, code] of [
+    ["short", "AUTHORING_VARIANT_MISSING"], ["regional", "AUTHORING_NAME_CHANGED"],
+    ["versions", "AUTHORING_MIXED_VERSIONS"], ["collision", "AUTHORING_CODE_COLLISION"],
+    ["distinct", "AUTHORING_INITIAL_SELECTED_CHANGED"],
+  ]) {
+    await pair.selectOption(key)
+    const original = await raw("authoring/" + key + "-input")
+    const edited = await raw("authoring/" + key + "-output")
+    await expect(page.getByText(hash(original), { exact: true })).toBeVisible(ready)
+    await expect(page.getByText(hash(edited), { exact: true })).toBeVisible()
+    await expect(finding(code)).toBeVisible()
+    const report = JSON.parse(await saved(page, "Result JSON"))
+    expect(report).toMatchObject({ action: "authoring", release: "4.0.1", status: "blocked",
+      sourceSha256: hash(original), reExportSha256: hash(edited), productionReady: false, profileAsserted: false })
+    expect(report).not.toHaveProperty("questionnaire")
+    expect(report).not.toHaveProperty("targetSha256")
+    if (key === "collision") {
+      await expect(finding("AUTHORING_DISPLAY_CHANGED")).toBeVisible()
+      await expect(finding("AUTHORING_INITIAL_SELECTED_CHANGED")).toBeVisible()
+    } else if (key === "distinct") {
+      await expect(finding("AUTHORING_DISPLAY_CHANGED")).toHaveCount(0)
+      await expect(finding("AUTHORING_CODE_COLLISION")).toHaveCount(0)
+    }
+  }
+})
+
+test("keep authoring uploads independent, invalidate either change and retain blocked files locally", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const outside: string[] = []
+  page.on("request", request => {
+    if (new URL(request.url()).hostname !== "127.0.0.1") outside.push(request.url())
+  })
+  await button(page, "Authoring").click()
+  await expect(page.getByText("Blocked", { exact: true })).toBeVisible(ready)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const source = page.getByLabel("Original file", { exact: true })
+  const reExport = page.getByLabel("Re-exported file", { exact: true })
+  const compare = button(page, "Compare files")
+  await page.getByLabel("Files to compare").selectOption("upload")
+  await expect(button(page, "Result JSON")).toHaveCount(0)
+  const original = await raw("nb/questionnaire")
+  await reExport.setInputFiles(content(original + "\r\n"))
+  await expect(compare).toBeDisabled()
+  await source.setInputFiles(content(original))
+  await compare.click()
+  await expect(page.getByText("Review required", { exact: true })).toBeVisible(ready)
+  await expect(page.getByText("AUTHORING_MODULE_PROVENANCE_REVIEW", { exact: true })).toBeVisible()
+  await expect(button(page, "Download draft")).toHaveCount(0)
+  expect(JSON.parse(await saved(page, "Result JSON"))).toMatchObject({
+    status: "review", sourceSha256: hash(original), reExportSha256: hash(original + "\r\n"),
+  })
+  const malformed = '{"NO-ECHO":"<img src=https://example.invalid/never-fetch>",}'
+  await reExport.setInputFiles(content(malformed))
+  await expect(button(page, "Result JSON")).toHaveCount(0)
+  await compare.click()
+  await expect(page.getByText("Blocked", { exact: true })).toBeVisible(ready)
+  expect(await saved(page, "Result JSON")).not.toContain("NO-ECHO")
+  await button(page, "Files").click()
+  for (const [label, text] of [["Original file", original], ["Re-exported file", malformed]]) {
+    await page.locator("summary").filter({ hasText: label }).click()
+    expect(await saved(page, "Download " + label.toLowerCase())).toBe(text)
+  }
+  await source.setInputFiles(content("ø".repeat(128 * 1024 + 1)))
+  await expect(button(page, "Result JSON")).toHaveCount(0)
+  await expect(button(page, "Download re-exported file")).toHaveCount(0)
+  await compare.click()
+  await expect(page.getByRole("alert")).toContainText("256 KiB")
+  await source.setInputFiles(content(original))
+  await reExport.setInputFiles(content(" ".repeat(256 * 1024 + 1)))
+  await compare.click()
+  await expect(page.getByRole("alert")).toContainText("256 KiB")
+  await reExport.setInputFiles([])
+  await expect(compare).toBeDisabled()
+  await expect(page.getByRole("alert")).toHaveCount(0)
+  expect(outside).toEqual([])
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
+})
+
+test("refuse an authoring report linked to different re-export bytes", async ({ page }) => {
+  await page.route("**/api/v1/run", async route => {
+    const response = await route.fetch()
+    const reply = await response.json()
+    const report = JSON.parse(reply.result)
+    report.reExportSha256 = report.sourceSha256
+    await route.fulfill({ response, json: { ...reply, result: JSON.stringify(report) } })
+  })
+  await button(page, "Authoring").click()
+  await expect(page.getByRole("alert")).toContainText("INVALID_REPLY", ready)
+  await expect(button(page, "Result JSON")).toHaveCount(0)
+  await expect(button(page, "Files")).toHaveCount(0)
 })
 
 test("show the referenced attached variant and withhold a Bundle with a remote link", async ({ page }) => {

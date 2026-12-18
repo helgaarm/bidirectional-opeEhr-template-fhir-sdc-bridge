@@ -19,6 +19,7 @@ final class HelsenorgeResponse {
     private static final String HL7 = "http://hl7.org/fhir/StructureDefinition/";
     private static final String SDF = "http://ehelse.no/fhir/StructureDefinition/";
     private static final String UCUM = "http://unitsofmeasure.org";
+    private static final int MAX_DEPTH = 8;
     private static final String ID = "[A-Za-z0-9.-]{1,64}";
     private static final String TIME = "([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,9})?";
     private static final String ZONE = "(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))";
@@ -40,7 +41,7 @@ final class HelsenorgeResponse {
 
     private final ArrayNode issues = JsonIO.MAPPER.createArrayNode();
     private final Set<String> ids = new HashSet<>();
-    private boolean blocked, completed;
+    private boolean blocked, completed, unansweredBoolean;
     private int items, answers;
 
     private HelsenorgeResponse() {}
@@ -52,10 +53,15 @@ final class HelsenorgeResponse {
         if (response == null || !"QuestionnaireResponse".equals(response.path("resourceType").textValue()))
             check.error("QR_RESOURCE", "/resourceType");
         if (!check.blocked) {
+            // A fresh renderer QR can contain a Boolean even when the versioned reference is missing.
+            // This observation needs no pairing. Never infer the value's origin or report its polarity.
+            if (hasBooleanAnswer(response.path("item"), 1))
+                check.warn("QR_BOOLEAN_INTENT_UNVERIFIED", "/item");
             check.header(questionnaire, response);
             var definitions = check.definitions(questionnaire.path("item"), "/item", 1);
             if (!check.blocked) {
                 check.scope(definitions, response.path("item"), "/item");
+                if (check.unansweredBoolean) check.warn("QR_BOOLEAN_UNANSWERED", "/item");
                 if (!check.blocked && check.answers == 0) check.gap("QR_NO_ANSWERS", "/item");
             }
         }
@@ -63,6 +69,20 @@ final class HelsenorgeResponse {
         report.set("issues", check.issues);
         if (!check.blocked) report.put("itemCount", check.items).put("answerCount", check.answers);
         return report;
+    }
+
+    // Only follow QR item and answer arrays. Extension values cannot establish an answer.
+    private static boolean hasBooleanAnswer(JsonNode rows, int depth) {
+        if (depth > MAX_DEPTH || !rows.isArray()) return false;
+        for (var row : rows) {
+            if (hasBooleanAnswer(row.path("item"), depth + 1)) return true;
+            var answers = row.path("answer");
+            if (answers.isArray()) for (var answer : answers) {
+                if (answer.path("valueBoolean").isBoolean()
+                        || hasBooleanAnswer(answer.path("item"), depth + 1)) return true;
+            }
+        }
+        return false;
     }
 
     // Pointers contain only fixed field names and array offsets, never supplied keys or identifiers.
@@ -119,6 +139,8 @@ final class HelsenorgeResponse {
         else if (subject.size() != 1 || !text(subject, "reference").matches("Patient/" + ID))
             error("QR_SUBJECT", "/subject");
         if (r.has("authored") && !date(text(r, "authored"), true)) error("QR_AUTHORED", "/authored");
+        if (!blocked && completed && "draft".equals(text(q, "status")))
+            warn("QR_COMPLETED_AGAINST_DRAFT", "/status");
     }
 
     private void metadata(JsonNode meta) {
@@ -155,7 +177,7 @@ final class HelsenorgeResponse {
     // Inspect constraints even on branches absent from this response.
     private Map<String, Item> definitions(JsonNode rows, String p, int depth) {
         var siblings = new LinkedHashMap<String, Item>();
-        if (depth > 8 || !array(rows, 128 - ids.size())) {
+        if (depth > MAX_DEPTH || !array(rows, 128 - ids.size())) {
             formError("QR_FORM_ITEMS", p);
             return siblings;
         }
@@ -309,6 +331,7 @@ final class HelsenorgeResponse {
             Item item = entry.getValue();
             boolean included = present.containsKey(entry.getKey());
             if (enabled(item, present)) {
+                if (!included && item.type().equals("boolean")) unansweredBoolean = true;
                 if (!included && item.source.path("required").booleanValue()) gap("QR_REQUIRED", p);
             } else if (included) error("QR_DISABLED", p);
         }
@@ -316,6 +339,8 @@ final class HelsenorgeResponse {
 
     private void answers(Item item, JsonNode values, String p) {
         if (!array(values, 256 - answers)) {
+            if (item.type().equals("boolean") && (values.isMissingNode() || values.isArray() && values.isEmpty()))
+                unansweredBoolean = true;
             error("QR_ANSWERS", p);
             return;
         }
