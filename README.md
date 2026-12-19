@@ -2,6 +2,8 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
+**[See how to use the bridge](docs/tutorials/using-the-bridge.md)** · Follow a blood pressure field into a FHIR Questionnaire, convert an independent form to a draft openEHR template and try a completed response.
+
 **[Source preview 0.1.0-preview.1](docs/releases/v0.1.0-preview.1.md) · synthetic research only.** Read the [clinical and coding decisions](docs/clinical/disposition.md) before interpreting a conversion. Never submit drafts or transaction Bundles, use patient records or deploy this preview for care.
 
 **Milestone 11 · [Review a synthetic family history](docs/mappings/family-interview.md).** Open **Family history** in the [local workbench](web/server/README.md#build-and-start). Review one to three relatives without confusing a negative answer, a withheld answer and missing details. Both outputs pass through the same 0.3.0 clinical model. The download keeps the data, event assignments and evidence together.
@@ -62,6 +64,8 @@ Conversion reports between openEHR and FHIR include a [FHIR OperationOutcome](co
 Read `report.operationOutcome` on the conversion result. Match `issue[].details.coding[]` by system `https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices`, version `1.0.0` and code `BRIDGE_CONVERSION_REVIEW`. This project code is carried in a standard FHIR issue with severity `warning` and issue type `informational`. It contains no patient data. Always check the result status, losses and validation findings separately.
 
 The [Java, Node.js and .NET clients](examples/notice/) check the exact notice, including the coding system, version and text. The [display catalogue](contracts/conversion-warning-display.json) provides English, Norwegian Bokmål and Norwegian Nynorsk. Only the host presentation changes. The downloadable result keeps its original English notice.
+
+To check the warning independently, [run the HL7 FHIR Validator with the matching R4, R4B or R5 profile](profiles/conversion-warning/README.md). The optional profile checks the exact coding, version and review text. Verify the converted artifact separately.
 
 See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
 

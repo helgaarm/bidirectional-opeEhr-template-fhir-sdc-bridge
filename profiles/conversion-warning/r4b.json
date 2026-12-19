@@ -1,0 +1,88 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "bridge-conversion-warning-r4b",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Bridge conversion warning for FHIR R4B</b> · Draft 1.0.0 · Experimental</p><p>Standalone OperationOutcome with one warning of type informational. Only the prescribed elements are allowed.</p><p>https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices | 1.0.0 | BRIDGE_CONVERSION_REVIEW</p><p>The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.</p></div>"
+  },
+  "url": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-conversion-warning-r4b",
+  "version": "1.0.0",
+  "name": "BridgeConversionWarningR4B",
+  "title": "Bridge conversion warning for FHIR R4B",
+  "status": "draft",
+  "experimental": true,
+  "description": "Check the standalone review notice in an openEHR–FHIR SDC Bridge conversion report.",
+  "fhirVersion": "4.3.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "OperationOutcome",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/OperationOutcome",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "OperationOutcome",
+        "path": "OperationOutcome",
+        "constraint": [
+          {
+            "key": "bridge-1",
+            "severity": "error",
+            "human": "The standalone notice must contain only the required issue, its severity, type, details, single coding and review text, without extra fields or primitive metadata.",
+            "expression": "children().count() = 1 and issue.children().count() = 3 and issue.details.children().count() = 2 and issue.details.coding.children().count() = 3 and issue.severity.children().empty() and issue.code.children().empty() and issue.details.text.children().empty() and issue.details.coding.children().children().empty()"
+          }
+        ]
+      },
+      {
+        "id": "OperationOutcome.issue",
+        "path": "OperationOutcome.issue",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "OperationOutcome.issue.severity",
+        "path": "OperationOutcome.issue.severity",
+        "patternCode": "warning"
+      },
+      {
+        "id": "OperationOutcome.issue.code",
+        "path": "OperationOutcome.issue.code",
+        "patternCode": "informational"
+      },
+      {
+        "id": "OperationOutcome.issue.details",
+        "path": "OperationOutcome.issue.details",
+        "min": 1
+      },
+      {
+        "id": "OperationOutcome.issue.details.coding",
+        "path": "OperationOutcome.issue.details.coding",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "OperationOutcome.issue.details.coding.system",
+        "path": "OperationOutcome.issue.details.coding.system",
+        "min": 1,
+        "patternUri": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices"
+      },
+      {
+        "id": "OperationOutcome.issue.details.coding.version",
+        "path": "OperationOutcome.issue.details.coding.version",
+        "min": 1,
+        "patternString": "1.0.0"
+      },
+      {
+        "id": "OperationOutcome.issue.details.coding.code",
+        "path": "OperationOutcome.issue.details.coding.code",
+        "min": 1,
+        "patternCode": "BRIDGE_CONVERSION_REVIEW"
+      },
+      {
+        "id": "OperationOutcome.issue.details.text",
+        "path": "OperationOutcome.issue.details.text",
+        "min": 1,
+        "patternString": "The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use."
+      }
+    ]
+  }
+}

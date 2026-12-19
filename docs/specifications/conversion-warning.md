@@ -71,13 +71,17 @@ This contract follows `v0.1.0-preview.1`. The six closed result schemas now requ
 
 ## Verification
 
+To check the bridge-specific code, version and wording with HL7 Validator 7.0.10, [select the matching warning profile](../../profiles/conversion-warning/README.md). The [profile checks](../../validation/notice/profile-evidence.json) are separate from the base FHIR results below. Each release rejected all 30 altered notices. The original terminology and narrative warnings remain visible. See [ADR 0030](../adr/0030-warning-profiles.md).
+
 The references are the published [R4](https://hl7.org/fhir/R4/operationoutcome.html), [R4B](https://hl7.org/fhir/R4B/operationoutcome.html) and [R5](https://hl7.org/fhir/R5/operationoutcome.html) specifications, recorded with versions and dates in the [source index](../research/evidence/fhir-sources.csv). See [ADR 0029](../adr/0029-conversion-warning.md) for the scope decision.
 
 With the [locked Java and schema dependencies](../../README.md#run-the-reference-library) and the FHIR cache prepared for the [format checks](../tutorials/milestone4-formats.md), run from the repository root.
 
 ```bash
 python3 -IB validation/notice/test_warning.py -v
+python3 -IB validation/notice/test_profile.py -v
 python3 -IB validation/notice/validate.py
+python3 -IB validation/notice/validate_profile.py
 python3 -IB scripts/core.py test
 python3 -IB validation/notice/check_clients.py
 python3 -IB scripts/helsenorge.py test
@@ -90,4 +94,4 @@ HL7 Validator 7.0.10 checked the standalone notice offline. Every release report
 
 The [release checks](../../validation/notice/evidence.json) also compare the locked core definitions for `OperationOutcome.issue.details`. The binding is `example` in every release. Its example value set is `http://hl7.org/fhir/ValueSet/operation-outcome`. The R4 core includes the terminology.hl7.org system, the R4B core lacks that example value set and the R5 core includes the hl7.org/fhir system. These examples do not assign the bridge code to either HL7 vocabulary.
 
-The [offline test](../../validation/notice/validate.py) changes the project coding version to `1.0.1` and the project code to `OTHER` in separate controls. Neither change produced an additional HL7 finding. Both are refused by the [client tests](../../validation/notice/check_clients.py). Keep the existing URI, including its fragment, and report the unresolved system. A local R4 test with a draft CodeSystem loaded via `-ig` also left that warning in place. No substitution or terminology equivalence is assumed.
+The [base-only test](../../validation/notice/validate.py) changes the project coding version to `1.0.1` and the project code to `OTHER` in separate controls. Neither change produced an additional HL7 finding. Both are refused by the [client tests](../../validation/notice/check_clients.py). Keep the existing URI, including its fragment, and report the unresolved system. A local R4 test with a draft CodeSystem loaded via `-ig` also left that warning in place. No substitution or terminology equivalence is assumed.

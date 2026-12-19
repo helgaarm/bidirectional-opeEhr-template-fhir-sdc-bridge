@@ -93,6 +93,10 @@ jobs:
         run: |
           python3 -IB validation/notice/validate.py > "$RUNNER_TEMP/notice.json"
           cmp validation/notice/evidence.json "$RUNNER_TEMP/notice.json"
+      - name: Validate the warning profiles and isolate terminology lookup from profile checks
+        run: |
+          python3 -IB validation/notice/validate_profile.py > "$RUNNER_TEMP/notice-profiles.json"
+          cmp validation/notice/profile-evidence.json "$RUNNER_TEMP/notice-profiles.json"
       - name: Rebuild SDC inventory and run inspection and validator controls
         run: |
           python3 formats/validation/test_runner.py -v

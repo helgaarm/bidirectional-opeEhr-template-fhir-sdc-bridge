@@ -66,6 +66,7 @@ jobs:
           python3 scripts/conversion-examples.py
           python3 scripts/check-conversion-schema.py -v
           python3 -IB validation/notice/test_warning.py -v
+          python3 -IB validation/notice/test_profile.py -v
           python3 scripts/check-reverse.py -v
 
       - name: Check synthetic CKM number parsing in Java, Node and .NET

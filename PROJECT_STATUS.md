@@ -23,9 +23,15 @@
 
 ## Test results
 
+### Illustration and independent notice profiles on 19 December 2026
+
+The [illustrated guide](docs/tutorials/using-the-bridge.md) covers both model directions and the separate data workflow. The completed measurements example reproduced the expected review and the returned response XML, including the distinction between a zero and an absent count.
+
+[ADR 0030](docs/adr/0030-warning-profiles.md) adds optional validation outside the conversion engine. [HL7 Validator 7.0.10](validation/notice/profile-evidence.json) accepted all three profile definitions and all ten original notice checks, including seven extracted from synthetic reports. It rejected all 30 changed notices per release. A second offline run matched the evidence byte for byte. All ten notice and profile tests, the 29 checks per host language and the 174 readiness tests passed. Production use and bundled distribution remain blocked.
+
 ### Host verification and display languages on 19 December 2026
 
-The [Java, Node.js and .NET examples](examples/notice/) now check the full local notice before reporting its code. All three passed the same 29 cases, including changed coding identities, unexpected text, extra issues and missing fields. All model, data and SDC client comparison scripts passed. [Independent checks](validation/notice/evidence.json) confirmed that HL7 Validator 7.0.10 did not distinguish an altered local code or version in any of the three tested releases. The example value set is absent from the R4B core. Keep those findings visible.
+The [Java, Node.js and .NET examples](examples/notice/) now check the full local notice before reporting its code. All three passed the same 29 cases, including changed coding identities, unexpected text, extra issues and missing fields. All model, data and SDC client comparison scripts passed. [Independent checks](validation/notice/evidence.json) confirmed that base FHIR validation with HL7 Validator 7.0.10 did not distinguish an altered local code or version in any of the three tested releases. The example value set is absent from the R4B core. Keep those findings visible.
 
 The [workbench](docs/specifications/conversion-warning.md#choose-a-display-language) can show a verified projection notice in English, Bokmål or Nynorsk. The Helsenorge panel uses the explicit language tag and checks any nested projection. The generic view stays English. The translations are project examples, subject to language review before adoption. The result, clinical payload and status stay unchanged. Two clean builds reproduced the same workbench, with the previous Java classes and golden output. All 174 readiness tests, five notice contract tests and 35 workbench unit tests passed. All 15 loopback server tests passed with the optional offline readers enabled. The 36-case browser run passed before the final nested-report guard. All 11 Helsenorge browser cases passed after that change, including the additional tampering case.
 
@@ -267,6 +273,8 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 ## Current tasks and next steps
 
 Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Use the [integration checks](examples/notice/) when adopting a new bridge revision. Keep translations outside the replayed result and have the intended audience review them. Do not assume the issuer or the absence of clinical risk from a matching notice.
+
+For independent verification, [select the profile for the host's release](profiles/conversion-warning/README.md). A dictionary alone missed the coding version change. Retain the unresolved system, narrative and R4B example value set warnings. Recheck the controls and profile context on any validator upgrade.
 
 Bjartur coordinates routine revisions and evidence follow-up. Resolve the [G4, G5 and G8 cases](docs/clinical/disposition.md) with the responsible clinical reviewers before using those outputs. The [independent packet](docs/clinical/review.md) stays separate from these engineering decisions. This repository grants no account or task access. Material changes to intended use, clinical authority, security, licensing or architecture remain with the owner.
 

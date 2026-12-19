@@ -53,6 +53,39 @@ def diagnostics(outcome):
     return result
 
 
+def run_validator(folder, version, inputs, *options):
+    """The CLI can exit successfully with validation errors. Demand one outcome per input."""
+    output = folder / "results.json"
+    require(len(inputs) >= 2 and not output.exists(), "Expected a fresh validation batch")
+    subprocess.run(["java", "-Xmx2g", f"-Duser.home={folder}", f"-Djava.io.tmpdir={folder}",
+                    "-Duser.language=en", "-Duser.country=US", "-jar", HL7["JAR"],
+                    "-version", version, "-tx", "n/a", "-no-http-access", *options,
+                    "-output", output.name, *inputs], cwd=folder, timeout=180, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    bundle = json.loads(output.read_bytes(), object_pairs_hook=HL7["unique_object"])
+    output.unlink()
+    require(bundle["resourceType"] == "Bundle" and bundle["type"] == "collection", "Missing validator bundle")
+    results = {}
+    for entry in bundle["entry"]:
+        outcome = entry["resource"]
+        name = HL7["extension"](outcome, "operationoutcome-file", "valueString")
+        require(outcome["resourceType"] == "OperationOutcome" and outcome["issue"]
+                and name in inputs and name not in results, "Unexpected validator outcome")
+        results[name] = outcome
+    require(set(results) == set(inputs), "Missing validator outcome")
+    return results
+
+
+def notice_warnings(version):
+    warnings = [
+        ("warning", HL7["BASE"] + "DomainResource#dom-6", "OperationOutcome"),
+        ("warning", "UNKNOWN_CODESYSTEM_VERSION_NONE", ISSUE + ".details.coding[0].system"),
+    ]
+    if version == "4.3.0":
+        warnings.append(("warning", "Terminology_TX_ValueSet_NotFound", ISSUE + ".details"))
+    return warnings
+
+
 def validate(cache, folder, version, raw):
     FHIR["prepare"](cache, folder, FHIR["packages"](version), None)
     system = details_binding(folder, version)
@@ -60,12 +93,7 @@ def validate(cache, folder, version, raw):
     issue, = notice["issue"]
     require(notice["resourceType"] == "OperationOutcome" and issue["severity"] == "warning"
             and issue["code"] == "informational", "Unexpected conversion warning")
-    warnings = [
-        ("warning", HL7["BASE"] + "DomainResource#dom-6", "OperationOutcome"),
-        ("warning", "UNKNOWN_CODESYSTEM_VERSION_NONE", ISSUE + ".details.coding[0].system"),
-    ]
-    if version == "4.3.0":
-        warnings.append(("warning", "Terminology_TX_ValueSet_NotFound", ISSUE + ".details"))
+    warnings = notice_warnings(version)
 
     (folder / NOTICE.name).write_bytes(raw)
     expected = {NOTICE.name: Counter(warnings)}
@@ -84,19 +112,9 @@ def validate(cache, folder, version, raw):
         (folder / name).write_text(json.dumps(control), encoding="utf-8")
         expected[name] = Counter(warnings)
 
-    subprocess.run(["java", "-Xmx2g", f"-Duser.home={folder}", f"-Djava.io.tmpdir={folder}",
-                    "-jar", HL7["JAR"], "-version", version, "-tx", "n/a", "-no-http-access",
-                    "-output", "results.json", *expected], cwd=folder, timeout=180, check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    # The CLI can exit successfully with validation errors. Match every issue by file.
-    bundle = json.loads((folder / "results.json").read_bytes(), object_pairs_hook=HL7["unique_object"])
-    require(bundle["resourceType"] == "Bundle" and bundle["type"] == "collection", "Missing validator bundle")
-    for entry in bundle["entry"]:
-        outcome = entry["resource"]
-        name = HL7["extension"](outcome, "operationoutcome-file", "valueString")
-        require(name in expected and diagnostics(outcome) == expected.pop(name),
+    for name, outcome in run_validator(folder, version, expected).items():
+        require(diagnostics(outcome) == expected[name],
                 f"Unexpected {version} conversion warning validation results")
-    require(not expected, "Missing validator outcome")
     return {"errors": 0, "warnings": [message for _, message, _ in warnings],
             "missingSeverity": MINIMUM[1], "missingCode": MINIMUM[1],
             "exampleValueSet": VALUE_SET, "exampleSystemInCore": system,

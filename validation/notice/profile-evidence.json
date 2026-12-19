@@ -1,0 +1,398 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "http": false,
+  "terminologyServer": false,
+  "checks": {
+    "4.0.1": {
+      "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-conversion-warning-r4|1.0.0",
+      "profileSha256": "f7ea598cffa73930d087c66f7fb2b09d046f70f86c3bc370239bf052f365eed1",
+      "profileValidation": "All OK",
+      "dictionaryOnly": {
+        "originalSystemResolved": false,
+        "changedCodeDetected": false,
+        "changedVersionDetected": false,
+        "dictionaryWarnings": [],
+        "fragmentlessControlOnly": {
+          "changedCode": "Unknown_Code_in_Version",
+          "changedVersionDetected": false
+        }
+      },
+      "acceptedNoticeSha256": {
+        "contract": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+        "conversion/generated-measurements": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+        "conversion/generated-strict": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+        "reverse/generated-intake": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+        "reverse/generated-strict": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+        "data/measurements/result": "a9761d4d8dcff8dc6768ce580c1d36e3a40a09ce6e7bf4a8d4ed8fd6dbb23f48"
+      },
+      "errorsPerAcceptedNotice": 0,
+      "warningsPerAcceptedNotice": [
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "UNKNOWN_CODESYSTEM_VERSION_NONE"
+      ],
+      "rejectedControls": {
+        "changed-severity": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-severity": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-issue-code": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-issue-code": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-system": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-system": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-version": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-version": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-code": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-code": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-text": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-text": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-issue": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-details": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-coding": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "two-issues": [
+          "Validation_VAL_Profile_Maximum",
+          "#bridge-1"
+        ],
+        "two-codings": [
+          "Validation_VAL_Profile_Maximum",
+          "#bridge-1"
+        ],
+        "changed-fragment": [
+          "_DT_Fixed_Wrong"
+        ],
+        "changed-case": [
+          "_DT_Fixed_Wrong"
+        ],
+        "invisible-suffix": [
+          "_DT_Fixed_Wrong"
+        ],
+        "extra-id": [
+          "#bridge-1"
+        ],
+        "extra-diagnostics": [
+          "#bridge-1"
+        ],
+        "extra-details-id": [
+          "#bridge-1"
+        ],
+        "extra-display": [
+          "#bridge-1"
+        ],
+        "severity-metadata": [
+          "#bridge-1"
+        ],
+        "issue-code-metadata": [
+          "#bridge-1"
+        ],
+        "text-metadata": [
+          "#bridge-1"
+        ],
+        "system-metadata": [
+          "#bridge-1"
+        ],
+        "version-metadata": [
+          "#bridge-1"
+        ],
+        "code-metadata": [
+          "#bridge-1"
+        ]
+      }
+    },
+    "4.3.0": {
+      "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-conversion-warning-r4b|1.0.0",
+      "profileSha256": "296b269ed40ed20402beba7e0b9e6228f6ff8b957d7b716b8f1be747dfc2c243",
+      "profileValidation": "All OK",
+      "dictionaryOnly": {
+        "originalSystemResolved": false,
+        "changedCodeDetected": false,
+        "changedVersionDetected": false,
+        "dictionaryWarnings": [],
+        "fragmentlessControlOnly": {
+          "changedCode": "Unknown_Code_in_Version",
+          "changedVersionDetected": false
+        }
+      },
+      "acceptedNoticeSha256": {
+        "contract": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+        "formats/fhir/generated-intake-r4b": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8"
+      },
+      "errorsPerAcceptedNotice": 0,
+      "warningsPerAcceptedNotice": [
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "UNKNOWN_CODESYSTEM_VERSION_NONE",
+        "Terminology_TX_ValueSet_NotFound"
+      ],
+      "rejectedControls": {
+        "changed-severity": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-severity": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-issue-code": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-issue-code": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-system": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-system": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-version": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-version": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-code": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-code": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-text": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-text": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-issue": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-details": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-coding": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "two-issues": [
+          "Validation_VAL_Profile_Maximum",
+          "#bridge-1"
+        ],
+        "two-codings": [
+          "Validation_VAL_Profile_Maximum",
+          "#bridge-1"
+        ],
+        "changed-fragment": [
+          "_DT_Fixed_Wrong"
+        ],
+        "changed-case": [
+          "_DT_Fixed_Wrong"
+        ],
+        "invisible-suffix": [
+          "_DT_Fixed_Wrong"
+        ],
+        "extra-id": [
+          "#bridge-1"
+        ],
+        "extra-diagnostics": [
+          "#bridge-1"
+        ],
+        "extra-details-id": [
+          "#bridge-1"
+        ],
+        "extra-display": [
+          "#bridge-1"
+        ],
+        "severity-metadata": [
+          "#bridge-1"
+        ],
+        "issue-code-metadata": [
+          "#bridge-1"
+        ],
+        "text-metadata": [
+          "#bridge-1"
+        ],
+        "system-metadata": [
+          "#bridge-1"
+        ],
+        "version-metadata": [
+          "#bridge-1"
+        ],
+        "code-metadata": [
+          "#bridge-1"
+        ]
+      }
+    },
+    "5.0.0": {
+      "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-conversion-warning-r5|1.0.0",
+      "profileSha256": "fa9fe105bebcf5162b65380441a1dc7bc3c826bb49c7fcd7d897730aa6146f51",
+      "profileValidation": "All OK",
+      "dictionaryOnly": {
+        "originalSystemResolved": false,
+        "changedCodeDetected": false,
+        "changedVersionDetected": false,
+        "dictionaryWarnings": [
+          "http://hl7.org/fhir/StructureDefinition/CodeSystem#cnl-1"
+        ],
+        "fragmentlessControlOnly": {
+          "changedCode": "Unknown_Code_in_Version",
+          "changedVersionDetected": false
+        }
+      },
+      "acceptedNoticeSha256": {
+        "contract": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+        "formats/fhir/generated-intake-r5": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8"
+      },
+      "errorsPerAcceptedNotice": 0,
+      "warningsPerAcceptedNotice": [
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "UNKNOWN_CODESYSTEM_VERSION_NONE"
+      ],
+      "rejectedControls": {
+        "changed-severity": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-severity": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-issue-code": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-issue-code": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-system": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-system": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-version": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-version": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-code": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-code": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "changed-text": [
+          "_DT_Fixed_Wrong"
+        ],
+        "missing-text": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-issue": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-details": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "missing-coding": [
+          "Validation_VAL_Profile_Minimum",
+          "#bridge-1"
+        ],
+        "two-issues": [
+          "Validation_VAL_Profile_Maximum",
+          "#bridge-1"
+        ],
+        "two-codings": [
+          "Validation_VAL_Profile_Maximum",
+          "#bridge-1"
+        ],
+        "changed-fragment": [
+          "_DT_Fixed_Wrong"
+        ],
+        "changed-case": [
+          "_DT_Fixed_Wrong"
+        ],
+        "invisible-suffix": [
+          "_DT_Fixed_Wrong"
+        ],
+        "extra-id": [
+          "#bridge-1"
+        ],
+        "extra-diagnostics": [
+          "#bridge-1"
+        ],
+        "extra-details-id": [
+          "#bridge-1"
+        ],
+        "extra-display": [
+          "#bridge-1"
+        ],
+        "severity-metadata": [
+          "#bridge-1"
+        ],
+        "issue-code-metadata": [
+          "#bridge-1"
+        ],
+        "text-metadata": [
+          "#bridge-1"
+        ],
+        "system-metadata": [
+          "#bridge-1"
+        ],
+        "version-metadata": [
+          "#bridge-1"
+        ],
+        "code-metadata": [
+          "#bridge-1"
+        ]
+      }
+    }
+  }
+}
