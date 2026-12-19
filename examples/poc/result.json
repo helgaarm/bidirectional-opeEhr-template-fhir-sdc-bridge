@@ -1,0 +1,183 @@
+{
+  "engineVersion": "poc-v1",
+  "scope": "bounded-form-projection",
+  "mode": "strict",
+  "status": "subset",
+  "coverage": {
+    "nodes": 4,
+    "groups": 2,
+    "questions": 2,
+    "omitted": 0,
+    "errors": 0,
+    "warnings": 1
+  },
+  "semanticCoverage": {
+    "status": "not-assessed"
+  },
+  "validation": {
+    "status": "not-run",
+    "reason": "Independent checks are external to conversion"
+  },
+  "conformanceClaims": [],
+  "compositionGenerated": false,
+  "manifest": {
+    "algorithm": "poc-v1",
+    "source": {
+      "templateId": "bridge_demo.en.v1",
+      "webTemplate": "2.3",
+      "sha256": "a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf"
+    },
+    "fhir": "4.0.1",
+    "url": "https://example.org/fhir/Questionnaire/poc-v1-a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+    "nodes": [
+      {
+        "path": "demo",
+        "pointer": "/tree",
+        "nodeId": "openEHR-EHR-COMPOSITION.bridge_demo.v1",
+        "rmType": "COMPOSITION",
+        "aqlPath": "",
+        "min": 1,
+        "max": 1,
+        "disposition": "projected",
+        "linkId": "wt-a8e1e5c85df4d9f67ef63b7c6ab04c2e",
+        "rule": "GROUP",
+        "type": "group"
+      },
+      {
+        "path": "demo/review",
+        "pointer": "/tree/children/0",
+        "nodeId": "openEHR-EHR-EVALUATION.bridge_review.v1",
+        "rmType": "EVALUATION",
+        "aqlPath": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]",
+        "min": 1,
+        "max": 1,
+        "disposition": "projected",
+        "linkId": "wt-28ca4471dcfd5a14c02bd1daed36b5c9",
+        "rule": "GROUP",
+        "type": "group"
+      },
+      {
+        "path": "demo/review/checked",
+        "pointer": "/tree/children/0/children/0",
+        "nodeId": "at0002",
+        "rmType": "DV_BOOLEAN",
+        "aqlPath": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0002]/value",
+        "min": 1,
+        "max": 1,
+        "disposition": "projected",
+        "linkId": "wt-f0f059ba85cd29162281739debaa0d28",
+        "rule": "DV_BOOLEAN",
+        "type": "boolean"
+      },
+      {
+        "path": "demo/review/note",
+        "pointer": "/tree/children/0/children/1",
+        "nodeId": "at0003",
+        "rmType": "DV_TEXT",
+        "aqlPath": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0003]/value",
+        "min": 0,
+        "max": 1,
+        "disposition": "projected",
+        "linkId": "wt-89250c87d49a44d9ab2345dc1c721a3a",
+        "rule": "DV_TEXT",
+        "type": "string"
+      }
+    ]
+  },
+  "losses": [
+    {
+      "severity": "warning",
+      "code": "description-omitted",
+      "pointer": "/tree/localizedDescriptions",
+      "path": "demo"
+    }
+  ],
+  "questionnaire": {
+    "resourceType": "Questionnaire",
+    "url": "https://example.org/fhir/Questionnaire/poc-v1-a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+    "status": "draft",
+    "experimental": true,
+    "language": "en",
+    "item": [
+      {
+        "linkId": "wt-a8e1e5c85df4d9f67ef63b7c6ab04c2e",
+        "text": "Synthetic example",
+        "type": "group",
+        "required": true,
+        "repeats": false,
+        "item": [
+          {
+            "linkId": "wt-28ca4471dcfd5a14c02bd1daed36b5c9",
+            "text": "Review",
+            "type": "group",
+            "required": true,
+            "repeats": false,
+            "item": [
+              {
+                "linkId": "wt-f0f059ba85cd29162281739debaa0d28",
+                "text": "Equipment checked",
+                "type": "boolean",
+                "required": true,
+                "repeats": false
+              },
+              {
+                "linkId": "wt-89250c87d49a44d9ab2345dc1c721a3a",
+                "text": "Comment",
+                "type": "string",
+                "required": false,
+                "repeats": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "projection": [
+    {
+      "path": "demo/review/checked",
+      "aqlPath": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0002]/value",
+      "rmType": "DV_BOOLEAN",
+      "value": false
+    },
+    {
+      "path": "demo/review/note",
+      "aqlPath": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0003]/value",
+      "rmType": "DV_TEXT",
+      "value": "Practice session"
+    }
+  ],
+  "response": {
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "questionnaire": "https://example.org/fhir/Questionnaire/poc-v1-a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+    "item": [
+      {
+        "linkId": "wt-a8e1e5c85df4d9f67ef63b7c6ab04c2e",
+        "item": [
+          {
+            "linkId": "wt-28ca4471dcfd5a14c02bd1daed36b5c9",
+            "item": [
+              {
+                "linkId": "wt-f0f059ba85cd29162281739debaa0d28",
+                "answer": [
+                  {
+                    "valueBoolean": false
+                  }
+                ]
+              },
+              {
+                "linkId": "wt-89250c87d49a44d9ab2345dc1c721a3a",
+                "answer": [
+                  {
+                    "valueString": "Practice session"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

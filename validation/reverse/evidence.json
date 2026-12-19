@@ -1,0 +1,64 @@
+{
+  "scope": "synthetic-unmanaged-drafts",
+  "clinicalApproval": false,
+  "lxml": "6.1.1",
+  "libxml2": "2.14.6",
+  "schemaRelease": "ITS-XML 1.0.2",
+  "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+  "xmlbeans": "3.1.0",
+  "ehrbaseSdk": "2.37.0",
+  "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+  "cases": [
+    {
+      "fixture": "medication-intake",
+      "sourceSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+      "optSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e",
+      "xsd": "valid",
+      "xmlbeans": "valid",
+      "webTemplate": "2.3",
+      "wtSha256": "9b12de98df68dbdbb4646784b03754ad1fe3e25ca9780b0daf17bf5c08c0ec97",
+      "xmlObjects": 13,
+      "sdkModeledNodes": 8,
+      "sdkTechnicalNodes": 10
+    },
+    {
+      "fixture": "intake-constraints",
+      "sourceSha256": "faf8f5b182d4e4e79aebc3e02077cfe7948b964859d041d96a9630e775148333",
+      "optSha256": "3aa97ca5e6b4b92ac93c14d7366a9e7987d0aa11694f0f1b6cf76195fd9e3ade",
+      "xsd": "valid",
+      "xmlbeans": "valid",
+      "webTemplate": "2.3",
+      "wtSha256": "317055ad1646c92a35db597d4c97bb9287c2b743f5e219191b971b400f12d354",
+      "xmlObjects": 11,
+      "sdkModeledNodes": 7,
+      "sdkTechnicalNodes": 10
+    },
+    {
+      "fixture": "forward-simple",
+      "sourceSha256": "dab2cbb84e4cbdb134c025126c8a5722e8c4d50e295043a8989042b62d5babb4",
+      "optSha256": "dc384f084dd5286acf175533380c719a3db7e535283c97bdc6db005fe6017525",
+      "xsd": "valid",
+      "xmlbeans": "valid",
+      "webTemplate": "2.3",
+      "wtSha256": "ae28ea6c6a8f14595ae1542d31046f0234a200bef7372f0ed5184aad16bfb216",
+      "xmlObjects": 9,
+      "sdkModeledNodes": 6,
+      "sdkTechnicalNodes": 10
+    }
+  ],
+  "java": "21.0.13+9-1-deb13u2-Debian",
+  "controls": {
+    "doctype": "blocked-before-parse",
+    "missing-template-id": "xsd-invalid+xmlbeans-invalid",
+    "wrong-namespace": "xsd-invalid+xmlbeans-rejected",
+    "wrong-template-id": "xsd-valid+rejected-template",
+    "wrong-archetype": "xsd-valid+rejected-archetype",
+    "changed-occurrence": "xsd-valid+rejected-occurrences",
+    "changed-existence": "xsd-valid+rejected-existence",
+    "changed-cardinality": "xsd-valid+rejected-cardinality",
+    "unordered-items": "xsd-valid+rejected-cardinality",
+    "duplicate-term": "xsd-valid+rejected-terms",
+    "duplicate-text": "xsd-valid+rejected-terms",
+    "changed-label": "xsd-valid+rejected-terms"
+  }
+}

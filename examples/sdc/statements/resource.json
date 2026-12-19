@@ -1,0 +1,65 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:5b2bc370-d9b2-88b6-8e2b-da855c77cd42",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "subject": {
+          "reference": "Patient/synthetic-042"
+        },
+        "informationSource": {
+          "reference": "Patient/synthetic-042"
+        },
+        "medicationReference": {
+          "reference": "Medication/synthetic-a"
+        },
+        "status": "active",
+        "effectiveDateTime": "2026-12-03T09:00:00+01:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1996dd54-b751-8e0a-ab95-033e315fe8ed",
+      "resource": {
+        "resourceType": "Condition",
+        "subject": {
+          "reference": "Patient/synthetic-042"
+        },
+        "asserter": {
+          "reference": "Patient/synthetic-042"
+        },
+        "code": {
+          "text": "Synthetic symptom gamma"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "version": "4.0.1",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "version": "4.0.1",
+              "code": "active"
+            }
+          ]
+        },
+        "onsetDateTime": "2026-11-10T16:20:00+01:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    }
+  ]
+}

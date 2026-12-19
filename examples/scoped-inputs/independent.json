@@ -1,0 +1,35 @@
+{
+  "resourceType": "Questionnaire",
+  "language": "en",
+  "status": "draft",
+  "version": "1.2.0",
+  "title": "Synthetic activity interview",
+  "item": [
+    {
+      "linkId": "visit",
+      "type": "group",
+      "text": "Interview",
+      "required": true,
+      "item": [
+        {
+          "linkId": "walking",
+          "type": "boolean",
+          "text": "Did you walk outdoors?",
+          "required": true
+        },
+        {
+          "linkId": "where",
+          "type": "text",
+          "text": "Where did you walk?",
+          "enableWhen": [
+            {
+              "question": "walking",
+              "operator": "=",
+              "answerBoolean": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

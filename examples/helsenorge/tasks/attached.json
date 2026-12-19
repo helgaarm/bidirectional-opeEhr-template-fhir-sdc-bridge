@@ -1,0 +1,78 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:aa7bae1f-90d8-42c5-810e-b0807fac1f21",
+      "resource": {
+        "resourceType": "Task",
+        "id": "aa7bae1f-90d8-42c5-810e-b0807fac1f21",
+        "identifier": [
+          {
+            "system": "urn:ietf:rfc:3986",
+            "value": "urn:uuid:a41b5ff3-0514-4493-ab70-23e932dcfe20"
+          }
+        ],
+        "status": "ready",
+        "intent": "proposal",
+        "code": { "text": "Synthetic workshop form" },
+        "description": "Try the attached workshop form.",
+        "focus": {
+          "type": "Questionnaire",
+          "identifier": {
+            "system": "urn:ietf:rfc:3986",
+            "value": "urn:uuid:ce239063-0b1c-488c-8abd-339483fad413"
+          }
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b8920204-b3a7-4e34-9826-c834cdd02bc3",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "b8920204-b3a7-4e34-9826-c834cdd02bc3",
+        "language": "nb",
+        "url": "https://example.org/fhir/Questionnaire/workshop-break-nb",
+        "version": "1.0.0",
+        "name": "WorkshopBreakNB",
+        "title": "Pause på kurset",
+        "status": "draft",
+        "item": [
+          { "linkId": "break", "type": "boolean", "text": "Vil du ha en pause?" }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ce239063-0b1c-488c-8abd-339483fad413",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "ce239063-0b1c-488c-8abd-339483fad413",
+        "language": "nn",
+        "url": "https://example.org/fhir/Questionnaire/workshop-break-nn",
+        "version": "1.0.0",
+        "name": "WorkshopBreakNN",
+        "title": "Pause på kurset",
+        "status": "draft",
+        "item": [
+          { "linkId": "break", "type": "boolean", "text": "Vil du ha ein pause?" }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f00fe94d-29d4-4799-9522-dbe65145d3ba",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "f00fe94d-29d4-4799-9522-dbe65145d3ba",
+        "language": "en",
+        "url": "https://example.org/fhir/Questionnaire/workshop-break-en",
+        "version": "1.0.0",
+        "name": "WorkshopBreakEN",
+        "title": "Workshop break",
+        "status": "draft",
+        "item": [
+          { "linkId": "break", "type": "boolean", "text": "Would you like a break?" }
+        ]
+      }
+    }
+  ]
+}

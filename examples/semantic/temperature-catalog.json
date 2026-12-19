@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "temperature-paths",
+  "version": "1.0.0",
+  "author": "bridge-synthetic-tests",
+  "effectiveFrom": "2026-12-18",
+  "templates": [
+    {
+      "templateId": "ehrbase_multi_occurrence.de.v1",
+      "sha256": "d14c4b011bdee846c5a5da173a7746e580c701a01b626af4a01866d12c690cef",
+      "bindings": [
+        {
+          "path": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]/data[at0001]/items[at0004]/value",
+          "evidence": "Local lookup of the temperature-log fixture path only. No terminology asserted.",
+          "synonyms": [
+            "Body temperature",
+            "What was the measured body temperature?"
+          ]
+        }
+      ]
+    }
+  ]
+}

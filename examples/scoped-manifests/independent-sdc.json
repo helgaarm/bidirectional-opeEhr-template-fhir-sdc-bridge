@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": "scoped-review/1.0.0",
+  "origin": "independent",
+  "format": "sdc",
+  "layout": "authored",
+  "modelId": "activity-interview",
+  "nativeSha256": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696",
+  "context": [
+    "subject",
+    "event-time",
+    "occurrence-identity",
+    "respondent",
+    "provenance"
+  ],
+  "itemOrder": [
+    "visit",
+    "walking",
+    "where"
+  ],
+  "bindingOrder": [
+    "session",
+    "outdoors",
+    "location"
+  ],
+  "ruleOrder": [
+    "where"
+  ],
+  "links": [
+    {
+      "key": "visit",
+      "id": "session",
+      "scopeId": "session",
+      "subject": "patient",
+      "timing": "historical",
+      "label": "Activity history",
+      "definition": "Activity on one reported day.",
+      "scope": {
+        "requires": [
+          "respondent",
+          "provenance"
+        ],
+        "effective": {
+          "kind": "point",
+          "zone": "none",
+          "precision": "day"
+        }
+      },
+      "collection": {
+        "required": true,
+        "count": {
+          "min": 1,
+          "max": 2
+        }
+      }
+    },
+    {
+      "key": "walking",
+      "id": "outdoors",
+      "scopeId": "session",
+      "subject": "patient",
+      "timing": "historical",
+      "label": "Walked outside",
+      "definition": "The respondent reports whether the patient walked outdoors on the reported day.",
+      "absence": {
+        "allowEmpty": false
+      }
+    },
+    {
+      "key": "where",
+      "id": "location",
+      "scopeId": "session",
+      "subject": "patient",
+      "timing": "historical",
+      "label": "Walking location",
+      "definition": "Place of outdoor walking on the reported day.",
+      "absence": {
+        "allowEmpty": false
+      }
+    }
+  ]
+}

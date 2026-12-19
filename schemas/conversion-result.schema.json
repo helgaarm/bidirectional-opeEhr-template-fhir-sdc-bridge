@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:conversion-result:0.1.0",
+  "title": "ConversionResult",
+  "description": "Bounded Web Template 2.3 to base R4 projection. Validate canonical separately, then replay from the original bytes to check hashes, links, coverage and losses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "canonical",
+    "manifest",
+    "report"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "canonical": {
+      "type": "object",
+      "description": "Checked independently against canonical-model.schema.json 0.1.0 and the model graph rules.",
+      "required": [
+        "schemaVersion",
+        "id",
+        "version",
+        "metadata",
+        "sources",
+        "dependencies",
+        "clinical",
+        "form",
+        "bindings",
+        "expressions",
+        "constructs",
+        "context"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0"
+        }
+      }
+    },
+    "questionnaire": {
+      "$ref": "#/$defs/Questionnaire"
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/Node"
+          }
+        }
+      }
+    },
+    "report": {
+      "$ref": "#/$defs/Report"
+    }
+  },
+  "if": {
+    "properties": {
+      "report": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "questionnaire": false,
+      "manifest": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "properties": {
+                "disposition": {
+                  "const": "metadata-only"
+                }
+              }
+            }
+          }
+        }
+      },
+      "report": {
+        "properties": {
+          "target": {
+            "properties": {
+              "sha256": false
+            }
+          },
+          "coverage": {
+            "properties": {
+              "structural": {
+                "properties": {
+                  "projected": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "questionnaire"
+    ],
+    "properties": {
+      "manifest": {
+        "properties": {
+          "nodes": {
+            "contains": {
+              "properties": {
+                "disposition": {
+                  "const": "projected"
+                }
+              }
+            }
+          }
+        }
+      },
+      "report": {
+        "properties": {
+          "mode": {
+            "const": "extended"
+          },
+          "target": {
+            "required": [
+              "sha256"
+            ]
+          },
+          "coverage": {
+            "properties": {
+              "structural": {
+                "properties": {
+                  "projected": {
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "Sha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "Pointer": {
+      "type": "string",
+      "description": "RFC 6901 pointer. The empty pointer identifies the root of the designated document.",
+      "maxLength": 4096,
+      "pattern": "^(?![\\s\\S]*~(?![01]))(?:/[\\s\\S]*)?$(?![\\s\\S])"
+    },
+    "LinkId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+    },
+    "ItemType": {
+      "type": "string",
+      "enum": [
+        "group",
+        "text",
+        "boolean",
+        "quantity",
+        "integer"
+      ]
+    },
+    "Questionnaire": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceType",
+        "status",
+        "experimental",
+        "language",
+        "title",
+        "item"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "const": "Questionnaire"
+        },
+        "status": {
+          "type": "string",
+          "const": "draft"
+        },
+        "experimental": {
+          "type": "boolean",
+          "const": true
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z]{2,8}(-[a-zA-Z0-9]{1,8})*$(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "item": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        }
+      },
+      "description": "Only the projected fields emitted here. Validate the resource separately against base R4."
+    },
+    "Item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linkId",
+        "text",
+        "type",
+        "required",
+        "repeats"
+      ],
+      "properties": {
+        "linkId": {
+          "$ref": "#/$defs/LinkId"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "type": {
+          "$ref": "#/$defs/ItemType"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "repeats": {
+          "type": "boolean"
+        },
+        "item": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "group"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "item"
+        ]
+      },
+      "else": {
+        "properties": {
+          "item": false
+        }
+      }
+    },
+    "Node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "pointer",
+        "rmType",
+        "disposition"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pointer": {
+          "$ref": "#/$defs/Pointer"
+        },
+        "rmType": {
+          "$ref": "#/$defs/Id"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "projected",
+            "metadata-only"
+          ]
+        },
+        "formId": {
+          "$ref": "#/$defs/Id"
+        },
+        "linkId": {
+          "$ref": "#/$defs/LinkId"
+        },
+        "type": {
+          "$ref": "#/$defs/ItemType"
+        }
+      },
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "projected"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "formId",
+          "linkId",
+          "type"
+        ]
+      },
+      "else": {
+        "properties": {
+          "formId": false,
+          "linkId": false,
+          "type": false
+        }
+      }
+    },
+    "Loss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "document",
+        "pointer",
+        "property",
+        "code",
+        "required"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/Id"
+        },
+        "document": {
+          "type": "string",
+          "enum": [
+            "source",
+            "canonical"
+          ]
+        },
+        "pointer": {
+          "$ref": "#/$defs/Pointer"
+        },
+        "property": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "code": {
+          "$ref": "#/$defs/Id"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "engineVersion",
+        "mappingPolicy",
+        "source",
+        "canonicalSha256",
+        "target",
+        "status",
+        "mode",
+        "coverage",
+        "losses",
+        "validation",
+        "conformanceClaims"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$(?![\\s\\S])"
+        },
+        "engineVersion": {
+          "type": "string",
+          "const": "web-template-r4-0.1.0"
+        },
+        "mappingPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "const": "web-template-r4"
+            },
+            "version": {
+              "type": "string",
+              "const": "0.1.0"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "version",
+            "sha256",
+            "templateId"
+          ],
+          "properties": {
+            "format": {
+              "type": "string",
+              "const": "openEHR-WebTemplate"
+            },
+            "version": {
+              "type": "string",
+              "const": "2.3"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "templateId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "[^\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+            }
+          }
+        },
+        "canonicalSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "version"
+          ],
+          "properties": {
+            "format": {
+              "type": "string",
+              "const": "FHIR-Questionnaire"
+            },
+            "version": {
+              "type": "string",
+              "const": "4.0.1"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "blocked",
+            "review"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "strict",
+            "extended"
+          ]
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "structural",
+            "semantic"
+          ],
+          "properties": {
+            "structural": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "total",
+                "projected",
+                "metadataOnly"
+              ],
+              "properties": {
+                "total": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4096
+                },
+                "projected": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                },
+                "metadataOnly": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                }
+              }
+            },
+            "semantic": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "not-assessed"
+                }
+              }
+            }
+          }
+        },
+        "losses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/Loss"
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "not-run"
+            }
+          }
+        },
+        "conformanceClaims": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    }
+  }
+}

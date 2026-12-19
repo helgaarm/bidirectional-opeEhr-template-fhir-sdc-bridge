@@ -1,0 +1,300 @@
+purl	uses	declaration	finding
+pkg:generic/%40helsenorge/fhir-sdf@0.1.38	helsenorge-data	MIT	content
+pkg:generic/ehrtslib@0.24.0	comparison	Apache-2.0	notices
+pkg:generic/hl7.fhir.no.basis@2.2.2	helsenorge-data	-	missing
+pkg:generic/hl7.fhir.r4.core@4.0.1	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.r4b.core@4.3.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.r5.core@5.0.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.uv.extensions.r4@5.2.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.uv.extensions.r5@5.1.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.uv.extensions.r5@5.2.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.uv.extensions@5.2.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.uv.sdc@3.0.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.uv.sdc@4.0.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.fhir.xver-extensions@0.1.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.terminology.r4@6.2.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.terminology.r5@6.2.0	fhir-data	CC0-1.0	content
+pkg:generic/hl7.terminology@6.2.0	fhir-data	CC0-1.0	content
+pkg:generic/no.nhn.fhir.helsenorge.profiles@2.5.40	helsenorge-data	-	missing
+pkg:generic/validator_cli@7.0.10	validator	-	missing
+pkg:github/helsenorge/structor@d177a787cb1dd718094296f07e85e97526e3f55a	structor-mapper	MIT	notices
+pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-base@9.0.1	reader-java	Apache Software License 2.0	notices
+pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-caching-api@9.0.1	reader-java	Apache Software License 2.0	notices
+pkg:maven/ca.uhn.hapi.fhir/hapi-fhir-structures-r4@9.0.1	reader-java	Apache Software License 2.0	notices
+pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.r4@6.10.3	reader-java	Apache Software License 2.0	notices
+pkg:maven/ca.uhn.hapi.fhir/org.hl7.fhir.utilities@6.10.3	reader-java	Apache Software License 2.0	notices
+pkg:maven/com.esotericsoftware.kryo/kryo5@5.6.2	reader-java	3-Clause BSD License	review-terms
+pkg:maven/com.ethlo.time/itu@1.14.0	core	Apache-2.0	notices
+pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22	core,reader-java	Apache-2.0	notices
+pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.13	reader-java	The Apache Software License, Version 2.0	embedded
+pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4	core	Apache-2.0	embedded
+pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.13	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4	core	Apache-2.0	notices
+pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.18.13	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.github.zafarkhaja/java-semver@0.10.2	reader-java	The MIT License	notices
+pkg:maven/com.google.code.findbugs/jsr305@3.0.2	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0	reader-java	Apache 2.0	review-terms
+pkg:maven/com.google.guava/failureaccess@1.0.3	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.google.guava/guava@33.7.2-jre	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.google.j2objc/j2objc-annotations@3.1	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.ibm.icu/icu4j@78.1	reader-java	Unicode-3.0	review-terms
+pkg:maven/com.nedap.healthcare.archie/aom@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/archie-utils@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/base@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/bmm@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/grammars@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/odin@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/openehr-rm@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/openehr-terminology@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/path-queries@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/test-rm@3.13.0	instance-test	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/tools@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.nedap.healthcare.archie/utils@3.13.0	reader-java	Apache License, Version 2.0	notices
+pkg:maven/com.networknt/json-schema-validator@2.0.8	core	Apache-2.0	embedded
+pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.2	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.squareup.okio/okio-jvm@3.16.4	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.squareup.okio/okio@3.16.4	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/com.sun.activation/jakarta.activation@1.2.2	reader-java	EDL 1.0	review-terms
+pkg:maven/com.sun.xml.bind/jaxb-core@2.3.0.1	reader-java	CDDL+GPL License	review-terms
+pkg:maven/com.sun.xml.bind/jaxb-impl@2.3.3	reader-java	Eclipse Distribution License - v 1.0	review-terms
+pkg:maven/commons-codec/commons-codec@1.15	reader-java	Apache License, Version 2.0	notices
+pkg:maven/commons-io/commons-io@2.18.0	reader-java	Apache-2.0	notices
+pkg:maven/io.github.classgraph/classgraph@4.8.184	reader-java	The MIT License (MIT)	notices
+pkg:maven/io.opentelemetry.instrumentation/opentelemetry-instrumentation-annotations@2.28.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/io.opentelemetry/opentelemetry-api@1.67.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/io.opentelemetry/opentelemetry-common@1.67.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/io.opentelemetry/opentelemetry-context@1.67.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0	reader-java	EPL 2.0; GPL2 w/ CPE	review-terms
+pkg:maven/jakarta.json/jakarta.json-api@2.0.0	reader-java	Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception	review-terms
+pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.3	reader-java	Eclipse Distribution License - v 1.0	review-terms
+pkg:maven/javax.activation/activation@1.1.1	reader-java	COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) Version 1.0	review-terms
+pkg:maven/javax.activation/javax.activation-api@1.2.0	reader-java	CDDL/GPLv2+CE	review-terms
+pkg:maven/javax.cache/cache-api@1.1.1	reader-java	Apache License, Version 2.0	notices
+pkg:maven/javax.xml.bind/jaxb-api@2.3.1	reader-java	CDDL 1.1; GPL2 w/ CPE	review-terms
+pkg:maven/net.sf.saxon/Saxon-HE@13.0	reader-java	Mozilla Public License Version 2.0	review-terms
+pkg:maven/org.abego.treelayout/org.abego.treelayout.core@1.0.3	reader-java	BSD 3-Clause "New" or "Revised" License (BSD-3-Clause)	review-terms
+pkg:maven/org.antlr/ST4@4.3.4	reader-java	The BSD License	review-terms
+pkg:maven/org.antlr/antlr-runtime@3.5.3	reader-java	BSD licence	review-terms
+pkg:maven/org.antlr/antlr4-runtime@4.13.2	reader-java	BSD-3-Clause	notices
+pkg:maven/org.antlr/antlr4@4.13.2	reader-java	BSD-3-Clause	notices
+pkg:maven/org.apache.commons/commons-collections4@4.5.0	reader-java	Apache-2.0	notices
+pkg:maven/org.apache.commons/commons-lang3@3.20.0	reader-java	Apache-2.0	notices
+pkg:maven/org.apache.commons/commons-text@1.13.0	reader-java	Apache-2.0	notices
+pkg:maven/org.apache.xmlbeans/xmlbeans@3.1.0	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/aql@2.37.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/generator-commons@2.37.0	instance-test	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/opt-1.4@2.37.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/serialisation@2.37.0	instance-test	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/terminology@2.37.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/util@2.37.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/validation@2.37.0	instance-test	The Apache License, Version 2.0	notices
+pkg:maven/org.ehrbase.openehr.sdk/web-template@2.37.0	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/org.glassfish/jakarta.json@2.0.1?classifier=module	reader-java	Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception	review-terms
+pkg:maven/org.javassist/javassist@3.28.0-GA	reader-java	MPL 1.1; LGPL 2.1; Apache License 2.0	review-terms
+pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21	reader-java	Apache-2.0	notices
+pkg:maven/org.jspecify/jspecify@1.0.1	reader-java	The Apache License, Version 2.0	notices
+pkg:maven/org.leadpony.justify/justify@3.1.0	reader-java	The Apache Software License, Version 2.0	notices
+pkg:maven/org.reflections/reflections@0.10.2	reader-java	WTFPL; The Apache Software License, Version 2.0	review-terms
+pkg:maven/org.slf4j/jcl-over-slf4j@2.0.16	reader-java	Apache License, Version 2.0	notices
+pkg:maven/org.slf4j/slf4j-api@2.0.17	core	MIT	notices
+pkg:maven/org.slf4j/slf4j-api@2.0.18	reader-java	MIT	notices
+pkg:maven/org.slf4j/slf4j-nop@2.0.17	core	MIT	notices
+pkg:maven/org.threeten/threeten-extra@1.8.0	reader-java	BSD 3-clause	review-terms
+pkg:maven/org.xmlresolver/xmlresolver@6.0.23	reader-java	Apache License version 2.0	notices
+pkg:maven/org.xmlresolver/xmlresolver@6.0.23?classifier=data	reader-java	Apache License version 2.0	notices
+pkg:maven/tools.jackson.core/jackson-core@3.1.8	reader-java	The Apache Software License, Version 2.0	embedded
+pkg:maven/tools.jackson.core/jackson-databind@3.1.8	reader-java	The Apache Software License, Version 2.0	notices
+pkg:npm/%40date-fns/tz@1.5.0	refero-test	MIT	notices
+pkg:npm/%40floating-ui/core@1.8.1	refero-test	MIT	notices
+pkg:npm/%40floating-ui/dom@1.8.1	refero-test	MIT	notices
+pkg:npm/%40floating-ui/react-dom@2.1.10	refero-test	MIT	notices
+pkg:npm/%40floating-ui/react@0.27.20	refero-test	MIT	notices
+pkg:npm/%40floating-ui/utils@0.2.13	refero-test	MIT	notices
+pkg:npm/%40fontsource-variable/inter@5.3.2	web	OFL-1.1	font
+pkg:npm/%40fontsource/ibm-plex-mono@5.3.2	web	OFL-1.1	font
+pkg:npm/%40helsenorge/autosuggest@40.3.0	refero-test	MIT	notices
+pkg:npm/%40helsenorge/core-utils@38.0.4	structor-mapper	MIT	notices
+pkg:npm/%40helsenorge/core-utils@40.3.0	refero-test	MIT	notices
+pkg:npm/%40helsenorge/datepicker@16.8.0	refero-test	MIT	notices
+pkg:npm/%40helsenorge/designsystem-react@16.8.0	refero-test	MIT	notices
+pkg:npm/%40helsenorge/file-upload@40.3.0	refero-test	MIT	notices
+pkg:npm/%40helsenorge/refero@26.0.14	refero-test	MIT	notices
+pkg:npm/%40lexical/clipboard@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/code@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/html@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/link@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/list@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/mark@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/markdown@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/overflow@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/rich-text@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/selection@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/table@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/text@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lexical/utils@0.35.0	structor-mapper	MIT	notices
+pkg:npm/%40lhncbc/ucum-lhc@7.1.10	refero-test	SEE LICENSE IN LICENSE.md	file-reference
+pkg:npm/%40loxjs/url-join@1.0.2	refero-test	MIT	notices
+pkg:npm/%40nodable/entities@3.1.0	comparison	MIT	notices
+pkg:npm/%40oxc-project/types@0.163.0	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40parcel/watcher-android-arm64@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-darwin-arm64@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-darwin-x64@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-freebsd-x64@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-linux-arm-glibc@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-linux-arm-musl@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-linux-arm64-glibc@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-linux-arm64-musl@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-linux-x64-glibc@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-linux-x64-musl@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-win32-arm64@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher-win32-x64@2.6.0	refero-test	MIT	notices
+pkg:npm/%40parcel/watcher@2.6.0	refero-test	MIT	notices
+pkg:npm/%40playwright/test@1.66.1	web-tool	Apache-2.0	notices
+pkg:npm/%40rolldown/binding-android-arm-eabi@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-android-arm64@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-darwin-arm64@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-darwin-x64@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-freebsd-x64@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-arm64-musl@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-x64-gnu@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-linux-x64-musl@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-openharmony-arm64@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-wasm32-wasi@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/binding-win32-x64-msvc@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40rolldown/pluginutils@1.1.2	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/%40tabby_ai/hijri-converter@1.0.5	refero-test	MIT	notices
+pkg:npm/%40types/node@24.19.5	web-tool	MIT	notices
+pkg:npm/%40types/react-autosuggest@10.1.11	refero-test	MIT	notices
+pkg:npm/%40types/react-dom@19.3.0	web-tool	MIT	notices
+pkg:npm/%40types/react@19.3.4	refero-test,web-types	MIT	notices
+pkg:npm/%40types/trusted-types@2.0.7	refero-test	MIT	notices
+pkg:npm/%40types/use-sync-external-store@0.0.6	refero-test	MIT	notices
+pkg:npm/antlr4@4.9.3	refero-test	BSD-3-Clause	notices
+pkg:npm/anynum@1.0.1	comparison	MIT	notices
+pkg:npm/argparse@2.0.1	refero-test	Python-2.0	review-terms
+pkg:npm/chokidar@4.0.3	refero-test	MIT	notices
+pkg:npm/classnames@2.5.1	refero-test	MIT	notices
+pkg:npm/coffeescript@2.7.1	refero-test	MIT	notices
+pkg:npm/commander@14.0.3	refero-test	MIT	notices
+pkg:npm/core-util-is@1.0.3	refero-test	MIT	notices
+pkg:npm/csstype@3.2.4	refero-test,web-types	MIT	notices
+pkg:npm/csv-parse@7.0.3	refero-test	MIT	notices
+pkg:npm/csv-stringify@1.1.2	refero-test	BSD-3-Clause	notices
+pkg:npm/date-fns-jalali@4.1.0-0	refero-test	MIT	notices
+pkg:npm/date-fns@1.30.1	refero-test	MIT	notices
+pkg:npm/date-fns@4.4.0	refero-test,structor-mapper	MIT	notices
+pkg:npm/decimal.js@10.6.0	refero-test	MIT	notices
+pkg:npm/detect-libc@2.1.2	refero-test,structor-mapper,web-tool	Apache-2.0	notices
+pkg:npm/dompurify@3.5.1	refero-test	(MPL-2.0 OR Apache-2.0)	review-terms
+pkg:npm/es6-promise@4.2.8	refero-test	MIT	notices
+pkg:npm/escape-html@1.0.3	refero-test	MIT	notices
+pkg:npm/fast-xml-builder@1.3.2	comparison	MIT	notices
+pkg:npm/fast-xml-parser@5.12.1	comparison	MIT	notices
+pkg:npm/fdir@6.5.0	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/fhirpath@5.2.3	refero-test	SEE LICENSE in LICENSE.md	file-reference
+pkg:npm/framer-motion@13.5.1	refero-test	MIT	notices
+pkg:npm/fsevents@2.3.3	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/graceful-fs@4.2.12	refero-test	BlueOak-1.0.0	review-terms
+pkg:npm/immer@11.1.4	structor-mapper	MIT	notices
+pkg:npm/immutable@5.2.1	refero-test	MIT	notices
+pkg:npm/inherits@2.0.4	refero-test	ISC	notices
+pkg:npm/is-extglob@2.1.1	refero-test	MIT	notices
+pkg:npm/is-finite@1.1.0	refero-test	MIT	notices
+pkg:npm/is-glob@4.0.3	refero-test	MIT	notices
+pkg:npm/is-integer@1.0.7	refero-test	WTFPL OR ISC	review-terms
+pkg:npm/is-unsafe@2.0.3	comparison	MIT	notices
+pkg:npm/isarray@1.0.0	refero-test	MIT	notices
+pkg:npm/js-tokens@4.0.0	refero-test	MIT	notices
+pkg:npm/js-yaml@4.3.3	refero-test	MIT	notices
+pkg:npm/jsonfile@2.4.0	refero-test	MIT	notices
+pkg:npm/lexical@0.35.0	structor-mapper	MIT	notices
+pkg:npm/lightningcss-android-arm64@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-darwin-arm64@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-darwin-x64@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-freebsd-x64@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-linux-arm64-gnu@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-linux-arm64-musl@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-linux-x64-gnu@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-linux-x64-musl@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-win32-arm64-msvc@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss-win32-x64-msvc@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lightningcss@1.33.0	refero-test,structor-mapper,web-tool	MPL-2.0	review-terms
+pkg:npm/lodash.get@4.4.2	refero-test	MIT	notices
+pkg:npm/loose-envify@1.4.0	refero-test	MIT	notices
+pkg:npm/lucide-react@1.94.0	web	ISC	embedded
+pkg:npm/marked@18.4.2	refero-test	MIT	notices
+pkg:npm/motion-dom@13.5.1	refero-test	MIT	notices
+pkg:npm/motion-utils@13.5.0	refero-test	MIT	notices
+pkg:npm/motion@13.5.1	refero-test	MIT	notices
+pkg:npm/nanoid@3.3.20	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/napi-windows-process-start-time@0.1.0	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/node-addon-api@7.1.1	refero-test	MIT	notices
+pkg:npm/normalize.css@8.0.1	refero-test	MIT	notices
+pkg:npm/object-assign@3.0.0	refero-test	MIT	notices
+pkg:npm/object-assign@4.1.1	refero-test	MIT	notices
+pkg:npm/path-expression-matcher@1.6.2	comparison	MIT	notices
+pkg:npm/picocolors@1.1.1	refero-test,structor-mapper,web-tool	ISC	notices
+pkg:npm/picomatch@4.0.7	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/playwright-core@1.66.1	refero-test,web-tool	Apache-2.0	notices
+pkg:npm/playwright@1.66.1	web-tool	Apache-2.0	notices
+pkg:npm/postcss@8.5.35	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/prismjs@1.30.0	structor-mapper	MIT	notices
+pkg:npm/process-nextick-args@2.0.1	refero-test	MIT	notices
+pkg:npm/prop-types@15.8.1	refero-test	MIT	notices
+pkg:npm/react-autosuggest@10.1.0	refero-test	MIT	notices
+pkg:npm/react-day-picker@9.14.0	refero-test	MIT	notices
+pkg:npm/react-dom@19.3.1	refero-test,web	MIT	notices
+pkg:npm/react-hook-form@7.93.0	refero-test	MIT	notices
+pkg:npm/react-is@16.13.1	refero-test	MIT	notices
+pkg:npm/react-redux@9.2.0	refero-test	MIT	notices
+pkg:npm/react-themeable@1.1.0	refero-test	MIT	notices
+pkg:npm/react@19.3.1	refero-test,web	MIT	notices
+pkg:npm/readable-stream@2.3.8	refero-test	MIT	notices
+pkg:npm/readdirp@4.1.2	refero-test	MIT	notices
+pkg:npm/redux@5.0.1	refero-test	MIT	notices
+pkg:npm/rolldown@1.5.1	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/safe-buffer@5.1.2	refero-test	MIT	notices
+pkg:npm/sass@1.97.3	refero-test	MIT	notices
+pkg:npm/sax@1.1.6	refero-test	ISC	notices
+pkg:npm/scheduler@0.28.0	refero-test,web	MIT	notices
+pkg:npm/section-iterator@2.0.0	refero-test	MIT	notices
+pkg:npm/shallow-equal@1.2.1	refero-test	MIT	notices
+pkg:npm/source-map-js@1.3.0	refero-test,structor-mapper,web-tool	BSD-3-Clause	notices
+pkg:npm/stream-transform@0.1.2	refero-test	BSD-3-Clause	notices
+pkg:npm/string-to-stream@1.1.1	refero-test	MIT	notices
+pkg:npm/string_decoder@1.1.1	refero-test	MIT	notices
+pkg:npm/strnum@2.5.1	comparison	MIT	notices
+pkg:npm/tabbable@6.5.3	refero-test	MIT	notices
+pkg:npm/tinyglobby@0.2.17	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/tslib@2.9.1	refero-test	0BSD	notices
+pkg:npm/typescript@5.9.3	contracts,web-tool	Apache-2.0	notices
+pkg:npm/undici-types@7.24.6	web-tool	MIT	notices
+pkg:npm/use-sync-external-store@1.7.0	refero-test	MIT	notices
+pkg:npm/util-deprecate@1.0.2	refero-test	MIT	notices
+pkg:npm/uuid@14.0.3	refero-test	MIT	notices
+pkg:npm/vite@8.4.4	refero-test,structor-mapper,web-tool	MIT	notices
+pkg:npm/xml-naming@0.3.1	comparison	MIT	notices
+pkg:npm/xmldoc@0.4.0	refero-test	MIT	notices
+pkg:nuget/DotnetOpenEhr.Archetypes@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Bmm.Rm@2026.623.26-beta.0	comparison	MIT AND Apache-2.0	embedded
+pkg:nuget/DotnetOpenEhr.Bmm@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Foundation@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Odin@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Rm@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Templates.Abstractions@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Templates@2026.623.26-beta.0	comparison	MIT	notices
+pkg:nuget/DotnetOpenEhr.Terminology@2026.623.26-beta.0	comparison	MIT	conflict
+pkg:pypi/attrs@26.1.0	reader-python,schema-test	MIT	notices
+pkg:pypi/jsonschema-specifications@2025.9.1	reader-python,schema-test	MIT	notices
+pkg:pypi/jsonschema@4.26.0	reader-python,schema-test	MIT	notices
+pkg:pypi/lxml@6.1.1	reader-python,schema-test	BSD-3-Clause	embedded
+pkg:pypi/referencing@0.37.0	reader-python,schema-test	MIT	notices
+pkg:pypi/rpds-py@2026.6.3	reader-python,schema-test	MIT	notices
+pkg:pypi/typing-extensions@4.16.0	reader-python,schema-test	PSF-2.0	review-terms

@@ -1,0 +1,617 @@
+{
+  "asOf": "2026-12-19",
+  "baseAndSelectedProfiles": {
+    "instances": {
+      "fixture": {
+        "cases": 8,
+        "errors": 0,
+        "information": 0,
+        "warnings": 16
+      },
+      "limit-probe": {
+        "cases": 2,
+        "errors": 0,
+        "information": 0,
+        "warnings": 4
+      },
+      "negative": {
+        "cases": 7,
+        "errors": 7,
+        "information": 0,
+        "warnings": 8
+      }
+    },
+    "sdc": {
+      "3.0.0": {
+        "fixture": {
+          "cases": 10,
+          "errors": 0,
+          "information": 10,
+          "warnings": 25
+        },
+        "negative": {
+          "cases": 7,
+          "errors": 10,
+          "information": 2,
+          "warnings": 7
+        }
+      },
+      "4.0.0": {
+        "fixture": {
+          "cases": 19,
+          "errors": 0,
+          "information": 23,
+          "warnings": 43
+        },
+        "negative": {
+          "cases": 11,
+          "errors": 14,
+          "information": 3,
+          "warnings": 11
+        }
+      }
+    },
+    "semantic": {
+      "fixture": {
+        "cases": 4,
+        "errors": 0,
+        "information": 0,
+        "warnings": 9
+      },
+      "limit-probe": {
+        "cases": 2,
+        "errors": 0,
+        "information": 0,
+        "warnings": 6
+      },
+      "negative": {
+        "cases": 3,
+        "errors": 3,
+        "information": 0,
+        "warnings": 8
+      }
+    },
+    "workbench": {
+      "fixture": {
+        "cases": 4,
+        "errors": 0,
+        "information": 1,
+        "warnings": 6
+      },
+      "limit-probe": {
+        "cases": 1,
+        "errors": 0,
+        "information": 1,
+        "warnings": 1
+      },
+      "negative": {
+        "cases": 3,
+        "errors": 3,
+        "information": 1,
+        "warnings": 4
+      }
+    }
+  },
+  "benchmarkCalls": 4200,
+  "clinicalApproval": false,
+  "clinicalReview": {
+    "counterexamples": [
+      "event-after-authorship",
+      "historical-time-in-separate-provenance",
+      "current-use-and-retained-names",
+      "conflicting-history-context"
+    ],
+    "inputScenarios": 13,
+    "status": "independent-review-required"
+  },
+  "dependencies": {
+    "advisoriesByScope": {
+      "actions": 0,
+      "build": 0,
+      "comparison-net": 0,
+      "comparison-ts": 0,
+      "contracts": 0,
+      "core": 0,
+      "embedded-java": 0,
+      "embedded-validator": 0,
+      "instance-checks": 0,
+      "readers": 0,
+      "refero": 0,
+      "schema-checks": 0,
+      "structor-mapper": 0,
+      "validator": 0,
+      "validator-classpath": 0,
+      "web": 0,
+      "web-dev": 0,
+      "wheel-crates": 0
+    },
+    "currentCoordinates": 421,
+    "historicalControls": {
+      "matchedAdvisories": 40,
+      "severity": {
+        "HIGH": 10,
+        "LOW": 8,
+        "MODERATE": 22
+      },
+      "versions": 9
+    },
+    "matchedAdvisories": 0,
+    "osvAsOf": "2026-12-18T16:56:12+00:00",
+    "registryComponentsChecked": 280,
+    "sbomCoverage": "incomplete",
+    "scopeCounts": {
+      "excluded": 203,
+      "optional": 83,
+      "required": 13
+    },
+    "severity": {}
+  },
+  "distributionAuthorized": false,
+  "distributionReview": {
+    "externalModelAndSchemaFiles": 23,
+    "priorityFindings": [
+      {
+        "finding": "missing",
+        "purl": "pkg:generic/hl7.fhir.no.basis@2.2.2",
+        "requiredAction": "obtain-bundle-rights"
+      },
+      {
+        "finding": "missing",
+        "purl": "pkg:generic/no.nhn.fhir.helsenorge.profiles@2.5.40",
+        "requiredAction": "obtain-bundle-rights"
+      },
+      {
+        "finding": "missing",
+        "purl": "pkg:generic/validator_cli@7.0.10",
+        "requiredAction": "obtain-bundle-rights"
+      },
+      {
+        "finding": "file-reference",
+        "purl": "pkg:npm/%40lhncbc/ucum-lhc@7.1.10",
+        "requiredAction": "preserve-notice-and-verify-content-rights"
+      },
+      {
+        "finding": "file-reference",
+        "purl": "pkg:npm/fhirpath@5.2.3",
+        "requiredAction": "preserve-notice-and-verify-content-rights"
+      },
+      {
+        "finding": "conflict",
+        "purl": "pkg:nuget/DotnetOpenEhr.Terminology@2026.623.26-beta.0",
+        "requiredAction": "exclude-until-terms-reconciled"
+      }
+    ],
+    "registryArchiveChecks": {
+      "maven": 87,
+      "npm": 177,
+      "nuget": 9,
+      "pypi": 7
+    },
+    "status": "redistribution-blocked",
+    "syntheticImage": {
+      "componentCount": 245,
+      "coverage": "incomplete",
+      "id": "d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a",
+      "noticeSeverity": {},
+      "ubuntuPackages": 145,
+      "unresolvedUbuntuCoverage": {
+        "cveExistenceOnly": 3,
+        "cveRecords": 6,
+        "cveUnlisted": 59,
+        "exactBySuite": {
+          "noble": 38,
+          "noble-security": 1,
+          "noble-updates": 24
+        },
+        "nobleDecisions": {
+          "deferred": 4,
+          "ignored": 2
+        },
+        "packages": 62,
+        "sources": 50,
+        "versionThresholds": 0
+      },
+      "usnCandidateComparisons": 0,
+      "usnComparisons": 344,
+      "usnFeedTimestamp": "2026-12-18T09:42:21",
+      "usnPackageCandidates": 0,
+      "usnScope": "binary-version-candidates-only",
+      "usnThresholdCoverage": 83,
+      "usnWithoutThreshold": 62
+    },
+    "workbenchInputs": {
+      "base": {
+        "coverage": "incomplete",
+        "examples": 37,
+        "externalSchemas": 0,
+        "packages": 13
+      },
+      "formats": {
+        "coverage": "incomplete",
+        "examples": 37,
+        "externalSchemas": 6,
+        "packages": 96
+      }
+    }
+  },
+  "evidenceSha256": {
+    "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "comparison/summary.json": "408ee8fef8f9c48475c79348cbcf912c6a5cdbf859b383416fea7a15699b1d48",
+    "comparison/typescript/verify.mjs": "60b76581ab40b36d485739a95f48192b85eade2716ba663f1ce4d118eb34c085",
+    "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
+    "deployment/Dockerfile": "c02c3780a83eb2975c41e1cc1a1a02bd0555e1058925623e7b2bea8790f31669",
+    "deployment/compile.sh": "97c93578e2af5fbfc5e6c8179f4d53188e3e85586ac9ac4eb6e6347dbb70d814",
+    "deployment/install-noble.sh": "0d806881e2a8146783c978808636aed6a962476d492def799d01b4e2f69686a8",
+    "deployment/noble.lock.json": "2356266b2dfb4c33fcb15a13611875fa04cffabea37dec8f2e73e26ebc81370a",
+    "deployment/noble.py": "944b04c1782cf869899f2462a9beb226f4e70eeaf67ad3ca9381b27aafa1e965",
+    "deployment/reproducible.py": "ff043a6f09086dc3c9735a67f903be01e4d0e8f802e6ee3afff23ab265a6a3e8",
+    "deployment/runtime.mjs": "f1737ed932f61ec12eb4bd1ec8a0271a96e4a62d8a5b95dcfe19003de04f5a0c",
+    "deployment/runtime.py": "913d0e6ebd41f85ea34ae0ae5c85db9c66646d08c1bf256756fd06cf318c0fc8",
+    "docs/research/evidence/model-roundtrips.json": "4b83232a21485b335562ecf36db148fd633d99ea8add021b2f1579af628b7b8a",
+    "examples/absence-contexts/composition.json": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+    "examples/absence-contexts/opt.json": "4aea9b3b9eb7a506bc31fe013e356f40a118320a6c27cabfb81ba0ef038da986",
+    "examples/absence-contexts/sdc.json": "8b4eaa42514d976188934d9ff7dba3756257439c6c8f86e9a164a6e2fcc0a2a2",
+    "examples/absence-execution/family-history.json": "bc98367f6d128f9b66b2216f800a67227bcf5cb57357be6877d38ea5c040736f",
+    "examples/absence-manifests/opt.json": "de9d4aa16445985e2fd5f5319e1316b72b245c76d7027a22fce00c0645c03d56",
+    "examples/absence-manifests/sdc.json": "d34856b1482b191934d9cfeb8bd8637ec24aee4905f91d85060dbe5916be9da2",
+    "examples/authoring/clinical-only.json": "ab04add49a9f562012808533704b68c2eb7b4f0e8ad29426f87c2c1269a3645c",
+    "examples/authoring/episode-review.json": "207cc6b9680e79059bf9fcb12ee0db19056e546f430a9321feea5bf02412c732",
+    "examples/authoring/paired-measurements.json": "044bfcce7bc8fb450886c21783390e78ffab50db384dbaa0c2c05a4a8e1a610e",
+    "examples/authoring/symptom-history.json": "2551c2c2e0463e90602f153aa2cc27f2a897b4b7b2088ac45e1a72976d79e8d6",
+    "examples/clinical-models/activity-window.json": "35942cc7603cb31e23731f173075d5ebb22b5ae7e6a1eeb7ad6b4c839acd63b3",
+    "examples/clinical-models/episode-review.json": "2f8c26e2757d19827acdb50c9ec03178aeaa377c0c4bc64b0f4eb6b0e3a81ea2",
+    "examples/clinical-models/family-history.json": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+    "examples/clinical-models/paired-measurements.json": "147ee8304a4a10fd8fa9df35c07b8843e4085a7a2d2db20eb5189009e5707fff",
+    "examples/clinical-samples/activity-window.json": "55dc3ca788dae64803fc5c2c6d79df25249d64613e3619a0039f19471badc93c",
+    "examples/clinical-samples/episode-review.json": "8ef19b3e0d29fb2f6f6523b3f8d4f3d97a6f731a669e957fdaced7102722bc4d",
+    "examples/clinical-samples/family-history.json": "1c00e5932bd3ca43355d736b4757b39982b62140e577b6b8584cb3b3bd3e82f0",
+    "examples/clinical-samples/paired-measurements.json": "c910b431e9b6e12f6babd595bb7b5ca7507086a75c380c05f30b898e0c5a0630",
+    "examples/conversion/generated-measurements.json": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3",
+    "examples/family-interview/choices.json": "d80de9f7c4c562f8d6ebabe47e4ff144285b7b087e54d1aa972540f713cb31f5",
+    "examples/scoped-inputs/independent.json": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696",
+    "examples/scoped-inputs/independent.opt": "940fc7f8d23c54f086ab07ec8a0e6abc009bc351b2ddaf3cbc59ec6ce32beec4",
+    "examples/scoped-manifests/independent-opt.json": "19f265c17a26a8d0e30c7e67c1795a290a6df592b4f08f60873d9bfb48060449",
+    "examples/scoped-manifests/independent-sdc.json": "8a153610495de0f0532b90c34921807186a44c5319deed177f2e2428b1b40935",
+    "schemas/absence-execution.schema.json": "ee49e7d692440e5eaf7442206e3ada6b6a93c2405a75327a627203dd8516cc43",
+    "scripts/absence-schemas.py": "901528e84e4c37791b979a4206f49ed1bb1a53421447b9f3a7a2ad56733e3de9",
+    "scripts/clinical-schemas.py": "7e970f96b8e6aa5182298091729c0538aefc25c157d8918feff98db37e12066d",
+    "scripts/comparison-java.py": "952b70a2566ac9396c61963315c2b95501d3b780b569bae54b129d49c74e9c99",
+    "scripts/formats.py": "0f58a5889af329e3aaeef4a8dc75d716f95b2a0683913cf06b3382defaf63ed4",
+    "scripts/hl7-validator.lock.json": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "scripts/locked_jars.py": "2698ea02eb9f9d09006f62e851248a890d6898d971471de47ad274441314df99",
+    "scripts/prepare-xml-cache.py": "eb9fda5891da3efc4dc72020a3745e14d0ffe177a53a7813c41610f02e7b371b",
+    "scripts/scoped-schema.py": "c9654418d03539c66589fa510ea37bf42b95105f0e64e03fb40e5df6aefdf6b3",
+    "scripts/validate-questionnaires.py": "97a6cc2dc5cd90c0ec311036bef0b675a40b3e80bc2a793dcbb1fb49cc699c13",
+    "validation/authoring/DvTextProbe.java": "a528ea94c364447e6fb85c5d744a92ee3bc0621a99c5bb4d7ea8b803b1f564e0",
+    "validation/authoring/InterviewMatrix.java": "ba147f43fd4de2e186f7c07e647c5b0a6b104ef3a88877b9844d47928e9e090b",
+    "validation/authoring/UcumProbe.java": "d1a1d12f1361251fec84f4598913270edcb7556cea0c77f82251dea250b1bf41",
+    "validation/authoring/absence-evidence.json": "c566d09725fb4d6052bd0dbd723421314b382d2a461533e64983a88d42e07022",
+    "validation/authoring/absence-standards.json": "d49efccfa9f69194857bf5692e8356421c85922c8b93530995f04b24d7d9099d",
+    "validation/authoring/activity-narrative.json": "849830b475958ef71b586269441005f76ff17d207a2a1928233352b5e5eb4250",
+    "validation/authoring/composition-evidence.json": "dc087e3e2b054455b04fa2547421127c4c9be811f6282ab7a5cd752bd0a39a13",
+    "validation/authoring/composition-standards.json": "42cc01f8a1b9e33e6b282664edee7c15052b903292569492fc9e7ce29a171f87",
+    "validation/authoring/constraints.json": "b047b5dcebbb14916db08c1484eb40729407c133abffba34ad2dfbd7038973e7",
+    "validation/authoring/dv-text-evidence.json": "79507610f6123153bdab533f3375f9003c5d85fa56ca9a0ef92165cbd2774df2",
+    "validation/authoring/evidence.json": "cba802c6d5718ed5d63639e67e55dd6313134b42d4ba2212607c076c7f7f37ad",
+    "validation/authoring/family-repeats.json": "bf32e51585fd6367c9138127e34d7c88ec06b9cab2facea6a0ef00ed8974a360",
+    "validation/authoring/family-review.json": "63739b47dc60e5aed9ddcc080e35b3aedb7a3dbdeb76543869efa18c2163e560",
+    "validation/authoring/family_fixtures.py": "e620b385820cece9c144b37142430778e2d3f4765c837979e3e765fc3862a76c",
+    "validation/authoring/independent-records.json": "2d9aa432bb6cc2800cd2418647fb0937519cc009dee5b7b1ceb838a181829d63",
+    "validation/authoring/interview-evidence.json": "9f288f3015e4e02557e2446ec3edf2dc3f7ae85f2e04f55351a5c3a7f33f9646",
+    "validation/authoring/interview_matrix.mjs": "f66d5d8d85dac65799cce3d21b3262ece1c2f75d3693e23effa556a2c50e9cf0",
+    "validation/authoring/migration-review.json": "0a166727cf9eb0fceaa749be3bb1ead46418043a4ef8e0e83d23d70e6fea68ef",
+    "validation/authoring/narrative-standards.json": "6711340af0a125d6eb563f7872234c22a9559160bcac1d4b9eff648f8eec30e7",
+    "validation/authoring/publication-standards.json": "431fe192efb13f071c925743555dc1e4162b8d4a76aa253c14a54f55fab79080",
+    "validation/authoring/publisher-evidence.json": "6c46c5f22665f94c75117385a9a40b010ba497080c7952ecf3da4f521bd86245",
+    "validation/authoring/readback.py": "bc2ae228ff99aac29f12cbda1a32daf756d5ef23368128757e294fab04f573a8",
+    "validation/authoring/rendered-review.json": "57c23830359289493fa3d15dac68edf4955ed8e6b73074109651529ab22c7ab9",
+    "validation/authoring/repeated-details.json": "3bf9045f7f6beeaeee4544944dbe2e83a2c03f0b1afb3d7daf475801f4928a71",
+    "validation/authoring/review_family.py": "bbc9cf80416503d700c5fbeffd5d07fd9a002b52790cd1451834319a3ee5d915",
+    "validation/authoring/review_rendered.mjs": "9af0ebe79e5418eb9c55a668727988b23a8bd9c318ddbb790442eb054a2309df",
+    "validation/authoring/scoped-evidence.json": "e7620b203d377cd9f29420f442a7fc4703157f5d3bd0c785b8327e5fa16d7569",
+    "validation/authoring/scoped-standards.json": "8498e3100cab5f211f6561b7da852b3b945c9cefc239a0b2749ab1c4a6e528d1",
+    "validation/authoring/scoped-terms.json": "bf9608004f5e67ed76674412296f690ee35a6de2551cd240bb587bcbaf522702",
+    "validation/authoring/standards.json": "2c23fcd5a3fe715c0b0fedaf02d646fef76e4a12b70c890d8ae725771efefc48",
+    "validation/authoring/test_constraints.py": "c2cfc398cb7f1bc66673da818672b46c1e62a61161f28bd983ed76a7b9ffd240",
+    "validation/authoring/test_independent_records.py": "2491f28426f959b3a553626f94933692686e320b5b8984a85aa6a0ab613f8818",
+    "validation/authoring/test_independent_review.py": "6cb2e2f343ac95a89c1a6a76deb019912e663f756415fac20b51c40d4f83f09e",
+    "validation/authoring/test_interview.py": "30f48e4d20e7585a9e56b5e2c3b9765540c9d9996caef74567e6d6621309a90c",
+    "validation/authoring/test_migration.py": "0acf2dd73c45f75ce4d5f79329edbc5f43483e3c4093b91cc145a814ee5c701d",
+    "validation/authoring/test_validate_absence.py": "a8542bf0809a8e358669272e38f6cfacd5173e3794df81a3f9f1acb535fa4ad0",
+    "validation/authoring/test_validate_composition.py": "d815ae029459d3750da32ff99b5151f5e43c51729a3677db333c570aa8f7e3eb",
+    "validation/authoring/test_validate_dv_text.py": "11feb120e784abf8f3d70172b874b46921f6a944355beedd1bc833130b7e2b33",
+    "validation/authoring/test_validate_narrative.py": "338809127f1c2f5b029efa5ac3bbd8dc91fde77a540ad481f72cb0d346adb643",
+    "validation/authoring/test_validate_publication.py": "1fe189d0e4c151166bbe775590f6a01d5cd280ff584c8f5e3a520e08ea700565",
+    "validation/authoring/test_validate_scoped.py": "c95dd499698b0b420a80de58bf7492f359c80de22a85a8b543d7fd2c74910378",
+    "validation/authoring/test_validate_scoped_terms.py": "87cef41e7784815f9ee9599f4392491e8251dfcc384dd4a7abcba4d1310e0793",
+    "validation/authoring/validate.py": "747eafa36ee8bbafa730abf9cb89dfa44b381c9e2c5bc0f2b42598b06e5614be",
+    "validation/authoring/validate_absence.py": "6290676ed52267d57753f44dbcd2b59d245c6946db2260f025c9221f8dd9675a",
+    "validation/authoring/validate_activity.py": "15abcaaadb115d2ca785d91c908e33fc9b708a89828226c2a6fa534fa252a757",
+    "validation/authoring/validate_composition.py": "88e0824fbddb89cf2968d0cd990cb9f64a1758a986de4b61b005908e5167cae7",
+    "validation/authoring/validate_dv_text.py": "67dc739af52f0a0d414b2dccccb388f41bcc9df01569163a4e6a95ad6a5e39be",
+    "validation/authoring/validate_family_repeats.py": "6159032a273c0cfa4f21e2ddc539567520275317f757e84e584fb1a7a05c9ae6",
+    "validation/authoring/validate_narrative.py": "b178ed3e9a795ec5e1ba929e15d8321cc7bad2ec6f2e665c1a76115ab99a78ca",
+    "validation/authoring/validate_publication.py": "741682153eab3508db1e374eba7ba8d4c2c01acbabdb6e54203cd9f991f59eec",
+    "validation/authoring/validate_scoped.py": "f3bb86f1fdbbe95c0d1eca5b8ea16538ade1861263f345f2f474a424d794fd8f",
+    "validation/authoring/validate_scoped_terms.py": "2bcec4e291bc46d451eeadb73db2ad1759b62d321c1fb85c8ac91bba3d6e9c10",
+    "validation/authoring/verify.py": "cf5edfe0907ca56f0820303ab6d38e47fb60077b028967ff6597ff4ae19dba14",
+    "validation/authoring/verify_absence.py": "4ab2c04e4a0c265a6b3f172dc384a0421403a8ae35de4347aedbcb5f6483ecf9",
+    "validation/authoring/verify_composition.py": "be900eb806a312642a79fc0ec0933f70e18cfc1b69d6bd83bc79de603ba99a0a",
+    "validation/authoring/verify_independent_records.py": "676b97e62bb625d027d98fd1caca85660a2006acbafc8e988a0ab70c366e2eec",
+    "validation/authoring/verify_interview.py": "48566f33cd0939bb7090399f78961e7e7383cb034af5015029f1086f74c38456",
+    "validation/authoring/verify_migration.py": "37de6fe34281a34c2a0054339887e68aa25273d3a33fb68cc3fe8f5869311d9f",
+    "validation/authoring/verify_narrative.py": "ab6c27ac11648b287ffeb88aa9d11de9e0b82f4ff0e92fe843308baa9be312e7",
+    "validation/authoring/verify_publisher.py": "fcfae8fa70f6168aaba3bc7e405311d1b3adc24ac27070bf68e88474a9559849",
+    "validation/authoring/verify_repeated_details.py": "ec8de32769fe90aa1c8d13d2066500d898b7436472f2fb485ccdb3d0ccd9e2c9",
+    "validation/authoring/verify_scoped.py": "dd0eac4ba531c878ab73560de69bd0c3c2934c52b1a1a1dcd5e1f9a354d65ce4",
+    "validation/helsenorge/fhir/authoring-evidence.json": "7967494d8c22cfd36542e9972833af2c40e6a9c0b9f249f9d9b5d90e6574389e",
+    "validation/helsenorge/fhir/evidence.json": "bf18f23290b7b952101d6e1f60cf09444782abb51082df1589915560b7cf1cfb",
+    "validation/instances/fhir/evidence.json": "3f2738494f67adeb6e4b9aab89ce0c09070b6812114f3b5265bc256e5f4b899c",
+    "validation/instances/openehr/evidence.json": "fe63ce06a2998d261e3ce4b487a8eb6167521bc439d24b4b40b5181b69acc639",
+    "validation/instances/openehr/runtime.tsv": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
+    "validation/instances/roundtrip.json": "2ef957531c626ecc585a05446536142e086c3e704f6585b9a9b8026229c26b26",
+    "validation/norway/ArchieAudit.java": "594c8d88ddce6806b3ab6783a606fe1469f4f97f1bc8e121ad5c832c27020df0",
+    "validation/norway/acquire.py": "a5a37cb755e3e8a7fcf053822e80242cac5f2809477a1c9abd41eaca0c10628b",
+    "validation/norway/check_pages.mjs": "fac2929684944243b77451c92745ec1f20808dfee469d78b445354a61b99a5ee",
+    "validation/norway/chemistry-history.json": "c8b76ed179743a917139fefbef84d7d1e1e1480a04d9b41ab848f3de346acefa",
+    "validation/norway/chemistry-sources.json": "7ab5a268bddb0b72995f094431fefb935c4200fbbcba229d46d0ec99adfbcd39",
+    "validation/norway/chemistry.py": "9b91a62387eac7cfa3ad1c3fbe69e6d384a728a4c755d6f6c48de79eb8acabb5",
+    "validation/norway/chemistry_annotations.py": "3dd8fc7b8692ad62b16971e30715b489cd1195e03acbf6c70fcb91da75a33066",
+    "validation/norway/chemistry_history.py": "b1069477f0288c75555e29a576ff961c6b11af0104b05cb00b9f32548ed5b3cc",
+    "validation/norway/chemistry_oet.py": "10487886fe594cad315107c1d34b34c358a728a4a69e50ddc2f3f32f53495154",
+    "validation/norway/chemistry_sources.py": "a051c90e0dcb38c235ddcc5abd0a951cf555ebf75cd1c2677594f040d9374f98",
+    "validation/norway/ckm.py": "6489819436157a168be4883fca61cc938dcf4786d5403360835ebb4a697af58a",
+    "validation/norway/context-evidence.json": "6b183f9b6270fb04834b367d6e867631a22fec6065659a049476aa159046760a",
+    "validation/norway/context_action.py": "01184558ebe2c1a1236869d04e9068b7e307f7e49b90b725fff003317750644e",
+    "validation/norway/context_authoring.py": "df893aad8cfb32b33610e0ca492399143b0f3fcc471bb49bae74281ab0a234a4",
+    "validation/norway/context_bindings.py": "3f7954c9645575d62f8dd415107f31787ff49409beedb7b530b5727b46b800c0",
+    "validation/norway/context_display.py": "e8369f5d3435da9936c2fad2377796c24befa1b0d2487b06e1fadf3cd8ce1697",
+    "validation/norway/context_inventory.py": "c945d2d065f28e6988d3ea1a2153e4e6b4c6ecb42e0a0c51a17f67805ffcc4ec",
+    "validation/norway/context_page.py": "452af57cafb9311b72d2a042e8a8a18b7be51adc48f95a1852cf12441c4c6d66",
+    "validation/norway/context_rights.py": "b3637d17f33d9faa7c765566a0c5fb81b0bdfb44642deec477e12ba719f076d9",
+    "validation/norway/locale/Probe.cs": "f9866716f8d6102302f9db42925d11c59af451ffa02817f0dfe68abc9457b18d",
+    "validation/norway/locale/Probe.java": "8f092f348b68d65f84b798b469fe8e347485180a6b85c65690336e28a4f4467e",
+    "validation/norway/locale/SchemaProbe.java": "e7f8a438554c0edc41602d8f9e50ea24284dabafd7a0f147ef3aa0915687fc21",
+    "validation/norway/locale/check.py": "55790f899c8c930fb6002b2354cbe18f47cd54087c35d0e537e4c1fcdac837f5",
+    "validation/norway/locale/probe.mjs": "54d1699b6ec53668f76a8d43eaf0dcf8189c42a6b398f7680ff60a327c3ccfc9",
+    "validation/norway/locale/schema_probe.py": "7b8aa5537e6be5164cc0b0cf959076daa60b4dfcb291fde6125fa26de32182b6",
+    "validation/norway/owner_context.py": "f13ded0262af6a7c774aaa49bf253831ad8d77199951adffd5fee7c5cffbc641",
+    "validation/norway/package-evidence.json": "4e6597830058b534cdba7addf8d9d568eedce8736762885f93a544ecbb56dffe",
+    "validation/norway/package_validator.py": "0c30be73c259929c7251076b4325f08344f82fadf6c066d03b6e47e9f883285a",
+    "validation/norway/r4_review.py": "cb99df1e7167ccfa3fcb0d995b47a07021cea1540c82a0ee55f8262e73f560a5",
+    "validation/norway/review.json": "111bef098677c2a997e8671170ebd17034a86a917e9eb8dba2ad5bb58b6ce54b",
+    "validation/norway/review_items.py": "87f0848653b9a4e26236117c72c38e26720853de51b374bf39d5a7a3f73145bc",
+    "validation/norway/sources.json": "ccf018b0f0539b194450fef2433120d7e3043415f18ba2aefadb6afb54739412",
+    "validation/norway/terms.py": "44fbb3a747c91da0566d7c415a101e69a8ae77ab34a74a458e76bf81ba06c42f",
+    "validation/norway/validation.json": "051e44a7d1f3e5ee8b66fd7e02b613113e7d6b6ee34b6737c60ea862c672eca2",
+    "validation/norway/verify_archie.py": "e4b384708c8a279d58f567031c21ddb728b1c2292f6fe699fc76c06bb8c1946e",
+    "validation/norway/verify_context.py": "70a0e58279e4338c2aadcd9e263f1ab744ad1f95dd38a8639999f92be7c88049",
+    "validation/norway/verify_package.py": "b6bd7edbb64f0915ee381547b975e610bd8ed8fdf4cc2c65784add3e69c5a325",
+    "validation/norway/verify_review.py": "7767562480c26ebcc1149eefaac2365f1c337883b5e492d59fc6333db4a58797",
+    "validation/norway/verify_templates.py": "98efba3a52a8a9c6d3b41ee3c00c7072609664e349aa1fe22d1c4f809814c03a",
+    "validation/readiness/advisories/baseline.json": "1de2117c11379052f664294f5ac5bca9f949397f1af223bc1a300a2ae4b5a611",
+    "validation/readiness/advisories/osv.json": "cbcdaa75f9123d7e310eac53c0fb4f56a20a9629b739f02742260d20ad7a4496",
+    "validation/readiness/advisories/scan.py": "902d3b1283243e6e168d97615e62cd2eacd19dd2e281525c3e55c573ee162bd3",
+    "validation/readiness/advisories/severity.tsv": "441e9c59d6582876e7cdb9e39f9c0dbddcec27ec27c6d5e09daa5e1591035e1b",
+    "validation/readiness/clinical/packet.json": "40d70dfab7c86ac90227c89f69369f60422619d15214cea19d0d1e38f518a49d",
+    "validation/readiness/clinical/packet.py": "0ff85cebe936999105239ecb16c0b4cc8763683d5abffb25ea025b4281131576",
+    "validation/readiness/clinical/test_review.py": "572b4c0cc258aa9c21a69fe98151a414179a8a5c1315eb59c0da4ba25ad5e9b0",
+    "validation/readiness/performance/Benchmark.java": "7fcd8f1cd03b492b592fa06641043d1c03a58a9b23fd3c4e4bd7e353e1bc230f",
+    "validation/readiness/performance/evidence.json": "c1627f5193a01b6bf75327753d3140e1f46e4fd06ee8f3d2393f054b613c343f",
+    "validation/readiness/rebuild-evidence.json": "1ad5228dd94316e9e85eb95112001a1b9fda4fa6b4d67e351896d581727c0d87",
+    "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
+    "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
+    "validation/readiness/rights/image/build-reference.json": "bd7734559e7cc20f7fc022c7c6f122e52bed16a27e60267324778ea3570c1243",
+    "validation/readiness/rights/image/build_probe.py": "9a17c16eedd0ccc8101c845deb71e9a96e0ab12c43bbc077115f864f5693e53d",
+    "validation/readiness/rights/image/build_replay.py": "5b7162a6685e3dc852de7090a36635373fc5ffb009b8dffdb618423f1b1e204f",
+    "validation/readiness/rights/image/check.py": "9c41e5940e4ff15ca2a309792c2b75cae6dd3145f4676b054c39a50ccb0f7115",
+    "validation/readiness/rights/image/evidence.json": "f7691dc3aac494a8f8156c32822843b0db1198997e7ea22e89406a3477eab39a",
+    "validation/readiness/rights/image/gaps.json": "d1cdaff123d964b69a14538201651b63994101dc0c7ce5cf6df509f7869c7b70",
+    "validation/readiness/rights/image/gaps.py": "b9a48e08d5aa1e1b18d82e79616c450a270e77f1d70b66070f1b40741fddfea8",
+    "validation/readiness/rights/image/image.cdx.json": "52ab441c65609bc464ea5031c07959449a4c0724e124a50f0331774140be0f33",
+    "validation/readiness/rights/image/layers.py": "4ac46335d13216183240c80f7dafb6c79f2363aa797fb2e7ac58f6817fdd10b5",
+    "validation/readiness/rights/image/notices.py": "4ebaebb2f4fc02607c98f184fbc1f62aeb69b28770a1eebc388cb2bad288e0ad",
+    "validation/readiness/rights/image/thresholds.json": "bcd877fd876aa69c6c04fd032f73b5e4eb845aa70c23998fad301ad00b87dade",
+    "validation/readiness/rights/image/usn.json": "cbf862359b4e0da887f287706280fbac7238658aed30642e6e50b5904330850c",
+    "validation/readiness/rights/java/check.py": "e73d5d4af910c978dc5d3d0749ee38c990581f319c5738be1a231c1e7455c5ce",
+    "validation/readiness/rights/java/evidence.json": "2b3c431e47b5ebc2e87ffcad23e02c603b9bb42c684a0ab9b6e394c6c343e557",
+    "validation/readiness/rights/models/check.py": "3f0409f1283d2db3f0cbf024db702cd6b817b9a117125a9710ccbb49bd857567",
+    "validation/readiness/rights/models/evidence.json": "e7618f834f3395d6f03dff5a6dc7ab05360b8dce72677bdcaf271d1fbfbddcd0",
+    "validation/readiness/rights/npm/check.py": "e44cd5b571f3dc1c19742ad17634d614541d11c281626ebb316cd7c1a5a48a5e",
+    "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
+    "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
+    "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
+    "validation/readiness/rights/reconcile.py": "25fea97ac061f8b1f68de52bc0e60614b824975e3415f23ace38f12c0ade57b0",
+    "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
+    "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
+    "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
+    "validation/readiness/rights/wheels/check.py": "a24ca7ea29795a83c8afeccf5db84644fa9ebe457ab1e3a5b3cc9896eb3250f7",
+    "validation/readiness/rights/wheels/evidence.json": "ed07993d6010ec14f679265decddea089e960dbb94344146544558d063356a03",
+    "validation/readiness/security/BoundaryChecks.java": "1637c2564b95001c19eb0ac60164b4def9540f4b1d106776838a0d69d100e201",
+    "validation/readiness/security/test_controls.py": "680adf237d03d1c3cf855df5ee5fe7193f9f71d84a852b9593cc8f4911a39432",
+    "validation/readiness/supply/bridge.cdx.json": "c6c73e4948b9a7b54597c6e6dc1fbecb05c8217b870aedfebed48c483f0c4751",
+    "validation/readiness/supply/inventory.py": "b17522956633670fc0a060215a69ad961fcc050aea341f9e8a156f5f123526b2",
+    "validation/readiness/supply/licences.tsv": "fa185a5443e229c72c75860372a3c229659974a786bb5454916c30bf7477801d",
+    "validation/readiness/supply/probe_readers.py": "4692fdb6ae986c28215679c0ed323be98ad2c3d93999b11ec1974f44993ca9ac",
+    "validation/readiness/supply/workbench-base.cdx.json": "95650cf6cc62a302a744929b13096b21c3136cdb26820b4c884ddcfabb4e9038",
+    "validation/readiness/supply/workbench-formats.cdx.json": "e242d0b5e02171f0aa065345df3fd94845816ac74b9a51f992c3699fdf55fcad",
+    "validation/reverse/evidence.json": "a4a6c75c1aa7be94256f8db1375a23990b9c91b85c0f3f33367fde6035174fc6",
+    "validation/reverse/test_acquisition.py": "66606e3ba95e23748dcc14b9b6724fd55f986078d7c80168b90241b7e8d2d4cc",
+    "validation/reverse/test_xml_cache.py": "454d65a0a46ebf443dbe1c863b576ccb4c8450a7de428024619a6802ec33812e",
+    "validation/sdc/expressions/evidence.json": "dfb60bb7549af3e0450688305ce3014459557fe48acb4e26a24685fec0914b63",
+    "validation/sdc/fhir/evidence.json": "51ac913dc6413da803062b5666b299b600eac09323349a544ec769283d2d047c",
+    "validation/semantic/fhir/evidence.json": "90f1db75505a50d555351dbe4772de4f6c9c506435d309c5eee35fa506990c72",
+    "validation/workbench/fhir/evidence.json": "8bd720dbaafe1ec57755204882276f213f99807b35991235ba42013d21fe3e7c",
+    "web/server/examples.json": "16cb445159cf127cab8ac8b982429a4f0d1df1d9f0b521051078f4da6c7da6d7",
+    "web/server/serve.py": "8677122d3abc87351bea2ecee384d7491c9f081cdf0906de3cbedb0a6ffc547b",
+    "web/server/test_server.py": "f88d7b9ee0121c4ca45729e983e6c3099c0e5d2303e0fe0640beaae5abbd8904"
+  },
+  "expressionChecks": 42,
+  "instanceTrips": {
+    "byteIdentical": 6,
+    "clinicalEquivalence": "not-assessed",
+    "matched": 14,
+    "openEhrControls": {
+      "measurements": {
+        "controls": 7,
+        "undetectedBySdk": 6
+      },
+      "medicines": {
+        "controls": 8,
+        "undetectedBySdk": 2
+      }
+    },
+    "sdk": "2.37.0"
+  },
+  "modelTrips": [
+    {
+      "added": 2,
+      "aligned": 6,
+      "byteEqual": false,
+      "case": "intake",
+      "direction": "R4-OPT-WT-R4",
+      "dropped": 0,
+      "semanticEquivalence": "unproven",
+      "sourceNodes": 6
+    },
+    {
+      "added": 2,
+      "aligned": 4,
+      "byteEqual": false,
+      "case": "complex",
+      "direction": "R4-OPT-WT-R4",
+      "dropped": 8,
+      "semanticEquivalence": "unproven",
+      "sourceNodes": 12
+    },
+    {
+      "added": 12,
+      "aligned": 4,
+      "byteEqual": false,
+      "case": "forward",
+      "direction": "WT-R4-OPT-WT",
+      "dropped": 0,
+      "semanticEquivalence": "unproven",
+      "sourceNodes": 4
+    }
+  ],
+  "openRequirements": [
+    "qualified-independent-clinical-review",
+    "secure-operating-environment",
+    "content-and-redistribution-rights",
+    "ubuntu-image-security-recheck-before-distribution",
+    "supported-deployment-and-capacity",
+    "per-mapping-conformance-and-owner-approval",
+    "ubuntu-unresolved-package-review"
+  ],
+  "optionalHelsenorge": {
+    "editor": {
+      "original": {
+        "fixture": {
+          "cases": 2,
+          "errors": 0,
+          "information": 0,
+          "warnings": 2
+        },
+        "negative": {
+          "cases": 1,
+          "errors": 1,
+          "information": 0,
+          "warnings": 1
+        }
+      },
+      "reexported": {
+        "fixture": {
+          "cases": 2,
+          "errors": 0,
+          "information": 0,
+          "warnings": 4
+        },
+        "negative": {
+          "cases": 1,
+          "errors": 1,
+          "information": 0,
+          "warnings": 1
+        }
+      }
+    },
+    "nhnAcceptance": "unverified",
+    "sdf": {
+      "base-r4": {
+        "fixture": {
+          "cases": 9,
+          "errors": 0,
+          "information": 0,
+          "warnings": 15
+        },
+        "limit-probe": {
+          "cases": 2,
+          "errors": 0,
+          "information": 0,
+          "warnings": 2
+        },
+        "negative": {
+          "cases": 4,
+          "errors": 4,
+          "information": 0,
+          "warnings": 4
+        }
+      },
+      "sdf-definitions": {
+        "definition": {
+          "cases": 11,
+          "errors": 15,
+          "information": 1,
+          "warnings": 11
+        }
+      },
+      "sdf-questionnaire": {
+        "fixture": {
+          "cases": 3,
+          "errors": 0,
+          "information": 0,
+          "warnings": 4
+        },
+        "limit-probe": {
+          "cases": 2,
+          "errors": 0,
+          "information": 0,
+          "warnings": 2
+        },
+        "negative": {
+          "cases": 2,
+          "errors": 2,
+          "information": 0,
+          "warnings": 2
+        }
+      },
+      "sdf-response": {
+        "fixture": {
+          "cases": 3,
+          "errors": 0,
+          "information": 0,
+          "warnings": 4
+        },
+        "limit-probe": {
+          "cases": 3,
+          "errors": 0,
+          "information": 0,
+          "warnings": 3
+        },
+        "negative": {
+          "cases": 2,
+          "errors": 2,
+          "information": 2,
+          "warnings": 2
+        }
+      }
+    },
+    "status": "review-only"
+  },
+  "productionReady": false,
+  "rebuildScope": "same-toolchain-and-dependencies",
+  "releaseAuthorized": false,
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-engineering",
+  "selectedSourceSha256": "dc9ad34baac6f021a69ee21600425add91aa6ef23e2d1771d547013191b6978c"
+}

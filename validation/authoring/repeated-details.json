@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-19",
+  "scope": "synthetic-definition-review",
+  "schemaVersion": "0.3.0",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "standaloneEquivalent": false,
+  "recordTransfer": false,
+  "requiredDetails": {
+    "sourceSha256": "cfe29a60fc900a81382d1d14f19132235f9c42cde3120945d0f98712cf223267",
+    "clinicalSha256": "206f449a3110a1243be1932f54c873570816ec4866384046a92ea662b9be597a",
+    "sampleSha256": "eef0aa671fdf993583350b19929f0c11464089c325c606e7c018b237809a9592",
+    "sampleRows": 9,
+    "minimumStructuralRows": "6",
+    "validSample": true
+  },
+  "projections": {
+    "sdc": {
+      "nativeSha256": "2a97d4292f726396d5fb759cdcc3d2d5bbe0c175aaefdc124d7cd476c834be73",
+      "manifestSha256": "36d05674d80c1b95f8b699e400c81b77fd466fb2ff55f78cc0764b4e9e5a9126",
+      "properties": {
+        "combined": 7,
+        "companion": 24,
+        "contract": 2,
+        "native": 10
+      },
+      "nativeNodes": [
+        {
+          "key": "visit",
+          "label": "Check a specimen",
+          "kind": "group",
+          "occurs": {
+            "min": 2,
+            "max": 4
+          }
+        },
+        {
+          "key": "weight",
+          "label": "What was the mass?",
+          "parentKey": "visit",
+          "kind": "field",
+          "valueType": "quantity",
+          "unitCodes": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "version": "2.2",
+              "code": "g",
+              "symbol": "g"
+            },
+            {
+              "system": "http://unitsofmeasure.org",
+              "version": "2.2",
+              "code": "kg",
+              "symbol": "kg"
+            }
+          ],
+          "occurs": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "key": "seal",
+          "label": "Was the container sealed?",
+          "parentKey": "visit",
+          "kind": "field",
+          "valueType": "boolean",
+          "occurs": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      ],
+      "sameDefinition": true,
+      "sampleValidOnReturn": true,
+      "shortScaleOnReturn": [
+        [
+          "QUANTITY_PRECISION",
+          "/occurrences/1/quantity/magnitude"
+        ]
+      ],
+      "strict": "STRICT_REQUIRES_NATIVE",
+      "missingCompanion": "MAPPING_REQUIRED",
+      "changedPrecision": {
+        "originalPin": "MANIFEST_LOCK",
+        "updatedPin": "MANIFEST_CONFLICT"
+      },
+      "transfer": {
+        "sha256": "a440c5f9d1c30b6c9d255e3b2c61208e33cc7d3396d9e6e51f274d3c03c35235",
+        "targetManifestSha256": "99f0412c1bfda8b32462ea0713274270462cc78616e6616616b9eac690b30b5a",
+        "sameCompanionTree": true,
+        "directPin": "MANIFEST_LOCK"
+      }
+    },
+    "opt": {
+      "nativeSha256": "976190ee07b7f49c80b998b15e8e2ad9cfecd6e4c0ac24307d5420ce61df5ebc",
+      "manifestSha256": "8357e4261a15f6822fb677867ac952808b4d196a6a2a7cfb22d6db042a5f9d6b",
+      "properties": {
+        "combined": 4,
+        "companion": 23,
+        "contract": 2,
+        "native": 14
+      },
+      "nativeNodes": [
+        {
+          "key": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]",
+          "kind": "group",
+          "label": "Specimen check",
+          "occurs": {
+            "min": 2,
+            "max": 4
+          },
+          "collection": {
+            "required": true,
+            "count": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "key": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]/items[at0003]/value",
+          "kind": "field",
+          "label": "Specimen mass",
+          "parentKey": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]",
+          "occurs": {
+            "min": 1,
+            "max": 1
+          },
+          "valueRequired": true,
+          "valueType": "quantity"
+        },
+        {
+          "key": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]/items[at0004]/value",
+          "kind": "field",
+          "label": "Container sealed",
+          "parentKey": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]",
+          "occurs": {
+            "min": 1,
+            "max": 1
+          },
+          "valueRequired": false,
+          "valueType": "boolean"
+        }
+      ],
+      "sameDefinition": true,
+      "sampleValidOnReturn": true,
+      "shortScaleOnReturn": [
+        [
+          "QUANTITY_PRECISION",
+          "/occurrences/1/quantity/magnitude"
+        ]
+      ],
+      "strict": "STRICT_REQUIRES_NATIVE",
+      "missingCompanion": "MAPPING_REQUIRED",
+      "changedPrecision": {
+        "originalPin": "MANIFEST_LOCK",
+        "updatedPin": "CLINICAL_LOCK"
+      },
+      "transfer": {
+        "sha256": "cbcd8643127b3991326afb8f685eab51c620948ad3f5bc5938e140509d77167d",
+        "targetManifestSha256": "36d05674d80c1b95f8b699e400c81b77fd466fb2ff55f78cc0764b4e9e5a9126",
+        "sameCompanionTree": true
+      }
+    }
+  },
+  "optionalDetails": {
+    "optional-mass": {
+      "sourceSha256": "05a26267ce83282707c2b9ca36dfb33302bca518139f51f5996bef34ffe60a76",
+      "clinicalSha256": "14bad2108bb5cce26121271fd8e32b70b2991c25d77bccc52d643f3e41e0bf0b",
+      "sampleSha256": "4a5caa4292cc341a76852afaea77a4d3af86b18cc95e3af8bdfd79ac1a44763a",
+      "sampleRows": 10,
+      "minimumStructuralRows": "2",
+      "validSample": true,
+      "childrenWhileAbsent": [
+        [
+          "ABSENT_COLLECTION",
+          "/occurrences/3/collectionPresent"
+        ]
+      ],
+      "sdc": {
+        "scoped": "FHIR_EMPTY_GROUP",
+        "absence": "SINGLE_BOOLEAN_ONLY"
+      },
+      "opt": {
+        "scoped": "OPT_COLLECTION",
+        "absence": "SINGLE_BOOLEAN_ONLY"
+      }
+    },
+    "optional-booleans": {
+      "sourceSha256": "0c580eaa7495d448f0d04d541f8042325e2a1300961afc1e78bc0bbf64abffa9",
+      "clinicalSha256": "499106de4c601ed9c631c203644a64ab94d67d90baba704710da0c848ce381ea",
+      "sampleSha256": "3a24d22eeca5f6e0a8d229d793a86d5dd89ad021853cba29d5cd7c74cfe0f597",
+      "sampleRows": 10,
+      "minimumStructuralRows": "2",
+      "validSample": true,
+      "childrenWhileAbsent": [
+        [
+          "ABSENT_COLLECTION",
+          "/occurrences/3/collectionPresent"
+        ]
+      ],
+      "sdc": {
+        "scoped": "FHIR_EMPTY_GROUP",
+        "absence": "SINGLE_INHERITED_CHILD"
+      },
+      "opt": {
+        "scoped": "OPT_COLLECTION",
+        "absence": "SINGLE_INHERITED_CHILD"
+      }
+    }
+  },
+  "controls": {
+    "too-few": [
+      [
+        "OCCURRENCE_COUNT",
+        "/occurrences"
+      ]
+    ],
+    "too-many": [
+      [
+        "OCCURRENCE_COUNT",
+        "/occurrences"
+      ]
+    ],
+    "wrong-parent": [
+      [
+        "WRONG_OCCURRENCE_PARENT",
+        "/occurrences/5/parentId"
+      ]
+    ],
+    "shift-to-earlier-parent": [
+      [
+        "COLLECTION_COUNT",
+        "/occurrences/0"
+      ],
+      [
+        "OCCURRENCE_COUNT",
+        "/occurrences/0"
+      ],
+      [
+        "COLLECTION_COUNT",
+        "/occurrences/3"
+      ],
+      [
+        "OCCURRENCE_COUNT",
+        "/occurrences/3"
+      ]
+    ],
+    "two-masses-no-seal": [
+      [
+        "OCCURRENCE_COUNT",
+        "/occurrences/3"
+      ]
+    ],
+    "duplicate-id": [
+      [
+        "DUPLICATE_OCCURRENCE",
+        "/occurrences/5/id"
+      ]
+    ],
+    "duplicate-event": [
+      [
+        "REUSED_EVENT",
+        "/occurrences/3/context/eventId"
+      ]
+    ],
+    "different-patient": [
+      [
+        "SUBJECT_MISMATCH",
+        "/occurrences/3/context/subjectId"
+      ]
+    ],
+    "overridden-context": [
+      [
+        "EXPECTED_SCOPE_CONTEXT",
+        "/occurrences/4/context"
+      ]
+    ],
+    "no-recording-time": [
+      [
+        "MISSING_CONTEXT",
+        "/occurrences/3/context/recorded"
+      ]
+    ],
+    "substitute-recording-time": [
+      [
+        "INVALID_EVENT_TIME",
+        "/occurrences/3/context/effective/at"
+      ]
+    ],
+    "without-offset": [
+      [
+        "INVALID_EVENT_TIME",
+        "/occurrences/3/context/effective/at"
+      ]
+    ],
+    "no-state": [
+      [
+        "ONE_FIELD_STATE_REQUIRED",
+        "/occurrences/5"
+      ]
+    ],
+    "false-and-withheld": [
+      [
+        "ONE_FIELD_STATE_REQUIRED",
+        "/occurrences/8"
+      ]
+    ],
+    "wrong-reason-version": [
+      [
+        "UNKNOWN_ABSENCE_REASON",
+        "/occurrences/8/absentReason"
+      ]
+    ],
+    "swapped-states": {
+      "valid": true,
+      "sampleSha256": "f3c1332e8b8abb4529e5d60968f5b5cc4a7cc4f15777a9ec3f02aed01e93be0d"
+    },
+    "kg-just-above-zero": "valid",
+    "kg-excluded-zero": [
+      [
+        "QUANTITY_RANGE",
+        "/occurrences/1/quantity/magnitude"
+      ]
+    ],
+    "kg-short-scale": [
+      [
+        "QUANTITY_PRECISION",
+        "/occurrences/1/quantity/magnitude"
+      ]
+    ],
+    "kg-extra-zero": [
+      [
+        "QUANTITY_PRECISION",
+        "/occurrences/1/quantity/magnitude"
+      ]
+    ],
+    "kg-above-limit": [
+      [
+        "QUANTITY_RANGE",
+        "/occurrences/7/quantity/magnitude"
+      ]
+    ],
+    "g-decimal-zero": [
+      [
+        "QUANTITY_PRECISION",
+        "/occurrences/4/quantity/magnitude"
+      ]
+    ],
+    "g-upper-limit": "valid",
+    "g-above-limit": [
+      [
+        "QUANTITY_RANGE",
+        "/occurrences/4/quantity/magnitude"
+      ]
+    ],
+    "different-system": [
+      [
+        "QUANTITY_UNIT",
+        "/occurrences/1/quantity"
+      ]
+    ],
+    "different-version": [
+      [
+        "QUANTITY_UNIT",
+        "/occurrences/1/quantity"
+      ]
+    ],
+    "wrong-case": [
+      [
+        "QUANTITY_UNIT",
+        "/occurrences/1/quantity"
+      ]
+    ],
+    "unlisted-mass": [
+      [
+        "QUANTITY_UNIT",
+        "/occurrences/1/quantity"
+      ]
+    ],
+    "comma": [
+      [
+        "SCHEMA",
+        "schema:clinical-sample:pattern:/properties/occurrences/items/$ref/properties/quantity/$ref/properties/magnitude/pattern"
+      ]
+    ],
+    "exponent": [
+      [
+        "SCHEMA",
+        "schema:clinical-sample:pattern:/properties/occurrences/items/$ref/properties/quantity/$ref/properties/magnitude/pattern"
+      ]
+    ],
+    "number": [
+      [
+        "SCHEMA",
+        "schema:clinical-sample:type:/properties/occurrences/items/$ref/properties/quantity/$ref/properties/magnitude/type"
+      ]
+    ]
+  },
+  "openEHR": {
+    "clinicalApproval": false,
+    "lxml": "6.1.1",
+    "libxml2": "2.14.6",
+    "schemaRelease": "ITS-XML 1.0.2",
+    "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+    "xmlbeans": "3.1.0",
+    "ehrbaseSdk": "2.37.0",
+    "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "optSha256": "976190ee07b7f49c80b998b15e8e2ad9cfecd6e4c0ac24307d5420ce61df5ebc",
+    "xsd": "valid",
+    "xmlbeansValidation": "valid",
+    "sdkProjection": "2.3",
+    "webTemplateSha256": "93771920392dbdd4e99195665d87c1177fecf52bcbeabdabcde56ddf18714f4e",
+    "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+    "verifiedPaths": {
+      "check": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]",
+      "mass": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]/items[at0003]/value",
+      "sealed": "/content[openEHR-EHR-EVALUATION.bridge_draft_206f449a3110a124.v0]/data[at0001]/items[at0002]/items[at0004]/value"
+    },
+    "maxFive": {
+      "xsd": "valid",
+      "xmlbeansValidation": "valid",
+      "readbackRefusal": "occurrences"
+    }
+  },
+  "hl7": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "packagesAndBaselineSha256": "d49efccfa9f69194857bf5692e8356421c85922c8b93530995f04b24d7d9099d",
+    "fhir": "4.0.1",
+    "profile": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0",
+    "http": false,
+    "terminologyServer": false,
+    "allowExampleUrls": true,
+    "baseR4": {
+      "form": [
+        "All OK"
+      ],
+      "max-five": [
+        "All OK"
+      ],
+      "duplicate-link": [
+        {
+          "severity": "error",
+          "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+          "expression": "Questionnaire"
+        }
+      ]
+    },
+    "sdcQuestionnaire": {
+      "form": [
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[0]"
+        },
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[1]"
+        }
+      ],
+      "max-five": [
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[0]"
+        },
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[1]"
+        }
+      ],
+      "duplicate-link": [
+        {
+          "severity": "error",
+          "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+          "expression": "Questionnaire"
+        },
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[0]"
+        },
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[1]"
+        }
+      ]
+    },
+    "englishFragmentSha256": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+    "ucum": {
+      "system": "http://unitsofmeasure.org",
+      "version": "2.2",
+      "resource": "/ucum-essence.xml",
+      "sha256": "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61",
+      "fragmentSha256": "a5b9a01377c706594c5f1668447b8a7c56a754ede0198352a10e8bd5f5e91a83",
+      "validatedMass": [
+        {
+          "code": "g",
+          "display": "g"
+        },
+        {
+          "code": "kg",
+          "display": "kg"
+        }
+      ],
+      "canonicalUnit": "g",
+      "controls": {
+        "Kg": "invalid",
+        "s": "other-dimension",
+        "mg": "mass-outside-model"
+      }
+    },
+    "verifiedPaths": {
+      "visit": [
+        "visit"
+      ],
+      "weight": [
+        "visit",
+        "weight"
+      ],
+      "seal": [
+        "visit",
+        "seal"
+      ]
+    },
+    "maxFiveReadbackRefusal": "form-extension"
+  }
+}

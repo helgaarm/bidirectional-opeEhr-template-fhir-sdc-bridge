@@ -1,0 +1,220 @@
+{
+  "retrievedUtc": "2026-12-18",
+  "packages": [
+    {
+      "name": "@helsenorge/fhir-sdf",
+      "version": "0.1.38",
+      "role": "draft-sdf",
+      "published": "2021-09-30",
+      "archive": "fhir-sdf-0.1.38.tgz",
+      "url": "https://registry.npmjs.org/@helsenorge/fhir-sdf/-/fhir-sdf-0.1.38.tgz",
+      "sha256": "453da5914d20176264ffcbbc54e7b6e68afe7db3c95e41c9978ddbd4dfc77d43",
+      "manifestSha256": "44f98981812cfc95160d16607559f358df80c212eb5141f55551b99285fc1a20",
+      "license": "MIT",
+      "fhirVersions": null,
+      "dependencies": null,
+      "structureDefinitions": 29,
+      "artifacts": [
+        {
+          "member": "package/StructureDefinition/sdf-questionnaire-profile.json",
+          "sha256": "496454604c37c41ad1f089349000d95dc7eeb4d92d9361e91291c2349b1b329b",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-Questionnaire",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Questionnaire",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Questionnaire"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-questionnaireresponse-profile.json",
+          "sha256": "f44d25109f88f91679303dbbb02ad3911156d1ec3fe1d9507db0f1527c456e65",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-QuestionnaireResponse",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "QuestionnaireResponse",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse"
+        },
+        {
+          "member": "package/StructureDefinition/itemcontrol-extension.json",
+          "sha256": "cb4eaa295db66f8983dd3293fadfd02b75601557c063ea168874af86f387690a",
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "version": "4.0.1",
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-AuthenticationRequirement-extension.json",
+          "sha256": "d27f3fe98dde7f38f701623fa2cbeb61f419ad525ffb26d789b418098f203c7e",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-authenticationrequirement",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-CanBePerformedBy-extension.json",
+          "sha256": "b60e693a8400fb929e9617d41e02554e58188f0bf62ce269dc7ba4ad0db57b47",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-canbeperformedby",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-accessibilitytoresponse-extension.json",
+          "sha256": "e54b359efa964517c1ff6f4715fe16bb391e4ce88f4ec5e030a982e17b1566f3",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-accessibilitytoresponse",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-discretion-extension.json",
+          "sha256": "867f28c974407e91ad55308c921a6e6feaa2ba9bedc14d84766d6a556721c24a",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-discretion",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-endpoint-extension.json",
+          "sha256": "4b2e8479543f99f507f064c7ce78933f7189c0b6a04dd6f41c971a01d5fc2576",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-questionnaire-endpoint",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-fhirpath-extension.json",
+          "sha256": "5d12ebe4d35be3a1321d3f7aa64604915c9455f16b1f9c3a4532131e2854ea24",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-fhirpath",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-optionReference-extension.json",
+          "sha256": "d9d85bd2a359efa9dae6c3e612e90a9e0abadd7847fe0a93ed3d8d8782f6fb6c",
+          "url": "http://ehelse.no/fhir/StructureDefinition/sdf-optionReference",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-repeatstext-extension.json",
+          "sha256": "91a6257b8d191fd591e334b54ea5a7303e989c42380d8b52c0932d6e9ba0305c",
+          "url": "http://ehelse.no/fhir/StructureDefinition/repeatstext",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        },
+        {
+          "member": "package/StructureDefinition/sdf-validationtext-extension.json",
+          "sha256": "41818c05407e2334a1677d4f4fc277c626c8295fde277e31f7cd021b9ff4f49d",
+          "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+          "version": null,
+          "status": "draft",
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        }
+      ]
+    },
+    {
+      "name": "hl7.fhir.no.basis",
+      "version": "2.2.2",
+      "role": "national-context",
+      "published": "2025-03-27",
+      "archive": "hl7.fhir.no.basis-2.2.2.tgz",
+      "url": "https://packages.fhir.org/hl7.fhir.no.basis/2.2.2",
+      "sha256": "40f8a3d916c982e961adea4fc69621be38727541f4bc21d57354b9d7c054d5dc",
+      "manifestSha256": "2a25836f1b00d3398b07e6183c5aa073b34a19fca4da910687b0baf3805be077",
+      "license": null,
+      "fhirVersions": [
+        "4.0.1"
+      ],
+      "dependencies": {
+        "hl7.fhir.r4.core": "4.0.1"
+      },
+      "structureDefinitions": 35,
+      "artifacts": [
+        {
+          "member": "package/no-basis-Patient.structuredefinition-profile.json",
+          "sha256": "7a2d40ee4ff1db961dcb3b187e97ef529c060a1c8f6a66fcf4f7153e7d52125a",
+          "url": "http://hl7.no/fhir/StructureDefinition/no-basis-Patient",
+          "version": "2.0.10",
+          "status": "active",
+          "fhirVersion": "4.0.1",
+          "type": "Patient",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient"
+        }
+      ]
+    },
+    {
+      "name": "no.nhn.fhir.helsenorge.profiles",
+      "version": "2.5.40",
+      "role": "test-context",
+      "published": "2026-12-14",
+      "archive": "no.nhn.fhir.helsenorge.profiles-2.5.40.tgz",
+      "url": "https://packages.fhir.org/no.nhn.fhir.helsenorge.profiles/2.5.40",
+      "sha256": "a1cc3023eb967c1d0ef583846477f81a3b54c57b30d785def64cd281dbcbdaa7",
+      "manifestSha256": "bc13eed6b0a2c470237d465cf93656b5d9b2a8157ee82db490b3e3c2529caec4",
+      "license": null,
+      "fhirVersions": [
+        "4.0.1"
+      ],
+      "dependencies": {
+        "hl7.fhir.r4.core": "4.0.1",
+        "hl7.fhir.uv.extensions.r4": "5.2.0",
+        "hl7.fhir.no.basis": "2.2.2",
+        "hl7.terminology.r4": "7.1.0"
+      },
+      "structureDefinitions": 25,
+      "artifacts": [
+        {
+          "member": "package/StructureDefinition-external-prefill-source.json",
+          "sha256": "974aebd2aae6dd7c694df4fa0ad3f00b3a2c55505ffce91120b0418e8b1ef508",
+          "url": "https://helsenorge.no/fhir/StructureDefinition/external-prefill-source",
+          "version": "1.0.0",
+          "status": null,
+          "fhirVersion": "4.0.1",
+          "type": "Extension",
+          "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "field": "QuestionnaireResponse profile URL",
+      "source": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051506267",
+      "revision": 2,
+      "prose": "http://hl7.org/fhir/StructureDefinition/sdf-QuestionnaireResponse",
+      "sdf": "http://ehelse.no/fhir/StructureDefinition/sdf-QuestionnaireResponse"
+    },
+    {
+      "field": "questionnaire-itemControl value",
+      "source": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051768325",
+      "revision": 3,
+      "prose": "valueCoding",
+      "sdf": "valueCodeableConcept"
+    }
+  ]
+}

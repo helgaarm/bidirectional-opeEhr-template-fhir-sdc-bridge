@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "family-history",
+  "version": "1.0.0",
+  "status": "draft",
+  "language": "en",
+  "title": "Synthetic history by subject",
+  "context": [
+    "subject",
+    "event-time",
+    "occurrence-identity",
+    "respondent",
+    "provenance",
+    "missingness"
+  ],
+  "clinical": [
+    {
+      "id": "history",
+      "kind": "group",
+      "label": "Reported history",
+      "definition": "Period covered by one synthetic patient and family history interview.",
+      "subject": "patient",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "scopeId": "history",
+      "scope": {
+        "requires": [
+          "respondent",
+          "provenance"
+        ],
+        "effective": {
+          "kind": "interval",
+          "precision": "day",
+          "zone": "none",
+          "startInclusive": true,
+          "endInclusive": false
+        }
+      },
+      "collection": {
+        "required": true,
+        "count": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    },
+    {
+      "id": "personal",
+      "parentId": "history",
+      "kind": "field",
+      "label": "Prior symptom",
+      "definition": "Whether the patient reported a prior symptom.",
+      "subject": "patient",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "scopeId": "history",
+      "valueType": "boolean",
+      "absence": {
+        "allowEmpty": false
+      }
+    },
+    {
+      "id": "family",
+      "parentId": "history",
+      "kind": "group",
+      "label": "A relative",
+      "definition": "One relative at a stated historical date. Details can be absent.",
+      "subject": "relative",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 3
+      },
+      "scopeId": "family",
+      "scope": {
+        "requires": [
+          "respondent",
+          "provenance"
+        ],
+        "effective": {
+          "kind": "point",
+          "precision": "day",
+          "zone": "none"
+        },
+        "withinParent": true
+      },
+      "collection": {
+        "required": false,
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "id": "related",
+      "parentId": "family",
+      "kind": "field",
+      "label": "Prior symptom",
+      "definition": "Whether the patient reported a prior symptom in this relative.",
+      "subject": "relative",
+      "timing": "historical",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "scopeId": "family",
+      "valueType": "boolean",
+      "absence": {
+        "allowEmpty": false,
+        "reasons": [
+          {
+            "system": "urn:example:synthetic-absence",
+            "version": "1",
+            "code": "withheld"
+          }
+        ]
+      }
+    }
+  ],
+  "presentation": [],
+  "bindings": [],
+  "rules": []
+}

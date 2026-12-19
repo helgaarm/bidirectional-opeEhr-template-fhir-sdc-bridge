@@ -1,0 +1,223 @@
+{
+  "annotations": {
+    "annotationsPerAsset": 21,
+    "changedPathIndexes": [
+      1,
+      12
+    ],
+    "laterOptMatches": 21,
+    "targets": [
+      {
+        "attributeIndex": 2,
+        "earlier": {
+          "exactOwnerPaths": 0,
+          "sameNamedParentStep": [
+            {
+              "annotationIndex": 1,
+              "higherNames": "exact"
+            },
+            {
+              "annotationIndex": 3,
+              "higherNames": "missing"
+            }
+          ]
+        },
+        "earlierLocalPathOrdinal": 2,
+        "fullPathComparison": "exact",
+        "later": {
+          "exactOwnerPaths": 0,
+          "sameNamedParentStep": [
+            {
+              "annotationIndex": 3,
+              "higherNames": "missing"
+            }
+          ]
+        },
+        "sameOrdinalLocalPath": "exact"
+      },
+      {
+        "attributeIndex": 6,
+        "earlier": {
+          "exactOwnerPaths": 0,
+          "sameNamedParentStep": [
+            {
+              "annotationIndex": 14,
+              "higherNames": "exact"
+            }
+          ]
+        },
+        "earlierLocalPathOrdinal": 4,
+        "fullPathComparison": "different",
+        "later": {
+          "exactOwnerPaths": 0,
+          "sameNamedParentStep": [
+            {
+              "annotationIndex": 14,
+              "higherNames": "different"
+            }
+          ]
+        },
+        "sameOrdinalLocalPath": "different"
+      }
+    ],
+    "unchangedKeyValuePairs": 21
+  },
+  "archie": {
+    "dependencyRowsCompared": 6,
+    "files": 6,
+    "rawArchieExceptions": 6,
+    "rawReaderRefused": 6,
+    "warnings": 0,
+    "withWarnings": 0,
+    "withoutBomParsed": 6,
+    "withoutBomReaderRefused": 6
+  },
+  "asset1OptHttpStatus": 404,
+  "asset1SixthTypeHint": "Proportion",
+  "asset2LanguageProbesIdentical": [
+    "nb-NO",
+    "en-US"
+  ],
+  "asset2PointControl": 5,
+  "baselineSha256": "4e6597830058b534cdba7addf8d9d568eedce8736762885f93a544ecbb56dffe",
+  "clinicalIntent": "unresolved",
+  "defaultsApplied": 0,
+  "exporterLocale": "unknown",
+  "fileSetHttpStatuses": [
+    400,
+    400
+  ],
+  "history": [
+    {
+      "asset": 1,
+      "dependencies": [
+        {
+          "asset": 1,
+          "cid": "1078.36.1533",
+          "root": true,
+          "sameDeclaredCam": true,
+          "sameIdentifier": false,
+          "specializationParentInList": false
+        },
+        {
+          "asset": 7,
+          "cid": "1078.36.23",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        },
+        {
+          "asset": 12,
+          "cid": "1078.36.27",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        },
+        {
+          "asset": 2,
+          "cid": "1078.36.893",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        },
+        {
+          "asset": 4,
+          "cid": "1078.36.895",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        }
+      ],
+      "modified": "2017-02-16T14:06:15+01:00",
+      "oetXsd": "rejected",
+      "status": "DRAFT"
+    },
+    {
+      "asset": 2,
+      "dependencies": [
+        {
+          "asset": 2,
+          "cid": "1078.36.1533",
+          "root": true,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": false
+        },
+        {
+          "asset": 7,
+          "cid": "1078.36.23",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        },
+        {
+          "asset": 12,
+          "cid": "1078.36.27",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        },
+        {
+          "asset": 2,
+          "cid": "1078.36.893",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        },
+        {
+          "asset": 4,
+          "cid": "1078.36.895",
+          "root": false,
+          "sameDeclaredCam": true,
+          "sameIdentifier": true,
+          "specializationParentInList": null
+        }
+      ],
+      "modified": "2017-02-16T14:42:43+01:00",
+      "oetXsd": "rejected",
+      "status": "DRAFT"
+    }
+  ],
+  "quantities": [
+    {
+      "attributeIndex": 2,
+      "disposition": "withheld",
+      "earlier": {
+        "notation": "integer",
+        "unitSupplied": false
+      },
+      "earlierLocalPathOrdinal": 2,
+      "explicitUnitListNow": false,
+      "inheritPriorConstraint": false,
+      "sameNumberIfDecimalComma": false,
+      "selector": "exact"
+    },
+    {
+      "attributeIndex": 6,
+      "disposition": "withheld",
+      "earlier": {
+        "earlierPrecision": 1,
+        "notation": "comma",
+        "unitSupplied": true,
+        "unitTextMatches": true
+      },
+      "earlierLocalPathOrdinal": 4,
+      "explicitUnitListNow": false,
+      "inheritPriorConstraint": false,
+      "sameNumberIfDecimalComma": false,
+      "selector": "different"
+    }
+  ],
+  "questions": 0,
+  "requestsSha256": "7ab5a268bddb0b72995f094431fefb935c4200fbbcba229d46d0ec99adfbcd39",
+  "resultElementUnconstrainedInAdl": true,
+  "status": "blocked",
+  "template": "1078.60.678"
+}

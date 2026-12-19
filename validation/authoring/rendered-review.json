@@ -1,0 +1,147 @@
+{
+  "scope": "Synthetic English text.div only, three family responses and one activity draft",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "browser": "Chromium",
+  "widths": [
+    1280,
+    360
+  ],
+  "height": 850,
+  "pageJavaScript": false,
+  "requests": 0,
+  "comparison": "Complete ordered paragraphs from body.innerText against a hand-written reading key",
+  "familyReading": [
+    "The index patient answered about themselves and all relative entries. The interview is in progress.",
+    "History starts on 2023-01-01 inclusive and ends on 2026-03-01 exclusive.",
+    "For their own prior symptom, the patient answered No.",
+    "Relative entry 1 has a historical event on 2024-05-01. The answer was withheld.",
+    "Relative entry 2 has a historical event on 2023-06-01. Details were absent.",
+    "Only the longer summaries cover relative entry 3 and its historical event on 2025-06-12. The index patient answered No in the negative case and Yes in the positive case."
+  ],
+  "activityReading": [
+    "Version 1.2.0 is a draft for review only. The interview group is required.",
+    "The outdoor walking question requires a yes or no answer.",
+    "The location is optional text, enabled only after yes. The summary gives no answers."
+  ],
+  "cases": {
+    "original": {
+      "sha256": "3fab3389586669ce74b7fd0416b6b4e26f52dd52abf7377e6289ddb86dc1db2e",
+      "innerTextSha256": "1fdc0308347355b1c7fff17fadf19315a9ec2cf1713cafb1bbe44d0bf581a918",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": []
+    },
+    "negative": {
+      "sha256": "5b39eace88c81cc61ba33bbf30575254457a36e181f8defc41dd54714c24a599",
+      "innerTextSha256": "274cbeb743ccac2f1fddc1e18f382d4e9654c14f9a5065a2ce9da277e63f1793",
+      "visibleParagraphs": 6,
+      "mismatchedParagraphs": []
+    },
+    "positive": {
+      "sha256": "4bc24452f0308699de2dc014200ac5b18944b3768d3875e41940b7a6bfb08392",
+      "innerTextSha256": "d1a152e357a53d78b6143eb6cd2bf15df054484c0cd2b17b00f75d5f3b9dabe7",
+      "visibleParagraphs": 6,
+      "mismatchedParagraphs": []
+    },
+    "activity": {
+      "sha256": "ff3f5db94482065a270b0bc21632a6efa0348bf5f6a162c15913e5d753a94eae",
+      "innerTextSha256": "727b933c0059d552ad5c6aac7fd9ddb0f3d2702bfe61135710d8f8e78aea4e9a",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": []
+    }
+  },
+  "falseSummarySha256": "425becb2a9cc967fdd3127e46a913c4e735f8777e144ba1012686fb027d5231c",
+  "controls": {
+    "false-summary": {
+      "comparedWith": "original",
+      "innerTextSha256": "30ef615f7066c479be582a91fd7c98273afad7d93a19590efbca3b1be16f6966",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        4
+      ]
+    },
+    "swapped-missingness": {
+      "comparedWith": "original",
+      "innerTextSha256": "f1d734d12e6835a9682ab396f7393771120b8ab12b4ef246e31ac018e356d8ea",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        4,
+        5
+      ]
+    },
+    "swapped-answers": {
+      "comparedWith": "positive",
+      "innerTextSha256": "2cb902418ac899401bccce0f9f3c7355f441c30e60543b6498c44c6ba7dbbf8c",
+      "visibleParagraphs": 6,
+      "mismatchedParagraphs": [
+        3,
+        6
+      ]
+    },
+    "wrong-respondent": {
+      "comparedWith": "original",
+      "innerTextSha256": "8a5d3f44e2f70c3c8ec662cf936f8c4a0b25938c79b50b13cbc5651a2c98e0ed",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        2
+      ]
+    },
+    "closed-end": {
+      "comparedWith": "original",
+      "innerTextSha256": "945ff6690d2c99b47fa750eba83e8227c0531ecb38c763754c1a4367115c0ed7",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        2
+      ]
+    },
+    "wrong-event": {
+      "comparedWith": "original",
+      "innerTextSha256": "f6ee6b2bf70e576c6f0341d8ad812e4b915e4505995079f092388823902439ff",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        4
+      ]
+    },
+    "concealed-entry": {
+      "comparedWith": "original",
+      "innerTextSha256": "89cb10fc69a908df83e23f0cf966a58806e9f7d338f13e92a2faec80866416f2",
+      "visibleParagraphs": 4,
+      "mismatchedParagraphs": [
+        5
+      ]
+    },
+    "optional-group": {
+      "comparedWith": "activity",
+      "innerTextSha256": "7aa1b48959ad44c21f09f01577c6cfbef173870dd5fb094bcafa4b3dc5070d60",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        2
+      ]
+    },
+    "optional-first-question": {
+      "comparedWith": "activity",
+      "innerTextSha256": "bad958e43a248693ef7643631cf96bfbdd9167f4988877615b42518042d3d45d",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        3
+      ]
+    },
+    "mandatory-location": {
+      "comparedWith": "activity",
+      "innerTextSha256": "70ecc6af4b23e29aaf8f15e0938b8cba0367b85e4ff74a7d0bbc45a7e26c9d11",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        4
+      ]
+    },
+    "inverted-condition": {
+      "comparedWith": "activity",
+      "innerTextSha256": "7e77eb227b062fdbc6be0b0767b9b0318d35f28d3a48e27446a2c5b140894a3f",
+      "visibleParagraphs": 5,
+      "mismatchedParagraphs": [
+        4
+      ]
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "policy": "absence-narrative/1.0.0",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "definitionSha256": "36527a723da9915493cce8ca75354da162368cb0249094f70544833db7a2ae0e",
+  "optSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+  "formSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+  "transfersPerCase": 2,
+  "unchanged": [
+    "model",
+    "sample",
+    "definition pair",
+    "manifests",
+    "structured response",
+    "COMPOSITION",
+    "record context",
+    "execution"
+  ],
+  "changed": [
+    "QuestionnaireResponse.text",
+    "response context nativeSha256"
+  ],
+  "falseSummaryBridgeRefusal": "NARRATIVE_MISMATCH",
+  "sha256": {
+    "original": {
+      "composition.json": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+      "opt-context.json": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+      "plain.json": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+      "response.json": "3fab3389586669ce74b7fd0416b6b4e26f52dd52abf7377e6289ddb86dc1db2e",
+      "sdc-context.json": "3e668ebc27b1e735e6d5e66409eec96c7f9611603709e1390de502571d0e764a",
+      "execution.json": "bc98367f6d128f9b66b2216f800a67227bcf5cb57357be6877d38ea5c040736f",
+      "sample.json": "af3b4e05854893ac0f9181aad7da36a18f9453ff74918df745e1d91ba6116998",
+      "to-sdc.json": "707946a117aea2c74202d1b8315783d9212ae565128d9f076ae1133ccde159e9",
+      "to-opt.json": "513fe791cd7c8e7d52cccd71c322a4ae4dbab88cb195c5a4446281ba91c1d4fb"
+    },
+    "negative": {
+      "composition.json": "0548bcee90dd92cd4f38ce6559dfd1dc5bddc4d87ca91209e4d74c11a2a5bf36",
+      "opt-context.json": "53e7690e5b14f12b1a6b12c8b01605f938e7a0469c0f74a98066881e1c634c66",
+      "plain.json": "50a66cc2c06dd83768500da6f3c4979cfde8dde81e1d3f2e1ab800d0e5e9eca9",
+      "response.json": "5b39eace88c81cc61ba33bbf30575254457a36e181f8defc41dd54714c24a599",
+      "sdc-context.json": "c66473def09e5684346edafff1678940d9a6f2580c6a55efab79d3b902cd10d7",
+      "execution.json": "5269881cd6e5ef92a819be1aba326966db408dd98edcd9b072f1b99dd004a380",
+      "sample.json": "6f79eb7a7c645b9a399a3cbbb3f91378d6454540124b8356a1015d4a4291000d",
+      "to-sdc.json": "84dcace393ab2ff23030f9538c64755b4c6ac347bcf6dfda6035d1442110b484",
+      "to-opt.json": "26417dae2c77d859eeeb858fa40e4e4208acb13fddac5db0a1af099884b113c6"
+    },
+    "positive": {
+      "composition.json": "e7e7fcc96b9934486aad7c34e496cb45852641e9372bcd1d1393acab93ae560e",
+      "opt-context.json": "be9bad181d9d9f0bf525119416ed665a70a455aa4781168f1a87b666e39558b4",
+      "plain.json": "57d919e698108a01d1bcd7fa494f17de541f3930be1b71589d06eb1d26dcd276",
+      "response.json": "4bc24452f0308699de2dc014200ac5b18944b3768d3875e41940b7a6bfb08392",
+      "sdc-context.json": "8cc69ff2fe50767b420a24787963365628734fb39a542f292b722e2512badd14",
+      "execution.json": "03e76ae119a0f673055f093a54c4cf7cf27c3594417dc434fe56eb288bb69481",
+      "sample.json": "0a6f7c4bbff01ad6e122287d06485f1eb81ed0a78d541881c4fc8a6517d6e148",
+      "to-sdc.json": "03881862c84bdc7c897b29ad2e329edbd6662619ee5cbd0c44735f2b02c91758",
+      "to-opt.json": "c94ba2a900b9c6d0a7a4052421cb829ce3266f2bae776cedbc0231d858610dcc"
+    }
+  },
+  "falseSummarySha256": "425becb2a9cc967fdd3127e46a913c4e735f8777e144ba1012686fb027d5231c",
+  "tools": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "packagesAndBaselineSha256": "d49efccfa9f69194857bf5692e8356421c85922c8b93530995f04b24d7d9099d",
+    "profile": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0",
+    "fhir": "4.0.1",
+    "http": false,
+    "terminologyServer": false,
+    "allowExampleUrls": true,
+    "questionnaire": "required",
+    "membersSha256": {
+      "ValueSet-languages.json": "5d4faa8eea73d7e1eedde41c2d485d653440efb9c99ef29e349709897adfcec1",
+      "CodeSystem-v3-ietf3066.json": "947ebf3611fa5123ff189cbff6a6d42d22e0cf685b5d4a24b223911d10885447",
+      "lang.dat.txt": "d9223e52176a1d1422dc33c42562b56eb6bce614262d43cdcd34fb2984081f37"
+    },
+    "codeSystem": "urn:ietf:bcp:47",
+    "sourceVersion": "2.0.1",
+    "sourceContent": "not-present",
+    "privateFragmentVersion": "R4-4.0.1",
+    "singleCodeFragmentSha256": {
+      "en": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+      "fr": "b94f689056e6370479ba90c31f2e6dfbc17edf93755b136373566cf9c0731269"
+    }
+  },
+  "baselineLinkedR4": {
+    "form": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "Questionnaire.language"
+      }
+    ],
+    "original": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "QuestionnaireResponse.language"
+      }
+    ],
+    "original-plain": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "QuestionnaireResponse.language"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ],
+    "negative": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "QuestionnaireResponse.language"
+      }
+    ],
+    "negative-plain": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "QuestionnaireResponse.language"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ],
+    "positive": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "QuestionnaireResponse.language"
+      }
+    ],
+    "positive-plain": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "QuestionnaireResponse.language"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ]
+  },
+  "englishLinkedR4": {
+    "form": [
+      "All OK"
+    ],
+    "original": [
+      "All OK"
+    ],
+    "original-plain": [
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ],
+    "negative": [
+      "All OK"
+    ],
+    "negative-plain": [
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ],
+    "positive": [
+      "All OK"
+    ],
+    "positive-plain": [
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ],
+    "false-summary": [
+      "All OK"
+    ],
+    "empty-text": [
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/StructureDefinition/Narrative#txt-2",
+        "expression": "QuestionnaireResponse.text.div"
+      }
+    ],
+    "invalid-language": [
+      {
+        "severity": "error",
+        "id": "INVALID_DISPLAY_NAME",
+        "expression": "QuestionnaireResponse.language"
+      },
+      {
+        "severity": "error",
+        "id": "INVALID_DISPLAY_NAME",
+        "expression": "QuestionnaireResponse.status"
+      },
+      {
+        "severity": "error",
+        "id": "Terminology_TX_NoValid_16",
+        "expression": "QuestionnaireResponse.status"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "QuestionnaireResponse"
+      }
+    ],
+    "wrong-type": [
+      {
+        "severity": "error",
+        "id": "Questionnaire_QR_Item_WrongType",
+        "expression": "QuestionnaireResponse.item[0].item[1].item[0].answer[0].value.ofType(integer)"
+      }
+    ],
+    "wrong-version": [
+      {
+        "severity": "error",
+        "id": "Questionnaire_QR_Q_NotFound",
+        "expression": "QuestionnaireResponse"
+      }
+    ]
+  },
+  "withoutEnglishLinkedR4": {
+    "form": [
+      {
+        "severity": "warning",
+        "id": "Code_found_in_expansion_however_",
+        "expression": "Questionnaire.language"
+      }
+    ],
+    "original": [
+      {
+        "severity": "warning",
+        "id": "Code_found_in_expansion_however_",
+        "expression": "QuestionnaireResponse.language"
+      }
+    ]
+  },
+  "englishSdcQuestionnaire": {
+    "form": [
+      "All OK"
+    ],
+    "no-algorithm": [
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      }
+    ]
+  }
+}

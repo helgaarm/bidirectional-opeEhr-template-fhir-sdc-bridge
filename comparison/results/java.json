@@ -1,0 +1,1451 @@
+{
+  "runner": "java",
+  "version": "2.37.0",
+  "sourceRevision": "655fb6e8c0c264515b5d52405f32f5cae63fb718",
+  "runtime": "21.0.13+9-1-deb13u2-Debian",
+  "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
+  "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+  "cases": [
+    {
+      "id": "01-temperature",
+      "inputSha256": "436908c8bd7a8d8320d55aaffe5bbb9b4bdefd22230ee211ad17c7e2bac6b681",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0003",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "Cel",
+                "min": 0.0,
+                "max": 100.0,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              },
+              {
+                "unit": "[degF]",
+                "min": 30.0,
+                "max": 200.0,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              }
+            ]
+          }
+        ],
+        "templateId": "ehrbase_multi_occurrence.de.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "accepted",
+        "version": "2.3",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]",
+            "min": 0,
+            "max": -1
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0003",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]",
+            "min": 0,
+            "max": -1
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]/data[at0001]/items[at0004]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]/data[at0001]/items[at0004]/value",
+            "min": 1,
+            "max": 1,
+            "units": [
+              {
+                "unit": "Cel",
+                "min": 0.0,
+                "max": 100.0,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              },
+              {
+                "unit": "[degF]",
+                "min": 30.0,
+                "max": 200.0,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              }
+            ]
+          }
+        ]
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 3170.954599
+    },
+    {
+      "id": "02-synthetic",
+      "inputSha256": "9f18614bb816cfae996dfef9907bd5b7d5651a6de5f86b72d4e38d903f4c4caa",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "templateId": "bridge.02-synthetic.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "accepted",
+        "version": "2.3",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "min": 1,
+            "max": 1,
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 42.436185
+    },
+    {
+      "id": "03-finite",
+      "inputSha256": "7286b0fc7dcf6e179eceb3f7d95f522cc38ef75a604d5f68777ce7138b69cb4b",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 2,
+            "max": 4,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "templateId": "bridge.03-finite.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "accepted",
+        "version": "2.3",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]",
+            "min": 2,
+            "max": 4
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "min": 1,
+            "max": 1,
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 64.291511
+    },
+    {
+      "id": "04-units",
+      "inputSha256": "93ce4fa9a55a9268c96ff23d7ce10a66c7265dfdaa5e0c9a84bbdf4aeb52cc8e",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": false,
+                "maxInclusive": true,
+                "precision": 2
+              },
+              {
+                "unit": "cm",
+                "min": 1.0,
+                "max": 950.0,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 0
+              }
+            ]
+          }
+        ],
+        "templateId": "bridge.04-units.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "accepted",
+        "version": "2.3",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "min": 1,
+            "max": 1,
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": false,
+                "maxInclusive": true,
+                "precision": 2
+              },
+              {
+                "unit": "cm",
+                "min": 1.0,
+                "max": 950.0,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 0
+              }
+            ]
+          }
+        ]
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 69.495439
+    },
+    {
+      "id": "05-optional",
+      "inputSha256": "96ce16f6478729742e46739e2f6dda21b198f66925ccc257b42005f409f9173b",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 0,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "templateId": "bridge.05-optional.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "accepted",
+        "version": "2.3",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+            "min": 0,
+            "max": -1
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "min": 1,
+            "max": 1,
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ]
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 51.832022
+    },
+    {
+      "id": "06-codes",
+      "inputSha256": "2d935b79aac60e60d21ecc65b373b85cba9430337961d6d78fc9d38eb2534847",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_CODED_TEXT",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value/defining_code",
+            "rmType": "CODE_PHRASE",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "codes": [
+              "at0005",
+              "at0006"
+            ]
+          }
+        ],
+        "templateId": "bridge.06-codes.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "accepted",
+        "version": "2.3",
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_CODED_TEXT",
+            "nodeId": "at0004",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "min": 1,
+            "max": 1,
+            "codes": [
+              "at0005",
+              "at0006"
+            ]
+          },
+          {
+            "path": "/content/data/events/data/items/value/defining_code",
+            "rmType": "CODE_PHRASE",
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value/defining_code",
+            "min": 1,
+            "max": 1,
+            "codes": [
+              "at0005",
+              "at0006"
+            ]
+          }
+        ]
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 30.030346
+    },
+    {
+      "id": "07-missing-id",
+      "inputSha256": "87b48be89e8b9332ab5d076cad358e87ff2522f7436dd9c9ec6efe80f984dafa",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "cvc-complex-type.2.4a",
+          "cvc-complex-type.2.4c"
+        ]
+      },
+      "observed": {
+        "nodes": []
+      },
+      "limitations": [
+        "Deserialization succeeded but schema validation blocked projection"
+      ],
+      "webTemplate": {
+        "status": "not-run"
+      },
+      "xmlBeansValidation": "invalid",
+      "elapsedMs": 67.986522
+    },
+    {
+      "id": "08-wrong-namespace",
+      "inputSha256": "e5c9a41e6b97f7ac3003e9079013c5902ce11e2324fab1b484e67769e70566c5",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "rejected",
+        "diagnostics": [
+          "XmlException"
+        ]
+      },
+      "observed": {
+        "nodes": []
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "not-run"
+      },
+      "xmlBeansValidation": "not-run",
+      "elapsedMs": 17.03575
+    },
+    {
+      "id": "09-malformed",
+      "inputSha256": "4fd13b76152d90a1af27bb0ee6e4cde2a18d630cd0ad9ac51058d53ceb2e2487",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "rejected",
+        "diagnostics": [
+          "XmlException"
+        ]
+      },
+      "observed": {
+        "nodes": []
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "not-run"
+      },
+      "xmlBeansValidation": "not-run",
+      "elapsedMs": 24.333806
+    },
+    {
+      "id": "10-doctype",
+      "inputSha256": "a7d1ea3edab89d531bdc5c31c714ebfea6f5027ff5572cd75098eca6098c5499",
+      "guard": {
+        "status": "rejected",
+        "reason": "DTD_OR_NUL"
+      },
+      "native": {
+        "status": "not-run",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": []
+      },
+      "limitations": [],
+      "webTemplate": {
+        "status": "not-run"
+      },
+      "xmlBeansValidation": "not-run",
+      "elapsedMs": 0.127329
+    },
+    {
+      "id": "11-unknown-type",
+      "inputSha256": "287cc74ef2b102b2b1d4946b6edd0e9bfa069c8b07685708a38c51b8b68ee518",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "cvc-elt.4.2"
+        ]
+      },
+      "observed": {
+        "nodes": []
+      },
+      "limitations": [
+        "Deserialization succeeded but schema validation blocked projection"
+      ],
+      "webTemplate": {
+        "status": "not-run"
+      },
+      "xmlBeansValidation": "invalid",
+      "elapsedMs": 15.323873
+    },
+    {
+      "id": "12-no-description",
+      "inputSha256": "e0a34d266a33c4dcb9fe88736c09c636033ec24620f36d977df09a13a66e16b7",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0.0,
+                "max": 10.0,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "templateId": "bridge.12-no-description.v1",
+        "rootRmType": "COMPOSITION"
+      },
+      "limitations": [
+        "Web Template projection unavailable"
+      ],
+      "webTemplate": {
+        "status": "error",
+        "diagnostic": "NullPointerException"
+      },
+      "xmlBeansValidation": "valid",
+      "elapsedMs": 4.623884
+    }
+  ],
+  "hapiR4Serialization": {
+    "decimalToken12_30": true,
+    "booleanFalse": true
+  },
+  "heapUsedAtEndBytes": 48988344,
+  "processMaxRssKiB": 182844,
+  "readerCompatibility": {
+    "archieIsoDate": true,
+    "traceStateEqualsGuavaMap": true
+  },
+  "dependencies": [
+    {
+      "name": "org.ehrbase.openehr.sdk:web-template",
+      "version": "2.37.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:tools",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "version": "2.18.13",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "javax.xml.bind:jaxb-api",
+      "version": "2.3.1",
+      "license": "CDDL 1.1; GPL2 w/ CPE"
+    },
+    {
+      "name": "javax.activation:javax.activation-api",
+      "version": "1.2.0",
+      "license": "CDDL/GPLv2+CE"
+    },
+    {
+      "name": "com.sun.xml.bind:jaxb-core",
+      "version": "2.3.0.1",
+      "license": "CDDL+GPL License"
+    },
+    {
+      "name": "javax.activation:activation",
+      "version": "1.1.1",
+      "license": "COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) Version 1.0"
+    },
+    {
+      "name": "org.threeten:threeten-extra",
+      "version": "1.8.0",
+      "license": "BSD 3-clause"
+    },
+    {
+      "name": "com.github.zafarkhaja:java-semver",
+      "version": "0.10.2",
+      "license": "The MIT License"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:grammars",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "org.antlr:antlr4",
+      "version": "4.13.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "org.antlr:antlr-runtime",
+      "version": "3.5.3",
+      "license": "BSD licence"
+    },
+    {
+      "name": "org.antlr:ST4",
+      "version": "4.3.4",
+      "license": "The BSD License"
+    },
+    {
+      "name": "org.abego.treelayout:org.abego.treelayout.core",
+      "version": "1.0.3",
+      "license": "BSD 3-Clause \"New\" or \"Revised\" License (BSD-3-Clause)"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:base",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:aom",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:odin",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:bmm",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:path-queries",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:utils",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:openehr-terminology",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "org.leadpony.justify:justify",
+      "version": "3.1.0",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "jakarta.json:jakarta.json-api",
+      "version": "2.0.0",
+      "license": "Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception"
+    },
+    {
+      "name": "org.glassfish:jakarta.json-module",
+      "version": "2.0.1",
+      "license": "Eclipse Public License 2.0; GNU General Public License, version 2 with the GNU Classpath Exception"
+    },
+    {
+      "name": "com.google.guava:guava",
+      "version": "33.7.2-jre",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.google.guava:failureaccess",
+      "version": "1.0.3",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.google.guava:listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "org.jspecify:jspecify",
+      "version": "1.0.1",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "com.google.errorprone:error_prone_annotations",
+      "version": "2.50.0",
+      "license": "Apache 2.0"
+    },
+    {
+      "name": "com.google.j2objc:j2objc-annotations",
+      "version": "3.1",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "org.reflections:reflections",
+      "version": "0.10.2",
+      "license": "WTFPL; The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "org.javassist:javassist",
+      "version": "3.28.0-GA",
+      "license": "MPL 1.1; LGPL 2.1; Apache License 2.0"
+    },
+    {
+      "name": "com.esotericsoftware.kryo:kryo5",
+      "version": "5.6.2",
+      "license": "3-Clause BSD License"
+    },
+    {
+      "name": "commons-io:commons-io",
+      "version": "2.18.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.apache.commons:commons-text",
+      "version": "1.13.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.sun.xml.bind:jaxb-impl",
+      "version": "2.3.3",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    {
+      "name": "jakarta.xml.bind:jakarta.xml.bind-api",
+      "version": "2.3.3",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    {
+      "name": "com.sun.activation:jakarta.activation",
+      "version": "1.2.2",
+      "license": "EDL 1.0"
+    },
+    {
+      "name": "org.ehrbase.openehr.sdk:opt-1.4",
+      "version": "2.37.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "org.apache.xmlbeans:xmlbeans",
+      "version": "3.1.0",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "org.ehrbase.openehr.sdk:aql",
+      "version": "2.37.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "org.antlr:antlr4-runtime",
+      "version": "4.13.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:openehr-rm",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.nedap.healthcare.archie:archie-utils",
+      "version": "3.13.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "org.ehrbase.openehr.sdk:util",
+      "version": "2.37.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "io.github.classgraph:classgraph",
+      "version": "4.8.184",
+      "license": "The MIT License (MIT)"
+    },
+    {
+      "name": "org.ehrbase.openehr.sdk:terminology",
+      "version": "2.37.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "org.apache.commons:commons-collections4",
+      "version": "4.5.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.apache.commons:commons-lang3",
+      "version": "3.20.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.slf4j:slf4j-api",
+      "version": "2.0.18",
+      "license": "MIT"
+    },
+    {
+      "name": "javax.cache:cache-api",
+      "version": "1.1.1",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.18.13",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "com.fasterxml.jackson.core:jackson-core",
+      "version": "2.18.13",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "com.fasterxml.jackson.core:jackson-annotations",
+      "version": "2.22",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "ca.uhn.hapi.fhir:hapi-fhir-structures-r4",
+      "version": "9.0.1",
+      "license": "Apache Software License 2.0"
+    },
+    {
+      "name": "ca.uhn.hapi.fhir:hapi-fhir-base",
+      "version": "9.0.1",
+      "license": "Apache Software License 2.0"
+    },
+    {
+      "name": "tools.jackson.core:jackson-databind",
+      "version": "3.1.8",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "tools.jackson.core:jackson-core",
+      "version": "3.1.8",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "commons-codec:commons-codec",
+      "version": "1.15",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "org.slf4j:jcl-over-slf4j",
+      "version": "2.0.16",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "name": "com.google.code.findbugs:jsr305",
+      "version": "3.0.2",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "io.opentelemetry:opentelemetry-api",
+      "version": "1.67.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "io.opentelemetry:opentelemetry-context",
+      "version": "1.67.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "io.opentelemetry:opentelemetry-common",
+      "version": "1.67.0",
+      "license": "The Apache License, Version 2.0"
+    },
+    {
+      "name": "ca.uhn.hapi.fhir:org.hl7.fhir.utilities",
+      "version": "6.10.3",
+      "license": "Apache Software License 2.0"
+    },
+    {
+      "name": "com.squareup.okhttp3:okhttp-jvm",
+      "version": "5.3.2",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "com.squareup.okio:okio-jvm",
+      "version": "3.16.4",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "2.2.21",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.okio:okio",
+      "version": "3.16.4",
+      "license": "The Apache Software License, Version 2.0"
+    },
+    {
+      "name": "com.ibm.icu:icu4j",
+      "version": "78.1",
+      "license": "Unicode-3.0"
+    },
+    {
+      "name": "net.sf.saxon:Saxon-HE",
+      "version": "13.0",
+      "license": "Mozilla Public License Version 2.0"
+    },
+    {
+      "name": "org.xmlresolver:xmlresolver",
+      "version": "6.0.23",
+      "license": "Apache License version 2.0"
+    },
+    {
+      "name": "org.xmlresolver:xmlresolver-data",
+      "version": "6.0.23",
+      "license": "Apache License version 2.0"
+    },
+    {
+      "name": "ca.uhn.hapi.fhir:org.hl7.fhir.r4",
+      "version": "6.10.3",
+      "license": "Apache Software License 2.0"
+    },
+    {
+      "name": "ca.uhn.hapi.fhir:hapi-fhir-caching-api",
+      "version": "9.0.1",
+      "license": "Apache Software License 2.0"
+    },
+    {
+      "name": "jakarta.annotation:jakarta.annotation-api",
+      "version": "3.0.0",
+      "license": "EPL 2.0; GPL2 w/ CPE"
+    },
+    {
+      "name": "io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations",
+      "version": "2.28.0",
+      "license": "The Apache License, Version 2.0"
+    }
+  ]
+}

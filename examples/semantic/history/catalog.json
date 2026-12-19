@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "history-catalog",
+  "version": "1.0.0",
+  "author": "bridge-synthetic-tests",
+  "effectiveFrom": "2026-12-18",
+  "templates": [
+    {
+      "templateId": "synthetic_family_history.en.v1",
+      "sha256": "643d987495792bf335ce33b4bd77d59f356e422f1292de21826b2b4f4e0d153b",
+      "bindings": [
+        {
+          "path": "/content[openEHR-EHR-EVALUATION.synthetic_family_history.v1]/data[at0001]/items[at0002]/value",
+          "evidence": "Synthetic family history test definition, at0002 in openEHR-EHR-EVALUATION.synthetic_family_history.v1.",
+          "synonyms": [],
+          "concept": {
+            "system": "https://example.org/bridge/CodeSystem/synthetic-history",
+            "version": "1.0.0",
+            "code": "family-asthma"
+          }
+        }
+      ]
+    },
+    {
+      "templateId": "synthetic_personal_history.en.v1",
+      "sha256": "a9a0e8d7b5b4356c1e5371d435043d50139f78dbefe5899270b2692ecd11daaf",
+      "bindings": [
+        {
+          "path": "/content[openEHR-EHR-EVALUATION.synthetic_personal_history.v1]/data[at0001]/items[at0002]/value",
+          "evidence": "Synthetic personal history test definition, at0002 in openEHR-EHR-EVALUATION.synthetic_personal_history.v1.",
+          "synonyms": [],
+          "concept": {
+            "system": "https://example.org/bridge/CodeSystem/synthetic-history",
+            "version": "1.0.0",
+            "code": "personal-asthma"
+          }
+        }
+      ]
+    }
+  ]
+}

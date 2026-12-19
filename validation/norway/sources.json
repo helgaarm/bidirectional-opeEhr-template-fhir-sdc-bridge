@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-18",
+  "indexes": {
+    "archetypes": "e804f374d6b426884b0d7db7bdc17712bf2df5b4981bfcae9ae9b6860ef3aba4",
+    "templates": "c0fcf5a9aa9d53078ec0cfb89b9b969351002e90250bf27d55111720834d270f",
+    "history": "e67303b1731b5758e017265f8d40268b44e9d2564d6375fd3a533e69422b25b8"
+  },
+  "archiveCommit": "9750bd16075543bd12827b8ec79c1a171deebe78",
+  "catalogue": {
+    "archetypes": 746,
+    "templates": 373,
+    "nationalSubdomain": "1078.66.3",
+    "remoteSubdomain": "1078.66.2"
+  },
+  "sources": {
+    "arketyper-no.tgz": {
+      "url": "https://codeload.github.com/Arketyper-no/ckm/tar.gz/9750bd16075543bd12827b8ec79c1a171deebe78",
+      "sha256": "86ee6ce9b39b0a4e4d6ce6cebf64697bad71e393df528e536724cb06cdfb60ae"
+    },
+    "openapi.json": {
+      "url": "https://arketyper.no/ckm/rest/v1/openapi.json",
+      "sha256": "1a793af09b0b0f3276e79844e287d68bc356c2659386343aaa2362210250e6fd"
+    },
+    "national.json": {
+      "url": "https://arketyper.no/ckm/rest/v1/subdomains/1078.66.3",
+      "sha256": "f60e0f38f40001c7fd0f7b067f479e3fc8ac9406ce7c093fb221060bf8ee9f1f"
+    },
+    "a-list": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes?offset=0&size=1000",
+      "sha256": "53fe856550907b7f8781e28c4800a1b6ff9649e8c48dbcc4b4e19bf410eb89fe"
+    },
+    "t-list": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates?offset=0&size=1000",
+      "sha256": "ba460f87a453e5f2c4057b0d39514f47e737f511549dff15863e22df9432016e"
+    },
+    "en.json": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2798?asset-version=8&language=en",
+      "sha256": "99fde2dcbecaf4841a79bdad9051cf66fcc11f021fdd8bed727e594f33442ac6"
+    },
+    "nb.json": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2798?asset-version=8&language=nb",
+      "sha256": "32146fc8f9a639d2e7890e8835127cf824203b6b78a29d0b4ff897acda0e397a"
+    },
+    "nn.json": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2798?asset-version=8&language=nn",
+      "sha256": "92631fec67a6eac090bcb144c078424d90142c26013073f4d41f2e89194da30d"
+    },
+    "1855-v1.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.1855/adl?asset-version=1",
+      "sha256": "7d8a622a3713fe9ee9a25d87299226e26d5ccab3faf56b62dfc081f52a0a295c"
+    },
+    "1855-v2.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.1855/adl?asset-version=2",
+      "sha256": "9cb65126f4c015dbe20ec0114ec72dd888692addab612c93ff4a539dc413b0a7"
+    },
+    "1855-v3.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.1855/adl?asset-version=3",
+      "sha256": "73a78305d00040cf932d738c2c718038fe25a2a5e9ddef0d947a82c57c54a322"
+    },
+    "1855-v4.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.1855/adl?asset-version=4",
+      "sha256": "2032691ed9a283b112c15ae6f000cb33901b52fa4cf921474871b4da504d7d42"
+    },
+    "1855.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.1855/adl?asset-version=5",
+      "sha256": "0efb0f47459a7deda9e6fa2eabd6d1a771b28c2ef6af84002c99b251b9553fcb"
+    },
+    "2165-v1.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2165/adl?asset-version=1",
+      "sha256": "43ee349552a85fbc382604a233fc2fb29a085ea0f4fef8488b784a0487e52855"
+    },
+    "2165-v2.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2165/adl?asset-version=2",
+      "sha256": "17edfe3981d3896fe128470b8b4cad0e7b58616b764bb6a38e320c11b2ae59b6"
+    },
+    "2165.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2165/adl?asset-version=3",
+      "sha256": "cdb7ba5410b4f0eb5ea4907b9ad200d1cff743659f38d1acb9c75748681fd240"
+    },
+    "2273-v1.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2273/adl?asset-version=1",
+      "sha256": "e9372c3e44df0d72af965d24d13c46e11e8f2ef34e56557f82207da35f9b5d1a"
+    },
+    "2273.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2273/adl?asset-version=2",
+      "sha256": "de806a51a687491aeae0822f0dbc15317fd3b7d56a7715dae3a02e7fe76f0d4c"
+    },
+    "2274-v1.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2274/adl?asset-version=1",
+      "sha256": "9646290ed4f3daf8a296cd7c7beb2e6ea17345cce43480de1d6cd2b1c61f81df"
+    },
+    "2274.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2274/adl?asset-version=2",
+      "sha256": "f70d558a147a0f4ada141d287a4b5f28c76ca750ac3a9bed89782d7b895e0a44"
+    },
+    "2276.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2276/adl?asset-version=2",
+      "sha256": "d32d59aeb75757bb36fc2e32c1cece735d791a80a1c43f1c6860464035fc33f3"
+    },
+    "2379.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2379/adl?asset-version=14",
+      "sha256": "2eb2f28582410917a4876b6c551b95fe924a2f7a3b29dacd840c17e56c952b0e"
+    },
+    "2798.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.2798/adl?asset-version=8",
+      "sha256": "935a2fc1ca10a5a544b59b57b257d12feefd93885a32f8be6ee81e01235949ed"
+    },
+    "3076.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.3076/adl?asset-version=1",
+      "sha256": "944d2babe0c2890cd98fc54fafe53841cd408c51099818733be680cd0a919702"
+    },
+    "3103.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.3103/adl?asset-version=4",
+      "sha256": "5c0d0f9a51d94c03783a8b19cb34b968430b74c7a8c868fdaaa58c2a1613e4e2"
+    },
+    "3331.adl": {
+      "url": "https://arketyper.no/ckm/rest/v1/archetypes/1078.36.3331/adl?asset-version=9",
+      "sha256": "9a40d5da154a0403655f7f78823f2bcb0433e5fa3d91550e45bb2ffee29bd89f"
+    },
+    "810.oet": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.810/oet?asset-version=6",
+      "sha256": "e5dc83deb73c7879592d5bcde3dd5669cc71fae6fd6c9775d940baf33484f40e"
+    },
+    "824.oet": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.824/oet?asset-version=2",
+      "sha256": "7fb1723ef1af8e40a4c22329fac72d5557374fdeeb19861b712ce515f8a6791f"
+    },
+    "848.oet": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.848/oet?asset-version=1",
+      "sha256": "a8b3b40de786b32ffecb607e2cddfdd6f0888d405ea1f331a62d8a388e567412"
+    },
+    "865.oet": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.865/oet?asset-version=2",
+      "sha256": "9d2e0d9cd0ba7803dd001d8113d1460e13ac2567a3842370c11888c95ea505a5"
+    },
+    "868.oet": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.868/oet?asset-version=1",
+      "sha256": "c59d1cc33dd0b79ccf9bf3024be9481f2257d4b896c99f414db0b53916e11845"
+    },
+    "848.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.848/opt?asset-version=1",
+      "sha256": "75fe9853a6abe07585cb035c0f196e5acc6acd6f6c0605fe730e48e3da35388a"
+    },
+    "824.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.824/opt?asset-version=2",
+      "sha256": "8a349ec0a4693e60569d63af2ed040be8c374b2584972630eee9f4f08f36f37a"
+    },
+    "865.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.865/opt?asset-version=2",
+      "sha256": "f8f78cc5eeaaa049db053548de985b5df5f719386e63e8a4b86ec70878ab43fd"
+    },
+    "868.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.868/opt?asset-version=1",
+      "sha256": "2a17c014d814864f694f86900a66da59207df5b9173bbc2771c6999c161f7a96"
+    },
+    "859.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.859/opt?asset-version=4",
+      "sha256": "8a02044590b89ecf059e2bda2b482c7de360a6f8a68893989bfd7cf5a31cceab"
+    },
+    "900.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.900/opt?asset-version=1",
+      "sha256": "63a760ba18af4ad6f12adcaeba0b25bf3501da5e785443e4f105ae6bbac216ef"
+    },
+    "678.opt": {
+      "url": "https://arketyper.no/ckm/rest/v1/templates/1078.60.678/opt?asset-version=2",
+      "sha256": "cab554fc01ae22e310dc46c04dbb250791cc2f95d7c6f6a0fd2282bff0305398"
+    }
+  }
+}

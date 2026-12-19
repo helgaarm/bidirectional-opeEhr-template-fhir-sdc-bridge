@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "equipment-review",
+  "version": "0.1.0",
+  "intent": "review-existing-template",
+  "source": {
+    "fhirVersion": "4.0.1",
+    "url": "https://example.org/bridge/Questionnaire/equipment-review",
+    "version": "1.0.0",
+    "sha256": "5b72ccd008675e95507cf793f4c54a8062c7854b5f50faaff0d05da91751c333",
+    "modelSha256": "f73911774ac9560e8788cce2828a07fe8df60538ccfa9a7e6b7fef25abcb1c33"
+  },
+  "target": {
+    "webTemplateVersion": "2.3",
+    "templateId": "bridge_demo.en.v1",
+    "compositionArchetypeId": "openEHR-EHR-COMPOSITION.bridge_demo.v1",
+    "sha256": "a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+    "modelSha256": "4490730cd1f2b33c2830db6e2035c4ed9c139d25f60289924d3e31024461df83"
+  },
+  "rules": [
+    {
+      "id": "check",
+      "source": {
+        "questionnaireSha256": "5b72ccd008675e95507cf793f4c54a8062c7854b5f50faaff0d05da91751c333",
+        "linkId": "inspected",
+        "type": "boolean",
+        "code": {
+          "system": "https://example.org/bridge/CodeSystem/bridge-review",
+          "version": "v1",
+          "code": "at0002"
+        },
+        "required": true,
+        "repeats": false,
+        "groups": [
+          {"linkId": "inspection", "required": true, "repeats": false}
+        ]
+      },
+      "target": {
+        "archetypeId": "openEHR-EHR-EVALUATION.bridge_review.v1",
+        "nodeId": "at0002",
+        "path": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0002]/value",
+        "rmClass": "DV_BOOLEAN",
+        "occurrences": {"min": 1, "max": 1},
+        "groups": [
+          {"nodeId": "openEHR-EHR-EVALUATION.bridge_review.v1", "rmClass": "EVALUATION", "occurrences": {"min": 1, "max": 1}}
+        ]
+      },
+      "approval": {"status": "proposed"}
+    },
+    {
+      "id": "comment",
+      "source": {
+        "questionnaireSha256": "5b72ccd008675e95507cf793f4c54a8062c7854b5f50faaff0d05da91751c333",
+        "linkId": "remarks",
+        "type": "text",
+        "code": {
+          "system": "https://example.org/bridge/CodeSystem/bridge-review",
+          "version": "v1",
+          "code": "at0003"
+        },
+        "required": false,
+        "repeats": false,
+        "groups": [
+          {"linkId": "inspection", "required": true, "repeats": false}
+        ]
+      },
+      "target": {
+        "archetypeId": "openEHR-EHR-EVALUATION.bridge_review.v1",
+        "nodeId": "at0003",
+        "path": "/content[openEHR-EHR-EVALUATION.bridge_review.v1]/data[at0001]/items[at0003]/value",
+        "rmClass": "DV_TEXT",
+        "occurrences": {"min": 0, "max": 1},
+        "groups": [
+          {"nodeId": "openEHR-EHR-EVALUATION.bridge_review.v1", "rmClass": "EVALUATION", "occurrences": {"min": 1, "max": 1}}
+        ]
+      },
+      "approval": {"status": "proposed"}
+    }
+  ]
+}

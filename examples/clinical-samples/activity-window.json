@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.3.0",
+  "modelId": "activity-window",
+  "modelVersion": "1.0.0",
+  "clinicalSha256": "05e3fe7d074d0aeacde9f78c7e09887af10e9ebcdc4f5c4bac6d24032dc2c5b4",
+  "occurrences": [
+    {
+      "id": "period",
+      "clinicalId": "window",
+      "collectionPresent": true,
+      "context": {
+        "eventId": "period-a",
+        "subjectId": "synthetic",
+        "subjectRole": "patient",
+        "effective": {
+          "start": "2024-02-28",
+          "end": "2024-03-01"
+        },
+        "provenance": "demo"
+      }
+    },
+    {
+      "id": "entry",
+      "parentId": "period",
+      "clinicalId": "outing",
+      "collectionPresent": true,
+      "context": {
+        "eventId": "outing-a",
+        "subjectId": "synthetic",
+        "subjectRole": "patient",
+        "effective": {
+          "at": "2024-02-29"
+        },
+        "provenance": "demo"
+      }
+    },
+    {
+      "id": "answer",
+      "parentId": "entry",
+      "clinicalId": "outside",
+      "booleanValue": false
+    }
+  ]
+}

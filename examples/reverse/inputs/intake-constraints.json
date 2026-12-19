@@ -1,0 +1,149 @@
+{
+  "resourceType": "Questionnaire",
+  "language": "en",
+  "url": "https://example.org/fhir/Questionnaire/intake-constraints",
+  "version": "1.0.0",
+  "title": "Medicines taken in the past week",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "instructions",
+      "text": "Use a separate entry for each medicine you took in the past seven days.",
+      "type": "display"
+    },
+    {
+      "linkId": "scheduled",
+      "text": "Medicines taken on a schedule",
+      "type": "group",
+      "repeats": true,
+      "item": [
+        {
+          "linkId": "scheduled-name",
+          "code": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/intake",
+              "version": "1.0.0",
+              "code": "scheduled-name"
+            }
+          ],
+          "text": "What is the name on the label?",
+          "type": "string",
+          "required": true
+        },
+        {
+          "linkId": "dose",
+          "text": "How much did you take at the last dose?",
+          "type": "quantity"
+        }
+      ]
+    },
+    {
+      "linkId": "as-needed",
+      "text": "Medicines taken as needed",
+      "type": "group",
+      "repeats": true,
+      "item": [
+        {
+          "linkId": "as-needed-name",
+          "code": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/intake",
+              "version": "1.0.0",
+              "code": "as-needed-name"
+            }
+          ],
+          "text": "What is the name on the label?",
+          "type": "string",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "linkId": "doses",
+          "text": "How many doses did you take?",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "linkId": "complete",
+      "text": "Did you list every medicine you took in the past seven days?",
+      "type": "choice",
+      "required": true,
+      "answerOption": [
+        {
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/completeness",
+            "version": "1.0.0",
+            "code": "all",
+            "display": "Yes"
+          }
+        },
+        {
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/completeness",
+            "version": "1.0.0",
+            "code": "missing",
+            "display": "No"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "missing-details",
+      "text": "Missing medicines",
+      "type": "group",
+      "enableWhen": [
+        {
+          "question": "complete",
+          "operator": "=",
+          "answerCoding": {
+            "system": "https://example.org/fhir/CodeSystem/completeness",
+            "version": "1.0.0",
+            "code": "missing"
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "missing-notes",
+          "text": "What do you remember about the medicines you left out?",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "linkId": "entries",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+          "valueExpression": {
+            "language": "text/fhirpath",
+            "expression": "%resource.item.where(linkId = 'scheduled' or linkId = 'as-needed').count()"
+          }
+        }
+      ],
+      "text": "Number of medicine entries",
+      "type": "integer",
+      "readOnly": true
+    },
+    {
+      "linkId": "start-date",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+          "valueBoolean": true
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+          "valueExpression": {
+            "language": "text/fhirpath",
+            "expression": "today()"
+          }
+        }
+      ],
+      "text": "Date the form was started",
+      "type": "date",
+      "readOnly": true
+    }
+  ]
+}

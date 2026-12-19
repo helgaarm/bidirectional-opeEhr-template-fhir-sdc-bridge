@@ -1,0 +1,209 @@
+{
+  "sdcVersion": "3.0.0",
+  "mapping": {
+    "id": "synthetic-sdc-observations",
+    "version": "1.0.0",
+    "status": "test-only",
+    "fhirVersion": "4.0.1",
+    "sdcVersion": "3.0.0",
+    "questionnaire": "https://example.org/fhir/Questionnaire/synthetic-readings-stu3|1.0.0",
+    "questionnaireSha256": "df73e1734e964a79bda8b5501234538c71ef3757e217d814e5d3abfce37c103a",
+    "group": "reading",
+    "items": [
+      {
+        "linkId": "height",
+        "coding": {
+          "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+          "version": "1.0.0",
+          "code": "demo-height"
+        },
+        "target": "valueQuantity",
+        "system": "http://unitsofmeasure.org",
+        "unit": "cm"
+      },
+      {
+        "linkId": "steps",
+        "coding": {
+          "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+          "version": "1.0.0",
+          "code": "demo-steps"
+        },
+        "target": "valueInteger"
+      },
+      {
+        "linkId": "remark",
+        "target": "exclude"
+      }
+    ]
+  },
+  "questionnaire": {
+    "resourceType": "Questionnaire",
+    "language": "en",
+    "url": "https://example.org/fhir/Questionnaire/synthetic-readings-stu3",
+    "version": "1.0.0",
+    "title": "Synthetic measurements for extraction",
+    "status": "draft",
+    "item": [
+      {
+        "linkId": "reading",
+        "text": "One reading",
+        "type": "group",
+        "required": true,
+        "repeats": true,
+        "item": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+                "valueBoolean": true
+              }
+            ],
+            "linkId": "height",
+            "code": [
+              {
+                "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+                "version": "1.0.0",
+                "code": "demo-height"
+              }
+            ],
+            "text": "Height in centimetres",
+            "type": "quantity",
+            "required": true
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+                "valueBoolean": true
+              }
+            ],
+            "linkId": "steps",
+            "code": [
+              {
+                "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+                "version": "1.0.0",
+                "code": "demo-steps"
+              }
+            ],
+            "text": "Step count",
+            "type": "integer"
+          },
+          {
+            "linkId": "remark",
+            "text": "Notes on the reading",
+            "type": "string",
+            "repeats": true
+          }
+        ]
+      }
+    ]
+  },
+  "response": {
+    "resourceType": "QuestionnaireResponse",
+    "id": "synthetic-readings-stu3",
+    "meta": {
+      "versionId": "1"
+    },
+    "questionnaire": "https://example.org/fhir/Questionnaire/synthetic-readings-stu3|1.0.0",
+    "status": "completed",
+    "subject": {
+      "reference": "Patient/synthetic-1"
+    },
+    "authored": "2026-12-18T10:30:00+01:00",
+    "author": {
+      "reference": "Practitioner/synthetic-recorder"
+    },
+    "item": [
+      {
+        "id": "reading-1",
+        "linkId": "reading",
+        "text": "One reading",
+        "item": [
+          {
+            "linkId": "height",
+            "text": "Height in centimetres",
+            "answer": [
+              {
+                "valueQuantity": {
+                  "value": 171.20,
+                  "unit": "cm",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "cm"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "steps",
+            "text": "Step count",
+            "answer": [
+              {
+                "valueInteger": 0
+              }
+            ]
+          },
+          {
+            "linkId": "remark",
+            "text": "Notes on the reading",
+            "answer": [
+              {
+                "valueString": "Indoor measurement"
+              },
+              {
+                "valueString": "Synthetic record"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "linkId": "reading",
+        "text": "One reading",
+        "item": [
+          {
+            "linkId": "height",
+            "text": "Height in centimetres",
+            "answer": [
+              {
+                "valueQuantity": {
+                  "value": 172.5,
+                  "unit": "cm",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "cm"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "remark",
+            "text": "Notes on the reading",
+            "answer": [
+              {
+                "valueString": "Second reading"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "context": {
+    "origin": "new-readings",
+    "response": "QuestionnaireResponse/synthetic-readings-stu3/_history/1",
+    "subject": "Patient/synthetic-1",
+    "performer": "Practitioner/synthetic-recorder",
+    "observationStatus": "final",
+    "issued": "2026-12-18T10:30:00+01:00",
+    "readings": [
+      {
+        "readingId": "reading-1",
+        "effectiveDateTime": "2026-12-18T10:00:00+01:00"
+      },
+      {
+        "readingId": "reading-2",
+        "effectiveDateTime": "2026-12-18T10:15:00+01:00"
+      }
+    ]
+  }
+}

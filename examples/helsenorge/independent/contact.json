@@ -1,0 +1,52 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "contact-example",
+  "language": "en",
+  "url": "https://example.org/form/contact",
+  "version": "2.1.0",
+  "name": "ContactMethod",
+  "title": "Follow-up",
+  "status": "active",
+  "item": [
+    {
+      "linkId": "method",
+      "type": "choice",
+      "text": "Contact method",
+      "answerOption": [
+        {
+          "valueCoding": {
+            "system": "https://example.org/CodeSystem/contact-kind",
+            "version": "1.0.0",
+            "code": "call",
+            "display": "Phone"
+          }
+        },
+        {
+          "valueCoding": {
+            "system": "https://example.org/CodeSystem/contact-kind",
+            "version": "1.0.0",
+            "code": "letter",
+            "display": "Letter"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "when",
+      "type": "string",
+      "text": "When can we call?",
+      "maxLength": 80,
+      "enableWhen": [
+        {
+          "question": "method",
+          "operator": "=",
+          "answerCoding": {
+            "system": "https://example.org/CodeSystem/contact-kind",
+            "version": "1.0.0",
+            "code": "call"
+          }
+        }
+      ]
+    }
+  ]
+}

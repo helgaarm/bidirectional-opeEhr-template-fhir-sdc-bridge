@@ -1,0 +1,731 @@
+{
+  "formatVersion": "0.1.0-draft",
+  "id": "generic",
+  "version": "0.1.0-draft",
+  "approval": "proposed",
+  "executable": false,
+  "scope": {
+    "source": "effective constraints and typed value fragments",
+    "target": "questionnaire items and response fragments",
+    "rm": "1.1.0",
+    "am": "2.3.0",
+    "fhir": "4.0.1",
+    "profileBaseline": "base R4",
+    "optionalPackages": [
+      "hl7.fhir.uv.sdc#4.0.0",
+      "hl7.fhir.uv.extensions.r4#5.3.0-ballot-tc1"
+    ],
+    "pocInput": "Web Template 2.3 projected subset only"
+  },
+  "assumptions": [
+    "The concrete source dialect and target profile are known, validated and version-locked.",
+    "Rule choice uses a reviewed path binding, never a label.",
+    "The exact model, questionnaire and occurrence context are available for reverse mapping.",
+    "Required constraints and context outside this component are checked separately."
+  ],
+  "extensionCatalog": {
+    "minValue": "http://hl7.org/fhir/StructureDefinition/minValue",
+    "maxValue": "http://hl7.org/fhir/StructureDefinition/maxValue",
+    "minOccurs": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs",
+    "maxOccurs": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs",
+    "unitOption": "http://hl7.org/fhir/StructureDefinition/questionnaire-unitOption",
+    "minQuantity": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-minQuantity",
+    "maxQuantity": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-maxQuantity",
+    "itemWeight": "http://hl7.org/fhir/StructureDefinition/itemWeight"
+  },
+  "rules": [
+    {
+      "id": "GROUP",
+      "source": {
+        "construct": "COMPOSITION | OBSERVATION | EVALUATION | CLUSTER | EVENT"
+      },
+      "target": {
+        "itemType": "group",
+        "answerField": null
+      },
+      "classification": {
+        "forward": "structural",
+        "reverse": "structural"
+      },
+      "poc": "subset",
+      "preconditions": [
+        "Bound, nonempty wrapper with at least one representable child.",
+        "Concrete RM classes and context are tracked separately."
+      ],
+      "constraints": [
+        "Unique linkId for each definition, including identical siblings.",
+        "Preserve containment and ordered child identities."
+      ],
+      "transform": {
+        "forward": "Create one group item with bound children. Place each group occurrence in a separate QR item.",
+        "reverse": "Match the occurrence under the bound ancestor, recover the source wrapper and project its children. Reject an unbound group."
+      },
+      "reversibility": "Only the hierarchy reverses through the binding. ENTRY and EVENT semantics need other rules.",
+      "losses": [
+        "Q does not identify the RM class, context, event subtype or slot lineage."
+      ],
+      "extensions": [],
+      "validation": [
+        "Check child paths, parent occurrences, group bounds and absence of group answers."
+      ],
+      "evidence": [
+        "STRUCT",
+        "EHR",
+        "Q",
+        "QR",
+        "PROFILES"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "rmType": "CLUSTER",
+            "children": [
+              "a"
+            ]
+          },
+          "target": {
+            "type": "group",
+            "childLinks": [
+              "a"
+            ]
+          },
+          "reverse": "same bound CLUSTER"
+        },
+        "boundary": {
+          "input": "Unbound group labelled Event",
+          "expect": "block",
+          "reason": "No event subtype or time semantics."
+        }
+      }
+    },
+    {
+      "id": "DV_BOOLEAN",
+      "source": {
+        "construct": "DV_BOOLEAN.value"
+      },
+      "target": {
+        "itemType": "boolean",
+        "answerField": "valueBoolean"
+      },
+      "classification": {
+        "forward": "exact",
+        "reverse": "exact"
+      },
+      "poc": "subset",
+      "preconditions": [
+        "An explicit, non-null Boolean is present."
+      ],
+      "constraints": [
+        "Both true and false are permitted."
+      ],
+      "transform": {
+        "forward": "Copy the Boolean without coercion.",
+        "reverse": "Require a Boolean and copy its value including false."
+      },
+      "reversibility": "Exact for a present Boolean only. An unanswered question is outside this rule.",
+      "losses": [
+        "No null explanation or fixed-value constraint is encoded."
+      ],
+      "extensions": [],
+      "validation": [
+        "Reject strings, numbers, missing answers and multiple values on a single-valued item."
+      ],
+      "evidence": [
+        "DT",
+        "IT",
+        "QR"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "value": false
+          },
+          "target": {
+            "valueBoolean": false
+          },
+          "reverse": {
+            "value": false
+          }
+        },
+        "boundary": {
+          "input": {
+            "valueString": "false"
+          },
+          "expect": "reject",
+          "reason": "Wrong answer type."
+        }
+      }
+    },
+    {
+      "id": "DV_TEXT",
+      "source": {
+        "construct": "DV_TEXT.value"
+      },
+      "target": {
+        "itemType": "string",
+        "answerField": "valueString"
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "conditional"
+      },
+      "poc": "subset",
+      "preconditions": [
+        "Plain single-line, uncoded short text with no additional language, formatting, mapping or link attributes."
+      ],
+      "constraints": [
+        "Nonblank legal string within both length limits, with no line breaks or control characters."
+      ],
+      "transform": {
+        "forward": "Copy the exact Unicode sequence to a string answer.",
+        "reverse": "Check type, length, allowed characters and absence of extra semantics. Preserve text exactly."
+      },
+      "reversibility": "Exact characters under the agreed serialization and length semantics.",
+      "losses": [
+        "Markup, terminology, special whitespace rules and language overrides need separate treatment."
+      ],
+      "extensions": [],
+      "validation": [
+        "Check source and R4 length limits and compare the returned character sequence."
+      ],
+      "evidence": [
+        "DT",
+        "IT",
+        "TYPE",
+        "Q"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "value": "Practice session"
+          },
+          "target": {
+            "valueString": "Practice session"
+          },
+          "reverse": {
+            "value": "Practice session"
+          }
+        },
+        "boundary": {
+          "input": {
+            "value": "A",
+            "formatting": "markdown"
+          },
+          "expect": "block",
+          "reason": "Formatting is outside the plain-text subset."
+        }
+      }
+    },
+    {
+      "id": "DV_COUNT",
+      "source": {
+        "construct": "DV_COUNT.magnitude"
+      },
+      "target": {
+        "itemType": "integer",
+        "answerField": "valueInteger"
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "conditional"
+      },
+      "poc": "none",
+      "preconditions": [
+        "The source is a count without additional accuracy, reference or magnitude status semantics."
+      ],
+      "constraints": [
+        "The effective domain lies in [-2147483648, 2147483647].",
+        "Any stricter representable inclusive bounds must be enforced by the receiver."
+      ],
+      "transform": {
+        "forward": "Map the integer directly. Where needed, attach inclusive bounds on the definition.",
+        "reverse": "Check the bound count domain, then widen the exact integer to Integer64."
+      },
+      "reversibility": "Reversible within the checked domain. Generic unconstrained Integer64 is too broad.",
+      "losses": [
+        "An R4 integer alone does not identify a count or preserve the wider source domain."
+      ],
+      "extensions": [
+        "minValue",
+        "maxValue"
+      ],
+      "validation": [
+        "Check both integer endpoints, fractional inputs, overflow and receiver enforcement."
+      ],
+      "evidence": [
+        "DT",
+        "IT",
+        "TYPE",
+        "BOUNDS"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "magnitude": 2147483647
+          },
+          "target": {
+            "valueInteger": 2147483647
+          },
+          "reverse": {
+            "magnitude": 2147483647
+          }
+        },
+        "boundary": {
+          "input": {
+            "magnitude": 2147483648
+          },
+          "expect": "reject",
+          "reason": "Integer64 outside R4 integer range."
+        }
+      }
+    },
+    {
+      "id": "DV_QUANTITY",
+      "source": {
+        "construct": "DV_QUANTITY.magnitude + units"
+      },
+      "target": {
+        "itemType": "quantity",
+        "answerField": "valueQuantity"
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "conditional"
+      },
+      "poc": "preview",
+      "preconditions": [
+        "The source explicitly supports a verified unit system or an applicable RM default.",
+        "No unrepresented comparator, accuracy, reference or precision attributes."
+      ],
+      "constraints": [
+        "Require magnitude and valid case-sensitive unit code. Preserve decimal scale.",
+        "Use the SDC quantity bounds only for supported inclusive UCUM limits. Reject unrepresented unit-specific restrictions."
+      ],
+      "transform": {
+        "forward": "Copy the exact magnitude to Quantity.value, the verified system and units to system/code and any compatible display to unit. Constrain the question with approved unit options when required.",
+        "reverse": "Require the selected system and code in the bound set, verify range and precision for that unit, and restore source attributes including default-vs-explicit system from the binding."
+      },
+      "reversibility": "Reversible for a losslessly serialized decimal and verified unit tuple. The preview sends a literal unit only.",
+      "losses": [
+        "Precision, unit system, range logic and magnitude status can be lost. Display strings cannot establish codes."
+      ],
+      "extensions": [
+        "unitOption",
+        "minQuantity",
+        "maxQuantity"
+      ],
+      "validation": [
+        "Check unit membership, magnitude limits, original decimal scale and no implicit unit conversion."
+      ],
+      "evidence": [
+        "DT",
+        "TYPE",
+        "UNIT",
+        "BEH",
+        "SDQ"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "magnitude": 1.2,
+            "units": "kg",
+            "units_system": "http://unitsofmeasure.org"
+          },
+          "target": {
+            "valueQuantity": {
+              "value": 1.2,
+              "system": "http://unitsofmeasure.org",
+              "code": "kg"
+            }
+          },
+          "reverse": {
+            "magnitude": 1.2,
+            "units": "kg",
+            "units_system": "http://unitsofmeasure.org"
+          }
+        },
+        "boundary": {
+          "input": {
+            "valueQuantity": {
+              "value": 1.2,
+              "unit": "kg"
+            }
+          },
+          "expect": "block",
+          "reason": "Display-only units cannot satisfy this coded rule."
+        }
+      }
+    },
+    {
+      "id": "DV_CODED_TEXT",
+      "source": {
+        "construct": "DV_CODED_TEXT.defining_code + value"
+      },
+      "target": {
+        "itemType": "choice",
+        "answerField": "valueCoding"
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "external"
+      },
+      "poc": "none",
+      "preconditions": [
+        "Curated one-to-one system, code, version and rubric lookup is available in the authored language.",
+        "Examples use only a fictional private system and local terminology."
+      ],
+      "constraints": [
+        "A closed answer set uses either answerOption.valueCoding or a pinned answerValueSet, with verified membership."
+      ],
+      "transform": {
+        "forward": "Apply the approved namespace correspondence, carry code, version and rubric, and bind the choice list.",
+        "reverse": "Resolve the versioned system and code to exactly one scoped defining_code. Check the authoritative rubric and language."
+      },
+      "reversibility": "Requires a verified bijection for the permitted answers and a stable terminology snapshot.",
+      "losses": [
+        "Additional TERM_MAPPING entries, binding strength and dynamic expansion rules can disappear."
+      ],
+      "extensions": [],
+      "validation": [
+        "Check all permitted options in both directions and reject stale versions or absent terminology evidence."
+      ],
+      "evidence": [
+        "DT",
+        "Q",
+        "IT",
+        "CM",
+        "BEH"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "value": "Alpha",
+            "defining_code": {
+              "terminology_id": {
+                "value": "demo(1)"
+              },
+              "code_string": "A"
+            }
+          },
+          "target": {
+            "valueCoding": {
+              "system": "https://example.org/CodeSystem/demo",
+              "version": "1",
+              "code": "A",
+              "display": "Alpha"
+            }
+          },
+          "reverse": {
+            "value": "Alpha",
+            "defining_code": {
+              "terminology_id": {
+                "value": "demo(1)"
+              },
+              "code_string": "A"
+            }
+          }
+        },
+        "boundary": {
+          "input": {
+            "valueCoding": {
+              "display": "Alpha"
+            }
+          },
+          "expect": "block",
+          "reason": "A display label cannot identify a code."
+        }
+      }
+    },
+    {
+      "id": "DV_ORDINAL",
+      "source": {
+        "construct": "DV_ORDINAL.symbol + value"
+      },
+      "target": {
+        "itemType": "choice",
+        "answerField": "valueCoding"
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "external"
+      },
+      "poc": "none",
+      "preconditions": [
+        "All DV_CODED_TEXT prerequisites hold.",
+        "The selected SDC 4 receiver implements itemWeight and the review-approved symbol and integral rank table."
+      ],
+      "constraints": [
+        "Use a single authoritative weight per coding in the pinned item context. No inference from option order."
+      ],
+      "transform": {
+        "forward": "Place the coded symbol in an answerOption and attach the assigned integral rank as itemWeight. The answer carries the Coding.",
+        "reverse": "Find the exact matching option in the bound Questionnaire. Reconstruct the rank from the checked table and confirm any supplied weight."
+      },
+      "reversibility": "The bound table and symbol restore the pair. A bare Coding lacks rank.",
+      "losses": [
+        "The ordinal type, order, semantics and score can be detached from an answer."
+      ],
+      "extensions": [
+        "itemWeight"
+      ],
+      "validation": [
+        "Check membership, rank integrality, duplicate coding conflicts and altered weights."
+      ],
+      "evidence": [
+        "DT",
+        "IT",
+        "X4",
+        "BEH"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "symbol": {
+              "value": "Alpha",
+              "defining_code": {
+                "terminology_id": {
+                  "value": "demo(1)"
+                },
+                "code_string": "A"
+              }
+            },
+            "value": -1
+          },
+          "target": {
+            "valueCoding": {
+              "system": "https://example.org/CodeSystem/demo",
+              "version": "1",
+              "code": "A",
+              "display": "Alpha"
+            }
+          },
+          "questionOption": {
+            "valueCoding": {
+              "system": "https://example.org/CodeSystem/demo",
+              "version": "1",
+              "code": "A",
+              "display": "Alpha"
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+                "valueDecimal": -1
+              }
+            ]
+          },
+          "reverse": {
+            "symbol": {
+              "value": "Alpha",
+              "defining_code": {
+                "terminology_id": {
+                  "value": "demo(1)"
+                },
+                "code_string": "A"
+              }
+            },
+            "value": -1
+          }
+        },
+        "boundary": {
+          "input": {
+            "value": 0.5
+          },
+          "expect": "reject",
+          "reason": "Fractional rank is outside DV_ORDINAL."
+        }
+      }
+    },
+    {
+      "id": "DV_DATE_TIME",
+      "source": {
+        "construct": "DV_DATE_TIME.value"
+      },
+      "target": {
+        "itemType": "dateTime",
+        "answerField": "valueDateTime"
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "conditional"
+      },
+      "poc": "none",
+      "preconditions": [
+        "The constrained source uses full Gregorian dates and time to whole seconds with a known offset."
+      ],
+      "constraints": [
+        "Only shared extended lexical forms, valid calendar dates and offsets. No additional temporal accuracy attributes."
+      ],
+      "transform": {
+        "forward": "Copy the lexical value preserving the original offset and precision.",
+        "reverse": "Reject missing or added precision and absent offsets. Recover the same value without converting to local time."
+      },
+      "reversibility": "Exact lexical transfer only within the selected subset.",
+      "losses": [
+        "Precision, zone and original lexical representation may be lost by timestamp normalization."
+      ],
+      "extensions": [],
+      "validation": [
+        "Check legal dates, seconds, offset and an unchanged text round trip."
+      ],
+      "evidence": [
+        "DT",
+        "IT",
+        "TYPE"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "value": "2024-02-29T10:15:00+01:00"
+          },
+          "target": {
+            "valueDateTime": "2024-02-29T10:15:00+01:00"
+          },
+          "reverse": {
+            "value": "2024-02-29T10:15:00+01:00"
+          }
+        },
+        "boundary": {
+          "input": {
+            "value": "2024-02-29T10:15"
+          },
+          "expect": "block",
+          "reason": "Seconds and offset may not be invented."
+        }
+      }
+    },
+    {
+      "id": "GROUP_BOUNDS",
+      "source": {
+        "construct": "C_OBJECT.occurrences on an independent group"
+      },
+      "target": {
+        "itemType": "group",
+        "answerField": null
+      },
+      "classification": {
+        "forward": "conditional",
+        "reverse": "conditional"
+      },
+      "poc": "none",
+      "preconditions": [
+        "Attribute existence, aggregate cardinality, sibling alternatives and uniqueness do not couple this count to other items.",
+        "The receiver enforces minOccurs and maxOccurs on a repeating group."
+      ],
+      "constraints": [
+        "2 <= minimum <= maximum <= 2147483647. Counts are local to each enabled, present parent."
+      ],
+      "transform": {
+        "forward": "Set required and repeats true. Emit minimum and maximum on the group as integer extensions.",
+        "reverse": "Check both extensions and flags, then restore the object interval only at the bound node."
+      },
+      "reversibility": "Only an independent interval is recoverable. Original existence and aggregate constraints remain in the binding.",
+      "losses": [
+        "Ignoring either extension weakens the constraints."
+      ],
+      "extensions": [
+        "minOccurs",
+        "maxOccurs"
+      ],
+      "validation": [
+        "For 2..4 accept two and four group instances, reject one and five. Check per parent."
+      ],
+      "evidence": [
+        "AOM",
+        "Q",
+        "OCC",
+        "PROFILES",
+        "X4"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "min": 2,
+            "max": 4
+          },
+          "target": {
+            "type": "group",
+            "required": true,
+            "repeats": true,
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs",
+                "valueInteger": 2
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs",
+                "valueInteger": 4
+              }
+            ]
+          },
+          "reverse": {
+            "min": 2,
+            "max": 4
+          }
+        },
+        "boundary": {
+          "input": {
+            "required": true,
+            "repeats": true
+          },
+          "expect": "block",
+          "reason": "The flags alone cannot prove the 2..4 limits."
+        }
+      }
+    },
+    {
+      "id": "ELEMENT_NULL",
+      "source": {
+        "construct": "ELEMENT.null_flavour + null_reason"
+      },
+      "target": {
+        "itemType": null,
+        "answerField": null
+      },
+      "classification": {
+        "forward": "metadata",
+        "reverse": "human"
+      },
+      "poc": "none",
+      "preconditions": [
+        "An ELEMENT is explicitly null and carries a valid null_flavour."
+      ],
+      "constraints": [
+        "Absence of an ELEMENT, a null value and an unanswered item are separate states."
+      ],
+      "transform": {
+        "forward": "Keep the null details in protected metadata. Emit no invented answer. A data-absent-reason mapping would need a distinct approved rule.",
+        "reverse": "Do not construct a null ELEMENT from omission. Source reconstruction requires the original binding and retained null information."
+      },
+      "reversibility": "Source reconstruction only. The target alone cannot convey the distinction in this rule.",
+      "losses": [
+        "The reason and the fact that the element existed would be missing from the target."
+      ],
+      "extensions": [],
+      "validation": [
+        "Check ELEMENT null invariant, null_reason dependency and absence of fabricated values."
+      ],
+      "evidence": [
+        "STRUCT",
+        "QR",
+        "EXT"
+      ],
+      "examples": {
+        "positive": {
+          "source": {
+            "state": "explicit-null",
+            "null_flavour": "openehr::253"
+          },
+          "target": null,
+          "reverse": "protected source reconstruction only"
+        },
+        "boundary": {
+          "input": {
+            "state": "unanswered"
+          },
+          "expect": "block",
+          "reason": "No evidence of a null flavour."
+        }
+      }
+    }
+  ]
+}

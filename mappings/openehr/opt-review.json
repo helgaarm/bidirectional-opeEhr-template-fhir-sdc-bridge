@@ -1,0 +1,21 @@
+{
+  "id": "opt-review",
+  "version": "0.1.0",
+  "status": "draft",
+  "basePolicySha256": "b10e9b72be7c57291c0befc4d8f96c089bdfec5ff5239c92c3f0feed70eeb4d8",
+  "source": "opt14",
+  "target": "4.0.1",
+  "language": "declared-only",
+  "roots": ["COMPOSITION", "OBSERVATION"],
+  "rootOccurrences": [1, 1],
+  "additionalGroup": "ACTION",
+  "additionalBranch": "ACTION/description/ITEM_TREE",
+  "name": "mandatory singleton DV_TEXT.value with one closed C_STRING literal, presentation only",
+  "versionedTerminology": "identical base with four-digit parenthesized version, unresolved",
+  "repeatedPaths": "distinct fixed names on singleton sibling CLUSTER constraints under items, review only",
+  "linkKey": "opt-review|sourceSha256|ownerXmlPointer",
+  "review": ["entry-purpose", "null-policy", "repetition", "context", "terms", "units", "behaviour", "fixed-names", "ambiguous-paths", "omitted-owners", "workflow"],
+  "strict": "blocked",
+  "clinicalApproval": false,
+  "instanceMapping": false
+}

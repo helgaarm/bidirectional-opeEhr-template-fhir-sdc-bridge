@@ -1,0 +1,112 @@
+{
+  "scope": "independent-structure-only",
+  "clinicalApproval": false,
+  "lxml": "6.1.1",
+  "libxml2": "2.14.6",
+  "schemaRelease": "ITS-XML 1.0.2",
+  "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+  "xmlbeans": "3.1.0",
+  "ehrbaseSdk": "2.37.0",
+  "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "fhirLockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "questionnaires": {
+    "cases": 3,
+    "fatal": 0,
+    "error": 0,
+    "warning": 1,
+    "information": 0
+  },
+  "duplicateLinkControls": {
+    "cases": 3,
+    "fatal": 0,
+    "error": 3,
+    "warning": 1,
+    "information": 0
+  },
+  "cases": [
+    {
+      "optSha256": "bb35303dd495edf3a94030756621b0a9d4e414051acccdf3e2639d4dcfe61ea7",
+      "xsd": "valid",
+      "xmlbeansValidation": "valid",
+      "sdkProjection": "2.3",
+      "webTemplateSha256": "6914a261065a80251cdf6b25a138bd564a731d6e272c5c41a514122c429f9ebb",
+      "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+      "questionnaireSha256": "0d5bbfd0bc0ca7f748dc8f614d753a4404e770ce2e684579d36b75601f6990e3",
+      "messages": {},
+      "matchedExpectation": true,
+      "duplicateLinkId": {
+        "kind": "negative",
+        "expectedErrors": [
+          {
+            "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+            "expression": "Questionnaire"
+          }
+        ],
+        "messages": {
+          "error/que-2": 1
+        },
+        "matchedExpectation": true
+      }
+    },
+    {
+      "optSha256": "e00c05bd0bd093e607394b97684ab9d6494ba4f85a170a82d97eb088cec6b971",
+      "xsd": "valid",
+      "xmlbeansValidation": "valid",
+      "sdkProjection": "2.3",
+      "webTemplateSha256": "c819680161b25d70f15e77daa830afae774ba001c10cb7c4f7cf97b370743921",
+      "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+      "questionnaireSha256": "0f5040aad6d1524133f9cbde5682a4a59cd1ed06c97ff51e8bede8f7f1b2f259",
+      "messages": {
+        "warning/offline-language": 1
+      },
+      "matchedExpectation": true,
+      "duplicateLinkId": {
+        "kind": "negative",
+        "expectedErrors": [
+          {
+            "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+            "expression": "Questionnaire"
+          }
+        ],
+        "messages": {
+          "warning/offline-language": 1,
+          "error/que-2": 1
+        },
+        "matchedExpectation": true
+      }
+    },
+    {
+      "optSha256": "fd9e8cb57938a58789c491ddd812136fb05203fcf91d8dd940d1fb89c51a9b5c",
+      "xsd": "valid",
+      "xmlbeansValidation": "valid",
+      "sdkProjection": "2.3",
+      "webTemplateSha256": "70796e62a62029776d7456fd439199425e2dd64c4ac87e80aacb1963235fc2cd",
+      "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+      "questionnaireSha256": "494e40869b44d4d2f89ad86e61f764f145fc74be80fad760438216a774752743",
+      "messages": {},
+      "matchedExpectation": true,
+      "duplicateLinkId": {
+        "kind": "negative",
+        "expectedErrors": [
+          {
+            "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+            "expression": "Questionnaire"
+          }
+        ],
+        "messages": {
+          "error/que-2": 1
+        },
+        "matchedExpectation": true
+      }
+    }
+  ],
+  "passed": true
+}

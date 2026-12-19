@@ -1,0 +1,285 @@
+{
+  "sdcVersion": "4.0.0",
+  "case": "measurements",
+  "launch": {
+    "subject": "Patient/synthetic-1",
+    "authored": "2026-12-18T11:00:00+01:00"
+  },
+  "policy": {
+    "maxAgeHours": 48,
+    "stale": "exclude",
+    "conflict": "reject",
+    "fields": {
+      "height": "read-only",
+      "steps": "when-absent",
+      "remark": "editable"
+    }
+  },
+  "contexts": {
+    "snapshot-1": {
+      "subject": "Patient/synthetic-1",
+      "authored": "2026-12-18T10:30:00+01:00",
+      "status": "completed",
+      "composerName": "Synthetic recorder",
+      "language": "en",
+      "territory": "NO",
+      "categoryCode": "433",
+      "category": "event",
+      "settingCode": "238",
+      "setting": "other care",
+      "startTime": "2026-12-18T10:00:00+01:00",
+      "rmVersion": "1.1.0",
+      "subjectRole": "PARTY_SELF",
+      "encoding": "UTF-8"
+    }
+  },
+  "source": {
+    "aql": {
+      "case": "measurements",
+      "sdcVersion": "4.0.0",
+      "subject": "Patient/synthetic-1",
+      "queryVersion": "1.0.0",
+      "query": {
+        "q": "SELECT e/ehr_id/value AS ehr_id, c AS composition FROM EHR e CONTAINS COMPOSITION c WHERE e/ehr_id/value = $ehr_id AND c/archetype_details/template_id/value = $template_id",
+        "query_parameters": {
+          "ehr_id": "11111111-1111-4111-8111-111111111111",
+          "template_id": "bridge-draft-8bfaf4238cd722a5.v0"
+        }
+      },
+      "resultSet": {
+        "q": "SELECT e/ehr_id/value AS ehr_id, c AS composition FROM EHR e CONTAINS COMPOSITION c WHERE e/ehr_id/value = $ehr_id AND c/archetype_details/template_id/value = $template_id",
+        "columns": [
+          {
+            "name": "ehr_id",
+            "path": "/ehr_id/value"
+          },
+          {
+            "name": "composition"
+          }
+        ],
+        "rows": [
+          [
+            "11111111-1111-4111-8111-111111111111",
+            {
+              "_type": "COMPOSITION",
+              "name": {
+                "_type": "DV_TEXT",
+                "value": "Measurement notes"
+              },
+              "archetype_node_id": "openEHR-EHR-COMPOSITION.bridge_draft_8bfaf4238cd722a5.v0",
+              "archetype_details": {
+                "_type": "ARCHETYPED",
+                "archetype_id": {
+                  "_type": "ARCHETYPE_ID",
+                  "value": "openEHR-EHR-COMPOSITION.bridge_draft_8bfaf4238cd722a5.v0"
+                },
+                "template_id": {
+                  "_type": "TEMPLATE_ID",
+                  "value": "bridge-draft-8bfaf4238cd722a5.v0"
+                },
+                "rm_version": "1.1.0"
+              },
+              "language": {
+                "_type": "CODE_PHRASE",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "ISO_639-1"
+                },
+                "code_string": "en"
+              },
+              "territory": {
+                "_type": "CODE_PHRASE",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "ISO_3166-1"
+                },
+                "code_string": "NO"
+              },
+              "category": {
+                "_type": "DV_CODED_TEXT",
+                "value": "event",
+                "defining_code": {
+                  "_type": "CODE_PHRASE",
+                  "terminology_id": {
+                    "_type": "TERMINOLOGY_ID",
+                    "value": "openehr"
+                  },
+                  "code_string": "433"
+                }
+              },
+              "composer": {
+                "_type": "PARTY_IDENTIFIED",
+                "name": "Synthetic recorder"
+              },
+              "context": {
+                "_type": "EVENT_CONTEXT",
+                "start_time": {
+                  "_type": "DV_DATE_TIME",
+                  "value": "2026-12-18T10:00:00+01:00"
+                },
+                "setting": {
+                  "_type": "DV_CODED_TEXT",
+                  "value": "other care",
+                  "defining_code": {
+                    "_type": "CODE_PHRASE",
+                    "terminology_id": {
+                      "_type": "TERMINOLOGY_ID",
+                      "value": "openehr"
+                    },
+                    "code_string": "238"
+                  }
+                }
+              },
+              "content": [
+                {
+                  "_type": "EVALUATION",
+                  "name": {
+                    "_type": "DV_TEXT",
+                    "value": "Questionnaire responses"
+                  },
+                  "archetype_node_id": "openEHR-EHR-EVALUATION.bridge_draft_8bfaf4238cd722a5.v0",
+                  "archetype_details": {
+                    "_type": "ARCHETYPED",
+                    "archetype_id": {
+                      "_type": "ARCHETYPE_ID",
+                      "value": "openEHR-EHR-EVALUATION.bridge_draft_8bfaf4238cd722a5.v0"
+                    },
+                    "rm_version": "1.1.0"
+                  },
+                  "language": {
+                    "_type": "CODE_PHRASE",
+                    "terminology_id": {
+                      "_type": "TERMINOLOGY_ID",
+                      "value": "ISO_639-1"
+                    },
+                    "code_string": "en"
+                  },
+                  "encoding": {
+                    "_type": "CODE_PHRASE",
+                    "terminology_id": {
+                      "_type": "TERMINOLOGY_ID",
+                      "value": "IANA_character-sets"
+                    },
+                    "code_string": "UTF-8"
+                  },
+                  "subject": {
+                    "_type": "PARTY_SELF"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "name": {
+                      "_type": "DV_TEXT",
+                      "value": "Answers"
+                    },
+                    "archetype_node_id": "at0001",
+                    "items": [
+                      {
+                        "_type": "CLUSTER",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "One reading"
+                        },
+                        "archetype_node_id": "at0002",
+                        "items": [
+                          {
+                            "_type": "ELEMENT",
+                            "name": {
+                              "_type": "DV_TEXT",
+                              "value": "Height in centimetres"
+                            },
+                            "archetype_node_id": "at0003",
+                            "value": {
+                              "_type": "DV_QUANTITY",
+                              "magnitude": 171.20,
+                              "units": "cm",
+                              "precision": 2
+                            }
+                          },
+                          {
+                            "_type": "ELEMENT",
+                            "name": {
+                              "_type": "DV_TEXT",
+                              "value": "Step count"
+                            },
+                            "archetype_node_id": "at0004",
+                            "value": {
+                              "_type": "DV_COUNT",
+                              "magnitude": 0
+                            }
+                          },
+                          {
+                            "_type": "ELEMENT",
+                            "name": {
+                              "_type": "DV_TEXT",
+                              "value": "Notes on the reading"
+                            },
+                            "archetype_node_id": "at0005",
+                            "value": {
+                              "_type": "DV_TEXT",
+                              "value": "Indoor measurement"
+                            }
+                          },
+                          {
+                            "_type": "ELEMENT",
+                            "name": {
+                              "_type": "DV_TEXT",
+                              "value": "Notes on the reading"
+                            },
+                            "archetype_node_id": "at0005",
+                            "value": {
+                              "_type": "DV_TEXT",
+                              "value": "Synthetic record"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "_type": "CLUSTER",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "One reading"
+                        },
+                        "archetype_node_id": "at0002",
+                        "items": [
+                          {
+                            "_type": "ELEMENT",
+                            "name": {
+                              "_type": "DV_TEXT",
+                              "value": "Height in centimetres"
+                            },
+                            "archetype_node_id": "at0003",
+                            "value": {
+                              "_type": "DV_QUANTITY",
+                              "magnitude": 172.5,
+                              "units": "cm",
+                              "precision": 1
+                            }
+                          },
+                          {
+                            "_type": "ELEMENT",
+                            "name": {
+                              "_type": "DV_TEXT",
+                              "value": "Notes on the reading"
+                            },
+                            "archetype_node_id": "at0005",
+                            "value": {
+                              "_type": "DV_TEXT",
+                              "value": "Second reading"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "snapshotIds": [
+        "snapshot-1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:828836a5-54ec-3e6e-858d-fb87b78c26c0",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+              "version": "1.0.0",
+              "code": "demo-height"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/synthetic-1"
+        },
+        "effectiveDateTime": "2026-12-18T10:00:00+01:00",
+        "issued": "2026-12-18T10:30:00+01:00",
+        "performer": [
+          {
+            "reference": "Practitioner/synthetic-recorder"
+          }
+        ],
+        "valueQuantity": {
+          "value": 171.20,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        },
+        "derivedFrom": [
+          {
+            "reference": "QuestionnaireResponse/synthetic-readings-stu3/_history/1"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3436cbc3-e465-31bc-a289-69ee3f43e673",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+              "version": "1.0.0",
+              "code": "demo-steps"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/synthetic-1"
+        },
+        "effectiveDateTime": "2026-12-18T10:00:00+01:00",
+        "issued": "2026-12-18T10:30:00+01:00",
+        "performer": [
+          {
+            "reference": "Practitioner/synthetic-recorder"
+          }
+        ],
+        "valueInteger": 0,
+        "derivedFrom": [
+          {
+            "reference": "QuestionnaireResponse/synthetic-readings-stu3/_history/1"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f921f65b-9a99-3b97-b662-bb5eee66889e",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/synthetic-readings",
+              "version": "1.0.0",
+              "code": "demo-height"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/synthetic-1"
+        },
+        "effectiveDateTime": "2026-12-18T10:15:00+01:00",
+        "issued": "2026-12-18T10:30:00+01:00",
+        "performer": [
+          {
+            "reference": "Practitioner/synthetic-recorder"
+          }
+        ],
+        "valueQuantity": {
+          "value": 172.5,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        },
+        "derivedFrom": [
+          {
+            "reference": "QuestionnaireResponse/synthetic-readings-stu3/_history/1"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}

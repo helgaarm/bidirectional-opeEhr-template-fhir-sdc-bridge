@@ -1,0 +1,100 @@
+name: Canonical model checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  canonical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BRIDGE_M2: .cache/m2
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/bridge-dotnet
+        with:
+          dotnet-version: '10.0.405'
+          skip-lts-prepass: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install locked schema and contract dependencies
+        run: |
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
+
+      - name: Fetch verified Java dependencies and test the core
+        run: python3 scripts/core.py --fetch test
+
+      - name: Check schemas, fixtures and evidence references
+        run: |
+          python3 scripts/check-schemas.py -v
+          python3 -IB validation/authoring/test_constraints.py -v
+          python3 -IB validation/authoring/test_validate_scoped.py -v
+          python3 -IB validation/authoring/test_validate_scoped_terms.py -v
+          python3 -IB validation/authoring/verify_scoped.py
+          python3 -IB validation/authoring/test_validate_absence.py -v
+          python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/test_validate_composition.py -v
+          python3 -IB validation/authoring/test_validate_dv_text.py -v
+          python3 -IB validation/authoring/test_validate_narrative.py -v
+          python3 -IB validation/authoring/test_independent_review.py -v
+          python3 -IB validation/authoring/test_interview.py -v
+          python3 -IB validation/authoring/test_independent_records.py -v
+          python3 -IB validation/authoring/test_validate_publication.py -v
+          python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/test_validate.py -v
+          python3 -IB validation/authoring/verify.py
+          python3 scripts/conversion-examples.py
+          python3 scripts/check-conversion-schema.py -v
+          python3 scripts/check-reverse.py -v
+
+      - name: Check synthetic CKM number parsing in Java, Node and .NET
+        run: python3 -IB validation/norway/locale/check.py
+
+      # check-contracts.sh also runs generate-contracts.py --check before compiling.
+      - name: Check generated Java, TypeScript and .NET contracts
+        run: |
+          test "$(dotnet --version)" = '10.0.405'
+          bash scripts/check-contracts.sh
+          bash scripts/check-conversion-integrations.sh
+          bash scripts/check-data-clients.sh
+          bash scripts/check-sdc-clients.sh
+          bash scripts/check-semantic-clients.sh
+
+      - name: Verify all local SDC routes, schemas, replay and refusals
+        run: python3 validation/sdc/test_runtime.py -v
+
+      - name: Verify semantic discovery, decisions, optional advice and reviewed rule replay
+        run: python3 validation/semantic/test_workflow.py -v
+
+      - name: Verify Helsenorge drafts, response and Task checks, replay and three local clients
+        run: |
+          python3 scripts/helsenorge.py test
+          python3 -B validation/helsenorge/test_profile.py -v
+
+      # Read committed observations. Only synthetic comparison fixtures are regenerated.
+      - name: Verify comparison evidence and synthetic fixtures
+        run: |
+          python3 comparison/java/check.py
+          node comparison/typescript/check.mjs
+          python3 scripts/comparison-summary.py > "$RUNNER_TEMP/summary.json"
+          cmp "$RUNNER_TEMP/summary.json" comparison/summary.json
+          python3 comparison/fixtures/test_fixtures.py -v

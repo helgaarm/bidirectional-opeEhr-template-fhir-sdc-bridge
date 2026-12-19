@@ -1,0 +1,34 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "status": "in-progress",
+  "questionnaire": "https://example.org/fhir/Questionnaire/measurement-notes|1.0.0",
+  "item": [
+    {
+      "linkId": "reading",
+      "text": "One reading",
+      "item": [
+        {
+          "linkId": "height",
+          "text": "Height in centimetres",
+          "answer": [
+            {
+              "valueQuantity": {
+                "value": 171.20,
+                "unit": "cm"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "steps",
+          "text": "Step count",
+          "answer": [
+            {
+              "valueInteger": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "id": "inspection-locales",
+  "version": "1.0.0",
+  "author": "Bridge synthetic examples",
+  "status": "draft",
+  "sourceSha256": "76bc481cc417aa972ab61d133163bcbed6201f9aabd2c53259bd181f5f170802",
+  "variants": [
+    {
+      "id": "f97d9dce-b11a-4ac5-8808-45daaf3ce011",
+      "url": "https://example.org/form/inspection-en",
+      "name": "InspectionEn",
+      "version": "0.1.0",
+      "language": "en",
+      "labels": {
+        "/title": "Bench check",
+        "/item/0/text": "Bench check",
+        "/item/0/item/0/text": "Seal intact",
+        "/item/0/item/1/text": "Note"
+      }
+    },
+    {
+      "id": "4fed8828-0e6c-43ec-9b4e-c112854b5cb2",
+      "url": "https://example.org/form/inspection-nb",
+      "name": "InspectionNb",
+      "version": "0.1.0",
+      "language": "nb",
+      "labels": {
+        "/title": "Utstyrskontroll",
+        "/item/0/text": "Utstyrskontroll",
+        "/item/0/item/0/text": "Forseglingen er intakt",
+        "/item/0/item/1/text": "Merknad"
+      }
+    },
+    {
+      "id": "3c8bb6f7-4fcc-4d82-924b-5974be5ff63d",
+      "url": "https://example.org/form/inspection-nn",
+      "name": "InspectionNn",
+      "version": "0.1.0",
+      "language": "nn",
+      "labels": {
+        "/title": "Utstyrskontroll",
+        "/item/0/text": "Utstyrskontroll",
+        "/item/0/item/0/text": "Forseglinga er intakt",
+        "/item/0/item/1/text": "Merknad"
+      }
+    }
+  ]
+}

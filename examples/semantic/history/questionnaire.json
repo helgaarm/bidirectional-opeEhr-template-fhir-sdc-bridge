@@ -1,0 +1,32 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "https://example.org/bridge/Questionnaire/history-context",
+  "version": "1.0.0",
+  "language": "en",
+  "title": "Synthetic personal history",
+  "status": "draft",
+  "experimental": true,
+  "item": [
+    {
+      "linkId": "history",
+      "type": "group",
+      "text": "Personal history",
+      "required": true,
+      "item": [
+        {
+          "linkId": "asthma",
+          "type": "boolean",
+          "text": "Asthma",
+          "code": [
+            {
+              "system": "https://example.org/bridge/CodeSystem/synthetic-history",
+              "version": "1.0.0",
+              "code": "personal-asthma"
+            }
+          ],
+          "required": true
+        }
+      ]
+    }
+  ]
+}

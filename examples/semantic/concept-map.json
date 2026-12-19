@@ -1,0 +1,36 @@
+{
+  "resourceType": "ConceptMap",
+  "url": "https://example.org/bridge/ConceptMap/equipment-review",
+  "version": "1.0.0",
+  "name": "SyntheticEquipmentReview",
+  "status": "draft",
+  "experimental": true,
+  "group": [
+    {
+      "source": "https://example.org/bridge/CodeSystem/bridge-review",
+      "sourceVersion": "v1",
+      "target": "https://example.org/bridge/CodeSystem/equipment",
+      "targetVersion": "1.0.0",
+      "element": [
+        {
+          "code": "at0002",
+          "target": [
+            {
+              "code": "inspected",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "at0003",
+          "target": [
+            {
+              "code": "comment",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

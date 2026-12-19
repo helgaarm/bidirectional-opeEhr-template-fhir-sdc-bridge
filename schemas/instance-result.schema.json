@@ -1,0 +1,64 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:openehr-fhir-bridge:instance-result:0.1.0",
+  "title":"Synthetic clinical instance conversion with replay evidence",
+  "type":"object", "additionalProperties":false, "required":["schemaVersion","report","resource","trace"],
+  "properties":{
+    "schemaVersion":{"const":"0.1.0"},
+    "report":{
+      "type":"object", "additionalProperties":false,
+      "required":["id","date","engineVersion","mode","status","clinicalApproval","contextSha256","mapping","questionnaire","template","source","target","coverage","validation","warnings"],
+      "properties":{
+        "id":{"type":"string","pattern":"^data-[a-f0-9]{32}$"},
+        "date":{"type":"string","format":"date","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "engineVersion":{"const":"clinical-data-0.1.0"},
+        "mode":{"const":"synthetic-only"}, "status":{"const":"review"}, "clinicalApproval":{"const":false},
+        "contextSha256":{"$ref":"#/$defs/hash"},
+        "mapping":{"type":"object","additionalProperties":false,"required":["id","version","sha256"],
+          "properties":{"id":{"enum":["synthetic-medicines","synthetic-measurements"]},"version":{"const":"1.0.0"},"sha256":{"$ref":"#/$defs/hash"}}},
+        "questionnaire":{"type":"object","additionalProperties":false,"required":["canonical","fhirVersion","sha256"],
+          "properties":{"canonical":{"type":"string","pattern":"^https://example\\.org/fhir/Questionnaire/(measurement-notes|medication-intake)\\|1\\.0\\.0$"},
+            "fhirVersion":{"const":"4.0.1"},"sha256":{"$ref":"#/$defs/hash"}}},
+        "template":{"type":"object","additionalProperties":false,"required":["id","format","rmVersion","sha256"],
+          "properties":{"id":{"type":"string","pattern":"^bridge-draft-[0-9a-f]{16}\\.v0$"},"format":{"const":"XML-v1"},"rmVersion":{"const":"1.1.0"},"sha256":{"$ref":"#/$defs/hash"}}},
+        "source":{"$ref":"#/$defs/core"}, "target":{"$ref":"#/$defs/core"},
+        "coverage":{"type":"object","additionalProperties":false,"required":["answers","groups","missingOptional","semantic"],
+          "properties":{"answers":{"type":"integer","minimum":1,"maximum":256},"groups":{"type":"integer","minimum":1,"maximum":256},
+            "missingOptional":{"type":"integer","minimum":0},"semantic":{"const":"not-assessed"}}},
+        "validation":{"const":{"answerReadback":"matched","independent":"not-run"}},
+        "warnings":{"type":"array","uniqueItems":true,"minItems":6,"maxItems":8,
+          "items":{"enum":["DRAFT_EVALUATION_REQUIRES_REVIEW","NO_PATIENT_IDENTITY_VERIFICATION","FORM_SEMANTICS_REQUIRE_MAPPING",
+            "PARENT_SCOPED_OCCURRENCES_ONLY","COMPOSER_AND_EVENT_FROM_CONTEXT","SUBJECT_AND_AUTHORED_NOT_STORED_IN_COMPOSITION",
+            "MATCHING_ITEM_TEXT_NORMALIZED","SUBJECT_AND_AUTHORED_FROM_CONTEXT","COMPOSER_AND_EVENT_NOT_STORED_IN_RESPONSE","UNIT_RESTRICTED_BY_MAPPING_ONLY"]}}
+      }
+    },
+    "wire":{"type":"object","additionalProperties":false,"required":["id","source","target","normalizations"],
+      "properties":{"id":{"type":"string","pattern":"^wire-[a-f0-9]{32}$"},
+        "source":{"$ref":"#/$defs/file"}, "target":{"$ref":"#/$defs/file"},
+        "normalizations":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["JSON_ORDER_AND_WHITESPACE","FLAT_PATHS_AND_RM_TYPES","XML_SERIALIZATION"]}}}},
+    "trace":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"object","additionalProperties":false,
+      "required":["linkId","type","occurrence","path","responsePointer","compositionPointer"],
+      "properties":{"linkId":{"type":"string","pattern":"^[a-z-]+$"},"type":{"enum":["boolean","string","text","integer","quantity","group"]},
+        "occurrence":{"type":"integer","minimum":0,"maximum":99},"path":{"type":"string","pattern":"^/content\\["},
+        "responsePointer":{"type":"string","pattern":"^(/item/[0-9]+)+(/answer/[0-9]+)?$"},
+        "compositionPointer":{"type":"string","pattern":"^/content/0/data(/items/[0-9]+)+(/value)?$"}}}},
+    "resource":{"oneOf":[{"type":"object","minProperties":1},{"type":"string","minLength":1,"maxLength":262144}]}
+  },
+  "allOf":[
+    {"if":{"properties":{"report":{"properties":{"source":{"properties":{"format":{"const":"response"}}}}}}},
+     "then":{"properties":{"report":{"properties":{"target":{"properties":{"format":{"const":"composition"}}}}},
+       "wire":{"properties":{"source":{"$ref":"#/$defs/fhir"},"target":{"$ref":"#/$defs/ehr"}}}}},
+     "else":{"properties":{"report":{"properties":{"target":{"properties":{"format":{"const":"response"}}}}},
+       "wire":{"properties":{"source":{"$ref":"#/$defs/ehr"},"target":{"$ref":"#/$defs/fhir"}}}}}},
+    {"if":{"required":["wire"],"properties":{"wire":{"properties":{"target":{"properties":{"format":{"enum":["response-xml","composition-xml"]}}}}}}},
+     "then":{"properties":{"resource":{"type":"string"}}},"else":{"properties":{"resource":{"type":"object"}}}}
+  ],
+  "$defs":{
+    "hash":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "file":{"type":"object","additionalProperties":false,"required":["format","sha256"],
+      "properties":{"format":{"enum":["response","response-xml","composition","composition-xml","flat"]},"sha256":{"$ref":"#/$defs/hash"}}},
+    "core":{"$ref":"#/$defs/file","properties":{"format":{"enum":["response","composition"]}}},
+    "fhir":{"properties":{"format":{"enum":["response","response-xml"]}}},
+    "ehr":{"properties":{"format":{"enum":["composition","composition-xml","flat"]}}}
+  }
+}

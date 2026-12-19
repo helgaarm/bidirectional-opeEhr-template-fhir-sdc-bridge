@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-18",
+  "scope": "synthetic-definition-review",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "sourceReconstruction": false,
+  "standaloneEquivalent": false,
+  "projections": {
+    "episode-review": {
+      "sourceSha256": "2f8c26e2757d19827acdb50c9ec03178aeaa377c0c4bc64b0f4eb6b0e3a81ea2",
+      "strict": "blocked",
+      "sdc": {
+        "status": "review",
+        "projectionSha256": "6d9a57331c1d417bd5269380fae86e6a0efff104ba97f46103fcce79b103f620",
+        "properties": {
+          "combined": 7,
+          "companion": 31,
+          "contract": 2,
+          "native": 14
+        },
+        "nativeSha256": "80119aea910109f5c7b4e10c55cd40fcd8d1525017f444e8a5b7a23e0a166f6b",
+        "manifestSha256": "55092ce39db91625557d2ce7106df32f516a68db1234b08e82a3586103661270",
+        "importSha256": "85810b71323066edc43285a5cbc01a2e87ea4d26eb65bcbb846b589fc9da4762",
+        "definitionSha256": "b0df64db86f32cdefc0fb6ddb2019a15b386e8d2699178f023e4f9d994526319",
+        "sameDefinition": true
+      },
+      "opt": {
+        "status": "review",
+        "projectionSha256": "86c7acba873966d697452366f6d09737428a2cdb7383a02c6a90e6b819fbb6f3",
+        "properties": {
+          "combined": 6,
+          "companion": 28,
+          "contract": 2,
+          "native": 18
+        },
+        "nativeSha256": "4106162b224307b224d1f923b8f055711f5f926cc87095ecc9a945e212d76add",
+        "manifestSha256": "b8276eb78761b3ada2bec9dc33dadac64ad0767dba850365a7e2c62c6cf553fa",
+        "importSha256": "ba97f835367efe6ac7304844480f4490702f59b636901a66716b341c9f2aec48",
+        "definitionSha256": "b0df64db86f32cdefc0fb6ddb2019a15b386e8d2699178f023e4f9d994526319",
+        "sameDefinition": true
+      }
+    },
+    "paired-measurements": {
+      "sourceSha256": "147ee8304a4a10fd8fa9df35c07b8843e4085a7a2d2db20eb5189009e5707fff",
+      "strict": "blocked",
+      "sdc": {
+        "status": "review",
+        "projectionSha256": "2e9a94800cfbf72180cf3e291fac159cdfe6ba48973896faa2645f6b08d24182",
+        "properties": {
+          "combined": 6,
+          "companion": 17,
+          "contract": 2,
+          "native": 7
+        },
+        "nativeSha256": "514fecbe0c4b84a2302526c581cc195bc10d969b406e6814c5aed9d6196bab4a",
+        "manifestSha256": "c53bc98358fe711499bd51c40f7613a43972eb8078aae80234fd38dc22965ddc",
+        "importSha256": "b48231e99aefc6f5bd643321193901c3f7394ff39f219f0deca5cea12fb0fd86",
+        "definitionSha256": "9bb2285e4660f8c9c95e87764505091d805453741a948d4af04f4ea5c0f0918e",
+        "sameDefinition": true
+      },
+      "opt": {
+        "status": "review",
+        "projectionSha256": "1a59db1d3be19097ac1eb669320f341fc379314e5d695e5730d76e0124b9cc80",
+        "properties": {
+          "combined": 2,
+          "companion": 18,
+          "contract": 2,
+          "native": 10
+        },
+        "nativeSha256": "75cff2151e7b7d653082a79feeb892a7f5bc6de2d901fac29988d3c6b7bab588",
+        "manifestSha256": "90ee853457495e2e22410017feca28d837b0c7db65558b8b5095623a8779ce52",
+        "importSha256": "da60be5044164b4d5ed2a40ddb64cd214bba1e524bab0fc51235662aa08b916a",
+        "definitionSha256": "9bb2285e4660f8c9c95e87764505091d805453741a948d4af04f4ea5c0f0918e",
+        "sameDefinition": true
+      }
+    },
+    "family-history": {
+      "sourceSha256": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+      "strict": "blocked",
+      "sdc": {
+        "status": "blocked",
+        "projectionSha256": "f8756b4584e20bafdc557190797c989d75e4b9cbe1a29fb3e678f0e60599a68c",
+        "reason": "FHIR_EMPTY_GROUP"
+      },
+      "opt": {
+        "status": "blocked",
+        "projectionSha256": "ff5a52f2e2a924e6e851b029689960e3337b3ab61c37c906801b13bc6a84e620",
+        "reason": "OPT_COLLECTION"
+      }
+    },
+    "activity-window": {
+      "sourceSha256": "35942cc7603cb31e23731f173075d5ebb22b5ae7e6a1eeb7ad6b4c839acd63b3",
+      "strict": "blocked",
+      "sdc": {
+        "status": "review",
+        "projectionSha256": "8aa9e82478dde1f80999d3e7fc9b7d04ff2d7b37549218c5bc72abea8191c8a2",
+        "properties": {
+          "combined": 5,
+          "companion": 22,
+          "contract": 2,
+          "native": 13
+        },
+        "nativeSha256": "f7e04d19fdf18c8d51da0edbea104715ee6c4da9008dc589ffc4308e21cb1dff",
+        "manifestSha256": "42afd95163d6f76531a96356058fb38fda3948a07e3cc5fd7bb574f76b5af1c3",
+        "importSha256": "3256f5732505b3a697fb5cc0d56dbb8f0c0902efa264abc4c9149f2dcd893a48",
+        "definitionSha256": "2872ef3872125ae4236ffc0f4560d595abaec9cf85dc874ddb4057ac0c5ae85c",
+        "sameDefinition": true
+      },
+      "opt": {
+        "status": "review",
+        "projectionSha256": "8f912d32a5402174fb40c6f7ea46de3ee379804262dd5a2e27276fdf7aa90716",
+        "properties": {
+          "combined": 3,
+          "companion": 23,
+          "contract": 2,
+          "native": 14
+        },
+        "nativeSha256": "40a56a21c4d8b629add2e4601998068ec644c3e33001ff7c2a7ee1897b8d9b7c",
+        "manifestSha256": "150101200dab36e8109e0a82309abd488393a74c422105f43feed30ac1a7d10e",
+        "importSha256": "6d80aa077de57c4d1e020672bb2a3c35532b80c41c0c10ca526d9a4e257e2a1c",
+        "definitionSha256": "2872ef3872125ae4236ffc0f4560d595abaec9cf85dc874ddb4057ac0c5ae85c",
+        "sameDefinition": true
+      }
+    }
+  },
+  "independentInputs": {
+    "sdc": {
+      "properties": {
+        "combined": 5,
+        "companion": 24,
+        "contract": 2,
+        "native": 11
+      },
+      "nativeSha256": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696",
+      "manifestSha256": "8a153610495de0f0532b90c34921807186a44c5319deed177f2e2428b1b40935",
+      "importSha256": "6f52739cf5d7d2e87e31dee26e9032b70eaf8485740f4be46c547a629ce5a1af",
+      "definitionSha256": "e6e0ab28f3eb93dd6e353718ca948c4bdf4695550bbed1e467b907a2e01820b4",
+      "inspectionSha256": "1766f3319af7bb75527de8b5015f0eba9f72cd5192ecd74a85d9bd6a0f404556",
+      "opt": {
+        "status": "review",
+        "projectionSha256": "7f7e07f97c05ce939e2a7e2afa98397b83f9eb0e25aa5aa0dfb80374fdba52d9",
+        "properties": {
+          "combined": 4,
+          "companion": 22,
+          "contract": 2,
+          "native": 14
+        },
+        "nativeSha256": "4bbec2d9ec6ca277085349285a71909f199d9e82428fd57448db4d594ad018c2",
+        "manifestSha256": "196fd47c6f51482b8fd5ac10c37157787f6e4197a08c9a80385f9f0204d4d61d",
+        "importSha256": "f5a9e000d600adb50a027f00a5807a39c415ce08a666f75b10ae54f3ed67be0e",
+        "definitionSha256": "e6e0ab28f3eb93dd6e353718ca948c4bdf4695550bbed1e467b907a2e01820b4",
+        "sameDefinition": true
+      },
+      "transferSha256": "6eec725d8df6c45a8fb5e55603ae22b38ef4462f6148548cbd89a95dca2ce70a"
+    },
+    "opt": {
+      "properties": {
+        "combined": 1,
+        "companion": 12,
+        "contract": 2,
+        "native": 6
+      },
+      "nativeSha256": "940fc7f8d23c54f086ab07ec8a0e6abc009bc351b2ddaf3cbc59ec6ce32beec4",
+      "manifestSha256": "19f265c17a26a8d0e30c7e67c1795a290a6df592b4f08f60873d9bfb48060449",
+      "importSha256": "9469c5417398953aad33554da873176dc0c12e6d7d49ee232add995632060da0",
+      "definitionSha256": "82ed2ad0b73fca4753bf0a519187b6168bccfff0a2b3cdf888ecf4560e496ac3",
+      "inspectionSha256": "539e0aaf54fcce571026ecc23b4de40e21d6eb1091b18a16500466e597b20aa4",
+      "sdc": {
+        "status": "review",
+        "projectionSha256": "1856a7c08740c453ed672a51d81fb5bd767a1a27bc6cbb9c2a9d7127478a4ba4",
+        "properties": {
+          "combined": 3,
+          "companion": 9,
+          "contract": 2,
+          "native": 7
+        },
+        "nativeSha256": "1c58ebcbced69c052520a80e338ff57f3d0b8defe146c1ea4df910c1178c0918",
+        "manifestSha256": "4ebdc9d52e91c896c99cdab20f6418ab2614c803dbc5837c7c445de43e38e616",
+        "importSha256": "60f58094c1134de25383dbe4c3618d907c8dc61782ed20389eb54393f1bcb1b9",
+        "definitionSha256": "82ed2ad0b73fca4753bf0a519187b6168bccfff0a2b3cdf888ecf4560e496ac3",
+        "sameDefinition": true
+      },
+      "transferSha256": "c99153ae2afc78c0d7a48232c6b8a1430284c4e582b2280a153a0fdb76479834"
+    }
+  },
+  "controls": {
+    "changed-condition": "NATIVE_HASH_MISMATCH",
+    "unmatched-path": "UNKNOWN_NATIVE_KEY"
+  }
+}

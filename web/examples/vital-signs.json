@@ -1,0 +1,314 @@
+{
+  "templateId": "synthetic_vital_signs.en.v1",
+  "version": "2.3",
+  "defaultLanguage": "en",
+  "languages": [
+    "en"
+  ],
+  "tree": {
+    "id": "vital_signs",
+    "rmType": "COMPOSITION",
+    "nodeId": "openEHR-EHR-COMPOSITION.synthetic_vital_signs.v1",
+    "name": "Vital signs",
+    "min": 1,
+    "max": 1,
+    "aqlPath": "",
+    "children": [
+      {
+        "id": "blood_pressure",
+        "rmType": "OBSERVATION",
+        "nodeId": "openEHR-EHR-OBSERVATION.synthetic_blood_pressure.v1",
+        "name": "Blood pressure",
+        "min": 0,
+        "max": -1,
+        "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_blood_pressure.v1]",
+        "children": [
+          {
+            "id": "systolic_pressure",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "name": "Systolic pressure",
+            "min": 1,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_blood_pressure.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "inputs": [
+              {
+                "suffix": "magnitude",
+                "type": "DECIMAL"
+              },
+              {
+                "suffix": "unit",
+                "type": "CODED_TEXT",
+                "list": [
+                  {
+                    "value": "mm[Hg]",
+                    "label": "mm[Hg]",
+                    "validation": {
+                      "range": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 300,
+                        "maxOp": "<="
+                      },
+                      "precision": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 0,
+                        "maxOp": "<="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diastolic_pressure",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0005",
+            "name": "Diastolic pressure",
+            "min": 1,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_blood_pressure.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0005]/value",
+            "inputs": [
+              {
+                "suffix": "magnitude",
+                "type": "DECIMAL"
+              },
+              {
+                "suffix": "unit",
+                "type": "CODED_TEXT",
+                "list": [
+                  {
+                    "value": "mm[Hg]",
+                    "label": "mm[Hg]",
+                    "validation": {
+                      "range": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 200,
+                        "maxOp": "<="
+                      },
+                      "precision": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 0,
+                        "maxOp": "<="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "body_position",
+            "rmType": "DV_CODED_TEXT",
+            "nodeId": "at0006",
+            "name": "Body position",
+            "min": 0,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_blood_pressure.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0006]/value",
+            "inputs": [
+              {
+                "type": "CODED_TEXT"
+              }
+            ]
+          },
+          {
+            "id": "comment",
+            "rmType": "DV_TEXT",
+            "nodeId": "at0007",
+            "name": "Comment",
+            "min": 0,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_blood_pressure.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0007]/value",
+            "inputs": [
+              {
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pulse",
+        "rmType": "OBSERVATION",
+        "nodeId": "openEHR-EHR-OBSERVATION.synthetic_pulse.v1",
+        "name": "Pulse",
+        "min": 0,
+        "max": -1,
+        "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_pulse.v1]",
+        "children": [
+          {
+            "id": "pulse_rate",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "name": "Pulse rate",
+            "min": 1,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_pulse.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "inputs": [
+              {
+                "suffix": "magnitude",
+                "type": "DECIMAL"
+              },
+              {
+                "suffix": "unit",
+                "type": "CODED_TEXT",
+                "list": [
+                  {
+                    "value": "/min",
+                    "label": "/min",
+                    "validation": {
+                      "range": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 350,
+                        "maxOp": "<="
+                      },
+                      "precision": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 0,
+                        "maxOp": "<="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "irregular_pulse",
+            "rmType": "DV_BOOLEAN",
+            "nodeId": "at0005",
+            "name": "Irregular pulse",
+            "min": 0,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_pulse.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0005]/value",
+            "inputs": [
+              {
+                "type": "BOOLEAN"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "body_temperature",
+        "rmType": "OBSERVATION",
+        "nodeId": "openEHR-EHR-OBSERVATION.synthetic_body_temperature.v1",
+        "name": "Body temperature",
+        "min": 0,
+        "max": -1,
+        "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_body_temperature.v1]",
+        "children": [
+          {
+            "id": "temperature",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "name": "Temperature",
+            "min": 1,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_body_temperature.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "inputs": [
+              {
+                "suffix": "magnitude",
+                "type": "DECIMAL"
+              },
+              {
+                "suffix": "unit",
+                "type": "CODED_TEXT",
+                "list": [
+                  {
+                    "value": "Cel",
+                    "label": "Cel",
+                    "validation": {
+                      "range": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 60,
+                        "maxOp": "<="
+                      },
+                      "precision": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 1,
+                        "maxOp": "<="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oxygen_saturation",
+        "rmType": "OBSERVATION",
+        "nodeId": "openEHR-EHR-OBSERVATION.synthetic_oxygen_saturation.v1",
+        "name": "Oxygen saturation",
+        "min": 0,
+        "max": -1,
+        "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_oxygen_saturation.v1]",
+        "children": [
+          {
+            "id": "spo2",
+            "rmType": "DV_QUANTITY",
+            "nodeId": "at0004",
+            "name": "SpO2",
+            "min": 1,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_oxygen_saturation.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+            "inputs": [
+              {
+                "suffix": "magnitude",
+                "type": "DECIMAL"
+              },
+              {
+                "suffix": "unit",
+                "type": "CODED_TEXT",
+                "list": [
+                  {
+                    "value": "%",
+                    "label": "%",
+                    "validation": {
+                      "range": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 100,
+                        "maxOp": "<="
+                      },
+                      "precision": {
+                        "min": 0,
+                        "minOp": ">=",
+                        "max": 1,
+                        "maxOp": "<="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "on_supplemental_oxygen",
+            "rmType": "DV_BOOLEAN",
+            "nodeId": "at0005",
+            "name": "On supplemental oxygen",
+            "min": 0,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-OBSERVATION.synthetic_oxygen_saturation.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0005]/value",
+            "inputs": [
+              {
+                "type": "BOOLEAN"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

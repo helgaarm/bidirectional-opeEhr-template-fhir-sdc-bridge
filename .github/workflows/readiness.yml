@@ -1,0 +1,80 @@
+name: Production readiness evidence
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      refresh_advisories:
+        description: Query OSV for the reviewed public versions and fail on any current match
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  engineering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BRIDGE_M2: .cache/m2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Acquire locked dependencies and build
+        run: |
+          python3 -m pip --isolated --disable-pip-version-check download --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt --dest "$RUNNER_TEMP/wheels"
+          python3 -IB validation/readiness/rights/wheels/check.py --wheels "$RUNNER_TEMP/wheels"
+          python3 -m pip --isolated --disable-pip-version-check install --no-index --find-links "$RUNNER_TEMP/wheels" \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          python3 scripts/core.py --fetch build
+          npm ci --prefix web --ignore-scripts --no-fund --no-audit
+          npm run build --prefix web
+      - name: Verify inventory, bundled licences and recorded advisory scope
+        run: |
+          python3 -B validation/readiness/supply/test_inventory.py -v
+          python3 -B validation/readiness/supply/inventory.py --check --verify-bundle
+          python3 -m venv --without-pip "$RUNNER_TEMP/probe"
+          python3 -m pip --python "$RUNNER_TEMP/probe/bin/python" --isolated --disable-pip-version-check \
+            install --no-index --find-links "$RUNNER_TEMP/wheels" --only-binary=:all: \
+            --require-hashes -r scripts/schema-requirements.txt
+          "$RUNNER_TEMP/probe/bin/python" -IB validation/readiness/supply/probe_readers.py
+          python3 -IB -m unittest discover -s validation/readiness/advisories -v
+          bash scripts/check-rights.sh
+      - name: Exercise local security controls and clinical counterexamples
+        run: |
+          python3 -B validation/readiness/security/test_controls.py -v
+          python3 -IB validation/readiness/clinical/packet.py --check
+          python3 -IB validation/readiness/clinical/test_packet.py -v
+          python3 -IB validation/readiness/clinical/test_review.py -v
+      - name: Check benchmark boundaries, deterministic outputs and two clean builds
+        run: |
+          python3 -B validation/readiness/performance/test_run.py -v
+          python3 -B validation/readiness/performance/run.py --smoke
+          python3 -B validation/readiness/rebuild.py
+      - name: Reproduce evidence and require production to stay blocked
+        run: |
+          python3 -B validation/readiness/test_assess.py -v
+          python3 -B validation/readiness/assess.py --check
+          status=0
+          python3 -B validation/readiness/assess.py --require-production || status=$?
+          test "$status" -eq 2
+          status=0
+          python3 -B validation/readiness/assess.py --require-distribution || status=$?
+          test "$status" -eq 2
+      - name: Optional fresh advisory check with historical positive controls
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh_advisories
+        run: timeout 160s python3 -IB validation/readiness/advisories/scan.py --scan

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "paired-measurements",
+  "version": "2.0.0",
+  "status": "draft",
+  "language": "nn",
+  "title": "Gjentekne målingar",
+  "context": [
+    "subject",
+    "event-time",
+    "occurrence-identity",
+    "missingness",
+    "provenance",
+    "recorded-time",
+    "performer",
+    "encounter",
+    "protocol",
+    "state"
+  ],
+  "clinical": [
+    {
+      "id": "reading",
+      "kind": "group",
+      "label": "Måling",
+      "definition": "Kvar måling har sitt eige måletidspunkt.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 2,
+        "max": 4
+      },
+      "scopeId": "reading",
+      "scope": {
+        "requires": [
+          "performer",
+          "encounter",
+          "protocol",
+          "state",
+          "provenance"
+        ],
+        "effective": {
+          "kind": "point",
+          "precision": "minute",
+          "zone": "offset"
+        },
+        "recorded": {
+          "kind": "point",
+          "precision": "second",
+          "zone": "offset"
+        }
+      },
+      "collection": {
+        "required": true,
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "id": "mass",
+      "parentId": "reading",
+      "kind": "field",
+      "label": "Kroppsvekt",
+      "definition": "Syntetisk test av fleire einingar med ulike krav til presisjon.",
+      "subject": "patient",
+      "timing": "event",
+      "occurs": {
+        "min": 1,
+        "max": 1
+      },
+      "valueType": "quantity",
+      "units": [
+        {
+          "symbol": "g",
+          "precision": 0,
+          "lower": {
+            "value": "0",
+            "inclusive": false
+          },
+          "upper": {
+            "value": "1000000",
+            "inclusive": false
+          },
+          "system": "http://unitsofmeasure.org",
+          "version": "2.2",
+          "code": "g",
+          "precisionMode": "maximum"
+        },
+        {
+          "symbol": "kg",
+          "precision": 3,
+          "lower": {
+            "value": "0.000",
+            "inclusive": false
+          },
+          "upper": {
+            "value": "1000.000",
+            "inclusive": false
+          },
+          "system": "http://unitsofmeasure.org",
+          "version": "2.2",
+          "code": "kg",
+          "precisionMode": "exact"
+        }
+      ],
+      "scopeId": "reading",
+      "absence": {
+        "allowEmpty": false,
+        "reasons": [
+          {
+            "system": "urn:example:synthetic-absence",
+            "version": "1",
+            "code": "unknown"
+          },
+          {
+            "system": "urn:example:synthetic-absence",
+            "version": "1",
+            "code": "withheld"
+          }
+        ]
+      }
+    }
+  ],
+  "presentation": [
+    {
+      "id": "occasion",
+      "kind": "group",
+      "label": "Ny måling"
+    },
+    {
+      "id": "weight",
+      "parentId": "occasion",
+      "kind": "question",
+      "label": "Kva vekt vart målt?"
+    }
+  ],
+  "bindings": [
+    {
+      "clinicalId": "reading",
+      "presentationId": "occasion"
+    },
+    {
+      "clinicalId": "mass",
+      "presentationId": "weight"
+    }
+  ],
+  "rules": []
+}

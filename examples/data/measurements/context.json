@@ -1,0 +1,16 @@
+{
+  "subject": "Patient/synthetic-1",
+  "authored": "2026-12-18T10:30:00+01:00",
+  "status": "completed",
+  "composerName": "Synthetic recorder",
+  "language": "en",
+  "territory": "NO",
+  "categoryCode": "433",
+  "category": "event",
+  "settingCode": "238",
+  "setting": "other care",
+  "startTime": "2026-12-18T10:00:00+01:00",
+  "rmVersion": "1.1.0",
+  "subjectRole": "PARTY_SELF",
+  "encoding": "UTF-8"
+}

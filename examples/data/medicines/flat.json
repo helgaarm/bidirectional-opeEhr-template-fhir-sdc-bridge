@@ -1,0 +1,23 @@
+{
+  "medicines_you_take/category|code": "433",
+  "medicines_you_take/category|terminology": "openehr",
+  "medicines_you_take/category|value": "event",
+  "medicines_you_take/composer|name": "Synthetic recorder",
+  "medicines_you_take/context/setting|code": "238",
+  "medicines_you_take/context/setting|terminology": "openehr",
+  "medicines_you_take/context/setting|value": "other care",
+  "medicines_you_take/context/start_time": "2026-12-18T10:00:00+01:00",
+  "medicines_you_take/language|code": "en",
+  "medicines_you_take/language|terminology": "ISO_639-1",
+  "medicines_you_take/questionnaire_responses/current_medicines/are_you_taking_any_medicines_now": true,
+  "medicines_you_take/questionnaire_responses/current_medicines/details_for_one_medicine:0/how_do_you_take_this_medicine": "Synthetic note A",
+  "medicines_you_take/questionnaire_responses/current_medicines/details_for_one_medicine:0/what_is_the_name_on_the_label": "Training product A",
+  "medicines_you_take/questionnaire_responses/current_medicines/details_for_one_medicine:1/what_is_the_name_on_the_label": "Training product B",
+  "medicines_you_take/questionnaire_responses/encoding|code": "UTF-8",
+  "medicines_you_take/questionnaire_responses/encoding|terminology": "IANA_character-sets",
+  "medicines_you_take/questionnaire_responses/language|code": "en",
+  "medicines_you_take/questionnaire_responses/language|terminology": "ISO_639-1",
+  "medicines_you_take/questionnaire_responses/would_you_like_to_discuss_your_medicines_at_the_visit": false,
+  "medicines_you_take/territory|code": "NO",
+  "medicines_you_take/territory|terminology": "ISO_3166-1"
+}

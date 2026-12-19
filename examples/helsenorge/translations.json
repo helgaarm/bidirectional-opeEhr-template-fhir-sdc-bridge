@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "id": "follow-up-locales",
+  "version": "1.0.0",
+  "author": "Bridge synthetic examples",
+  "status": "draft",
+  "sourceSha256": "046c7cc7909683dca3b80412bb6a1da56534543199f3f85b882acd4daa1d8137",
+  "webTemplateSha256": "c753db6a217ec5e874ed532ba6c13b006884f916b00293ba128ae2ee279dc53a",
+  "variants": [
+    {
+      "id": "bbaf69f0-e3e1-44c6-9ddd-672c063aa338",
+      "url": "https://example.org/fhir/Questionnaire/follow-up-nb",
+      "name": "BridgeFollowUpNb",
+      "version": "1.0.0",
+      "language": "nb",
+      "labels": {
+        "/title": "Oppfølging etter konsultasjon",
+        "/item/0/text": "Oppfølging etter konsultasjon",
+        "/item/0/item/0/text": "Kontaktønsker",
+        "/item/0/item/0/item/0/text": "Ønsker du at vi kontakter deg?",
+        "/item/0/item/0/item/1/text": "Andre kommentarer"
+      }
+    },
+    {
+      "id": "376a130e-ee00-4ba9-8ea6-1e6116e6dbe8",
+      "url": "https://example.org/fhir/Questionnaire/follow-up-nn",
+      "name": "BridgeFollowUpNn",
+      "version": "1.0.0",
+      "language": "nn",
+      "labels": {
+        "/title": "Oppfølging etter konsultasjon",
+        "/item/0/text": "Oppfølging etter konsultasjon",
+        "/item/0/item/0/text": "Kontaktønske",
+        "/item/0/item/0/item/0/text": "Ønskjer du at vi kontaktar deg?",
+        "/item/0/item/0/item/1/text": "Andre kommentarar"
+      }
+    },
+    {
+      "id": "e00ed229-e57d-43a4-91ed-8ce4f84b3182",
+      "url": "https://example.org/fhir/Questionnaire/follow-up-en",
+      "name": "BridgeFollowUpEn",
+      "version": "1.0.0",
+      "language": "en",
+      "labels": {
+        "/title": "Follow-up after a consultation",
+        "/item/0/text": "Follow-up after a consultation",
+        "/item/0/item/0/text": "Contact preferences",
+        "/item/0/item/0/item/0/text": "Would you like us to contact you?",
+        "/item/0/item/0/item/1/text": "Additional comments"
+      }
+    }
+  ]
+}

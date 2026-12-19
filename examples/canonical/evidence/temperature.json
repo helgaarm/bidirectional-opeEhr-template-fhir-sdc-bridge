@@ -1,0 +1,89 @@
+{
+  "definition": {
+    "type": "OBSERVATION",
+    "archetypeId": "openEHR-EHR-OBSERVATION.synthetic_probe.v1",
+    "data": {
+      "type": "HISTORY",
+      "events": {
+        "type": "POINT_EVENT",
+        "occurrences": {
+          "min": 2,
+          "max": 4
+        },
+        "existence": {
+          "min": 1,
+          "max": 1
+        },
+        "cardinality": {
+          "min": 1,
+          "max": null,
+          "ordered": true,
+          "unique": false
+        },
+        "data": {
+          "type": "ITEM_TREE",
+          "items": {
+            "type": "ELEMENT",
+            "nodeId": "at0011",
+            "value": {
+              "type": "DV_QUANTITY",
+              "units": [
+                {
+                  "symbol": "Cel",
+                  "range": {
+                    "min": {
+                      "value": "10.00",
+                      "inclusive": true
+                    },
+                    "max": {
+                      "value": "45.00",
+                      "inclusive": false
+                    }
+                  },
+                  "precision": {
+                    "min": 2,
+                    "max": 2
+                  }
+                },
+                {
+                  "symbol": "[degF]",
+                  "range": {
+                    "min": {
+                      "value": "50.0",
+                      "inclusive": true
+                    },
+                    "max": {
+                      "value": "120.0",
+                      "inclusive": false
+                    }
+                  },
+                  "precision": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "form": {
+    "heading": "Measurements",
+    "headingNb": "Målinger",
+    "repeat": true,
+    "question": {
+      "type": "quantity",
+      "text": "Temperature",
+      "textNb": "Temperatur",
+      "required": true
+    }
+  },
+  "requirements": [
+    "subject",
+    "event-time",
+    "occurrence"
+  ],
+  "vendorMetadata": "{\"preserveTrailingZeroes\":true}"
+}

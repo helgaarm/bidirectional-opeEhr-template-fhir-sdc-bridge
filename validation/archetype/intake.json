@@ -1,0 +1,22 @@
+{
+  "sourceSha256" : "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+  "canonicalSha256" : "8b1b13f694cb8aac81e354b7c24b952cd130d211c83e2bd89360f6aecce5184a",
+  "optSha256" : "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e",
+  "archetypeId" : "openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0.1.0",
+  "adlSha256" : "65fb95cf85a4c5532a87c0556949069235dbf581e69c57befb61a4505d2e011a",
+  "archie" : "3.13.0",
+  "adlVersion" : "2.0.6",
+  "rmRelease" : "1.1.0",
+  "objectsChecked" : 12,
+  "termsChecked" : 8,
+  "syntax" : "passed",
+  "aomAndRm" : "passed",
+  "stableNormalizedSerialization" : true,
+  "clinicalEquivalence" : "not-assessed",
+  "negativeControls" : {
+    "missingHeader" : "syntax-error",
+    "invalidValueType" : "VCORMT",
+    "missingTerm" : "VATID",
+    "changedValueType" : "comparison-rejected"
+  }
+}

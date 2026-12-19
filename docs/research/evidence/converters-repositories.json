@@ -1,0 +1,279 @@
+{
+  "retrieved": "2026-12-18",
+  "scope": "GitHub repository name and description search via GitHub connector search_repositories, page 1, per_page 50. Results are returned names, including possible forks, not total counts or endorsements. An empty page cannot establish absence. Snapshot commits of selected projects, a linked specification and the fixture source follow, with commit dates rather than release dates.",
+  "queries": [
+    {
+      "q": "openEHR FHIR",
+      "results": [
+        "ehrbase/fhir-bridge",
+        "SevKohler/FHIRconnect-mapping-lib",
+        "cistec-com/openEHR2FHIRquestionnaire",
+        "blairisme/fhirwork",
+        "openehr-fhir/base-spec",
+        "openFHIR/openfhir",
+        "NUM-Forschungsdatenplattform/num-fhir-bridge",
+        "pacharanero/sct",
+        "paulorades/fhir-guide",
+        "openehr-fhir/data-type-mapping-ig",
+        "openehr-fhir/ig-template",
+        "alpamax/ALUR",
+        "skfit-uni-luebeck/openehr-obds-code",
+        "inidus/open_ehr-fhir_care_connect",
+        "atalagk/lean-fhir-server",
+        "Lumbridge/Raijin",
+        "medblocks/openehr-questionnaire",
+        "beckisgerdtham/openEHR-FHIR",
+        "ufawe/interoperability-fhir-openehr",
+        "openEHR-ch/ch.openehr.fhir.template",
+        "generozo-paulo/openehr-fhir-clinical-converter",
+        "highmed-eV/HIVEconnect-fork",
+        "helgaarm/openehr-to-fhir-transformer",
+        "ddeveloper72/fhir-openehr-ips-integration",
+        "brodbeckleon/Introduction_openEHR-HL7FHIR-openFHIR",
+        "openehr-fhir/data-type-mapping-ri",
+        "syntaric/eoverdracht-openehr",
+        "ByteGnome/FHIR-mapping-language-evaluation",
+        "irbennett/EHDS-Labs-openEHR-FHIR-IG",
+        "dabreadman/Information-Model-Extractor-FHIR-OpenEHR",
+        "atalagk/openEHR-Playground",
+        "ITCAdvies/openehr-questionnaires-review",
+        "api-evangelist/openehr",
+        "NecroticFactor/EHR-Tutorial-Projects",
+        "joostholslag-claude/ig-template",
+        "Incredimed/fhir-guide",
+        "henjor21/fhir-guide",
+        "hl7-ie/FhirOpenEhrBridge",
+        "erik-sundvalls-bots/fhirconnect-ts",
+        "ppazos/cabolabs-ehrserver-integrations",
+        "magverhoeven/openehr-questionnaire",
+        "openehr-nl/ZIB-EHDS-hackathon",
+        "senwogbo/openEHR2FHIRquestionnaire",
+        "ehrfixian/openEHR2FHIRquestionnaire",
+        "ismailcankaratas/data-type-mapping-ig",
+        "Deathcrusher/openEHR2FHIRquestionnaire",
+        "GinoCanessa/openehr-base-spec",
+        "ralych/data-type-mapping-ig",
+        "ITCAdvies/sdc-oeb-examples",
+        "ehrfixian/openehr-base-spec"
+      ]
+    },
+    {
+      "q": "openEHR questionnaire",
+      "results": [
+        "cistec-com/openEHR2FHIRquestionnaire",
+        "medblocks/openehr-questionnaire",
+        "ITCAdvies/openehr-questionnaires-review",
+        "magverhoeven/openehr-questionnaire",
+        "manuel-palacio/ckm-import-export",
+        "ehrfixian/openEHR2FHIRquestionnaire",
+        "senwogbo/openEHR2FHIRquestionnaire",
+        "Deathcrusher/openEHR2FHIRquestionnaire"
+      ]
+    },
+    {
+      "q": "openEHR SDC",
+      "results": [
+        "ITCAdvies/sdc-oeb-examples"
+      ]
+    },
+    {
+      "q": "openehr FHIRconnect",
+      "results": [
+        "SevKohler/FHIRconnect-mapping-lib",
+        "openFHIR/openfhir",
+        "erik-sundvalls-bots/fhirconnect-ts",
+        "jevans3/openfhir",
+        "matebestek/openfhir",
+        "FerroHEALTH/FerroBRIDGE"
+      ]
+    },
+    {
+      "q": "SDC-OEB",
+      "results": [
+        "ITCAdvies/sdc-oeb-examples"
+      ]
+    },
+    {
+      "q": "Better ehrscape FHIR",
+      "results": []
+    },
+    {
+      "q": "reflective-openEHR-to-FHIR",
+      "results": []
+    }
+  ],
+  "selected_snapshots": {
+    "ehrbase/fhir-bridge": {
+      "sha": "8324ca803ec3f866b64ebdfdbf97c646af6225e3",
+      "date": "2024-04-08T08:32:14Z",
+      "url": "https://github.com/ehrbase/fhir-bridge/tree/8324ca803ec3f866b64ebdfdbf97c646af6225e3"
+    },
+    "SevKohler/FHIRconnect-mapping-lib": {
+      "sha": "2ba7cf5dc9c37d135e06571ae0a8e58b702b3471",
+      "date": "2026-10-30T15:47:17Z",
+      "url": "https://github.com/SevKohler/FHIRconnect-mapping-lib/tree/2ba7cf5dc9c37d135e06571ae0a8e58b702b3471"
+    },
+    "cistec-com/openEHR2FHIRquestionnaire": {
+      "sha": "f801fa149005f1ac05c5ffe3ea809745510fc277",
+      "date": "2026-05-09T08:51:13Z",
+      "url": "https://github.com/cistec-com/openEHR2FHIRquestionnaire/tree/f801fa149005f1ac05c5ffe3ea809745510fc277"
+    },
+    "openehr-fhir/base-spec": {
+      "sha": "4185eb7eebced6b1eb9e4ad423b81ed42b794ce5",
+      "date": "2026-05-09T06:25:18Z",
+      "url": "https://github.com/openehr-fhir/base-spec/tree/4185eb7eebced6b1eb9e4ad423b81ed42b794ce5"
+    },
+    "openFHIR/openfhir": {
+      "sha": "2b0a45c1f1129188fdac0dd4a5a53f156fb24fb4",
+      "date": "2026-12-08T19:37:52Z",
+      "url": "https://github.com/openFHIR/openfhir/tree/2b0a45c1f1129188fdac0dd4a5a53f156fb24fb4"
+    },
+    "openehr-fhir/data-type-mapping-ig": {
+      "sha": "f2e891a38982466b2142f223017418a7223636a2",
+      "date": "2026-11-17T14:10:25Z",
+      "url": "https://github.com/openehr-fhir/data-type-mapping-ig/tree/f2e891a38982466b2142f223017418a7223636a2"
+    },
+    "medblocks/openehr-questionnaire": {
+      "sha": "a7a94853907474fc0340b6d39c6109dd71e04217",
+      "date": "2025-01-17T05:29:41Z",
+      "url": "https://github.com/medblocks/openehr-questionnaire/tree/a7a94853907474fc0340b6d39c6109dd71e04217"
+    },
+    "openehr-fhir/data-type-mapping-ri": {
+      "sha": "048cb618445eeaf1a4956554389fa5e578920cf3",
+      "date": "2026-10-08T15:24:20Z",
+      "url": "https://github.com/openehr-fhir/data-type-mapping-ri/tree/048cb618445eeaf1a4956554389fa5e578920cf3"
+    },
+    "ITCAdvies/openehr-questionnaires-review": {
+      "sha": "2a7b4e34c9c90b46b7e7345b0773926163ccc89e",
+      "date": "2026-10-13T21:06:21Z",
+      "url": "https://github.com/ITCAdvies/openehr-questionnaires-review/tree/2a7b4e34c9c90b46b7e7345b0773926163ccc89e"
+    },
+    "ITCAdvies/sdc-oeb-examples": {
+      "sha": "0748886a0337727901c52662aa597aceaa0065b9",
+      "date": "2026-11-03T22:31:34Z",
+      "url": "https://github.com/ITCAdvies/sdc-oeb-examples/tree/0748886a0337727901c52662aa597aceaa0065b9"
+    },
+    "ByteGnome/FHIR-mapping-language-evaluation": {
+      "sha": "c5e88c934592407f2265f713daa5d40e0f30c909",
+      "date": "2018-11-05T08:14:30Z",
+      "url": "https://github.com/ByteGnome/FHIR-mapping-language-evaluation/tree/c5e88c934592407f2265f713daa5d40e0f30c909"
+    },
+    "hl7-ie/FhirOpenEhrBridge": {
+      "sha": "87ff2636f15571e3357e0fc4243a3f774fa37489",
+      "date": "2026-07-23T18:52:31Z",
+      "url": "https://github.com/hl7-ie/FhirOpenEhrBridge/tree/87ff2636f15571e3357e0fc4243a3f774fa37489"
+    },
+    "erik-sundvalls-bots/fhirconnect-ts": {
+      "sha": "7b93c8d739180c8ef3fa8708a79e69bd914de752",
+      "date": "2026-12-18T00:36:51Z",
+      "url": "https://github.com/erik-sundvalls-bots/fhirconnect-ts/tree/7b93c8d739180c8ef3fa8708a79e69bd914de752"
+    },
+    "openEHR-ch/ch.openehr.fhir.template": {
+      "sha": "95998735177e8c5cd847716c06adae84b5350f0e",
+      "date": "2026-12-15T14:21:27Z",
+      "url": "https://github.com/openEHR-ch/ch.openehr.fhir.template/tree/95998735177e8c5cd847716c06adae84b5350f0e"
+    },
+    "NUM-Forschungsdatenplattform/num-fhir-bridge": {
+      "sha": "90b59335e1b629d9b1e124d8f82d36428551bf85",
+      "date": "2024-10-08T13:10:15Z",
+      "url": "https://github.com/NUM-Forschungsdatenplattform/num-fhir-bridge/tree/90b59335e1b629d9b1e124d8f82d36428551bf85"
+    },
+    "magverhoeven/openehr-questionnaire": {
+      "sha": "a7a94853907474fc0340b6d39c6109dd71e04217",
+      "date": "2025-01-17T05:29:41Z",
+      "url": "https://github.com/magverhoeven/openehr-questionnaire/tree/a7a94853907474fc0340b6d39c6109dd71e04217"
+    },
+    "generozo-paulo/openehr-fhir-clinical-converter": {
+      "sha": "7b01afffd2bc0dda0eaa4f7deb08da736cb23a1f",
+      "date": "2026-10-26T20:02:12Z",
+      "url": "https://github.com/generozo-paulo/openehr-fhir-clinical-converter/tree/7b01afffd2bc0dda0eaa4f7deb08da736cb23a1f"
+    },
+    "ehrbase/openEHR_SDK": {
+      "sha": "53675f9390e9de8e2e3ea06bddf72dac54c28c91",
+      "date": "2026-12-17T13:58:22Z",
+      "url": "https://github.com/ehrbase/openEHR_SDK/tree/53675f9390e9de8e2e3ea06bddf72dac54c28c91"
+    },
+    "SevKohler/FHIRconnect-spec": {
+      "sha": "5046a6dd9ee34f5a1de152301778f302c55e3b7b",
+      "date": "2026-10-29T10:56:23Z",
+      "url": "https://github.com/SevKohler/FHIRconnect-spec/tree/5046a6dd9ee34f5a1de152301778f302c55e3b7b"
+    },
+    "HealthSamurai/aidbox-ui": {
+      "sha": "c82c28e1c677f35ea00f759f5c97bfcce11d19f2",
+      "date": "2026-12-10T11:24:31Z",
+      "url": "https://github.com/HealthSamurai/aidbox-ui/tree/c82c28e1c677f35ea00f759f5c97bfcce11d19f2"
+    },
+    "HealthSamurai/formbox-docs": {
+      "sha": "3f7dd6831188c860ed39c0d36a1730ae74b473c3",
+      "date": "2026-12-16T15:39:49Z",
+      "url": "https://github.com/HealthSamurai/formbox-docs/tree/3f7dd6831188c860ed39c0d36a1730ae74b473c3"
+    },
+    "HealthSamurai/aidbox-docs": {
+      "sha": "6e5e6d34396476212a1cce7092f4f3686a878b45",
+      "date": "2026-12-17T16:39:51Z",
+      "url": "https://github.com/HealthSamurai/aidbox-docs/tree/6e5e6d34396476212a1cce7092f4f3686a878b45"
+    }
+  },
+  "supplementary_code_search": {
+    "scope": "GitHub connector search, topn 30, returned file count and unique repository names. A 429 on openehr-aql-path was retried.",
+    "queries": [
+      {
+        "q": "webTemplateToFhirQuestionnaire",
+        "returned": 2,
+        "projects": [
+          "medblocks/openehr-questionnaire"
+        ]
+      },
+      {
+        "q": "webTemplateToQuestionnaire",
+        "returned": 0,
+        "projects": []
+      },
+      {
+        "q": "questionnaireToWebTemplate",
+        "returned": 0,
+        "projects": []
+      },
+      {
+        "q": "openehr-template-source",
+        "returned": 1,
+        "projects": [
+          "HealthSamurai/aidbox-ui"
+        ]
+      },
+      {
+        "q": "openehr-aql-path",
+        "returned": 0,
+        "projects": []
+      },
+      {
+        "q": "openEHR2FHIRquestionnaire",
+        "returned": 24,
+        "projects": [
+          "cistec-com/openEHR2FHIRquestionnaire",
+          "JaviMaligno/blaming-the-model",
+          "AbdulazizShehri/MedOrigin",
+          "healthchainai/healthcare-ai-dashboard"
+        ]
+      },
+      {
+        "q": "sdc-openehr-convert",
+        "returned": 3,
+        "projects": [
+          "HealthSamurai/aidbox-ui",
+          "HealthSamurai/formbox-docs",
+          "HealthSamurai/aidbox-docs"
+        ]
+      },
+      {
+        "q": "OpenEHRTemplate Questionnaire",
+        "returned": 11,
+        "projects": [
+          "HealthSamurai/aidbox-ui",
+          "IHTSDO/sct-implementation-demonstrator",
+          "HealthSamurai/aidbox-docs"
+        ]
+      }
+    ]
+  }
+}

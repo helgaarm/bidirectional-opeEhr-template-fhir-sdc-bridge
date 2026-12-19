@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:absence-execution:1.0.0",
+  "title": "AbsenceExecution",
+  "description": "Synthetic openEHR Composition inputs bound to one clinical definition and sample.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policy",
+    "definitionSha256",
+    "sampleSha256",
+    "indexSubjectId",
+    "composerName",
+    "startTime",
+    "language",
+    "territory",
+    "categoryCode",
+    "category",
+    "settingCode",
+    "setting",
+    "rmVersion",
+    "subjectRole",
+    "encoding"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "policy": {
+      "type": "string",
+      "const": "absence-execution/1.0.0"
+    },
+    "definitionSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sampleSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "indexSubjectId": {
+      "$ref": "#/$defs/AuthorId"
+    },
+    "composerName": {
+      "type": "string",
+      "pattern": "^Synthetic [A-Za-z0-9 -]{1,80}$(?![\\s\\S])"
+    },
+    "startTime": {
+      "description": "Gregorian years 0001 to 9999, whole seconds and a known offset of at most 14 hours. Calendar checks also apply when the validator treats format as an annotation.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:Z|(?!-00:00)[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00))$(?![\\s\\S])",
+      "not": {
+        "pattern": "^[0-9]{4}-(?:02-3[01]|(?:04|06|09|11)-31)"
+      },
+      "if": {
+        "pattern": "^[0-9]{4}-02-29"
+      },
+      "then": {
+        "$comment": "February 29 requires a multiple of four. Century years must also be multiples of 400.",
+        "pattern": "^(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[48]|[2468][048]|[13579][26])00)-"
+      }
+    },
+    "language": {
+      "type": "string",
+      "const": "en"
+    },
+    "territory": {
+      "type": "string",
+      "const": "NO"
+    },
+    "categoryCode": {
+      "type": "string",
+      "const": "433"
+    },
+    "category": {
+      "type": "string",
+      "const": "event"
+    },
+    "settingCode": {
+      "type": "string",
+      "const": "238"
+    },
+    "setting": {
+      "type": "string",
+      "const": "other care"
+    },
+    "rmVersion": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "subjectRole": {
+      "type": "string",
+      "const": "PARTY_SELF"
+    },
+    "encoding": {
+      "type": "string",
+      "const": "UTF-8"
+    }
+  },
+  "$defs": {
+    "AuthorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])"
+    }
+  }
+}

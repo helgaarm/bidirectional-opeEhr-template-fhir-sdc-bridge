@@ -1,0 +1,49 @@
+name: Independent R4 validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  fhir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      POC_CACHE: .cache/hl7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Reproduce the synthetic bridge outputs
+        run: |
+          python3 scripts/core.py --fetch build
+          python3 scripts/conversion-examples.py
+      - name: Acquire checksum-locked validator and packages
+        run: |
+          python3 scripts/validate-questionnaires.py --fetch-only
+          python3 validation/helsenorge/packages.py --fetch
+          python3 -IB validation/readiness/rights/helsenorge/check.py --cache "$POC_CACHE"
+      - name: Validate draft resources and invariant negative controls offline
+        run: |
+          python3 scripts/validate-questionnaires.py \
+            examples/conversion/generated-simple.json examples/conversion/generated-measurements.json
+      - name: Validate the workbench projection and preview responses offline
+        run: |
+          python3 validation/workbench/fhir/test_check.py -v
+          python3 validation/workbench/fhir/check.py > "$RUNNER_TEMP/workbench-fhir.json"
+          cmp "$RUNNER_TEMP/workbench-fhir.json" validation/workbench/fhir/evidence.json
+      - name: Reproduce R4 checks and known draft SDF defects separately
+        run: |
+          python3 -B validation/helsenorge/test_packages.py -v
+          python3 -B validation/helsenorge/fhir/test_check.py -v
+          python3 -B validation/helsenorge/fhir/check.py > "$RUNNER_TEMP/helsenorge-fhir.json"
+          cmp "$RUNNER_TEMP/helsenorge-fhir.json" validation/helsenorge/fhir/evidence.json
+          bash validation/helsenorge/fhir/check-extra.sh
+          python3 -B validation/helsenorge/fhir/check_authoring.py > "$RUNNER_TEMP/helsenorge-authoring.json"
+          cmp "$RUNNER_TEMP/helsenorge-authoring.json" validation/helsenorge/fhir/authoring-evidence.json

@@ -1,0 +1,86 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "equipment-list",
+  "language": "en",
+  "title": "Equipment list",
+  "_title": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+        "extension": [
+          {"url": "lang", "valueCode": "nb"},
+          {"url": "content", "valueString": "Liste over utstyr"}
+        ]
+      },
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+        "extension": [
+          {"url": "lang", "valueCode": "nn"},
+          {"url": "content", "valueString": "Utstyrsliste"}
+        ]
+      }
+    ]
+  },
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "equipment",
+      "type": "group",
+      "text": "Equipment",
+      "repeats": true,
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {"url": "definition", "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Device"}
+          ]
+        }
+      ],
+      "item": [
+        {
+          "linkId": "serial",
+          "type": "string",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Device#Device.serialNumber",
+          "text": "Serial number",
+          "required": true
+        },
+        {
+          "linkId": "location",
+          "type": "choice",
+          "text": "Storage area",
+          "answerOption": [
+            {"valueCoding": {"system": "https://example.org/storage", "version": "1", "code": "shelf"}},
+            {"valueCoding": {"system": "https://example.org/storage", "version": "1", "code": "other"}}
+          ]
+        },
+        {
+          "linkId": "other",
+          "type": "text",
+          "text": "Other area",
+          "enableWhen": [
+            {
+              "question": "location",
+              "operator": "=",
+              "answerCoding": {"system": "https://example.org/storage", "version": "1", "code": "other"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "total",
+      "type": "integer",
+      "text": "Number of entries",
+      "readOnly": true,
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+          "valueExpression": {
+            "language": "text/fhirpath",
+            "expression": "%resource.item.where(linkId='equipment').count()"
+          }
+        }
+      ]
+    }
+  ]
+}

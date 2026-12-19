@@ -1,0 +1,20 @@
+{
+  "resourceType": "Task",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:acd98b95-3f14-4711-98c5-3e87480d1301"
+    }
+  ],
+  "status": "ready",
+  "intent": "proposal",
+  "code": { "text": "Synthetic workshop form" },
+  "description": "Try the workshop form in a language of your choice if available.",
+  "focus": {
+    "type": "Questionnaire",
+    "identifier": {
+      "system": "http://helsenorge.no/fhir/blankett-nummer",
+      "value": "SYNTHETIC-WORKSHOP-1"
+    }
+  }
+}

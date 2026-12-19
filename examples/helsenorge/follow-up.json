@@ -1,0 +1,58 @@
+{
+  "templateId": "synthetic_follow_up.en.v1",
+  "version": "2.3",
+  "defaultLanguage": "en",
+  "languages": [
+    "en"
+  ],
+  "tree": {
+    "id": "follow_up",
+    "rmType": "COMPOSITION",
+    "nodeId": "openEHR-EHR-COMPOSITION.synthetic_follow_up.v1",
+    "name": "Follow-up after a consultation",
+    "min": 1,
+    "max": 1,
+    "aqlPath": "",
+    "children": [
+      {
+        "id": "contact",
+        "rmType": "EVALUATION",
+        "nodeId": "openEHR-EHR-EVALUATION.synthetic_follow_up.v1",
+        "name": "Contact preferences",
+        "min": 1,
+        "max": 1,
+        "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_follow_up.v1]",
+        "children": [
+          {
+            "id": "request_contact",
+            "rmType": "DV_BOOLEAN",
+            "nodeId": "at0002",
+            "name": "Would you like us to contact you?",
+            "min": 0,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_follow_up.v1]/data[at0001]/items[at0002]/value",
+            "inputs": [
+              {
+                "type": "BOOLEAN"
+              }
+            ]
+          },
+          {
+            "id": "comment",
+            "rmType": "DV_TEXT",
+            "nodeId": "at0003",
+            "name": "Additional comments",
+            "min": 0,
+            "max": 1,
+            "aqlPath": "/content[openEHR-EHR-EVALUATION.synthetic_follow_up.v1]/data[at0001]/items[at0003]/value",
+            "inputs": [
+              {
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:sdc-population:0.1.0",
+  "title": "Populate or submit one synthetic R4 response",
+  "description": "Resolve the instance context schema locally. Java replays the selected model, validates the whole Composition and applies per-occurrence policy.",
+  "oneOf": [
+    {"$ref": "#/$defs/populate"},
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["sdcVersion","population","populationId","response","context"],
+      "properties": {
+        "sdcVersion": {"$ref":"#/$defs/release"},
+        "population": {"$ref":"#/$defs/populate"},
+        "populationId": {"type":"string","pattern":"^prefill-[a-f0-9]{64}$"},
+        "response": {
+          "type":"object", "required":["resourceType","status","subject","questionnaire","authored","item"],
+          "properties":{"resourceType":{"const":"QuestionnaireResponse"},"status":{"const":"completed"}}
+        },
+        "context":{"$ref":"urn:openehr-fhir-bridge:instance-context:0.1.0"}
+      }
+    }
+  ],
+  "$defs":{
+    "release":{"enum":["3.0.0","4.0.0"]},
+    "id":{"type":"string","pattern":"^snapshot-[1-9][0-9]?$"},
+    "fields":{"type":"object","additionalProperties":{"enum":["editable","read-only","when-absent"]}},
+    "populate":{
+      "type":"object","additionalProperties":false,
+      "required":["sdcVersion","case","launch","policy","contexts","source"],
+      "properties":{
+        "sdcVersion":{"$ref":"#/$defs/release"},
+        "case":{"enum":["measurements","medicines"]},
+        "launch":{
+          "type":"object","additionalProperties":false,"required":["subject","authored"],
+          "properties":{
+            "subject":{"const":"Patient/synthetic-1"},
+            "authored":{"$ref":"urn:openehr-fhir-bridge:instance-context:0.1.0#/$defs/Timestamp"}
+          }
+        },
+        "policy":{
+          "type":"object","additionalProperties":false,"required":["maxAgeHours","stale","conflict","fields"],
+          "properties":{
+            "maxAgeHours":{"type":"integer","minimum":0,"maximum":8760},
+            "stale":{"enum":["reject","exclude"]},
+            "conflict":{"enum":["reject","newest"]},
+            "fields":{"$ref":"#/$defs/fields"}
+          }
+        },
+        "contexts":{
+          "type":"object","maxProperties":8,"propertyNames":{"$ref":"#/$defs/id"},
+          "additionalProperties":{"$ref":"urn:openehr-fhir-bridge:instance-context:0.1.0"}
+        },
+        "source":{
+          "type":"object","additionalProperties":false,"minProperties":1,"maxProperties":1,
+          "properties":{
+            "records":{
+              "type":"array","maxItems":8,"items":{
+                "type":"object","additionalProperties":false,"required":["id","composition"],
+                "properties":{
+                  "id":{"$ref":"#/$defs/id"},
+                  "composition":{"type":"object","required":["_type","content","context"],"properties":{"_type":{"const":"COMPOSITION"}}}
+                }
+              }
+            },
+            "aql":{
+              "type":"object","additionalProperties":false,
+              "required":["case","sdcVersion","queryVersion","subject","query","resultSet","snapshotIds"],
+              "properties":{
+                "case":{"enum":["measurements","medicines"]},"sdcVersion":{"const":"4.0.0"},
+                "queryVersion":{"const":"1.0.0"},"subject":{"const":"Patient/synthetic-1"},
+                "query":{"type":"object","required":["q","query_parameters"]},
+                "resultSet":{"type":"object","required":["q","columns","rows"]},
+                "snapshotIds":{"type":"array","maxItems":8,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}}
+              }
+            }
+          }
+        }
+      },
+      "if":{"properties":{"case":{"const":"measurements"}}},
+      "then":{"properties":{"policy":{"properties":{"fields":{"required":["height","steps","remark"],"maxProperties":3}}}}},
+      "else":{"properties":{"policy":{"properties":{"fields":{"required":["current-use","medication-name","medication-notes","follow-up"],"maxProperties":4}}}}}
+    }
+  }
+}

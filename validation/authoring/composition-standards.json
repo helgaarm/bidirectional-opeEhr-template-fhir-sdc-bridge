@@ -1,0 +1,202 @@
+{
+  "scope": "synthetic-family-history-composition",
+  "clinicalApproval": false,
+  "unverified": [
+    "clinical-meaning",
+    "occurrence-identity",
+    "terminology",
+    "EHR-persistence"
+  ],
+  "inputs": {
+    "sourceSha256": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+    "sampleSha256": "1c00e5932bd3ca43355d736b4757b39982b62140e577b6b8584cb3b3bd3e82f0",
+    "executionSha256": "bc98367f6d128f9b66b2216f800a67227bcf5cb57357be6877d38ea5c040736f",
+    "composition.json": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+    "family-history.json": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+    "response.json": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+    "family-history.opt": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+    "items.xml": "9e1df3b5642465521c79a60b6e3c4165f20b1ba16dd88e8b1905e7b57d25129d"
+  },
+  "headerSha256": "ad866916be1905c567d5660694aa107a5163940d7d8e091acf56ca20039a7398",
+  "orderedTreeSha256": "17a3e392ea3bf9d11be544519f36c65e3b40d2f0ba80cdcef24411f278b4eb7e",
+  "tools": {
+    "clinicalApproval": false,
+    "lxml": "6.1.1",
+    "libxml2": "2.14.6",
+    "schemaRelease": "ITS-XML 1.0.2",
+    "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+    "xmlbeans": "3.1.0",
+    "ehrbaseSdk": "2.37.0",
+    "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+    "archie": "3.13.0",
+    "extraRuntimeLockSha256": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
+    "rmSchemaLockSha256": "c9ca847151553b03f3604e44c2637730fa3728e9e75bee155eca0d5b899a5d33"
+  },
+  "opt": {
+    "xsd": "valid",
+    "xmlbeans": "valid",
+    "webTemplate": "2.3"
+  },
+  "xmlProjection": {
+    "xmlSha256": "9559e0faddd823d1f0c9826d58e97831833bb3f1ac4e507aed8a0c12bc67e8c4",
+    "xsd": "valid",
+    "sdkTypedReadback": "matched",
+    "rmViolations": 0,
+    "truncatedXml": "parse-error",
+    "falseMarkerXsd": "valid",
+    "missingComposerXsd": "invalid"
+  },
+  "original": {
+    "rmViolations": 0,
+    "templateViolations": 0,
+    "directOpt": "matched",
+    "readback": "matched",
+    "sampleComparison": "matched"
+  },
+  "controls": {
+    "wrong-template-id": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "template-id",
+      "readback": "matched",
+      "sampleComparison": "metadata",
+      "inputSha256": "45d328a233878e03ee21d90d05c4ae627ea4409001bb670f23a70638d84c8d52"
+    },
+    "wrong-entry-archetype": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "archetype-id",
+      "readback": "matched",
+      "sampleComparison": "metadata",
+      "inputSha256": "fbd2912a3c9f1af968be9af278b30dc475799c9fff0d2b95d41501bd5c047ce1"
+    },
+    "wrong-rm-version": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "metadata",
+      "inputSha256": "cb5bbb2a75612c0e54feeffb5452ebb2feab76493ec886db1e6a6d93977cc426"
+    },
+    "wrong-subject": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "metadata",
+      "inputSha256": "1ec6c5743a25ebd5d54f02b286cdf00c2a637d43f0100f984ec94caba1ef0cdc"
+    },
+    "wrong-time": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "metadata",
+      "inputSha256": "d589f99df093089f2b62690e4e28b7e7fe2577d31edfbf182287ede6c47b2f5a"
+    },
+    "missing-composer": {
+      "rmViolations": 1,
+      "templateViolations": null,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "metadata",
+      "inputSha256": "e47fba7a0fac9a5278b108f7ddc14eb5238762cccf88f179d7f82764a470365c"
+    },
+    "duplicate-entry": {
+      "rmViolations": 0,
+      "templateViolations": 1,
+      "directOpt": "cardinality",
+      "readback": "matched",
+      "sampleComparison": "entry-count",
+      "inputSha256": "18abb0d9bcff9e5c9fc5d82fb2385d76ff6a9a3792c9b44a2635347c6b06d424"
+    },
+    "wrong-value-type": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "rm-type",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "ff8df9d8f74893f9951f36ab77c51a1ae0f8a1c533fcadd30236f7a791381329"
+    },
+    "string-boolean": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "scalar-type",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "31949fa5ced5182b7fe36f048ec900a9943a0915ffd92ee00bc648bed15fc6b8"
+    },
+    "changed-personal": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "4a72d5b14b1fcc0528d6c6ea097ffe6e93891c9cc4f72240e1c0929608944d4c"
+    },
+    "missing-personal": {
+      "rmViolations": 0,
+      "templateViolations": 1,
+      "directOpt": "occurrences",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "8f565c53de983583d087305f87a36c3600d5cae10e90484eded7ac2f92cec37d"
+    },
+    "duplicate-personal": {
+      "rmViolations": 0,
+      "templateViolations": 1,
+      "directOpt": "occurrences",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "c5e68cffcc90cdc52705c5f69ef80dd5ae28828da2ba7ccd7a7cfa9c98dc49e4"
+    },
+    "swapped": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "9823b89735974eb5e5d2b5c7e0377ec92a537b582574f677b23008189c836dc9"
+    },
+    "two-markers": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "cardinality",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "3bbe1c9711f5bdf86f2e86b7f30807ca087452a4a1c4158f45284aefc251cfd1"
+    },
+    "missing-marker": {
+      "rmViolations": 1,
+      "templateViolations": null,
+      "directOpt": "existence",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "c24dd36f6f402624fb8c74017fca35a6eed8714b792ffd5982bf62a475a89ab8"
+    },
+    "missing-marker-value": {
+      "rmViolations": 1,
+      "templateViolations": null,
+      "directOpt": "existence",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "8fe2b2f7ea129c482f9ffc7fa4595877fc7e6ae4acae63f1f869d198dbc7da72"
+    },
+    "false-marker": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "98645a0ac5ad326ecc8be36670bd5300bcb6adde9d2eef4c2b94fc561f6bdcb1"
+    },
+    "unknown-child": {
+      "rmViolations": 0,
+      "templateViolations": 1,
+      "directOpt": "unknown-child",
+      "readback": "matched",
+      "sampleComparison": "ordered-data",
+      "inputSha256": "93eea6e010c9bfbef807f4be9a5209f1d0ba50df6d0439bfbed98640f47b990d"
+    }
+  }
+}

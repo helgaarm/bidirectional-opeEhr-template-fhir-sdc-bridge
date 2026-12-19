@@ -1,0 +1,23 @@
+{
+  "id": "definition-forms",
+  "version": "0.1.1",
+  "status": "draft",
+  "sources": ["opt14", "adl14", "adl2", "opt2", "oet"],
+  "targets": ["4.0.1", "4.3.0", "5.0.0"],
+  "groups": ["COMPOSITION", "SECTION", "EVALUATION", "OBSERVATION", "CLUSTER", "EVENT", "POINT_EVENT", "INTERVAL_EVENT"],
+  "wrappers": ["HISTORY", "ITEM_TREE"],
+  "answers": {
+    "DV_BOOLEAN": "boolean",
+    "DV_TEXT": "text",
+    "DV_COUNT": "integer",
+    "DV_QUANTITY": "quantity",
+    "DV_CODED_TEXT": "choice"
+  },
+  "extensionBase": "http://hl7.org/fhir/StructureDefinition/",
+  "quantityRequiresExplicitUnits": true,
+  "extensions": ["questionnaire-minOccurs", "questionnaire-maxOccurs", "translation"],
+  "occurrenceExtensionRule": "Required repeating items only under the pinned FHIR Extensions 5.2.0 context invariant. Keep finite optional maxima in the canonical graph.",
+  "strict": "blocked",
+  "review": ["entry-purpose", "null-policy", "repetition", "context", "terms", "units", "behaviour"],
+  "clinicalApproval": false
+}

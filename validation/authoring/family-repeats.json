@@ -1,0 +1,67 @@
+{
+  "scope": "synthetic-family-history-repeats",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "optSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+  "formSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+  "order": [
+    "withheld",
+    "collection-absent",
+    "boolean"
+  ],
+  "cases": {
+    "negative": {
+      "thirdAnswer": false,
+      "sampleSha256": "6f79eb7a7c645b9a399a3cbbb3f91378d6454540124b8356a1015d4a4291000d",
+      "responseSha256": "50a66cc2c06dd83768500da6f3c4979cfde8dde81e1d3f2e1ab800d0e5e9eca9",
+      "compositionSha256": "0548bcee90dd92cd4f38ce6559dfd1dc5bddc4d87ca91209e4d74c11a2a5bf36",
+      "occurrences": 7,
+      "returnedDeclarations": "matched",
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "xmlSha256": "adaa2625247835a3560f9a3d592c6eb4e1e0b6d310ba040fc5de777723796070",
+      "xmlReadback": "matched",
+      "linkedR4Issues": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "QuestionnaireResponse.language"
+        },
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ]
+    },
+    "positive": {
+      "thirdAnswer": true,
+      "sampleSha256": "0a6f7c4bbff01ad6e122287d06485f1eb81ed0a78d541881c4fc8a6517d6e148",
+      "responseSha256": "57d919e698108a01d1bcd7fa494f17de541f3930be1b71589d06eb1d26dcd276",
+      "compositionSha256": "e7e7fcc96b9934486aad7c34e496cb45852641e9372bcd1d1393acab93ae560e",
+      "occurrences": 7,
+      "returnedDeclarations": "matched",
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "readback": "matched",
+      "xmlSha256": "22f35122452f4821347a46590b6236c71304231e5f3c6675dfc62c1b5c9b5e7e",
+      "xmlReadback": "matched",
+      "linkedR4Issues": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "QuestionnaireResponse.language"
+        },
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ]
+    }
+  },
+  "fourthRelative": "COLLECTION_COUNT"
+}

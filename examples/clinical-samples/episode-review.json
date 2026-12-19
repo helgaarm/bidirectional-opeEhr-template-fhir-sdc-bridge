@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.3.0",
+  "modelId": "episode-review",
+  "modelVersion": "2.0.0",
+  "clinicalSha256": "2adc41fd9a70f1b191b6a27f745a7c68feb17ee2b41bb54533a19886fa43a910",
+  "occurrences": [
+    {
+      "id": "episode-a",
+      "clinicalId": "episode",
+      "context": {
+        "eventId": "event-a",
+        "subjectId": "synthetic-one",
+        "subjectRole": "patient",
+        "respondent": "synthetic-two",
+        "provenance": "example-a",
+        "effective": {
+          "start": "2024-02-28",
+          "end": "2024-03-01"
+        },
+        "recorded": {
+          "at": "2024-04-01T14:00:00.000Z"
+        }
+      },
+      "collectionPresent": true
+    },
+    {
+      "id": "during-rest",
+      "parentId": "episode-a",
+      "clinicalId": "rest",
+      "booleanValue": false
+    },
+    {
+      "id": "no-pauses",
+      "parentId": "episode-a",
+      "clinicalId": "pauses",
+      "countValue": 0
+    },
+    {
+      "id": "no-description",
+      "parentId": "episode-a",
+      "clinicalId": "activity",
+      "empty": true
+    }
+  ]
+}

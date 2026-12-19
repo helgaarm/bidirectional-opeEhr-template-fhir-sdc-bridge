@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": "scoped-review/1.0.0",
+  "origin": "independent",
+  "format": "opt",
+  "layout": "clinical",
+  "modelId": "activity-review",
+  "nativeSha256": "940fc7f8d23c54f086ab07ec8a0e6abc009bc351b2ddaf3cbc59ec6ce32beec4",
+  "context": [
+    "subject",
+    "event-time",
+    "occurrence-identity",
+    "respondent",
+    "provenance"
+  ],
+  "version": "1.0.0",
+  "presentation": [],
+  "bindings": [],
+  "rules": [],
+  "links": [
+    {
+      "key": "/content[openEHR-EHR-EVALUATION.activity.v0]/data[at0001]/items[at0042]/value",
+      "id": "outside",
+      "scopeId": "outside",
+      "subject": "patient",
+      "timing": "historical",
+      "scope": {
+        "requires": [
+          "respondent",
+          "provenance"
+        ],
+        "effective": {
+          "kind": "point",
+          "zone": "none",
+          "precision": "day"
+        }
+      },
+      "definition": "Whether the patient walked outdoors on the reported day.",
+      "absence": {
+        "allowEmpty": false
+      }
+    }
+  ]
+}

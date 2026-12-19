@@ -1,0 +1,106 @@
+[
+  {
+    "fhir": "4.0.1",
+    "sourceSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
+    "optSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e",
+    "returnedSha256": "fff50220657cb6e00edca565fcbeba90c48f4f0f6a702579163f82e619f4dac0",
+    "alignedItems": 6,
+    "newGroups": 2,
+    "newLinkIds": 8,
+    "compared": [
+      "required",
+      "repeats",
+      "type",
+      "code",
+      "text"
+    ],
+    "differences": [
+      {
+        "linkId": "current-use",
+        "property": "code",
+        "before": [
+          {
+            "system": "https://example.org/fhir/CodeSystem/intake",
+            "version": "1.0.0",
+            "code": "current-use"
+          }
+        ],
+        "after": null
+      },
+      {
+        "linkId": "medication-name",
+        "property": "type",
+        "before": "string",
+        "after": "text"
+      }
+    ],
+    "behaviour": "not-assessed",
+    "clinicalEquivalence": "not-established"
+  },
+  {
+    "fhir": "4.3.0",
+    "sourceSha256": "3b9fc165ca0dd052d419e263a3fc73635da2dc34f0452f5c0548a9570bb90673",
+    "optSha256": "3ace3a5d5fedd9b84f2a99f8af80ed21f35fc873b6ed0e807d1aea3acf4a4f16",
+    "returnedSha256": "1af42439c9e4f9b2c820c99d8aaeaa572b04651b1dfc2f3945515bf7bee2c24b",
+    "alignedItems": 3,
+    "newGroups": 2,
+    "newLinkIds": 5,
+    "compared": [
+      "required",
+      "repeats",
+      "type",
+      "code",
+      "text"
+    ],
+    "differences": [
+      {
+        "linkId": "interpreter",
+        "property": "code",
+        "before": [
+          {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "needs-interpreter",
+            "display": "Interpreter requested"
+          }
+        ],
+        "after": null
+      }
+    ],
+    "behaviour": "not-assessed",
+    "clinicalEquivalence": "not-established"
+  },
+  {
+    "fhir": "5.0.0",
+    "sourceSha256": "77dc93e50560845cc3d80b3d7d8cc3bd0933f090e0e840672ffbb1f218e1742e",
+    "optSha256": "006a6cced283a27334d8729d0d83062b857d57b93c25645ed7a56b947a1974ce",
+    "returnedSha256": "ea5c5ddf5de5c48b227821de8f481266d2711f804e459b6578296eb4d0639abe",
+    "alignedItems": 3,
+    "newGroups": 2,
+    "newLinkIds": 5,
+    "compared": [
+      "required",
+      "repeats",
+      "type",
+      "code",
+      "text"
+    ],
+    "differences": [
+      {
+        "linkId": "interpreter",
+        "property": "code",
+        "before": [
+          {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "needs-interpreter",
+            "display": "Interpreter requested"
+          }
+        ],
+        "after": null
+      }
+    ],
+    "behaviour": "not-assessed",
+    "clinicalEquivalence": "not-established"
+  }
+]

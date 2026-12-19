@@ -1,0 +1,89 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "choices-r5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Questionnaire|5.0.0"
+    ]
+  },
+  "language": "en",
+  "url": "https://example.org/fhir/Questionnaire/choices-r5",
+  "version": "2.0.0",
+  "versionAlgorithmString": "semver",
+  "title": "Choosing a visit format",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "format",
+      "text": "How would you like to meet?",
+      "type": "coding",
+      "required": true,
+      "answerConstraint": "optionsOrString",
+      "answerOption": [
+        {
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "in-person",
+            "display": "In person"
+          }
+        },
+        {
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "phone",
+            "display": "By phone"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "call",
+      "text": "What time can we call?",
+      "type": "string",
+      "enableWhen": [
+        {
+          "question": "format",
+          "operator": "=",
+          "answerCoding": {
+            "system": "https://example.org/fhir/CodeSystem/visit",
+            "version": "1.2.0",
+            "code": "phone",
+            "display": "By phone"
+          }
+        }
+      ],
+      "disabledDisplay": "protected"
+    },
+    {
+      "linkId": "channel",
+      "text": "How should we confirm a booking?",
+      "type": "coding",
+      "answerConstraint": "optionsOnly",
+      "answerValueSet": "https://example.org/fhir/ValueSet/channel|2.0"
+    },
+    {
+      "linkId": "comments",
+      "text": "Other requests",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "nb"
+              },
+              {
+                "url": "content",
+                "valueString": "Andre ønsker"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "text"
+    }
+  ]
+}

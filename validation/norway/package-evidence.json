@@ -1,0 +1,873 @@
+{
+  "chemistry": {
+    "authoring": {
+      "asset": 2,
+      "blockingDifferences": [
+        2,
+        6
+      ],
+      "ckmId": "1078.60.678",
+      "cloneRules": 5,
+      "contentBlocks": 2,
+      "defaults": [
+        {
+          "attributeIndex": 1,
+          "clone": false,
+          "fixedNameTests": 1,
+          "includedTypePresent": true,
+          "lexicalMatch": true,
+          "nameRuleIndex": 1,
+          "oetPointer": "/template/definition/Content[1]/Items[2]/Rule[2]/@default",
+          "optPointer": "/template/constraints/attributes[1]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_QUANTITY",
+          "unitLexicalMatch": true
+        },
+        {
+          "attributeIndex": 2,
+          "clone": true,
+          "digitsAfterComma": 1,
+          "fixedNameTests": 1,
+          "includedTypePresent": true,
+          "lexicalMatch": false,
+          "matchesWithoutComma": true,
+          "nameRuleIndex": 3,
+          "oetPointer": "/template/definition/Content[1]/Items[2]/Rule[4]/@default",
+          "optPointer": "/template/constraints/attributes[2]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_QUANTITY",
+          "tenfoldIfDecimalComma": true,
+          "unitLexicalMatch": true
+        },
+        {
+          "attributeIndex": 3,
+          "clone": false,
+          "fixedNameTests": 2,
+          "includedTypePresent": true,
+          "lexicalMatch": true,
+          "nameRuleIndex": 1,
+          "numeratorOnly": true,
+          "oetPointer": "/template/definition/Content[1]/Items[3]/Rule[2]/@default",
+          "optPointer": "/template/constraints/attributes[3]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_PROPORTION"
+        },
+        {
+          "attributeIndex": 4,
+          "clone": true,
+          "fixedNameTests": 2,
+          "includedTypePresent": true,
+          "lexicalMatch": true,
+          "nameRuleIndex": 3,
+          "numeratorOnly": true,
+          "oetPointer": "/template/definition/Content[1]/Items[3]/Rule[4]/@default",
+          "optPointer": "/template/constraints/attributes[4]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_PROPORTION"
+        },
+        {
+          "attributeIndex": 5,
+          "clone": false,
+          "fixedNameTests": 2,
+          "includedTypePresent": true,
+          "lexicalMatch": true,
+          "nameRuleIndex": 1,
+          "oetPointer": "/template/definition/Content[1]/Items[4]/Rule[2]/@default",
+          "optPointer": "/template/constraints/attributes[5]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_QUANTITY",
+          "unitLexicalMatch": true
+        },
+        {
+          "attributeIndex": 6,
+          "clone": true,
+          "digitsAfterComma": 1,
+          "fixedNameTests": 2,
+          "includedTypePresent": true,
+          "lexicalMatch": false,
+          "matchesWithoutComma": true,
+          "nameRuleIndex": 3,
+          "oetPointer": "/template/definition/Content[1]/Items[4]/Rule[4]/@default",
+          "optPointer": "/template/constraints/attributes[6]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_QUANTITY",
+          "tenfoldIfDecimalComma": true,
+          "unitLexicalMatch": true
+        },
+        {
+          "attributeIndex": 7,
+          "fixedNameTests": 1,
+          "includedTypePresent": false,
+          "lexicalMatch": true,
+          "oetPointer": "/template/definition/Content[2]/Items[1]/Rule[2]/@default",
+          "optPointer": "/template/constraints/attributes[7]/children[1]/default_value",
+          "rmClass": "DV_DATE_TIME"
+        },
+        {
+          "attributeIndex": 8,
+          "clone": true,
+          "fixedNameTests": 2,
+          "includedTypePresent": true,
+          "lexicalMatch": true,
+          "nameRuleIndex": 5,
+          "oetPointer": "/template/definition/Content[2]/Items[2]/Rule[6]/@default",
+          "optPointer": "/template/constraints/attributes[8]/children[1]/default_value",
+          "optPrecisionPresent": false,
+          "rmClass": "DV_QUANTITY",
+          "unitLexicalMatch": true
+        }
+      ],
+      "defaultsApplied": 0,
+      "equivalence": "not-assessed",
+      "includedTypes": 7,
+      "oetOriginalLanguagePresent": false,
+      "oetSha256": "179176d30871d4f89451329e26c64d9dfebd51c9af5266facf3acdcc29048185",
+      "optLanguage": "nb",
+      "optSha256": "cab554fc01ae22e310dc46c04dbb250791cc2f95d7c6f6a0fd2282bff0305398"
+    },
+    "clinical": {
+      "defaultUnitSpellings": 3,
+      "defaultsApplied": 0,
+      "observations": [
+        {
+          "data": "opt-14",
+          "event": "opt-13",
+          "eventDataElements": 76,
+          "fixedName": false,
+          "history": "opt-12",
+          "occurrences": "0..*",
+          "owner": "opt-11",
+          "protocol": "opt-241",
+          "state": "opt-237",
+          "withheldOwner": "opt-15"
+        },
+        {
+          "data": "opt-262",
+          "event": "opt-261",
+          "eventDataElements": 40,
+          "fixedName": true,
+          "history": "opt-260",
+          "occurrences": "0..1",
+          "owner": "opt-259",
+          "protocol": "opt-388",
+          "state": "opt-384",
+          "withheldOwner": "opt-263"
+        }
+      ],
+      "paths": {
+        "distinct": 145,
+        "nodes": 407,
+        "shared": 131,
+        "sharedNodes": 393
+      },
+      "questions": 0,
+      "resultOwners": [
+        "opt-79",
+        "opt-94",
+        "opt-128",
+        "opt-143",
+        "opt-179",
+        "opt-194",
+        "opt-328",
+        "opt-344",
+        "opt-360"
+      ],
+      "resultTypes": {
+        "DV_PROPORTION": 2,
+        "DV_QUANTITY": 5,
+        "DV_TEXT": 2
+      },
+      "root": {
+        "baseTermDistinct": true,
+        "inheritanceVerified": false,
+        "nodeId": "at0000.1",
+        "owner": "opt-1"
+      },
+      "selectors": [
+        {
+          "allowedUnitCount": 0,
+          "applied": false,
+          "attributeIndex": 1,
+          "candidateOwner": "opt-79",
+          "candidateValue": "opt-80",
+          "fixedNameTests": 1,
+          "reason": "No explicit unit list or per-unit bounds. A default cannot establish the domain.",
+          "rmClass": "DV_QUANTITY",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 9
+        },
+        {
+          "allowedUnitCount": 0,
+          "applied": false,
+          "attributeIndex": 2,
+          "candidateOwner": "opt-94",
+          "candidateValue": "opt-95",
+          "fixedNameTests": 1,
+          "reason": "No explicit unit list or per-unit bounds. A default cannot establish the domain.",
+          "rmClass": "DV_QUANTITY",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 9
+        },
+        {
+          "applied": false,
+          "attributeIndex": 3,
+          "candidateOwner": "opt-128",
+          "candidateValue": "opt-129",
+          "fixedNameTests": 2,
+          "reason": "The proportion subtype is unconstrained. Do not infer it from a default.",
+          "rmClass": "DV_PROPORTION",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 2
+        },
+        {
+          "applied": false,
+          "attributeIndex": 4,
+          "candidateOwner": "opt-143",
+          "candidateValue": "opt-144",
+          "fixedNameTests": 2,
+          "reason": "The proportion subtype is unconstrained. Do not infer it from a default.",
+          "rmClass": "DV_PROPORTION",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 2
+        },
+        {
+          "allowedUnitCount": 0,
+          "applied": false,
+          "attributeIndex": 5,
+          "candidateOwner": "opt-179",
+          "candidateValue": "opt-180",
+          "fixedNameTests": 2,
+          "reason": "No explicit unit list or per-unit bounds. A default cannot establish the domain.",
+          "rmClass": "DV_QUANTITY",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 2
+        },
+        {
+          "allowedUnitCount": 0,
+          "applied": false,
+          "attributeIndex": 6,
+          "candidateOwner": "opt-194",
+          "candidateValue": "opt-195",
+          "fixedNameTests": 2,
+          "reason": "No explicit unit list or per-unit bounds. A default cannot establish the domain.",
+          "rmClass": "DV_QUANTITY",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 2
+        },
+        {
+          "applied": false,
+          "attributeIndex": 7,
+          "candidateOwner": "opt-270",
+          "candidateValue": "opt-271",
+          "fixedNameTests": 1,
+          "reason": "The date-time is under a repeating specimen cluster. It cannot establish event time.",
+          "rmClass": "DV_DATE_TIME",
+          "unqualifiedMatches": 2,
+          "unresolvedNames": [
+            "opt-22"
+          ],
+          "withoutLastName": 2
+        },
+        {
+          "allowedUnitCount": 0,
+          "applied": false,
+          "attributeIndex": 8,
+          "candidateOwner": "opt-360",
+          "candidateValue": "opt-361",
+          "fixedNameTests": 2,
+          "reason": "No explicit unit list or per-unit bounds. A default cannot establish the domain.",
+          "rmClass": "DV_QUANTITY",
+          "unqualifiedMatches": 9,
+          "unresolvedNames": [],
+          "withoutLastName": 3
+        }
+      ],
+      "withoutDefault": [
+        "opt-328",
+        "opt-344"
+      ]
+    }
+  },
+  "clinicalUse": "blocked",
+  "date": "2026-12-18",
+  "drafts": {
+    "1078.60.824": {
+      "asset": 2,
+      "context": {
+        "affectedQuestions": 0,
+        "affectedSourceIds": [],
+        "omittedOwners": 0,
+        "optionalValues": 0,
+        "ownerKinds": {},
+        "questions": 1
+      },
+      "envelopeSha256": "9b4b303d5ebb79bc17e8b842c4355394ea9af843b6808d4d7b8bff6dc03167f7",
+      "originalSha256": "450f39c2431f9782f69429d2d3167ddddcc8fa1882ddb6f61896af8abc5bab4a",
+      "originalWarnings": 1,
+      "reviewCopySha256": "e202b749f3279539296909e83cf361dceb808d9201e1e527fac10c0c69077b60",
+      "sourceSha256": "8a349ec0a4693e60569d63af2ed040be8c374b2584972630eee9f4f08f36f37a",
+      "status": "partial",
+      "terminology": {
+        "approvedExternalMappings": 0,
+        "codesWithMultipleDisplays": 0,
+        "dictionaries": 0,
+        "distinctCodes": 0,
+        "optionOccurrences": 0,
+        "optionsWithUnverifiedBindings": 0,
+        "scopedConcepts": 0
+      }
+    },
+    "1078.60.848": {
+      "asset": 1,
+      "context": {
+        "affectedQuestions": 0,
+        "affectedSourceIds": [],
+        "omittedOwners": 0,
+        "optionalValues": 0,
+        "ownerKinds": {},
+        "questions": 2
+      },
+      "envelopeSha256": "0020aaeb70c4d48b9ea1e06e6833a99277327bbd7e102ed0cd65a28e48b96d28",
+      "originalSha256": "81c957485060e443d302e20d2fca3d48a54ed24ae7ba54b07e32d90f29c86418",
+      "originalWarnings": 1,
+      "reviewCopySha256": "35e6e90b918e870c650658806c7bcd2557e3bec4225dbc5261899e3cad66abdc",
+      "sourceSha256": "75fe9853a6abe07585cb035c0f196e5acc6acd6f6c0605fe730e48e3da35388a",
+      "status": "partial",
+      "terminology": {
+        "approvedExternalMappings": 0,
+        "codesWithMultipleDisplays": 0,
+        "dictionaries": 0,
+        "distinctCodes": 0,
+        "optionOccurrences": 0,
+        "optionsWithUnverifiedBindings": 0,
+        "scopedConcepts": 0
+      }
+    },
+    "1078.60.859": {
+      "asset": 4,
+      "context": {
+        "affectedQuestions": 17,
+        "affectedSourceIds": [
+          "opt-50",
+          "opt-61",
+          "opt-72",
+          "opt-83",
+          "opt-94",
+          "opt-105",
+          "opt-116",
+          "opt-127",
+          "opt-138",
+          "opt-149",
+          "opt-182",
+          "opt-192",
+          "opt-202",
+          "opt-212",
+          "opt-222",
+          "opt-243",
+          "opt-267"
+        ],
+        "omittedOwners": 17,
+        "optionalValues": 17,
+        "ownerKinds": {
+          "external-code": 13,
+          "fixed-text": 4
+        },
+        "questions": 18
+      },
+      "envelopeSha256": "dda6f4910f9836d8f4883363fb431ee2c18ff73bbb90905f46936e21f60367cc",
+      "originalSha256": "c6b5a85d00803c9d7fb64976fcc9022b86621377075eefc02e4658afb255f30b",
+      "originalWarnings": 37,
+      "reviewCopySha256": "8e8585b519862083c58304e8ab0a401639ebcce8725bfd55e8cb972c08876ca8",
+      "sourceSha256": "8a02044590b89ecf059e2bda2b482c7de360a6f8a68893989bfd7cf5a31cceab",
+      "status": "partial",
+      "terminology": {
+        "approvedExternalMappings": 0,
+        "codesWithMultipleDisplays": 2,
+        "dictionaries": 4,
+        "distinctCodes": 6,
+        "optionOccurrences": 36,
+        "optionsWithUnverifiedBindings": 34,
+        "scopedConcepts": 10
+      }
+    },
+    "1078.60.865": {
+      "asset": 2,
+      "context": {
+        "affectedQuestions": 0,
+        "affectedSourceIds": [],
+        "omittedOwners": 0,
+        "optionalValues": 0,
+        "ownerKinds": {},
+        "questions": 1
+      },
+      "envelopeSha256": "9e2b3dc98339602a6f983fddd4b7492dd97003ede71bbb718efd18e0a4a72954",
+      "originalSha256": "e9b4d956b58ddb23c5016b6ee38e7690b335a998ed45a3c8764cd8c63f280f77",
+      "originalWarnings": 1,
+      "reviewCopySha256": "4ad37a72b64c8098b9c2a214204a61c411c683ecd6caaf1f7a2bef79780fea15",
+      "sourceSha256": "f8f78cc5eeaaa049db053548de985b5df5f719386e63e8a4b86ec70878ab43fd",
+      "status": "partial",
+      "terminology": {
+        "approvedExternalMappings": 0,
+        "codesWithMultipleDisplays": 0,
+        "dictionaries": 0,
+        "distinctCodes": 0,
+        "optionOccurrences": 0,
+        "optionsWithUnverifiedBindings": 0,
+        "scopedConcepts": 0
+      }
+    },
+    "1078.60.868": {
+      "asset": 1,
+      "context": {
+        "affectedQuestions": 0,
+        "affectedSourceIds": [],
+        "omittedOwners": 0,
+        "optionalValues": 0,
+        "ownerKinds": {},
+        "questions": 1
+      },
+      "envelopeSha256": "772281f0bbfbe12a5c58a1f0380886bb62864720d5365d27a3a3903049b627b5",
+      "originalSha256": "2386c9989531d2463434771d86d76abcf1ff7eacafdae6b1d77b6fe82aa45358",
+      "originalWarnings": 1,
+      "reviewCopySha256": "4a0114df4b32ea0ad3b6580d44dc9a25d3d9b47989910ada2abd58347b2029a0",
+      "sourceSha256": "2a17c014d814864f694f86900a66da59207df5b9173bbc2771c6999c161f7a96",
+      "status": "partial",
+      "terminology": {
+        "approvedExternalMappings": 0,
+        "codesWithMultipleDisplays": 0,
+        "dictionaries": 0,
+        "distinctCodes": 0,
+        "optionOccurrences": 0,
+        "optionsWithUnverifiedBindings": 0,
+        "scopedConcepts": 0
+      }
+    },
+    "1078.60.900": {
+      "asset": 1,
+      "context": {
+        "affectedQuestions": 1,
+        "affectedSourceIds": [
+          "opt-50"
+        ],
+        "omittedOwners": 1,
+        "optionalValues": 1,
+        "ownerKinds": {
+          "external-code": 1
+        },
+        "questions": 11
+      },
+      "envelopeSha256": "96b963ec95702f13bc0eb3640d41d40502747b6ef631e7605d865fce730030a5",
+      "originalSha256": "a4ecbd65438f02511ddd80ac5122e5e71e3acbe3d98d9c862ab108f17c369896",
+      "originalWarnings": 1,
+      "reviewCopySha256": "4f5b11fc47dd14ad1ebb1f5e0d0d95d20472fe0b606807a2debbd88f3132afa5",
+      "sourceSha256": "63a760ba18af4ad6f12adcaeba0b25bf3501da5e785443e4f105ae6bbac216ef",
+      "status": "partial",
+      "terminology": {
+        "approvedExternalMappings": 0,
+        "codesWithMultipleDisplays": 0,
+        "dictionaries": 0,
+        "distinctCodes": 0,
+        "optionOccurrences": 0,
+        "optionsWithUnverifiedBindings": 0,
+        "scopedConcepts": 0
+      }
+    }
+  },
+  "fhirR4": {
+    "local": {
+      "cases": [
+        {
+          "case": "input-1",
+          "ckmId": "1078.60.824",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "success",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "e202b749f3279539296909e83cf361dceb808d9201e1e527fac10c0c69077b60"
+        },
+        {
+          "case": "input-2",
+          "ckmId": "1078.60.848",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "success",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "35e6e90b918e870c650658806c7bcd2557e3bec4225dbc5261899e3cad66abdc"
+        },
+        {
+          "case": "input-3",
+          "ckmId": "1078.60.859",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "success",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "8e8585b519862083c58304e8ab0a401639ebcce8725bfd55e8cb972c08876ca8"
+        },
+        {
+          "case": "input-4",
+          "ckmId": "1078.60.865",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "success",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "4ad37a72b64c8098b9c2a214204a61c411c683ecd6caaf1f7a2bef79780fea15"
+        },
+        {
+          "case": "input-5",
+          "ckmId": "1078.60.868",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "success",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "4a0114df4b32ea0ad3b6580d44dc9a25d3d9b47989910ada2abd58347b2029a0"
+        },
+        {
+          "case": "input-6",
+          "ckmId": "1078.60.900",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "success",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "4f5b11fc47dd14ad1ebb1f5e0d0d95d20472fe0b606807a2debbd88f3132afa5"
+        },
+        {
+          "case": "unknown-code",
+          "ckmId": "1078.60.859",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "count": 1,
+              "expression": "Questionnaire.item[0].item[0].item[0].item[0].answerOption[0].value.ofType(Coding).code",
+              "messageId": "Unknown_Code_in_Version",
+              "severity": "error"
+            }
+          ],
+          "validatedBytesSha256": "3f458bd20d301d9115d21c3f4b3ffe507aa0074e360c856b266a4b53b3007478"
+        },
+        {
+          "case": "bad-display",
+          "ckmId": "1078.60.859",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "count": 1,
+              "expression": "Questionnaire.item[0].item[0].item[0].item[0].answerOption[0].value.ofType(Coding).display",
+              "messageId": "Display_Name_for__should_be_one_of__instead_of",
+              "severity": "error"
+            }
+          ],
+          "validatedBytesSha256": "a4a3095fd19914b0bb35190d74fc1e7345756519fd32c5f1ad8ac956ac38feb8"
+        },
+        {
+          "case": "unknown-system",
+          "ckmId": "1078.60.859",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "count": 1,
+              "expression": "Questionnaire.item[0].item[0].item[0].item[0].answerOption[0].value.ofType(Coding).system",
+              "messageId": "UNKNOWN_CODESYSTEM",
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "c4d15ceeda857b650251adc517b2c42400ac8625cc3c02d41c73ea83bc37870a"
+        }
+      ],
+      "dictionaryCount": 4,
+      "http": false,
+      "terminologyServer": false
+    },
+    "standalone": {
+      "allowExampleUrls": true,
+      "cases": [
+        {
+          "case": "input-1",
+          "ckmId": "1078.60.824",
+          "inputSha256": "e202b749f3279539296909e83cf361dceb808d9201e1e527fac10c0c69077b60",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "e202b749f3279539296909e83cf361dceb808d9201e1e527fac10c0c69077b60"
+        },
+        {
+          "case": "input-2",
+          "ckmId": "1078.60.848",
+          "inputSha256": "35e6e90b918e870c650658806c7bcd2557e3bec4225dbc5261899e3cad66abdc",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "35e6e90b918e870c650658806c7bcd2557e3bec4225dbc5261899e3cad66abdc"
+        },
+        {
+          "case": "input-3",
+          "ckmId": "1078.60.859",
+          "inputSha256": "8e8585b519862083c58304e8ab0a401639ebcce8725bfd55e8cb972c08876ca8",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "8e8585b519862083c58304e8ab0a401639ebcce8725bfd55e8cb972c08876ca8"
+        },
+        {
+          "case": "input-4",
+          "ckmId": "1078.60.865",
+          "inputSha256": "4ad37a72b64c8098b9c2a214204a61c411c683ecd6caaf1f7a2bef79780fea15",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "4ad37a72b64c8098b9c2a214204a61c411c683ecd6caaf1f7a2bef79780fea15"
+        },
+        {
+          "case": "input-5",
+          "ckmId": "1078.60.868",
+          "inputSha256": "4a0114df4b32ea0ad3b6580d44dc9a25d3d9b47989910ada2abd58347b2029a0",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "4a0114df4b32ea0ad3b6580d44dc9a25d3d9b47989910ada2abd58347b2029a0"
+        },
+        {
+          "case": "input-6",
+          "ckmId": "1078.60.900",
+          "inputSha256": "4f5b11fc47dd14ad1ebb1f5e0d0d95d20472fe0b606807a2debbd88f3132afa5",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "4f5b11fc47dd14ad1ebb1f5e0d0d95d20472fe0b606807a2debbd88f3132afa5"
+        },
+        {
+          "case": "input-7",
+          "dictionaryId": "383ee731df5a77827903d54c30f61ce27c8559d1c994a5b3af3e4f213d31d1a1",
+          "inputSha256": "974127dfd8ee967121102fb0298bae437e545100e4a2b2ee6a608f20ac855f58",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "974127dfd8ee967121102fb0298bae437e545100e4a2b2ee6a608f20ac855f58"
+        },
+        {
+          "case": "input-8",
+          "dictionaryId": "519ec7880a53724e871fe90c5b10ff07c3e137c7e98ce27c75c450125c52c18d",
+          "inputSha256": "e58a1f9dd76740874ddfef19499aec7a20f91e6a4c236e696973fa87fde2d93b",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "e58a1f9dd76740874ddfef19499aec7a20f91e6a4c236e696973fa87fde2d93b"
+        },
+        {
+          "case": "input-9",
+          "dictionaryId": "5c6833fff3fa52f2e002f0a17e4db96e4e87a399e563215dd5ecc8a6abd0736b",
+          "inputSha256": "06b9fff28f99ec940ba693a3541d976db3806340218913e4a704de3fc3ab0acb",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "06b9fff28f99ec940ba693a3541d976db3806340218913e4a704de3fc3ab0acb"
+        },
+        {
+          "case": "input-10",
+          "dictionaryId": "c28c1939930bc27bab801ee68cd41726ba38040b47a074447eabf7ca310e0e9d",
+          "inputSha256": "8dadaaf5d8c4728ffd0d95149dc1fb9d25da28e63aa0835177b1b7f7e47a4358",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "other",
+              "count": 1,
+              "severity": "information"
+            }
+          ],
+          "validatedBytesSha256": "8dadaaf5d8c4728ffd0d95149dc1fb9d25da28e63aa0835177b1b7f7e47a4358"
+        },
+        {
+          "case": "duplicate-link",
+          "expectedError": "que-2",
+          "expectedExpression": "Questionnaire",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "que-2",
+              "count": 1,
+              "severity": "error"
+            }
+          ],
+          "validatedBytesSha256": "f5bfae13b4d1b2d45b0534e256a7cdb6aa3ef3d0e04478ca13338c20278fcd8b"
+        },
+        {
+          "case": "empty-group",
+          "expectedError": "que-1",
+          "expectedExpression": "Questionnaire.item[0]",
+          "matchedExpectation": true,
+          "messages": [
+            {
+              "category": "que-1",
+              "count": 1,
+              "severity": "error"
+            }
+          ],
+          "validatedBytesSha256": "ba851f59ca93795d79a3e4fa3f82c20892ac4a088c2c41b4bacaf4f0ef5f7972"
+        }
+      ],
+      "fhir": "4.0.1",
+      "http": false,
+      "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+      "packages": [
+        {
+          "name": "hl7.fhir.r4.core",
+          "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091",
+          "version": "4.0.1"
+        },
+        {
+          "name": "hl7.fhir.xver-extensions",
+          "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a",
+          "version": "0.1.0"
+        },
+        {
+          "name": "hl7.terminology.r4",
+          "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2",
+          "version": "6.2.0"
+        },
+        {
+          "name": "hl7.fhir.uv.extensions.r4",
+          "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a",
+          "version": "5.2.0"
+        },
+        {
+          "name": "hl7.terminology",
+          "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0",
+          "version": "6.2.0"
+        },
+        {
+          "name": "hl7.fhir.uv.extensions",
+          "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987",
+          "version": "5.2.0"
+        },
+        {
+          "name": "hl7.fhir.uv.extensions.r5",
+          "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c",
+          "version": "5.1.0"
+        },
+        {
+          "name": "hl7.terminology.r5",
+          "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894",
+          "version": "6.2.0"
+        }
+      ],
+      "terminologyServer": false,
+      "validator": {
+        "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37",
+        "version": "7.0.10"
+      }
+    }
+  },
+  "fileSha256": {
+    "1078.60.678.json": "18e711080a77a59f5e44384e10e354527c809853437af6280f88f9386bbc823c",
+    "1078.60.678.md": "ccbe50e4b420e4f92fa8140b5781e9a27040b61ac30d6f84d01b06ce57775f13",
+    "1078.60.678.trace.json": "ede55b6f196b92ec10429177f83d389986ac50869c1c89f6c63091f8b7dd67c0",
+    "1078.60.824.json": "9b4b303d5ebb79bc17e8b842c4355394ea9af843b6808d4d7b8bff6dc03167f7",
+    "1078.60.824.md": "ad95fe44f6eb7d35a74d09120432b6beb65cc302c290455f46f9e335c86a87bc",
+    "1078.60.824.trace.json": "f864b009253ace9488e8b9f799c84f6ad199d61d9b012be57176d4c4b84bf764",
+    "1078.60.848.json": "0020aaeb70c4d48b9ea1e06e6833a99277327bbd7e102ed0cd65a28e48b96d28",
+    "1078.60.848.md": "5abfbd748dd5837d03e25c554ec74f01fc6ae683cefbb83d70d121f6334a3bc7",
+    "1078.60.848.trace.json": "7ff1e60d69b89c34106afe190da5acb7a8a26baf3267c3073df14c69fc13bdb7",
+    "1078.60.859.json": "dda6f4910f9836d8f4883363fb431ee2c18ff73bbb90905f46936e21f60367cc",
+    "1078.60.859.md": "538e5087a6dc2e0e0bffd3468ee29695cedf940d2bc8bbb292acb29d2a823c31",
+    "1078.60.859.trace.json": "d4d8da5a3559b2439a1b961094b4b9a341d56508abe2dd66aff01c751c31b303",
+    "1078.60.865.json": "9e2b3dc98339602a6f983fddd4b7492dd97003ede71bbb718efd18e0a4a72954",
+    "1078.60.865.md": "a551bedfe31da4fd8b74ceec671ba0904dd43592d2049dbeb598983554d49154",
+    "1078.60.865.trace.json": "5b38292133e5fbed504dd3420a16eca8a4e1ff3d0f12b878bcd810b1af2c4514",
+    "1078.60.868.json": "772281f0bbfbe12a5c58a1f0380886bb62864720d5365d27a3a3903049b627b5",
+    "1078.60.868.md": "2c9be5c61c0fc963dbd919053499b816fe0e152b642bc30ed75cef854b6ad2e3",
+    "1078.60.868.trace.json": "7027d687c8f83a9079a4806f235cf16b6807f99b236680de3bbe4635541d3e46",
+    "1078.60.900.json": "96b963ec95702f13bc0eb3640d41d40502747b6ef631e7605d865fce730030a5",
+    "1078.60.900.md": "1d68444ec322e74945301615fa85d23195bf6ac64f9ee226b2bc94dd469edff6",
+    "1078.60.900.trace.json": "ade474dda7c13d0dfd3e3784f19dbcbb527a5f4de74c1443379cb2c0b2e35ef9",
+    "CodeSystem-383ee731df5a77827903d54c30f61ce27c8559d1c994a5b3af3e4f213d31d1a1.json": "974127dfd8ee967121102fb0298bae437e545100e4a2b2ee6a608f20ac855f58",
+    "CodeSystem-519ec7880a53724e871fe90c5b10ff07c3e137c7e98ce27c75c450125c52c18d.json": "e58a1f9dd76740874ddfef19499aec7a20f91e6a4c236e696973fa87fde2d93b",
+    "CodeSystem-5c6833fff3fa52f2e002f0a17e4db96e4e87a399e563215dd5ecc8a6abd0736b.json": "06b9fff28f99ec940ba693a3541d976db3806340218913e4a704de3fc3ab0acb",
+    "CodeSystem-c28c1939930bc27bab801ee68cd41726ba38040b47a074447eabf7ca310e0e9d.json": "8dadaaf5d8c4728ffd0d95149dc1fb9d25da28e63aa0835177b1b7f7e47a4358",
+    "Questionnaire-1078.60.824.json": "e202b749f3279539296909e83cf361dceb808d9201e1e527fac10c0c69077b60",
+    "Questionnaire-1078.60.848.json": "35e6e90b918e870c650658806c7bcd2557e3bec4225dbc5261899e3cad66abdc",
+    "Questionnaire-1078.60.859.json": "8e8585b519862083c58304e8ab0a401639ebcce8725bfd55e8cb972c08876ca8",
+    "Questionnaire-1078.60.865.json": "4ad37a72b64c8098b9c2a214204a61c411c683ecd6caaf1f7a2bef79780fea15",
+    "Questionnaire-1078.60.868.json": "4a0114df4b32ea0ad3b6580d44dc9a25d3d9b47989910ada2abd58347b2029a0",
+    "Questionnaire-1078.60.900.json": "4f5b11fc47dd14ad1ebb1f5e0d0d95d20472fe0b606807a2debbd88f3132afa5",
+    "README.md": "a8ea0a4f04f391ae57117a67f55f411a372e112bff12b675406c1170619dc615",
+    "review.json": "111bef098677c2a997e8671170ebd17034a86a917e9eb8dba2ad5bb58b6ce54b"
+  },
+  "originalReviewSha256": "111bef098677c2a997e8671170ebd17034a86a917e9eb8dba2ad5bb58b6ce54b",
+  "policy": "ckm-review-package/0.1.0",
+  "semanticEquivalence": "not-assessed",
+  "strictRefusals": 7
+}

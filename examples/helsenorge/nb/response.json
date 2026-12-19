@@ -1,0 +1,29 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "language": "nb",
+  "status": "in-progress",
+  "questionnaire": "https://example.org/fhir/Questionnaire/follow-up-nb|1.0.0",
+  "item": [
+    {
+      "linkId": "wt-491fb662ecedab3f566749ff996292f8",
+      "text": "Oppfølging etter konsultasjon",
+      "item": [
+        {
+          "linkId": "wt-5daf15ffe379815f357507be5b4c9ed9",
+          "text": "Kontaktønsker",
+          "item": [
+            {
+              "linkId": "wt-ea69e29f46f5699d325b5e6e23753c1d",
+              "text": "Ønsker du at vi kontakter deg?",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

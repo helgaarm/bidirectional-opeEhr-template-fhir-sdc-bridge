@@ -1,0 +1,9 @@
+{
+  "name": "bridge-comparison-typescript",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24 <25" },
+  "dependencies": { "fast-xml-parser": "5.12.1" }
+}

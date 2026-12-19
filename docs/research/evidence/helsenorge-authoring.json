@@ -1,0 +1,195 @@
+{
+  "checked": "2026-12-18",
+  "method": "GET https://helsenorge.atlassian.net/wiki/api/v2/pages/{id}?body-format=storage then hash the UTF-8 storage value",
+  "pages": [
+    {
+      "title": "Benyttede FHIR Ressurser i Skjemaløsningen",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1008369665",
+      "revision": 70,
+      "modified": "2026-12-17T14:07:41.829Z",
+      "storage_sha256": "7f2a2e048cad2f507cac86643b8aed6ab751679110af2a4e9cd6a103e569ec9d"
+    },
+    {
+      "title": "Innsending av skjemaoppgave fra aktør til Helsenorge",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1339424793",
+      "revision": 22,
+      "modified": "2024-10-30T06:46:10.304Z",
+      "storage_sha256": "e2499e81caf3cc6b3a9c54c8bec14de4467d3e04406c6a69c105d47343a3deea"
+    },
+    {
+      "title": "Sende skjemaoppgave og motta skjemasvar",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1758822401",
+      "revision": 21,
+      "modified": "2026-08-17T14:25:16.010Z",
+      "storage_sha256": "344da3cf143472a3da39bab46bc4bb45a14868a229f8f8d3915140bcfc63962f"
+    },
+    {
+      "title": "Integrasjon mellom annen/ekstern skjemautfyller og Helsenorge",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1758822429",
+      "revision": 25,
+      "modified": "2026-12-11T07:18:23.346Z",
+      "storage_sha256": "2a4cfc2b50eab789cfa1f5a61c41f9471bc6afb681bdcff9281b01a52a2eb43a"
+    },
+    {
+      "title": "Brukerveiledning",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1850015749",
+      "revision": 17,
+      "modified": "2026-05-12T12:34:58.951Z",
+      "storage_sha256": "4c8076ebf1ee4cb1ca4132723872cada7c39c3a8958754a20e1c425c2bbd1199"
+    },
+    {
+      "title": "Egenskaper for skjemaelementer (inkl. beriking, valideringer,  betinget visning og kontekstparameter)",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1852604458",
+      "revision": 15,
+      "modified": "2026-11-12T15:39:40.523Z",
+      "storage_sha256": "60dc9115abddbe9a2fb62b22df6a4e27bee35f8e2ca3a69ab496b39215fd95ad"
+    },
+    {
+      "title": "Skjemaelementer",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1852637226",
+      "revision": 8,
+      "modified": "2023-11-28T11:25:23.809Z",
+      "storage_sha256": "82004ca79c77ec6fc2c609ebe74c5b385218b5677a4aaf8ec18bb1f421c1b6b4"
+    },
+    {
+      "title": "Sidebar",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1852964877",
+      "revision": 1,
+      "modified": "2022-03-31T11:41:09.767Z",
+      "storage_sha256": "51fa98e22455e74f9a62318f15d913a5d2ee8c46f305e0f58ff999721097a5ed"
+    },
+    {
+      "title": "Skjemadetaljer og innstillinger",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1853194249",
+      "revision": 13,
+      "modified": "2026-11-12T15:39:17.234Z",
+      "storage_sha256": "359f89aca833c04bf7de56bd6e9d39ec640831e5ac14b068018146aeeed1d338"
+    },
+    {
+      "title": "Språkhåndtering",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1853784080",
+      "revision": 3,
+      "modified": "2024-04-29T10:04:56.518Z",
+      "storage_sha256": "fa67831077bc6dd9dd0ec0e85528be6f3f38f9cf45d05001d4604e8b73b9f91b"
+    },
+    {
+      "title": "Sjekkliste ved skjemautvikling (kvalitetssikring)",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2009890817",
+      "revision": 5,
+      "modified": "2026-02-05T09:00:11.686Z",
+      "storage_sha256": "5a62f82e1dd60462be946de3048adeee7898f327fda6b41c9e76440f02c6dce9"
+    },
+    {
+      "title": "Bygg skjema i Skjemabyggeren (structor)",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2028208133",
+      "revision": 10,
+      "modified": "2026-10-29T15:14:49.899Z",
+      "storage_sha256": "b99f05441e79b8cb0dd8e12199dc569d822d33e9e04d1d08ca1ec8f440fe696e"
+    },
+    {
+      "title": "SDF Questionnaire",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2045444105",
+      "revision": 7,
+      "modified": "2024-04-23T10:28:54.999Z",
+      "storage_sha256": "e8f7cad29819b7087ed939d1a6b060b717450b7d7ae3bef4d9b52e587b778c5d"
+    },
+    {
+      "title": "SDF QuestionnaireResponse",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051506267",
+      "revision": 2,
+      "modified": "2023-06-29T11:25:25.395Z",
+      "storage_sha256": "d0ca39c6c9a4b8aad4ae4785aa4d986f6c6c11071c70f29ba5db152bf2153cf8"
+    },
+    {
+      "title": "SDC ItemControl",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2051768325",
+      "revision": 3,
+      "modified": "2023-06-26T17:04:39.675Z",
+      "storage_sha256": "04f03e71a044079763510e375037ba4036f75144e9a3a27ff26cfd95c7010044"
+    },
+    {
+      "title": "Oppgave API",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2109734913",
+      "revision": 44,
+      "modified": "2026-07-31T11:58:18.682Z",
+      "storage_sha256": "994c2f22a794b0ea3557e8925dccfc72af6eecdccad57feebaaf31478fc67dd0"
+    },
+    {
+      "title": "Extensions",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/3080749059",
+      "revision": 20,
+      "modified": "2025-12-08T10:25:36.675Z",
+      "storage_sha256": "5cb62b2bd2db5dd963c67b9c2449b36690c2d28d2a582e45bf301e06b933b9ef"
+    },
+    {
+      "title": "Delskjema - bruk av maler i Skjemabygger",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/3976593410",
+      "revision": 5,
+      "modified": "2026-10-30T12:33:27.727Z",
+      "storage_sha256": "2b1541cd58e6234064141624b2121149aaeb56771e41bdf4a0e4c128fd572c5e"
+    },
+    {
+      "title": "FHIR Task - Oppgave",
+      "url": "https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/742948883",
+      "revision": 124,
+      "modified": "2026-12-15T12:39:38.987Z",
+      "storage_sha256": "3699279e3e8dc230ac90af15aba835f8fb1607c6e6e681f7d91332be303592b6"
+    }
+  ],
+  "repositories": [
+    {
+      "source": "helsenorge/structor",
+      "scope": "helsenorge-only",
+      "url": "https://github.com/helsenorge/structor/tree/d177a787cb1dd718094296f07e85e97526e3f55a",
+      "use": "Questionnaire import and export helpers"
+    },
+    {
+      "source": "helsenorge/refero",
+      "scope": "helsenorge-only",
+      "url": "https://github.com/helsenorge/refero/tree/97cbc4080996cc1a965c61c2f257305fe1ac1ce1",
+      "use": "Renderer source comparison for 26.0.14"
+    },
+    {
+      "source": "cistec-com/openEHR2FHIRquestionnaire",
+      "url": "https://github.com/cistec-com/openEHR2FHIRquestionnaire/tree/f801fa149005f1ac05c5ffe3ea809745510fc277",
+      "use": "FLAT conversion comparison, source only in this review"
+    },
+    {
+      "source": "helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge",
+      "url": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/2a5e621a45213c3d8b86d3c2c7b54ad7a35fd949",
+      "use": "Baseline fixtures and pre-revision bridge diagnostics"
+    },
+    {
+      "source": "helgaarm/fhir-preutfylling",
+      "url": "https://github.com/helgaarm/fhir-preutfylling/tree/084d49b57a1e2d5a749acc7c2487b9da15ef35c7",
+      "use": "Population example, source only"
+    },
+    {
+      "source": "helgaarm/skjemaoppgave-testklient",
+      "url": "https://github.com/helgaarm/skjemaoppgave-testklient/tree/c45c7ab359123d06dd2e5ca8d041402bc19675d3",
+      "scope": "helsenorge-only",
+      "commitDate": "2026-12-12",
+      "gitBlobs": {
+        "README.md": "855bae7313ede74fad0d92b5db813e4cf8512d21",
+        "docs/integrasjonsguide.md": "148cab7bb94dd3a7481c8e9407c6741f4da33525"
+      },
+      "use": "Shared Skjema sender example for catalogue Tasks and attached forms, source only"
+    },
+    {
+      "source": "helsenorge/skjemaoppgave-testklient",
+      "url": "https://github.com/helsenorge/skjemaoppgave-testklient/tree/33947de67626b06757f4023725d9d114bad2dbd6",
+      "scope": "helsenorge-only",
+      "commitDate": "2026-12-15",
+      "gitBlobs": {
+        "README.md": "3bff136977c2105c9d888a97c744f9477be24e43"
+      },
+      "use": "Helsenorge sender example and submission receipt, source only"
+    },
+    {
+      "source": "helgaarm/ekstern-skemaoppgave-testklient",
+      "scope": "helsenorge-only",
+      "url": "https://github.com/helgaarm/ekstern-skemaoppgave-testklient/tree/2e14bd32fe78a944d6e6fdea42beb2b510ee2eee",
+      "use": "External filler example, source only"
+    }
+  ]
+}

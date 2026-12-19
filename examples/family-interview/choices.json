@@ -1,0 +1,9 @@
+{
+  "policy": "family-interview/1.0.0",
+  "personal": "no",
+  "relatives": [
+    { "id": "a", "choice": "withheld" },
+    { "id": "b", "choice": "absent" },
+    { "id": "c", "choice": "no" }
+  ]
+}

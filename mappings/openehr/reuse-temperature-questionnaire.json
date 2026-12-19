@@ -1,0 +1,39 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "https://example.org/bridge/Questionnaire/temperature-log",
+  "version": "1.0.0",
+  "language": "en",
+  "title": "Temperature log",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "series",
+      "type": "group",
+      "repeats": true,
+      "text": "Temperature series",
+      "item": [
+        {
+          "linkId": "measurement",
+          "type": "group",
+          "repeats": true,
+          "text": "Individual measurement",
+          "item": [
+            {
+              "linkId": "reading",
+              "type": "quantity",
+              "required": true,
+              "text": "What was the measured body temperature?",
+              "code": [
+                {
+                  "system": "https://example.org/bridge/CodeSystem/body-temperature",
+                  "version": "v2",
+                  "code": "at0004"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

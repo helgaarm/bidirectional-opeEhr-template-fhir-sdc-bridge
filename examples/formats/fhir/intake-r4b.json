@@ -1,0 +1,44 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "intake-r4b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Questionnaire|4.3.0"
+    ]
+  },
+  "language": "en",
+  "url": "https://example.org/fhir/Questionnaire/intake-r4b",
+  "version": "2.0.0",
+  "title": "Planning your appointment",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "visit",
+      "text": "Your next visit",
+      "type": "group",
+      "required": true,
+      "item": [
+        {
+          "linkId": "interpreter",
+          "code": [
+            {
+              "system": "https://example.org/fhir/CodeSystem/visit",
+              "version": "1.2.0",
+              "code": "needs-interpreter",
+              "display": "Interpreter requested"
+            }
+          ],
+          "text": "Would you like an interpreter?",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "linkId": "questions",
+          "text": "What would you like to discuss?",
+          "type": "text",
+          "repeats": true
+        }
+      ]
+    }
+  ]
+}

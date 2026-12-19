@@ -1,0 +1,224 @@
+{
+  "reviewedUtc": "2026-12-18",
+  "use": "comparison",
+  "redistribution": "blocked",
+  "lockSha256": "32eee0adc09b1e7f7f3a6c9792650176201b0b1f2cf096a84f32feec14f18181",
+  "repository": "https://github.com/GinoCanessa/dotnet-openehr-sdk",
+  "sourceRevision": "ebd243ccbd0e7a4bdde12c522d1e1ee4377e3b0b",
+  "nugetFeed": "https://api.nuget.org/v3/index.json",
+  "signatureObservation": {
+    "tool": "dotnet nuget verify --all",
+    "sdk": "10.0.405",
+    "revocationMode": "offline",
+    "type": "Repository",
+    "certificateSha256": "1f4b311d9acc115c8dc8018b5a49e00fce6da8e2855f9f014ca6f34570bc482d",
+    "verifiedPackages": 9
+  },
+  "licenseFile": {
+    "source": "https://github.com/GinoCanessa/dotnet-openehr-sdk/blob/ebd243ccbd0e7a4bdde12c522d1e1ee4377e3b0b/LICENSE",
+    "spdx": "MIT",
+    "sha256": "08e33dd4cd3d32e6c88a5021aaa29e3c74c9d79fa8d5e85f99608b4f68920e14"
+  },
+  "packages": [
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Archetypes@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.archetypes/2026.623.26-beta.0/dotnetopenehr.archetypes.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "b63af1583beef7ba5825123cfcf87dbef17bb39c439fbbf30e26e48ca30d8dee",
+      "contentHash": "Hj+cFJBlNYxH5aELfnSGHqYAPs9KM3mZLK8/EJhIJOpd9MAzibNR5P0wYMfn5r9Sk8kwbsXU0mRbBHkfUyNukg==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Bmm@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.bmm/2026.623.26-beta.0/dotnetopenehr.bmm.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "451599c34be4b1fb7a734792ee6abb53f42f37d30fe7ace000abeebfffa1c30a",
+      "contentHash": "9KIu6OOWU589YRHozX7JPEBAFF4eTjYSyLFx3gIzUrowOpTUKEjrAQ58GRTT52+HItpSjP2TPqafHbQzoPLOCw==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Bmm.Rm@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.bmm.rm/2026.623.26-beta.0/dotnetopenehr.bmm.rm.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "0f26e4633b47d5d8cf05b6fa45912dbada4d3548bddbc4a609a1dbb9efc3c625",
+      "contentHash": "frqNmrVbBbRFif3MteS5wVoNg5Epa8BefAaK34NQw0tIG3CIpor7d/UKeo74gBSpxAs9S3BinWGAVwv4EQEkxw==",
+      "declaration": "MIT AND Apache-2.0",
+      "finding": "embedded"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Foundation@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.foundation/2026.623.26-beta.0/dotnetopenehr.foundation.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "bfb2510f594ba0de78614538540534ae83dcc299a4eb82cf97f050ad0bdebe51",
+      "contentHash": "+FlyXYADVgSNSA7kRPT0d/p6EdJrGCl7f5i8Q/OJtKHA0UpGoeemf26IJlWMtLDg2dT9mt3aUrR/4H6OEpcWdw==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Odin@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.odin/2026.623.26-beta.0/dotnetopenehr.odin.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "843874e3b2863a4dd4fb4c9309c0a279035fd4b4e017e403c97ecc123b8c81f6",
+      "contentHash": "OG8xV5VXJwdVQQtTgYm/nTMx9BYw3nt7LYN9W6GzQRcVTV1WRbLL3ornnN4Xqxy8wb+x/lkJNhK3z6p5uChcxg==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Rm@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.rm/2026.623.26-beta.0/dotnetopenehr.rm.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "6328aeb826119f9acc9020a20fff061c08d6d74b2bac2e615557a01749397abd",
+      "contentHash": "UscBrt2MNqhTjeGS/oUkYfF86Oy0HTzty+VQfQv2PCZalDkqdblkw3rfNufQUP3V7RBF31x0zqbNJ1xqDAPpmg==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Templates@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.templates/2026.623.26-beta.0/dotnetopenehr.templates.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "4e86387e06819981390e7dc5602ba7eb7e485294e548aa5c43afa2cec0903037",
+      "contentHash": "zFuhxwfpiCxnqjo3R5LaDoPv7xIjPGxvDQGh5MruB6izUMe/rSj5EAfRIDaIJHC/uEpNZstu75B2B63lNdGA2A==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Templates.Abstractions@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.templates.abstractions/2026.623.26-beta.0/dotnetopenehr.templates.abstractions.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "edc6fabbe8bc510946a265c891b20d465bc534f24ea346cfd50470e64a278da9",
+      "contentHash": "jYnQ4uHoXq9gM7JeQOJvuhzv0IYpyLBEnERnIvGE83WJ5CiXzVEjZmffxaih9vEM+c77FMzbMaTOs/rwRErVaA==",
+      "declaration": "MIT",
+      "finding": "notices"
+    },
+    {
+      "purl": "pkg:nuget/DotnetOpenEhr.Terminology@2026.623.26-beta.0",
+      "url": "https://api.nuget.org/v3-flatcontainer/dotnetopenehr.terminology/2026.623.26-beta.0/dotnetopenehr.terminology.2026.623.26-beta.0.nupkg",
+      "signedArchiveSha256": "8d6dc9e348f7c21d29d3320abf0e4f0c206ac998fd1760772fedfdd2d0227245",
+      "contentHash": "Lh7uB93bTlGrdUjLmxNbfEIXAn7cFPY7HTYBCU5LKa24vWQU+8WcHNzvr6SI/X1TmL90caSYI+KgKWib0QMBbA==",
+      "declaration": "MIT",
+      "finding": "conflict"
+    }
+  ],
+  "schemaResources": {
+    "sourceNotice": "https://github.com/GinoCanessa/dotnet-openehr-sdk/blob/ebd243ccbd0e7a4bdde12c522d1e1ee4377e3b0b/src/DotnetOpenEhr.Bmm.Rm/THIRD_PARTY_NOTICES.md",
+    "sourceNoticeGitBlob": "4cd88fec2b7058d46f1d5e424516903d9a0f8d0d",
+    "packagedNotice": true,
+    "schemaLicense": "https://github.com/openEHR/specifications-ITS-BMM/blob/0003c592b2a74d6b3af21b0b43b3cc0e5e0ddd3c/LICENSE",
+    "schemaLicenseGitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "schemaSpdx": "Apache-2.0",
+    "sourceDirectories": [
+      "https://github.com/openEHR/specifications-ITS-BMM/tree/0003c592b2a74d6b3af21b0b43b3cc0e5e0ddd3c/components/BASE/Release-1.2.0",
+      "https://github.com/openEHR/specifications-ITS-BMM/tree/0003c592b2a74d6b3af21b0b43b3cc0e5e0ddd3c/components/RM/Release-1.1.0"
+    ],
+    "files": {
+      "openehr_base_120.bmm": {
+        "size": 1706,
+        "gitBlob": "8046796f5644eb2f28fa9aef30979a7645c71cbb"
+      },
+      "openehr_base_base_types_120.bmm": {
+        "size": 5372,
+        "gitBlob": "2224ef09734e753f944663b8985b06d8bb1c7e66"
+      },
+      "openehr_base_foundation_types_120.bmm": {
+        "size": 8997,
+        "gitBlob": "a516a0d508290beacfdcb1e9d2d1b87d7a6cc5b2"
+      },
+      "openehr_base_resource_120.bmm": {
+        "size": 8464,
+        "gitBlob": "12b3e1d27fe22bcc006e779ddcfda77a0ed97ab9"
+      },
+      "openehr_rm_110.bmm": {
+        "size": 1809,
+        "gitBlob": "abad78f9d292c99a5f5625ed9a0d7fe19d39b901"
+      },
+      "openehr_rm_data_types_110.bmm": {
+        "size": 17956,
+        "gitBlob": "b6e0a376517ff750ffe315b7217e4dcb7d0f9c6c"
+      },
+      "openehr_rm_demographic_110.bmm": {
+        "size": 7455,
+        "gitBlob": "09210e6a2cac4a8ad7636fe6e2f8fbaf2bbb0faa"
+      },
+      "openehr_rm_ehr_110.bmm": {
+        "size": 13785,
+        "gitBlob": "4e022628803a9fe92f3ebdf28c3e399380b46d38"
+      },
+      "openehr_rm_ehr_extract_110.bmm": {
+        "size": 19748,
+        "gitBlob": "642901221c1b187c05f94cda0aadd88f421e530c"
+      },
+      "openehr_rm_structures_110.bmm": {
+        "size": 21257,
+        "gitBlob": "51f3e6b03ed4f7433f37ea970f1e7f51299204c3"
+      }
+    }
+  },
+  "terminologyResources": {
+    "disposition": "exclude-from-distribution-pending-rights-clarification",
+    "sourceNotice": "https://github.com/GinoCanessa/dotnet-openehr-sdk/blob/ebd243ccbd0e7a4bdde12c522d1e1ee4377e3b0b/src/DotnetOpenEhr.Terminology/THIRD_PARTY_NOTICES.md",
+    "sourceNoticeGitBlob": "c8b49d0a04bf47ecbaae27920a03eda59a70703e",
+    "packagedNotice": false,
+    "sourceNoticePackageExpression": "MIT AND Apache-2.0",
+    "declaredOrigin": "https://specifications.openehr.org/releases/TERM/Release-3.0.0/SupportTerminology.html",
+    "documentSha256": "640a021d24cf7e65c1c6c4a3676b7b40cf444b4b93794c360b0204afa0cdb282",
+    "documentSpdx": "CC-BY-ND-3.0",
+    "termRepositoryLicense": "https://github.com/openEHR/specifications-TERM/blob/d45ef3e21a05d3759101ae7bdb260e8193a3d0da/LICENSE",
+    "termRepositoryLicenseGitBlob": "604209a804632b6e5274005a22293976d07c3099",
+    "termRepositorySpdx": "CC-BY-SA-3.0",
+    "policy": "https://openehr.org/governance/",
+    "policySha256": "75153e13a53fc276e153c0ef2d3a2d55e5b2b206fa802a3cb0a0339297c0c216",
+    "sourceDirectory": "https://github.com/GinoCanessa/dotnet-openehr-sdk/tree/ebd243ccbd0e7a4bdde12c522d1e1ee4377e3b0b/src/DotnetOpenEhr.Terminology/Groups",
+    "files": {
+      "attestation_reason.json": {
+        "size": 272,
+        "gitBlob": "3a17bef609b074d0ff0b19aa361baf67f39622f6"
+      },
+      "audit_change_type.json": {
+        "size": 968,
+        "gitBlob": "55ca9d25e50571a96596671f649f54bd9e0611c1"
+      },
+      "composition_category.json": {
+        "size": 460,
+        "gitBlob": "bdb514cf6663e29ff90d8f023d897addace00c73"
+      },
+      "event_math_function.json": {
+        "size": 1086,
+        "gitBlob": "31e6f0b727a0159220a16bf95568d5bf69adef8e"
+      },
+      "instruction_states.json": {
+        "size": 1024,
+        "gitBlob": "9fbd195a687c04d9fe544bd4356f97028b45aa19"
+      },
+      "instruction_transitions.json": {
+        "size": 2024,
+        "gitBlob": "7bc48748e0dcd9298ae780ca53c79f0a00736ad5"
+      },
+      "null_flavours.json": {
+        "size": 470,
+        "gitBlob": "b9163905667318e7d3b3217b6eb43d91bcb01082"
+      },
+      "participation_function.json": {
+        "size": 186,
+        "gitBlob": "e332b7dc1c2568fdbccd672c78cece5ab0a19d95"
+      },
+      "participation_mode.json": {
+        "size": 4092,
+        "gitBlob": "1f563bd6e46d28d46741e2a90d67d696706d03fa"
+      },
+      "property.json": {
+        "size": 9170,
+        "gitBlob": "c293e39717b86e22a318f2b3464156f4a52f69bf"
+      },
+      "setting.json": {
+        "size": 2852,
+        "gitBlob": "2a3009db23b58835db6ce52d0b7d12ea10e9635e"
+      },
+      "subject_relationship.json": {
+        "size": 3682,
+        "gitBlob": "4f31d4cfc28c23c2af1581cfddaa630b10b3f72b"
+      },
+      "term_mapping_purpose.json": {
+        "size": 404,
+        "gitBlob": "77c2c31cd0a7e5ad3b9bb891f24fe883fae5f777"
+      },
+      "version_lifecycle_state.json": {
+        "size": 570,
+        "gitBlob": "095fa2dbee7e74980a0bf511078d8e8c5dddf6da"
+      }
+    }
+  }
+}

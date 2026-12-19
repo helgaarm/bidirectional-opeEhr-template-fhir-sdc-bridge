@@ -1,0 +1,25 @@
+{
+  "id": "web-template-r4",
+  "version": "0.1.0",
+  "status": "experimental-engineering-policy",
+  "source": {"format": "openEHR-WebTemplate", "version": "2.3"},
+  "target": {"format": "FHIR-Questionnaire", "version": "4.0.1"},
+  "scope": "Draft form projection through linked canonical clinical and form models",
+  "clinicalApproval": "not-granted",
+  "rules": [
+    {"id": "wt-rm-incomplete", "classification": "metadata", "rule": "Web Template is a partial projection; strict clinical conversion is blocked."},
+    {"id": "group", "classification": "structural", "rule": "Supported nonempty clinical structures become form groups with original structure retained in the canonical model; storage semantics are not encoded in FHIR."},
+    {"id": "text", "classification": "conditional", "rule": "Unconstrained DV_TEXT with a TEXT input becomes a multi-line text question; surrounding RM semantics remain unresolved."},
+    {"id": "boolean", "classification": "conditional", "rule": "Only an unrestricted BOOLEAN input becomes boolean; lists and defaults are not silently discarded."},
+    {"id": "count", "classification": "approximate", "rule": "Unconstrained INTEGER input may project to R4 integer; narrower signed 32-bit target domain is reported."},
+    {"id": "quantity", "classification": "conditional", "rule": "Recognized closed per-unit constraints are preserved in the canonical model; a quantity question alone does not enforce units, bounds or precision."},
+    {"id": "occurrences", "classification": "metadata", "rule": "WT counts are retained separately. Question required is false because WT counts do not prove RM value existence. Repeats cannot preserve occurrence identity or exact bounds."},
+    {"id": "context", "classification": "external", "rule": "Context, dependencies, unknown syntax and their descendants are retained but omitted from the form projection."},
+    {"id": "terminology", "classification": "external", "rule": "Unverified terminology stays unresolved; no code-system URL or clinical concept is inferred."}
+  ],
+  "strict": "No Questionnaire is emitted if any loss or unresolved meaning remains.",
+  "extended": "Emit only a review-required draft with canonical source constructs, manifest and losses; no conformance or semantic equivalence claim.",
+  "validation": "Independent HL7 R4 validation is external and its evidence does not replace clinical review.",
+  "evidence": "docs/mappings/web-template-r4.md",
+  "implementation": "core/src/main/java/org/openehr/bridge/"
+}

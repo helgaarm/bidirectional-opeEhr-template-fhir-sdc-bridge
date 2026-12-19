@@ -1,0 +1,719 @@
+{
+  "schemaVersion": "0.1.0",
+  "engineVersion": "0.1.0",
+  "conversionId": "assessment-51fb65cef9ae27f2ec652cc2",
+  "date": "2026-12-18",
+  "modelId": "temperature-example",
+  "modelVersion": "0.1.0",
+  "modelSha256": "6560824e25b85f710e6826933ad78bd8399d341021363a31583bf5afe2d814db",
+  "registryId": "demo-registry",
+  "registryVersion": "0.1.0",
+  "registrySha256": "40bb182130bcd83078532e2541d5724fd6eec23c0b8e8929699f4ff8ea59040f",
+  "targetStandardVersion": "4.0.1",
+  "direction": "forward",
+  "mode": "strict",
+  "ledger": [
+    {
+      "sourceId": "measurement",
+      "property": "archetypeId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "measurement",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "measurement",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "measurement",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "measurement",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "history",
+      "property": "attribute",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "history",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "history",
+      "property": "parentId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "history",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "history",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "history",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "attribute",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "cardinality",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "existence",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "occurrences",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "parentId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event-data",
+      "property": "attribute",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event-data",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event-data",
+      "property": "parentId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event-data",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event-data",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "event-data",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "attribute",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "nodeId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "parentId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "reading",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "attribute",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "constructIds",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "id",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "parentId",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "quantity",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "rmClass",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "semantics",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "amount",
+      "property": "sourceRefs",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": false,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "vendor-precision",
+      "property": "constructs",
+      "classification": "metadata",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "needs-subject",
+      "property": "context",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "needs-event-time",
+      "property": "context",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    },
+    {
+      "sourceId": "needs-occurrence",
+      "property": "context",
+      "classification": "unsupported",
+      "targetIds": [],
+      "required": true,
+      "structural": false,
+      "semantic": false
+    }
+  ],
+  "losses": [
+    {
+      "sourceId": "measurement",
+      "property": "archetypeId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "measurement",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "measurement",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "measurement",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "measurement",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "history",
+      "property": "attribute",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "history",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "history",
+      "property": "parentId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "history",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "history",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "history",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "event",
+      "property": "attribute",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "cardinality",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "existence",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "occurrences",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "parentId",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "event-data",
+      "property": "attribute",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "event-data",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "event-data",
+      "property": "parentId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "event-data",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "event-data",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "event-data",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "attribute",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "nodeId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "parentId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "reading",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "attribute",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "constructIds",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "id",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "parentId",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "quantity",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "rmClass",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "semantics",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "amount",
+      "property": "sourceRefs",
+      "code": "NOT_CONVERTED",
+      "severity": "warning"
+    },
+    {
+      "sourceId": "vendor-precision",
+      "property": "constructs",
+      "code": "PRESERVED_ONLY",
+      "severity": "error"
+    },
+    {
+      "sourceId": "needs-subject",
+      "property": "context",
+      "code": "NOT_IMPLEMENTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "needs-event-time",
+      "property": "context",
+      "code": "NOT_IMPLEMENTED",
+      "severity": "error"
+    },
+    {
+      "sourceId": "needs-occurrence",
+      "property": "context",
+      "code": "NOT_IMPLEMENTED",
+      "severity": "error"
+    }
+  ],
+  "coverage": {
+    "structural": {
+      "total": 45,
+      "covered": 0
+    },
+    "semantic": {
+      "status": "not-assessed",
+      "total": 45,
+      "covered": 0
+    }
+  },
+  "status": "blocked",
+  "validation": [
+    {
+      "scope": "target",
+      "tool": "bridge-milestone1",
+      "version": "0.1.0",
+      "status": "not-run",
+      "evidence": [],
+      "reason": "No target conversion is implemented in Milestone 1"
+    }
+  ],
+  "behaviour": "not-assessed",
+  "presentation": "not-assessed",
+  "reconstruction": "not-assessed"
+}

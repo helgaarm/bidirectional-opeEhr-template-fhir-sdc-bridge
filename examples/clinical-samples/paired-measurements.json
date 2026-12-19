@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "0.3.0",
+  "modelId": "paired-measurements",
+  "modelVersion": "2.0.0",
+  "clinicalSha256": "c3baf148fc8f7d48683eb13a30b87173cbb0a22b195d995a8c22d1165c25ae88",
+  "occurrences": [
+    {
+      "id": "reading-a",
+      "clinicalId": "reading",
+      "collectionPresent": true,
+      "context": {
+        "eventId": "measure-a",
+        "subjectId": "synthetic-one",
+        "subjectRole": "patient",
+        "effective": {
+          "at": "2024-10-27T02:30+02:00"
+        },
+        "recorded": {
+          "at": "2024-10-27T03:00:00+01:00"
+        },
+        "performer": "observer",
+        "encounter": "session",
+        "protocol": "demo-protocol",
+        "state": "rest",
+        "provenance": "record-a"
+      }
+    },
+    {
+      "id": "weight-a",
+      "clinicalId": "mass",
+      "parentId": "reading-a",
+      "quantity": {
+        "system": "http://unitsofmeasure.org",
+        "version": "2.2",
+        "code": "kg",
+        "magnitude": "72.500"
+      }
+    },
+    {
+      "id": "reading-b",
+      "clinicalId": "reading",
+      "collectionPresent": true,
+      "context": {
+        "eventId": "measure-b",
+        "subjectId": "synthetic-one",
+        "subjectRole": "patient",
+        "effective": {
+          "at": "2024-10-27T02:30+01:00"
+        },
+        "recorded": {
+          "at": "2024-10-27T03:00:01+01:00"
+        },
+        "performer": "observer",
+        "encounter": "session",
+        "protocol": "demo-protocol",
+        "state": "rest",
+        "provenance": "record-b"
+      }
+    },
+    {
+      "id": "weight-b",
+      "clinicalId": "mass",
+      "parentId": "reading-b",
+      "quantity": {
+        "system": "http://unitsofmeasure.org",
+        "version": "2.2",
+        "code": "g",
+        "magnitude": "72540"
+      }
+    },
+    {
+      "id": "reading-c",
+      "clinicalId": "reading",
+      "collectionPresent": true,
+      "context": {
+        "eventId": "measure-c",
+        "subjectId": "synthetic-one",
+        "subjectRole": "patient",
+        "effective": {
+          "at": "2024-10-27T02:35+01:00"
+        },
+        "recorded": {
+          "at": "2024-10-27T03:00:02+01:00"
+        },
+        "performer": "observer",
+        "encounter": "session",
+        "protocol": "demo-protocol",
+        "state": "rest",
+        "provenance": "record-c"
+      }
+    },
+    {
+      "id": "weight-c",
+      "clinicalId": "mass",
+      "parentId": "reading-c",
+      "absentReason": {
+        "system": "urn:example:synthetic-absence",
+        "version": "1",
+        "code": "unknown"
+      }
+    }
+  ]
+}

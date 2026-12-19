@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": "absence-execution/1.0.0",
+  "definitionSha256": "36527a723da9915493cce8ca75354da162368cb0249094f70544833db7a2ae0e",
+  "sampleSha256": "af3b4e05854893ac0f9181aad7da36a18f9453ff74918df745e1d91ba6116998",
+  "indexSubjectId": "index",
+  "composerName": "Synthetic recorder",
+  "language": "en",
+  "territory": "NO",
+  "categoryCode": "433",
+  "category": "event",
+  "settingCode": "238",
+  "setting": "other care",
+  "startTime": "2026-12-18T10:00:00+01:00",
+  "rmVersion": "1.1.0",
+  "subjectRole": "PARTY_SELF",
+  "encoding": "UTF-8"
+}

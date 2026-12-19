@@ -1,0 +1,98 @@
+{
+  "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
+  "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+  "lxml": "6.1.1",
+  "libxml2": "2.14.6",
+  "webTemplatePair": "template-id-root-temperature-path-and-unit-checks-passed",
+  "cases": [
+    {
+      "id": "01-temperature",
+      "inputSha256": "436908c8bd7a8d8320d55aaffe5bbb9b4bdefd22230ee211ad17c7e2bac6b681",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 4
+    },
+    {
+      "id": "02-synthetic",
+      "inputSha256": "9f18614bb816cfae996dfef9907bd5b7d5651a6de5f86b72d4e38d903f4c4caa",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 4
+    },
+    {
+      "id": "03-finite",
+      "inputSha256": "7286b0fc7dcf6e179eceb3f7d95f522cc38ef75a604d5f68777ce7138b69cb4b",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 4
+    },
+    {
+      "id": "04-units",
+      "inputSha256": "93ce4fa9a55a9268c96ff23d7ce10a66c7265dfdaa5e0c9a84bbdf4aeb52cc8e",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 4
+    },
+    {
+      "id": "05-optional",
+      "inputSha256": "96ce16f6478729742e46739e2f6dda21b198f66925ccc257b42005f409f9173b",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 4
+    },
+    {
+      "id": "06-codes",
+      "inputSha256": "2d935b79aac60e60d21ecc65b373b85cba9430337961d6d78fc9d38eb2534847",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 5
+    },
+    {
+      "id": "07-missing-id",
+      "inputSha256": "87b48be89e8b9332ab5d076cad358e87ff2522f7436dd9c9ec6efe80f984dafa",
+      "xml": "well-formed",
+      "xsd": "invalid",
+      "errors": [
+        "SCHEMAV_ELEMENT_CONTENT"
+      ]
+    },
+    {
+      "id": "08-wrong-namespace",
+      "inputSha256": "e5c9a41e6b97f7ac3003e9079013c5902ce11e2324fab1b484e67769e70566c5",
+      "xml": "well-formed",
+      "xsd": "invalid",
+      "errors": [
+        "SCHEMAV_CVC_ELT_1"
+      ]
+    },
+    {
+      "id": "09-malformed",
+      "inputSha256": "4fd13b76152d90a1af27bb0ee6e4cde2a18d630cd0ad9ac51058d53ceb2e2487",
+      "xml": "malformed",
+      "xsd": "not-run"
+    },
+    {
+      "id": "10-doctype",
+      "inputSha256": "a7d1ea3edab89d531bdc5c31c714ebfea6f5027ff5572cd75098eca6098c5499",
+      "xml": "doctype-blocked",
+      "xsd": "not-run"
+    },
+    {
+      "id": "11-unknown-type",
+      "inputSha256": "287cc74ef2b102b2b1d4946b6edd0e9bfa069c8b07685708a38c51b8b68ee518",
+      "xml": "well-formed",
+      "xsd": "invalid",
+      "errors": [
+        "SCHEMAV_CVC_ELT_4_2",
+        "SCHEMAV_CVC_TYPE_2"
+      ]
+    },
+    {
+      "id": "12-no-description",
+      "inputSha256": "e0a34d266a33c4dcb9fe88736c09c636033ec24620f36d977df09a13a66e16b7",
+      "xml": "well-formed",
+      "xsd": "valid",
+      "probes": 4
+    }
+  ]
+}

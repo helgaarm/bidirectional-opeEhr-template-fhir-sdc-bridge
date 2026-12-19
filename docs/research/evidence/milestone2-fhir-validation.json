@@ -1,0 +1,160 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "packages": [
+    {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+    },
+    {
+      "name": "hl7.fhir.xver-extensions",
+      "version": "0.1.0",
+      "sha256": "f3bb9fa2083402e88a02b41f433655274e8a1cca563211c8f7ba6fd0badf537a"
+    },
+    {
+      "name": "hl7.terminology.r4",
+      "version": "6.2.0",
+      "sha256": "79404c9cc95491fc0155627cd039c401a6eb4748175328131e91b709a41300e2"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r4",
+      "version": "5.2.0",
+      "sha256": "b406e75575f05676559d0759770c5939d023ee72fb2ef38e0b3259328487720a"
+    },
+    {
+      "name": "hl7.terminology",
+      "version": "6.2.0",
+      "sha256": "33812712a778100539b4f848a1d62c2a8e05357b550332ae8001eee56b34fde0"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions",
+      "version": "5.2.0",
+      "sha256": "98624befeea2aee003393f95a4b718c6c28a9f8bf0f11d7e568509c56c278987"
+    },
+    {
+      "name": "hl7.fhir.uv.extensions.r5",
+      "version": "5.1.0",
+      "sha256": "493de27b4081903a69e182e29e6d30a19390c27d168c9fca95fbb04c1898292c"
+    },
+    {
+      "name": "hl7.terminology.r5",
+      "version": "6.2.0",
+      "sha256": "4b492a0721d96f8c848142b581b1c87b58d427c358ec4b04be059d1b13d0d894"
+    }
+  ],
+  "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+  "fhir": "4.0.1",
+  "http": false,
+  "terminologyServer": false,
+  "allowExampleUrls": true,
+  "cases": [
+    {
+      "case": "input-1",
+      "validatedBytesSha256": "dab2cbb84e4cbdb134c025126c8a5722e8c4d50e295043a8989042b62d5babb4",
+      "inputSha256": "1a375e4cf0feb18911d385211ffefbcee8d7434dc94d673cad948e0dc0879b8f",
+      "declaredSourceSha256": "a1b8ae5dd95b4a366abf7a3471c44db91c2d797d02431df2bbe78839bc9d32cf",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-2",
+      "validatedBytesSha256": "60fb00dfa151698ef9eee6804fce6a5c7b67a282868f5a881b1e43ff0df8789d",
+      "inputSha256": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3",
+      "declaredSourceSha256": "c95abe5710e003ec4dbe976f20e8a84752fea72bca59c9338e25c64b0f8cc308",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "input-3",
+      "validatedBytesSha256": "4648011847cd01782ad43177c6dfd36cf8ac5d9e3a56d510800d6dce1bcd5c78",
+      "inputSha256": "56975f6ef97367c1598741e433119bd145be14c7b286b8cd17ca17793ad9fd2d",
+      "declaredSourceSha256": "d14c4b011bdee846c5a5da173a7746e580c701a01b626af4a01866d12c690cef",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "duplicate-link",
+      "validatedBytesSha256": "2ae058ded34fc9fe58911b40e9a9017acb9d66836feb9d8d3bdeab84685718c4",
+      "expectedError": "que-2",
+      "expectedExpression": "Questionnaire",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "que-2",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "empty-group",
+      "validatedBytesSha256": "04bf6d0c4a301dba9ab09eb41ef2b9ce6138b50129479e8bafd388ede0a6e23d",
+      "expectedError": "que-1",
+      "expectedExpression": "Questionnaire.item[0]",
+      "matchedExpectation": true,
+      "messages": [
+        {
+          "severity": "error",
+          "category": "que-1",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "dom-6",
+          "count": 1
+        },
+        {
+          "severity": "warning",
+          "category": "language-terminology-warning",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

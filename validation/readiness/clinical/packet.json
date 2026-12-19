@@ -1,0 +1,243 @@
+{
+  "sources": {
+    "measurements": {
+      "file": "examples/data/measurements/questionnaire.json",
+      "sha256": "8bfaf4238cd722a54966fe927afa9f58a13ca57c28c1b8291a447c8c825aa307"
+    },
+    "measurementMapping": {
+      "file": "examples/data/measurements/mapping.json",
+      "sha256": "a85e8add528042e900ec4cd0ec730a5682db7f0f4d3d6f29ee9837d1be29d18c"
+    },
+    "measurementTemplate": {
+      "file": "examples/data/measurements/model.json",
+      "sha256": "4f523d608355195ab59976f62c504eb61c5953d7cc0f01aad0ae875c2333b86f",
+      "extract": "/opt/xml",
+      "extractSha256": "70823489ca71bf23d2f3edf38cd949a3cde9544f8e8c8834f239fb92150c1e3f"
+    },
+    "context": {
+      "file": "examples/data/measurements/context.json",
+      "sha256": "5bb0dafa9deaba598119641bbacbfa31b7fa1b2f26a59fcb58c3ffdc13d3f4b1"
+    },
+    "composition": {
+      "file": "examples/data/measurements/composition.json",
+      "sha256": "fcf45cd72cb3241451c5f020e154ce0c3e2aa3eb93c778dce0ca6533c7aac637"
+    },
+    "response": {
+      "file": "examples/data/measurements/response.json",
+      "sha256": "cab43024fa22989ba9c202c1d0d86927d59780771bcf2d3141ab5c86d40e463a"
+    },
+    "population": {
+      "file": "examples/sdc/population/measurements/request.json",
+      "sha256": "19849bd8001d2dcbec21e4f1598b2112ae8f90b35f07fb7a7635d194edec1a43"
+    },
+    "submission": {
+      "file": "examples/sdc/population/measurements/submit.json",
+      "sha256": "b6929ce853eaf365003355553e499a09223c4525e5ed2db0915f9dcb1f11a034"
+    },
+    "medicines": {
+      "file": "examples/reverse/inputs/medication-intake.json",
+      "sha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb"
+    },
+    "medicineMapping": {
+      "file": "examples/data/medicines/mapping.json",
+      "sha256": "0c2c2b3de80e67efab3f11b7a9cda2bb07512ba2ba8f297ffa17660549e2f5c1"
+    },
+    "medicineTemplate": {
+      "file": "examples/reverse/generated-intake.json",
+      "sha256": "b833e687478b67da49fb97a7f8f54d0ac37821f42f60dbf166a747c4121022e4",
+      "extract": "/opt/xml",
+      "extractSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e"
+    },
+    "medicineSubmission": {
+      "file": "examples/sdc/population/medicines/submit.json",
+      "sha256": "60ffc4df0ea440a63a354f31d0f536ed43433a62dbc83a75f83e9576329178a4"
+    },
+    "history": {
+      "file": "examples/semantic/history/questionnaire.json",
+      "sha256": "4a53a62c464291d45db504a579a7a3cf6cd842e76e496892ef485a35d635468d"
+    },
+    "catalog": {
+      "file": "examples/semantic/history/catalog.json",
+      "sha256": "b312801e7452fbe709e965e9476f81dba9b446997191156b09b4a3c54b73de7d"
+    },
+    "personal": {
+      "file": "examples/semantic/history/personal.json",
+      "sha256": "a9a0e8d7b5b4356c1e5371d435043d50139f78dbefe5899270b2692ecd11daaf"
+    },
+    "family": {
+      "file": "examples/semantic/history/family.json",
+      "sha256": "643d987495792bf335ce33b4bd77d59f356e422f1292de21826b2b4f4e0d153b"
+    }
+  },
+  "variants": {
+    "context1": {
+      "from": "context",
+      "sha256": "aae42afeac6f4edbc4e0a1ff392f166804329d22fe63c9e3d191825cb97b6c22"
+    },
+    "context2": {
+      "from": "context",
+      "sha256": "8727f01168d5931d7be90e34c84c1c5ad96949d099b7e8b80a46781c7eff91f6"
+    },
+    "context3": {
+      "from": "context",
+      "sha256": "84e2c1d1686aada19dbbe2368c5df6db3a01a9bf930fa41933e9cb7d99ddff04"
+    },
+    "submission1": {
+      "from": "submission",
+      "sha256": "7a76e80d5922879b8569df71d6f591cec738318e0080c6b25d5a4c29c1881880"
+    },
+    "population1": {
+      "from": "population",
+      "sha256": "47f0222cdf7aa56db27be50d28497345c2984105e3c4bf494bfaed66d6d759df"
+    },
+    "medicineSubmission1": {
+      "from": "medicineSubmission",
+      "sha256": "555a66d80adb0c0cd5addd9331df49e3a09879171921569ac37011b549513749"
+    },
+    "history1": {
+      "from": "history",
+      "sha256": "d1a61ffa4026dbc919c452c16fff4d2485832458861fddf5122d5c4c2291cc1b"
+    },
+    "history2": {
+      "from": "history",
+      "sha256": "7dd5e2b96aa73709e5e3acc427cb97be3a578476c4ee37d2832ca98eebdbc9f3"
+    }
+  },
+  "scenarios": {
+    "G3.1": {
+      "direction": "Composition to QuestionnaireResponse",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "composition",
+        "context1"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G3.2": {
+      "direction": "QuestionnaireResponse to Composition",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "response",
+        "context1"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G3.3": {
+      "direction": "QuestionnaireResponse to Composition",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "response",
+        "context2"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G3.4": {
+      "direction": "Composition to QuestionnaireResponse",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "composition",
+        "context2"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G3.5": {
+      "direction": "QuestionnaireResponse to Composition",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "response",
+        "context3"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G4.1": {
+      "direction": "SDC populate",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "population"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G4.2": {
+      "direction": "SDC compose",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "submission"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G4.3": {
+      "direction": "SDC compose",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "submission1"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G4.4": {
+      "direction": "SDC populate",
+      "inputs": [
+        "measurements",
+        "measurementMapping",
+        "measurementTemplate",
+        "population1"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G5.1": {
+      "direction": "SDC compose",
+      "inputs": [
+        "medicines",
+        "medicineMapping",
+        "medicineTemplate",
+        "medicineSubmission1"
+      ],
+      "runDate": "2026-12-18"
+    },
+    "G8.1": {
+      "direction": "Questionnaire to Web Template discovery",
+      "inputs": [
+        "history",
+        "catalog",
+        "personal",
+        "family"
+      ],
+      "conceptMap": null
+    },
+    "G8.2": {
+      "direction": "Questionnaire to Web Template discovery",
+      "inputs": [
+        "history1",
+        "catalog",
+        "personal",
+        "family"
+      ],
+      "conceptMap": null
+    },
+    "G8.3": {
+      "direction": "Questionnaire to Web Template discovery",
+      "inputs": [
+        "history2",
+        "catalog",
+        "personal",
+        "family"
+      ],
+      "conceptMap": null
+    }
+  }
+}

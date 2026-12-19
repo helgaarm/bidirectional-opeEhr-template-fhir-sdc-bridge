@@ -1,0 +1,338 @@
+{
+  "sdcVersion": "4.0.0",
+  "population": {
+    "sdcVersion": "4.0.0",
+    "case": "medicines",
+    "launch": {
+      "subject": "Patient/synthetic-1",
+      "authored": "2026-12-18T10:15:00+01:00"
+    },
+    "policy": {
+      "maxAgeHours": 48,
+      "stale": "exclude",
+      "conflict": "reject",
+      "fields": {
+        "current-use": "editable",
+        "medication-name": "read-only",
+        "medication-notes": "when-absent",
+        "follow-up": "editable"
+      }
+    },
+    "contexts": {
+      "snapshot-1": {
+        "subject": "Patient/synthetic-1",
+        "authored": "2026-12-17T10:30:00+01:00",
+        "status": "completed",
+        "composerName": "Synthetic recorder",
+        "language": "en",
+        "territory": "NO",
+        "categoryCode": "433",
+        "category": "event",
+        "settingCode": "238",
+        "setting": "other care",
+        "startTime": "2026-12-17T10:00:00+01:00",
+        "rmVersion": "1.1.0",
+        "subjectRole": "PARTY_SELF",
+        "encoding": "UTF-8"
+      }
+    },
+    "source": {
+      "records": [
+        {
+          "id": "snapshot-1",
+          "composition": {
+            "_type": "COMPOSITION",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Medicines you take"
+            },
+            "archetype_node_id": "openEHR-EHR-COMPOSITION.bridge_draft_6ce605cf090dac92.v0",
+            "archetype_details": {
+              "_type": "ARCHETYPED",
+              "archetype_id": {
+                "_type": "ARCHETYPE_ID",
+                "value": "openEHR-EHR-COMPOSITION.bridge_draft_6ce605cf090dac92.v0"
+              },
+              "template_id": {
+                "_type": "TEMPLATE_ID",
+                "value": "bridge-draft-6ce605cf090dac92.v0"
+              },
+              "rm_version": "1.1.0"
+            },
+            "language": {
+              "_type": "CODE_PHRASE",
+              "terminology_id": {
+                "_type": "TERMINOLOGY_ID",
+                "value": "ISO_639-1"
+              },
+              "code_string": "en"
+            },
+            "territory": {
+              "_type": "CODE_PHRASE",
+              "terminology_id": {
+                "_type": "TERMINOLOGY_ID",
+                "value": "ISO_3166-1"
+              },
+              "code_string": "NO"
+            },
+            "category": {
+              "_type": "DV_CODED_TEXT",
+              "value": "event",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "openehr"
+                },
+                "code_string": "433"
+              }
+            },
+            "composer": {
+              "_type": "PARTY_IDENTIFIED",
+              "name": "Synthetic recorder"
+            },
+            "context": {
+              "_type": "EVENT_CONTEXT",
+              "start_time": {
+                "_type": "DV_DATE_TIME",
+                "value": "2026-12-17T10:00:00+01:00"
+              },
+              "setting": {
+                "_type": "DV_CODED_TEXT",
+                "value": "other care",
+                "defining_code": {
+                  "_type": "CODE_PHRASE",
+                  "terminology_id": {
+                    "_type": "TERMINOLOGY_ID",
+                    "value": "openehr"
+                  },
+                  "code_string": "238"
+                }
+              }
+            },
+            "content": [
+              {
+                "_type": "EVALUATION",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Questionnaire responses"
+                },
+                "archetype_node_id": "openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0",
+                "archetype_details": {
+                  "_type": "ARCHETYPED",
+                  "archetype_id": {
+                    "_type": "ARCHETYPE_ID",
+                    "value": "openEHR-EHR-EVALUATION.bridge_draft_6ce605cf090dac92.v0"
+                  },
+                  "rm_version": "1.1.0"
+                },
+                "language": {
+                  "_type": "CODE_PHRASE",
+                  "terminology_id": {
+                    "_type": "TERMINOLOGY_ID",
+                    "value": "ISO_639-1"
+                  },
+                  "code_string": "en"
+                },
+                "encoding": {
+                  "_type": "CODE_PHRASE",
+                  "terminology_id": {
+                    "_type": "TERMINOLOGY_ID",
+                    "value": "IANA_character-sets"
+                  },
+                  "code_string": "UTF-8"
+                },
+                "subject": {
+                  "_type": "PARTY_SELF"
+                },
+                "data": {
+                  "_type": "ITEM_TREE",
+                  "name": {
+                    "_type": "DV_TEXT",
+                    "value": "Answers"
+                  },
+                  "archetype_node_id": "at0001",
+                  "items": [
+                    {
+                      "_type": "CLUSTER",
+                      "name": {
+                        "_type": "DV_TEXT",
+                        "value": "Current medicines"
+                      },
+                      "archetype_node_id": "at0002",
+                      "items": [
+                        {
+                          "_type": "ELEMENT",
+                          "name": {
+                            "_type": "DV_TEXT",
+                            "value": "Are you taking any medicines now?"
+                          },
+                          "archetype_node_id": "at0003",
+                          "value": {
+                            "_type": "DV_BOOLEAN",
+                            "value": true
+                          }
+                        },
+                        {
+                          "_type": "CLUSTER",
+                          "name": {
+                            "_type": "DV_TEXT",
+                            "value": "Details for one medicine"
+                          },
+                          "archetype_node_id": "at0004",
+                          "items": [
+                            {
+                              "_type": "ELEMENT",
+                              "name": {
+                                "_type": "DV_TEXT",
+                                "value": "What is the name on the label?"
+                              },
+                              "archetype_node_id": "at0005",
+                              "value": {
+                                "_type": "DV_TEXT",
+                                "value": "Training product A"
+                              }
+                            },
+                            {
+                              "_type": "ELEMENT",
+                              "name": {
+                                "_type": "DV_TEXT",
+                                "value": "How do you take this medicine?"
+                              },
+                              "archetype_node_id": "at0006",
+                              "value": {
+                                "_type": "DV_TEXT",
+                                "value": "Synthetic note A"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "_type": "CLUSTER",
+                          "name": {
+                            "_type": "DV_TEXT",
+                            "value": "Details for one medicine"
+                          },
+                          "archetype_node_id": "at0004",
+                          "items": [
+                            {
+                              "_type": "ELEMENT",
+                              "name": {
+                                "_type": "DV_TEXT",
+                                "value": "What is the name on the label?"
+                              },
+                              "archetype_node_id": "at0005",
+                              "value": {
+                                "_type": "DV_TEXT",
+                                "value": "Training product B"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "_type": "ELEMENT",
+                      "name": {
+                        "_type": "DV_TEXT",
+                        "value": "Would you like to discuss your medicines at the visit?"
+                      },
+                      "archetype_node_id": "at0007",
+                      "value": {
+                        "_type": "DV_BOOLEAN",
+                        "value": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "populationId": "prefill-24986fa894de96b99d81494bb4ec0e0df75fc8f11d3f6adda01ac90e0d09ccde",
+  "response": {
+    "resourceType": "QuestionnaireResponse",
+    "questionnaire": "https://example.org/fhir/Questionnaire/medication-intake|1.0.0",
+    "status": "completed",
+    "subject": {
+      "reference": "Patient/synthetic-1"
+    },
+    "authored": "2026-12-18T10:30:00+01:00",
+    "item": [
+      {
+        "linkId": "review",
+        "item": [
+          {
+            "linkId": "current-use",
+            "answer": [
+              {
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "linkId": "medication",
+            "item": [
+              {
+                "linkId": "medication-name",
+                "answer": [
+                  {
+                    "valueString": "Training product A"
+                  }
+                ]
+              },
+              {
+                "linkId": "medication-notes",
+                "answer": [
+                  {
+                    "valueString": "Synthetic note A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "medication",
+            "item": [
+              {
+                "linkId": "medication-name",
+                "answer": [
+                  {
+                    "valueString": "Training product B"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "linkId": "follow-up",
+        "answer": [
+          {
+            "valueBoolean": false
+          }
+        ]
+      }
+    ]
+  },
+  "context": {
+    "subject": "Patient/synthetic-1",
+    "authored": "2026-12-18T10:30:00+01:00",
+    "status": "completed",
+    "composerName": "Synthetic recorder",
+    "language": "en",
+    "territory": "NO",
+    "categoryCode": "433",
+    "category": "event",
+    "settingCode": "238",
+    "setting": "other care",
+    "startTime": "2026-12-18T10:00:00+01:00",
+    "rmVersion": "1.1.0",
+    "subjectRole": "PARTY_SELF",
+    "encoding": "UTF-8"
+  }
+}

@@ -1,0 +1,1905 @@
+{
+  "runner": "typescript",
+  "library": "ehrtslib",
+  "version": "0.24.0",
+  "sourceRevision": "3d75b280506523ce926076104754f9e2408a32c9",
+  "archiveSha256": "2e16fd6818d3743489b36bb76d9d3903383cda7cb85b2808b5bfd282707fed7f",
+  "license": "Apache-2.0",
+  "lockSha256": "96b7692c330602d31cf0d453c1f9cb98d88bdb7573f5141c19cea6ed281ba93d",
+  "xmlParserImport": {
+    "from": "ehrtslib-0.24/parser/legacy/xml_aom_mapper.ts",
+    "to": "node_modules/fast-xml-parser/src/fxp.js"
+  },
+  "runtime": "Node.js v24.22.3 linux/x64",
+  "fixtureManifestSha256": "32e1258eefe40049c4fd5b198cc63e961ecd7035f870050767a2484ebcda0a4a",
+  "cases": [
+    {
+      "id": "01-temperature",
+      "inputSha256": "436908c8bd7a8d8320d55aaffe5bbb9b4bdefd22230ee211ad17c7e2bac6b681",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "ehrbase_multi_occurrence.de.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.encounter.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            },
+            "ordered": false,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0003",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": false,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": false,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "Cel",
+                "min": 0,
+                "max": 100,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              },
+              {
+                "unit": "[degF]",
+                "min": 30,
+                "max": 200,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 1
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "path": "/context/other_context/items",
+            "nodeId": "at0002",
+            "includeCount": 1,
+            "excludeCount": 0
+          },
+          {
+            "path": "/content/data/events/state/items",
+            "nodeId": "at0056",
+            "includeCount": 1,
+            "excludeCount": 0
+          },
+          {
+            "path": "/content/data/events/state/items",
+            "nodeId": "at0057",
+            "includeCount": 1,
+            "excludeCount": 0
+          },
+          {
+            "path": "/content/protocol/items",
+            "nodeId": "at0064",
+            "includeCount": 1,
+            "excludeCount": 0
+          },
+          {
+            "path": "/content/protocol/items",
+            "nodeId": "at0059",
+            "includeCount": 1,
+            "excludeCount": 0
+          },
+          {
+            "path": "/content/protocol/items",
+            "nodeId": "at0062",
+            "includeCount": 1,
+            "excludeCount": 0
+          }
+        ],
+        "webTemplate": {
+          "templateId": "ehrbase_multi_occurrence.de.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.body_temperature.v2",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]",
+              "rmType": "EVENT",
+              "nodeId": "at0003",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.body_temperature.v2]/data[at0002]/events[at0003]/data[at0001]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 100,
+                  "maxOp": "<"
+                },
+                "precision": {
+                  "min": 1,
+                  "minOp": ">=",
+                  "max": 1,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "Cel",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 100,
+                      "maxOp": "<"
+                    },
+                    "precision": {
+                      "min": 1,
+                      "minOp": ">=",
+                      "max": 1,
+                      "maxOp": "<="
+                    }
+                  }
+                },
+                {
+                  "unit": "[degF]",
+                  "validation": {
+                    "range": {
+                      "min": 30,
+                      "minOp": ">=",
+                      "max": 200,
+                      "maxOp": "<"
+                    },
+                    "precision": {
+                      "min": 1,
+                      "minOp": ">=",
+                      "max": 1,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity.",
+        "Slot assertions counted only, without evaluating them."
+      ],
+      "elapsedMs": 74.508
+    },
+    {
+      "id": "02-synthetic",
+      "inputSha256": "9f18614bb816cfae996dfef9907bd5b7d5651a6de5f86b72d4e38d903f4c4caa",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.02-synthetic.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.02-synthetic.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 18.868
+    },
+    {
+      "id": "03-finite",
+      "inputSha256": "7286b0fc7dcf6e179eceb3f7d95f522cc38ef75a604d5f68777ce7138b69cb4b",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.03-finite.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 2,
+            "max": 4,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.03-finite.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]",
+              "rmType": "EVENT",
+              "nodeId": "at0002",
+              "min": 2,
+              "max": 4
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 12.833
+    },
+    {
+      "id": "04-units",
+      "inputSha256": "93ce4fa9a55a9268c96ff23d7ce10a66c7265dfdaa5e0c9a84bbdf4aeb52cc8e",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.04-units.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": false,
+                "maxInclusive": true,
+                "precision": 2
+              },
+              {
+                "unit": "cm",
+                "min": 1,
+                "max": 950,
+                "minInclusive": true,
+                "maxInclusive": false,
+                "precision": 0
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.04-units.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                },
+                {
+                  "unit": "cm",
+                  "validation": {
+                    "range": {
+                      "min": 1,
+                      "minOp": ">=",
+                      "max": 950,
+                      "maxOp": "<"
+                    },
+                    "precision": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 0,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 4.437
+    },
+    {
+      "id": "05-optional",
+      "inputSha256": "96ce16f6478729742e46739e2f6dda21b198f66925ccc257b42005f409f9173b",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.05-optional.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 0,
+            "max": -1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 0,
+            "max": 1,
+            "existence": {
+              "min": 0,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 0,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.05-optional.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 0,
+              "max": -1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 0,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 4.617
+    },
+    {
+      "id": "06-codes",
+      "inputSha256": "2d935b79aac60e60d21ecc65b373b85cba9430337961d6d78fc9d38eb2534847",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.06-codes.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_CODED_TEXT",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "path": "/content/data/events/data/items/value/defining_code",
+            "rmType": "CODE_PHRASE",
+            "nativeClass": "C_TERMINOLOGY_CODE",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "codes": [
+              "at0005",
+              "at0006"
+            ],
+            "terminology": "local"
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.06-codes.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_CODED_TEXT",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "codes": [
+                "at0005",
+                "at0006"
+              ],
+              "terminology": "local"
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 5.411
+    },
+    {
+      "id": "07-missing-id",
+      "inputSha256": "87b48be89e8b9332ab5d076cad358e87ff2522f7436dd9c9ec6efe80f984dafa",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 2.623
+    },
+    {
+      "id": "08-wrong-namespace",
+      "inputSha256": "e5c9a41e6b97f7ac3003e9079013c5902ce11e2324fab1b484e67769e70566c5",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.08-wrong-namespace.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.08-wrong-namespace.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 8.93
+    },
+    {
+      "id": "09-malformed",
+      "inputSha256": "4fd13b76152d90a1af27bb0ee6e4cde2a18d630cd0ad9ac51058d53ceb2e2487",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.09-malformed.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.09-malformed.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 7.296
+    },
+    {
+      "id": "10-doctype",
+      "inputSha256": "a7d1ea3edab89d531bdc5c31c714ebfea6f5027ff5572cd75098eca6098c5499",
+      "guard": {
+        "status": "rejected",
+        "reason": "DTD, entity declaration or NUL"
+      },
+      "native": {
+        "status": "not-run",
+        "diagnostics": []
+      },
+      "observed": {
+        "nodes": []
+      },
+      "limitations": [
+        "No native parser safety result"
+      ],
+      "elapsedMs": 0.022
+    },
+    {
+      "id": "11-unknown-type",
+      "inputSha256": "287cc74ef2b102b2b1d4946b6edd0e9bfa069c8b07685708a38c51b8b68ee518",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.11-unknown-type.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_PRIMITIVE_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "existence": {
+              "min": 1,
+              "max": 1
+            }
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.11-unknown-type.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 25.89
+    },
+    {
+      "id": "12-no-description",
+      "inputSha256": "e0a34d266a33c4dcb9fe88736c09c636033ec24620f36d977df09a13a66e16b7",
+      "guard": {
+        "status": "accepted"
+      },
+      "native": {
+        "status": "accepted",
+        "diagnostics": [
+          "CONCEPT_METADATA_WARNING"
+        ]
+      },
+      "observed": {
+        "templateId": "bridge.12-no-description.v1",
+        "rootRmType": "COMPOSITION",
+        "rootArchetypeId": "openEHR-EHR-COMPOSITION.bridge_sample.v1",
+        "language": "en",
+        "rmRelease": "1.0.4",
+        "hasUid": false,
+        "hasDescription": false,
+        "nodes": [
+          {
+            "path": "/content",
+            "rmType": "OBSERVATION",
+            "nodeId": "at0000",
+            "nativeClass": "C_ARCHETYPE_ROOT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events",
+            "rmType": "EVENT",
+            "nodeId": "at0002",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items",
+            "rmType": "ELEMENT",
+            "nodeId": "at0004",
+            "nativeClass": "C_COMPLEX_OBJECT",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "cardinality": {
+              "min": 1,
+              "max": -1
+            },
+            "ordered": true,
+            "unique": false
+          },
+          {
+            "path": "/content/data/events/data/items/value",
+            "rmType": "DV_QUANTITY",
+            "nativeClass": "C_QUANTITY",
+            "scope": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+            "min": 1,
+            "max": 1,
+            "existence": {
+              "min": 1,
+              "max": 1
+            },
+            "units": [
+              {
+                "unit": "m",
+                "min": 0,
+                "max": 10,
+                "minInclusive": true,
+                "maxInclusive": true,
+                "precision": 2
+              }
+            ]
+          }
+        ],
+        "slots": [],
+        "webTemplate": {
+          "templateId": "bridge.12-no-description.v1",
+          "version": "1.0.0",
+          "nodes": [
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]",
+              "rmType": "OBSERVATION",
+              "nodeId": "openEHR-EHR-OBSERVATION.bridge_sample.v1",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "path": "/content[openEHR-EHR-OBSERVATION.bridge_sample.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0004]",
+              "rmType": "DV_QUANTITY",
+              "nodeId": "at0004",
+              "min": 1,
+              "max": 1,
+              "magnitudeValidation": {
+                "range": {
+                  "min": 0,
+                  "minOp": ">=",
+                  "max": 10,
+                  "maxOp": "<="
+                },
+                "precision": {
+                  "min": 2,
+                  "minOp": ">=",
+                  "max": 2,
+                  "maxOp": "<="
+                }
+              },
+              "units": [
+                {
+                  "unit": "m",
+                  "validation": {
+                    "range": {
+                      "min": 0,
+                      "minOp": ">=",
+                      "max": 10,
+                      "maxOp": "<="
+                    },
+                    "precision": {
+                      "min": 2,
+                      "minOp": ">=",
+                      "max": 2,
+                      "maxOp": "<="
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "webTemplateStatus": "generated",
+      "limitations": [
+        "Selected branches only. Native acceptance does not establish XML or XSD validity."
+      ],
+      "elapsedMs": 6.773
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@nodable/entities",
+      "version": "3.1.0",
+      "license": "MIT",
+      "integrity": "sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ=="
+    },
+    {
+      "name": "anynum",
+      "version": "1.0.1",
+      "license": "MIT",
+      "integrity": "sha512-N6//FLET/tXYNM/F6ABca1oH6fWB+KlTt909Le28WMDBk8oaT4vY17DCrwg2MvmuqUKt3Ni4N5dGJ/EoBgcO6A=="
+    },
+    {
+      "name": "fast-xml-builder",
+      "version": "1.3.2",
+      "license": "MIT",
+      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ=="
+    },
+    {
+      "name": "fast-xml-parser",
+      "version": "5.12.1",
+      "license": "MIT",
+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ=="
+    },
+    {
+      "name": "is-unsafe",
+      "version": "2.0.3",
+      "license": "MIT",
+      "integrity": "sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ=="
+    },
+    {
+      "name": "path-expression-matcher",
+      "version": "1.6.2",
+      "license": "MIT",
+      "integrity": "sha512-enSlaiat05iasnzmgNxRj8reFdj3puY2QpNgP1aPIaVfT6nn9ICuPoFlKHk8EN22HcwewshO+mN2DGbkCEOtqQ=="
+    },
+    {
+      "name": "strnum",
+      "version": "2.5.1",
+      "license": "MIT",
+      "integrity": "sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA=="
+    },
+    {
+      "name": "xml-naming",
+      "version": "0.3.1",
+      "license": "MIT",
+      "integrity": "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og=="
+    }
+  ],
+  "processMaxRssKiB": 123228
+}

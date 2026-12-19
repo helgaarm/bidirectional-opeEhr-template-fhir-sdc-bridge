@@ -1,0 +1,14 @@
+node_modules/
+.cache/
+.fhir/
+out/
+.env
+.env.*
+!.env.example
+__pycache__/
+**/target/
+**/bin/
+**/obj/
+web/dist/
+web/playwright-report/
+web/test-results/

@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:clinical-sample:0.3.0",
+  "title": "ClinicalSample",
+  "description": "Synthetic occurrences for checking one exact clinical definition. Requires model-aware validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "modelId",
+    "modelVersion",
+    "clinicalSha256",
+    "occurrences"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.3.0"
+    },
+    "modelId": {
+      "$ref": "#/$defs/AuthorId"
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$(?![\\s\\S])"
+    },
+    "clinicalSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CareOccurrence"
+      },
+      "minItems": 0,
+      "maxItems": 1024
+    }
+  },
+  "$defs": {
+    "AuthorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])"
+    },
+    "AuthorText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "[^\\s]"
+    },
+    "CareCode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "version",
+        "code"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "[^\\s]"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "[^\\s]"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "[^\\s]"
+        }
+      }
+    },
+    "CareTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "start": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "CareContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventId",
+        "subjectId",
+        "subjectRole",
+        "effective"
+      ],
+      "properties": {
+        "eventId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "subjectId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "subjectRole": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "relative",
+            "respondent"
+          ]
+        },
+        "effective": {
+          "$ref": "#/$defs/CareTime"
+        },
+        "recorded": {
+          "$ref": "#/$defs/CareTime"
+        },
+        "respondent": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "performer": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "encounter": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "protocol": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "state": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AuthorId"
+        }
+      }
+    },
+    "CareQuantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "version",
+        "code",
+        "magnitude"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "[^\\s]"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "[^\\s]"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "[^\\s]"
+        },
+        "magnitude": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 25,
+          "pattern": "^-?(0|[1-9][0-9]{0,11})(\\.[0-9]{1,10})?$(?![\\s\\S])"
+        }
+      }
+    },
+    "CareOccurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "clinicalId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "clinicalId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "parentId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "context": {
+          "$ref": "#/$defs/CareContext"
+        },
+        "collectionPresent": {
+          "type": "boolean"
+        },
+        "booleanValue": {
+          "type": "boolean"
+        },
+        "countValue": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "textValue": {
+          "$ref": "#/$defs/AuthorText"
+        },
+        "quantity": {
+          "$ref": "#/$defs/CareQuantity"
+        },
+        "absentReason": {
+          "$ref": "#/$defs/CareCode"
+        },
+        "empty": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    }
+  }
+}
