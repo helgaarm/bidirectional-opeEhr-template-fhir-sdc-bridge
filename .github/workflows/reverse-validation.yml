@@ -6,7 +6,7 @@ permissions:
 jobs:
   roundtrip:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       BRIDGE_M2: .cache/m2
     steps:
@@ -81,6 +81,16 @@ jobs:
 
       - name: Check identity and coded absence for the same repeated native paths
         run: python3 -IB validation/authoring/review_family.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Verify reviewed interview exports and independently authored records
+        run: |
+          python3 -IB validation/authoring/verify_interview.py --check "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/verify_independent_records.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Check repeated measurements and the import review protocol
+        run: |
+          python3 -IB validation/authoring/verify_repeated_details.py --check
+          python3 -IB validation/authoring/verify_migration.py --check
 
       - name: Compare visible synthetic narratives alone at desktop and mobile widths
         run: |

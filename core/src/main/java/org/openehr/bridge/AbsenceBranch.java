@@ -17,15 +17,35 @@ final class AbsenceBranch {
 
     record Expansion(ObjectNode structure, ObjectNode branch) {}
 
+    private static boolean marker(String id, String label) {
+        return id.strip().toLowerCase(Locale.ROOT).matches("bridge-(absent|no-child|empty|reason-[0-9]+)")
+                || label.stripLeading().toLowerCase(Locale.ROOT).startsWith("[bridge]");
+    }
+
+    // The generic reader can retain this form for inspection, but cannot establish
+    // the exclusive alternatives or occurrence assignments from the native form alone.
+    static boolean reservedQuestionnaire(JsonNode q) {
+        String url = q.path("url").asText();
+        return q.path("id").asText().matches("(?i)" + PREFIX + "[0-9a-f]{24}")
+                || url.substring(url.lastIndexOf('/') + 1).matches("(?i)" + PREFIX + "[0-9a-f]{24}")
+                || reservedItems(q.path("item"));
+    }
+
+    private static boolean reservedItems(JsonNode items) {
+        if (items.isArray()) for (var item : items) {
+            if (marker(item.path("linkId").asText(), item.path("text").asText())
+                    || reservedItems(item.path("item"))) return true;
+        }
+        return false;
+    }
+
     static boolean reserved(JsonNode model) {
         if (model.path("id").asText().matches(PREFIX + "[0-9a-f]{24}")) return true;
         // A changed canonical or external model ID must not promote our markers to clinical questions.
         for (String section : List.of("clinical", "presentation", "nodes")) {
             for (var row : model.path(section)) {
                 String id = row.path(section.equals("nodes") ? "key" : "id").asText();
-                if (id.matches("bridge-(absent|no-child|empty|reason-[0-9]+)")
-                        || row.path("label").asText().stripLeading().toLowerCase(Locale.ROOT).startsWith("[bridge]"))
-                    return true;
+                if (marker(id, row.path("label").asText())) return true;
             }
         }
         return false;

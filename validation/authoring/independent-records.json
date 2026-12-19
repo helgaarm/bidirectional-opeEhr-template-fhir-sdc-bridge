@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-19",
+  "scope": "hand-authored-synthetic-family-records",
+  "policy": "absence-record/1.0.0",
+  "clinicalApproval": false,
+  "standaloneEquivalent": false,
+  "attributionVerified": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "baselineSha256": "dc087e3e2b054455b04fa2547421127c4c9be811f6282ab7a5cd752bd0a39a13",
+  "stagedSha256": {
+    "composition.json": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+    "family-history.json": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+    "response.json": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+    "family-history.opt": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+    "items.xml": "9e1df3b5642465521c79a60b6e3c4165f20b1ba16dd88e8b1905e7b57d25129d"
+  },
+  "manifestSha256": {
+    "sdc": "d34856b1482b191934d9cfeb8bd8637ec24aee4905f91d85060dbe5916be9da2",
+    "opt": "de9d4aa16445985e2fd5f5319e1316b72b245c76d7027a22fce00c0645c03d56"
+  },
+  "sampleSha256": "b6ccde377547000367036f1daf5b8ae3320564b2c8c685b45f30c1376b70c7f6",
+  "executionSha256": "dbfb7fb5f6bfec8f5198456b422f301fceeaff526d1261c8c1d673e35c5b8684",
+  "occurrences": 6,
+  "equalJson": [
+    "exact",
+    "whitespace",
+    "member-order"
+  ],
+  "transfers": {
+    "sdc": {
+      "to": "opt",
+      "sameOrderedSample": true,
+      "matchedTarget": [
+        "definition",
+        "manifest",
+        "data",
+        "context"
+      ],
+      "receiptSha256": "de77cf4f30717b34a97950537bf440c20c34fb0eb668a65b1bd1536e6e6e757a",
+      "contextSha256": "4973ecb7d68516a23d17945df388a0343bd1f7632b5f3691417d35633d2b7908",
+      "dataSha256": {
+        "exact": "e848fcd066cfccc5f40fd6ceb3683350ae1ae518653d75f3e9250803c065b94d",
+        "whitespace": "67bfc08f11ea7bf58536f1c1e2f365a1fd9437857127f5cfa05e96e1783b6cf7",
+        "member-order": "2d772b82845a7b1899b99de6cab8026a5cb101cb49f62b68b6daf8d46a59f5bc",
+        "other-patient": "f1a7cd519082e9d57c5a4b18c07c8d70268b64d8d7d74985f222b77ab73148d6",
+        "changed-answer": "098079e7d7acb8d6e20d71a7601da199e00824127497db9cfbaf6024cfb66357"
+      },
+      "refusals": {
+        "no-companions": {
+          "phase": "import",
+          "blocked": "MANIFEST_LOCK"
+        },
+        "no-context": {
+          "phase": "decode",
+          "blocked": "CONTEXT_LOCK"
+        },
+        "no-execution": {
+          "phase": "encode",
+          "blocked": "EXECUTION_LOCK"
+        },
+        "borrowed-context": {
+          "phase": "decode",
+          "blocked": "DATA_LOCK"
+        },
+        "other-patient": {
+          "phase": "decode",
+          "blocked": "QR_HEADER",
+          "contextSha256": "95a693fdb9a9db155b4d28f9b26cf494951081393ebf074b565feac378445681"
+        },
+        "whitespace": {
+          "phase": "decode",
+          "blocked": "NATIVE_REPLAY",
+          "contextSha256": "16e07c319403d2e26e53abde48dd61ab24c1e94939c9008840043fe8df8dcb0f"
+        },
+        "member-order": {
+          "phase": "decode",
+          "blocked": "NATIVE_REPLAY",
+          "contextSha256": "6d817bb6e2f10f737a5bf164815564af7caa30a7b0e0b42ff91bead2f4665995"
+        },
+        "changed-answer": {
+          "phase": "decode",
+          "blocked": "SAMPLE_LOCK",
+          "contextSha256": "f2e9f0878a3492aa267edc625969e6952c7b54ed9b4fc00f8d1e5f0e0bb2789e"
+        }
+      }
+    },
+    "opt": {
+      "to": "sdc",
+      "sameOrderedSample": true,
+      "matchedTarget": [
+        "definition",
+        "manifest",
+        "data",
+        "context"
+      ],
+      "receiptSha256": "fcb3e1a61b73c523eb88742abe7e8dd5b732d45ffa029bfb778da5fc208959fc",
+      "contextSha256": "cb9a229d09ba5204d8fc1f557adece782835f0350d51868a4f6f0b800ddb5f32",
+      "dataSha256": {
+        "exact": "0a865d61b53073c590131f416e43eb5da7a9f429ba205cbc624ec230cdbc1dfa",
+        "whitespace": "ef6c81b4ef1ec620914e774e99aa87dce67a3fc6a8fcc2a1dc16aae8a6ed4477",
+        "member-order": "33dad74d8f576ae34bc46592848760e2a26921a63d0bd328a9d48159d95742b2",
+        "other-patient": "93e4262d7e9d7f361b069b7234dc36a16510601e0a1c065383171cfd7dcac909",
+        "changed-answer": "a92888490a7543f14a7424aad7e0ebc0b6c73388416b890afb2edaa37bfdea00"
+      },
+      "refusals": {
+        "no-companions": {
+          "phase": "import",
+          "blocked": "MANIFEST_LOCK"
+        },
+        "no-context": {
+          "phase": "decode",
+          "blocked": "CONTEXT_LOCK"
+        },
+        "no-execution": {
+          "phase": "decode",
+          "blocked": "EXECUTION_LOCK"
+        },
+        "borrowed-context": {
+          "phase": "decode",
+          "blocked": "DATA_LOCK"
+        },
+        "other-patient": {
+          "phase": "decode",
+          "blocked": "ABSENCE_COMPOSITION_HEADER",
+          "contextSha256": "4f697a69f50e2753f55109d0ab57ab53f4d72ff3385ef4b0148ef5effaa682bb"
+        },
+        "whitespace": {
+          "phase": "decode",
+          "blocked": "NATIVE_REPLAY",
+          "contextSha256": "0122e6f62108f0b0737ddc97a8a148480f92661d69629e56e852ab9813264256"
+        },
+        "member-order": {
+          "phase": "decode",
+          "blocked": "NATIVE_REPLAY",
+          "contextSha256": "e00398776cda2323cf48827f6c0c39da5d9e38f33c3c5851638acdac5a87eb54"
+        },
+        "changed-answer": {
+          "phase": "decode",
+          "blocked": "SAMPLE_LOCK",
+          "contextSha256": "08f3890b422ab8dd8b801b645fa794c1ab34f7d0ce22f8363e32adcbfbb52c27"
+        }
+      }
+    }
+  },
+  "sdk": {
+    "tools": {
+      "clinicalApproval": false,
+      "lxml": "6.1.1",
+      "libxml2": "2.14.6",
+      "schemaRelease": "ITS-XML 1.0.2",
+      "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+      "xmlbeans": "3.1.0",
+      "ehrbaseSdk": "2.37.0",
+      "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+      "archie": "3.13.0",
+      "extraRuntimeLockSha256": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb"
+    },
+    "webTemplate": "2.3",
+    "results": {
+      "exact": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 0
+      },
+      "whitespace": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 0
+      },
+      "member-order": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 0
+      },
+      "other-patient": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 0
+      },
+      "changed-answer": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched",
+        "numericPolicy": "matched",
+        "readback": "matched",
+        "decimalScaleChanges": 0
+      }
+    }
+  },
+  "hl7": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "fhir": "4.0.1",
+    "questionnaire": "required",
+    "englishFragmentSha256": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+    "http": false,
+    "terminologyServer": false,
+    "linkedR4": {
+      "exact": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "whitespace": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "member-order": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "other-patient": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "changed-answer": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ]
+    }
+  }
+}

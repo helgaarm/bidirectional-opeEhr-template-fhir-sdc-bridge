@@ -2,7 +2,11 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 11 · [Check SDC publication declarations](docs/mappings/sdc-publication.md).** The independent activity interview lacks a publisher-assigned canonical URL and version algorithm. The bridge reports both omissions, preserves the source and can compare a separately supplied revision. Both the original and its readable R4 copy remain blocked for the regular SDC 4.0.0 profile.
+**Milestone 11 · [Review a synthetic family history](docs/mappings/family-interview.md).** Open **Family history** in the [local workbench](web/server/README.md#build-and-start). Review one to three relatives without confusing a negative answer, a withheld answer and missing details. Both outputs pass through the same 0.3.0 clinical model. The download keeps the data, event assignments and evidence together.
+
+The [record comparison](docs/research/independent-records.md) shows why native validation alone cannot establish who answered. The [measurement experiment](docs/research/repeated-details.md) tests repeated groups, offsets and precision. The [migration procedure](docs/specifications/import-migration-review.md) keeps older imports under review. The [Milestone 11 review](docs/research/milestone11-review.md) traces the engineering results and outstanding decisions. Clinical use and publication remain blocked.
+
+**[Check SDC publication declarations](docs/mappings/sdc-publication.md).** The independent activity interview lacks a publisher-assigned canonical URL and version algorithm. The bridge reports both omissions, preserves the source and can compare a separately supplied revision. Both the original and its readable R4 copy remain blocked for the regular SDC 4.0.0 profile.
 
 **[Check who answered and whose history was recorded](docs/research/independent-family-review.md).** Five synthetic histories transferred in both directions. The same record bytes can assign answers to different relatives if the identity context changes. The bridge blocked the swap.
 

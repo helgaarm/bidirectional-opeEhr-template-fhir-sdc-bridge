@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-The owner approved the Milestone 11 independent authoring experiment. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
+The [Milestone 11 review](../research/milestone11-review.md) records the engineering outcomes for IR-4 through IR-7, including retained refusals and open external decisions. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -44,8 +44,8 @@ The owner approved the Milestone 11 independent authoring experiment. See [curre
 | P0 IR-6d | 11 | [Reproduce the SDK exception and FHIR warnings](../research/validation-diagnostics.md). Check the optional English narrative against the neutral sample in both directions, including a clinically misleading summary. | IR-6c |
 | P0 IR-6e | 11 | [Review family identity, absence alternatives and visible prose](../research/independent-family-review.md). Test an R4 narrative copy with two outstanding SDC requirements. | IR-6d |
 | P0 IR-6f | 11 | [Isolate two SDC 4.0.0 errors](../mappings/sdc-publication.md) and verify a supplied revision without changing identity or version. Both publisher declarations remain outstanding for the activity draft. | IR-6e |
-| P0 IR-6g | Follow-up | Assess safe rendering of exclusive choices, independently authored records, repeating multi-field details and measurement precision. Obtain clinical review before applying the policy to care. | IR-6f |
-| P1 IR-7 | Follow-up | Define an explicit reviewed migration from 0.1.0 import evidence, with revision-specific source references, constraints, behaviour and loss checks on international and national models. | IR-6 |
+| P0 IR-6g | 11 | [Render exclusive family choices](../mappings/family-interview.md) and assess [independent records](../research/independent-records.md) and [repeated details and precision](../research/repeated-details.md). Engineering checks cover synthetic use. Clinical sign-off remains external. | IR-6f |
+| P1 IR-7 | 11 | [Define a reviewed migration procedure](../specifications/import-migration-review.md) from 0.1.0 evidence. Compare revision-specific references, constraints, behaviour and losses on international formats, synthetic Norwegian revisions and redacted national receipts. No automatic migration. | IR-6 |
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
 

@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 11
 
+Added [exclusive family-history choices](docs/mappings/family-interview.md) to the local workbench, Java library and CLI. Review and download require explicit selections and a successful replay in both directions. The generic preview, expression engine and reverse projection reject marked forms. Added [independent record checks](docs/research/independent-records.md), [repeated measurement controls](docs/research/repeated-details.md) and a [review procedure for legacy imports](docs/specifications/import-migration-review.md). Clinical authority and publisher evidence remain outstanding.
+
 Added [read-only SDC declaration checks](docs/mappings/sdc-publication.md). `scoped check-sdc` identifies the missing URL and version algorithm separately. `scoped compare-sdc` checks independently pinned files and refuses other changes. The activity interview remains blocked. Independent import now compares items without generating a temporary canonical or comparison rule.
 
 Added [independent family-history checks](docs/research/independent-family-review.md) for repeated identities, events and explicit absence. Corrected the respondent in the review guide. Added `scoped narrate` and `scoped extract-narrative` for a separate review copy of one English activity draft. Verified its text and three response summaries in Chromium. The original draft keeps its warning and both versions still fail two SDC requirements.

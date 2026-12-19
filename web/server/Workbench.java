@@ -46,6 +46,11 @@ public final class Workbench {
                 case "inspect", "convert" -> definition(request, op.equals("inspect"));
                 case "discover", "review", "suggest" -> semantic(request, op);
                 case "expressions" -> expressions(request);
+                case "family" -> {
+                    fields(request, "op", "source");
+                    var choices = document(request.path("source"), FamilyInterview.MAX_BYTES);
+                    yield reply(compact(FamilyInterview.review(choices)), "", "");
+                }
                 case "helsenorge" -> helsenorge(request);
                 default -> throw new IllegalArgumentException("INVALID_OPERATION");
             };
@@ -182,6 +187,7 @@ public final class Workbench {
             case "mode" -> "INVALID_MODE";
             case "date", "SDC_RUN_DATE" -> "INVALID_DATE";
             case "HN_REQUEST", "HN_DATE", "HN_SIZE", "HN_LIMIT", "HN_POLICY_LOCK", "HN_EXPORT_REFUSED", "HN_REPLAY",
+                    "INTERVIEW_REQUEST", "INTERVIEW_FIXTURE", "INTERVIEW_REPLAY",
                     "INVALID_RELEASE", "INVALID_FORMAT", "INVALID_OPERATION", "INPUT_LIMIT", "OUTPUT_LIMIT",
                     "INVALID_CATALOG", "INACTIVE_CATALOG", "UNSAFE_IDENTIFIER", "UNKNOWN_CATALOG_PATH",
                     "TEMPLATE_COUNT", "DUPLICATE_TEMPLATE", "TEMPLATE_LOCK_MISMATCH", "TEMPLATE_ID_MISMATCH",

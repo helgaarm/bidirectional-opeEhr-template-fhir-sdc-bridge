@@ -165,7 +165,8 @@ def cases(files):
     return inputs
 
 
-def check_records(folder, files, template, records):
+def inspect_records(folder, files, template, records):
+    """Return measured outcomes. Callers check them against their own independent expectations."""
     cache = Path(os.environ.get("COMPARISON_CACHE", ROOT.parent / "bridge-comparison-cache")).resolve()
     sdk = clinical.SDK
     schema, jars = sdk["prepare"](cache, False)
@@ -179,12 +180,18 @@ def check_records(folder, files, template, records):
     for name, data in records.items():
         row = sdk["CHECKS"]["results"](template, compact(data), observed["samples"][name])
         require(row.pop("readback") == row.pop("numericPolicy") == "matched" and row.pop("decimalScaleChanges") == 0)
+        results[name] = row
+    return results
+
+
+def check_records(folder, files, template, records):
+    results = inspect_records(folder, files, template, records)
+    for name, row in results.items():
         rm = int(name in {"omitted", "no-value", "value-and-reason", "wrong-group", "reason-alone"})
         wt = None if rm else int(name in {"masked", "with-reason"})
         direct = ("matched" if name in (*fixture.ORDERS, "exchanged", "false-marker", "value-and-reason")
                   else "existence")
         require(canonical(row) == canonical({"rmViolations": rm, "templateViolations": wt, "directOpt": direct}))
-        results[name] = row
     return results
 
 

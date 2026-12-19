@@ -33,6 +33,9 @@ jobs:
           npm run build
           npm test
 
+      - name: Compare every complete synthetic interview across Java and TypeScript
+        run: node validation/authoring/interview_matrix.mjs
+
       - name: Generate a production SBOM and check for high or critical vulnerabilities
         working-directory: web
         run: |

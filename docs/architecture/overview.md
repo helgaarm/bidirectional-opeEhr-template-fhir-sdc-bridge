@@ -18,6 +18,26 @@ The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts
 
 [ADR 0025](../adr/0025-sdc-publication-evidence.md) separates publication metadata from the neutral clinical model. The independent item check creates no publication identity. A [read-only review](../mappings/sdc-publication.md) checks two regular SDC profile requirements on the original or a separately pinned revision. Publication still requires independent evidence.
 
+[ADR 0026](../adr/0026-family-interview.md) adds a synthetic interview around the existing neutral model. A reader cannot infer the exclusive alternatives from repeated native Boolean items alone. The [editor](../mappings/family-interview.md) preserves the submitted order and verifies the returned evidence before enabling download.
+
+```mermaid
+flowchart LR
+  Editor[Exclusive choices] -->|Closed request| Review[Family interview]
+  CLI[Local CLI] -->|Same request| Review
+  Pins[Fixed model and execution header] --> Review
+  Review --> Pair[ClinicalModel and ClinicalSample 0.3.0]
+  Pair <--> R4[Questionnaire and in-progress response]
+  Pair <--> RM[OPT and full COMPOSITION]
+  R4 --> Check{Both transfers reproduce evidence?}
+  RM --> Check
+  Check -->|Yes| ReviewFile[Local review bundle]
+  Check -->|No| Stop[Refuse without data]
+  ReviewFile --> Compare[Independent expectations and validators]
+  Upload[Imported marked Questionnaire] --> Inspect[Inspection only]
+```
+
+The [import review procedure](../specifications/import-migration-review.md) separates 0.1.0 reader evidence, independently reviewed 0.3.0 declarations and future migration decisions.
+
 ## Design boundary
 
 openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.

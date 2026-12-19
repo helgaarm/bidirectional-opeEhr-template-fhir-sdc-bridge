@@ -129,6 +129,20 @@ public final class Main {
 
     public static void main(String[] args) {
         try {
+            if (args.length == 2 && args[0].equals("family-interview")) {
+                var request = input(args[1]);
+                try {
+                    System.out.write(Conversions.compact(FamilyInterview.review(request)));
+                } catch (IllegalArgumentException refused) {
+                    String code = switch (String.valueOf(refused.getMessage())) {
+                        case "INTERVIEW_REQUEST", "INTERVIEW_FIXTURE" -> refused.getMessage();
+                        default -> "INTERVIEW_REPLAY";
+                    };
+                    System.out.write(Conversions.compact(JsonIO.MAPPER.createObjectNode().put("error", code)));
+                    System.exit(3);
+                }
+                return;
+            }
             if (args.length > 0 && args[0].equals("absence")) System.exit(absence(args));
             if (args.length > 0 && args[0].equals("scoped")) System.exit(scoped(args));
             if ((args.length == 4 || args.length == 5) && args[0].equals("author")) {

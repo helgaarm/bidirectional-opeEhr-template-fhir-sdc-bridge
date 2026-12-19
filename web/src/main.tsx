@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import {
   ArrowRightLeft, BookOpen, Braces, ChevronDown, CircleHelp, ClipboardList, Download, FileChartColumn,
-  GitCompareArrows, Languages, LibraryBig, LoaderCircle, Network, PanelsTopLeft, SlidersHorizontal, Upload, X,
+  GitCompareArrows, Languages, LibraryBig, LoaderCircle, Network, PanelsTopLeft, SlidersHorizontal, Upload, Users, X,
 } from "lucide-react"
 import "./style.css"
 import logo from "./bridge.svg"
@@ -14,9 +14,10 @@ import { RoundTrip } from "./compare/RoundTrip"
 import { SemanticReview } from "./review/SemanticReview"
 import { QuestionnairePreview } from "./preview/QuestionnairePreview"
 import { HelsenorgePanel } from "./helsenorge/HelsenorgePanel"
+import { FamilyHistory } from "./family/FamilyHistory"
 
 const nav = [["Workbench", PanelsTopLeft], ["Model library", LibraryBig], ["Semantic review", Network],
-  ["Helsenorge", Languages]] as const
+  ["Helsenorge", Languages], ["Family history", Users]] as const
 const tabs = [["Mapping", GitCompareArrows], ["Form preview", ClipboardList], ["Source & target", Braces],
   ["Round trip", ArrowRightLeft], ["Report", FileChartColumn]] as const
 type Page = typeof nav[number][0]
@@ -123,7 +124,7 @@ function App() {
         </div>
         {w && <div className="page model" key={session}>
           {!w.target && tab !== "Report" && <p className="error">{w.format === "fhir"
-            ? "Draft OPT blocked. The source form remains available for preview."
+            ? "Draft OPT blocked. You can inspect the original form in Source & target."
             : "Questionnaire projection blocked."} See Report for the reasons.</p>}
           <div hidden={tab !== "Mapping"}>
             <Mapping w={w} report={() => navigate("Workbench", "Report")} configure={() => show("Configure conversion")} />
@@ -149,6 +150,7 @@ function App() {
         <HelsenorgePanel source={q ?? (w?.questionnaire ? w.target : undefined)} release={w?.release}
           mode={w?.mode} date={w?.date ?? today()} />
       </div>}
+      {page === "Family history" && <FamilyHistory key={"family-" + session} />}
     </main>
     <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={e => { e.preventDefault(); if (!busy) show() }}>
       <div className="dialog-head">
