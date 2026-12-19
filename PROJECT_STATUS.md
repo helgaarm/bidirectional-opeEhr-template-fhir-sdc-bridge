@@ -25,7 +25,7 @@
 
 The [coverage review](docs/security/ubuntu-coverage.md) traced all 62 binaries without Ubuntu notice thresholds to 50 source versions and to signed archive indexes. Of these, 59 had no matching CVE test. Three matched presence tests for six medium-priority records. Canonical deferred four and marked two ignored for Noble. No fixed version was listed. Review remains mandatory before distribution.
 
-All 146 local checks passed across the wrapper, security, advisory, inventory, rights, clinical and readiness suites. Both refusal gates held. The full source replay, private image and Node archive checks and local build fingerprint replay passed. The earlier hosted builds retained different IDs without layer details. Fresh runs now compare the tested image against the local reference without uploading it. Cross-builder reproducibility remains unproven.
+All 148 local checks passed across the wrapper, security, advisory, inventory, rights, clinical and readiness suites. Both refusal gates held. The full source replay, private image and Node archive checks and local build fingerprint replay passed. The [directory timestamp replay](docs/security/ubuntu-coverage.md#why-the-docker-ids-need-separate-evidence) reproduced all four logged Docker IDs on `1b3b3f9` and `77145b9`, including both separately measured working directory and update layer digests on the latter. The fresh hosted builds had identical final trees under the measured properties. The local image retained 22 different directory times. The build itself is unchanged. Cross-builder byte reproducibility remains open.
 
 ### Draft PR #18 Ubuntu remediation on 2026-12-19
 

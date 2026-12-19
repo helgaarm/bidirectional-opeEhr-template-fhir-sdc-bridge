@@ -96,7 +96,8 @@ def reconcile(evidence):
     for key in FAMILIES:
         evidence(path + key + "/check.py", raw=True)
     for extra in ("image/layers.py", "image/notices.py", "image/thresholds.json", "image/gaps.py",
-                  "image/build_probe.py", "image/build-reference.json", "validator/members.tsv", "reconcile.py"):
+                  "image/build_probe.py", "image/build_replay.py", "image/build-reference.json",
+                  "validator/members.tsv", "reconcile.py"):
         evidence(path + extra, raw=True)
     bom = evidence(base + "supply/bridge.cdx.json")
     for source in ("supply/inventory.py", "supply/probe_readers.py"):

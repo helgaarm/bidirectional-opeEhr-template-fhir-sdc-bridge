@@ -42,7 +42,22 @@ python3 -IB validation/readiness/rights/image/gaps.py --sources "$sources"
 
 ## Why the Docker IDs need separate evidence
 
-The three [local builds](../tutorials/runtime-assessment.md) at `1b3b3f9` agreed. The hosted [push](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/actions/runs/50479426425/job/155758032482) and [pull request](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/actions/runs/50479431499/job/155758048057) jobs ran the same exercise successfully. Their reported SHA-256 prefixes were `9e822d6097eb` and `9539944e3cf8`, respectively, versus `d5b369260afb` locally. The two jobs retained neither the image archives nor layer details. The IDs alone cannot identify which bytes differed.
+**Directory modification times explain the four observed image IDs.** We reproduced all four full SHA-256 config IDs from the [same local archive](../tutorials/runtime-assessment.md) (`d5b369260afb`). The two original jobs retained their IDs and log times only. Fresh runs added per-layer measurements without changing the build inputs. All four synthetic exercises passed.
+
+| GitHub build | Inferred `/demo` time on 19 December 2026 UTC | Image ID prefix | Compared against |
+|---|---|---|---|
+| [1b3b3f9 PR](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/actions/runs/50479431499/job/155758048057) | 11:05:49 | `9539944e3cf8` | Logged ID |
+| [1b3b3f9 push](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/actions/runs/50479426425/job/155758032482) | 11:06:33 | `9e822d6097eb` | Logged ID |
+| [77145b9 PR](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/actions/runs/50485513486/job/155776581261) | 12:11:44 | `1bd10aa47ebb` | Logged ID and both measured layer digests |
+| [77145b9 push](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/actions/runs/50485509747/job/155776569855) | 12:12:06 | `ca85c6083f4c` | Logged ID and both measured layer digests |
+
+The fresh jobs used Docker 28.0.4 with overlay2. The local builder used rootless Docker 29.9.2 with VFS. Both hosted runs matched the local base layers, application layer, installed package database, file bytes, paths, link targets, modes, owners, file times and measured config fields. Their final directory times also matched each other. The observed differences occurred earlier in the build.
+
+1. `WORKDIR /demo` creates an intermediate layer with a single directory. Its timestamp differed between jobs and persisted in the ownership change in the Ubuntu update layer. The application layer resets the directory time to the Unix epoch. Docker still includes the earlier layers' uncompressed digests in the config.
+2. The local update layer also retained 22 parent directory times that the hosted builds set to the epoch. Both Node file times survived unchanged. This accounts for the local versus hosted difference in the final tree. The two builders differ in several respects. The observations do not isolate Docker version or storage driver as the cause.
+3. For each public job we replayed the seconds between its pinned-package verification and image-ID log entries. One timestamp per job reproduced its ID. The [replay](../../validation/readiness/rights/image/build_replay.py) now uses just those four times. It changes only the directory times in memory, recalculates the affected tar header checksums and replaces the two layer digests in a copy of the exact config bytes. Both fresh jobs also matched the two separately reported layer digests. The original two jobs have no retained layer evidence for independent comparison.
+
+This establishes a sufficient explanation for the IDs. It does not attest the original runners or make future builds byte-reproducible. For repeatable image IDs, test deterministic creation of `/demo` before setting `WORKDIR` and explicit normalization of the affected parents across builders. Keep the actual image ID and verify any candidate independently before distribution.
 
 The [probe](../../validation/readiness/rights/image/build_probe.py) compares fresh builds to the [private archive's digest summary](../../validation/readiness/rights/image/build-reference.json). The local config ID, exported manifest digest and per-layer uncompressed digests identify different objects. The [workflow](../../.github/workflows/instances.yml) saves the tested image temporarily on the runner and prints a `Build comparison` JSON record. It never uploads an image. Use only trusted local builds of this exact synthetic exercise.
 
@@ -61,3 +76,11 @@ python3 -IB validation/readiness/rights/image/build_probe.py --runtime-log "$wor
 ```
 
 To reproduce the reference from the original [saved image](image-inventory.md#reproduce), use `--local-archive "$work/demo.tar.gz"` instead of `--runtime-log` and compare stdout with `build-reference.json`. This mode requires the exact local config and layers. Keep the archives private.
+
+To check the four logged IDs against a full saved image, run the following in that same shell.
+
+```bash
+python3 -IB validation/readiness/rights/image/build_probe.py --replay-archive "$work/demo.tar.gz"
+```
+
+The command requires four true results. A change to the application layer, file content, file time or config can break the match. The CI probe includes `historicalIdMatches` alongside the actual digests as a diagnostic. A new build can legitimately differ after dependency or source updates. Never replace its unmodified ID with a replay result.

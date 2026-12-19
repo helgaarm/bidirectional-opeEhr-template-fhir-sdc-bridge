@@ -18,8 +18,13 @@ def archive(entries):
     with tarfile.open(fileobj=stream, mode="w") as out:
         for name, payload, clock in entries:
             item = tarfile.TarInfo(name)
-            item.mtime, item.size = clock, len(payload)
-            out.addfile(item, io.BytesIO(payload))
+            item.mtime = clock
+            if payload is None:
+                item.type = tarfile.DIRTYPE
+                out.addfile(item)
+            else:
+                item.size = len(payload)
+                out.addfile(item, io.BytesIO(payload))
     return stream.getvalue()
 
 
@@ -37,6 +42,35 @@ def save(path, compressed, changed=False):
 
 
 class BuildIdentityTests(unittest.TestCase):
+    def test_replay_preserves_files_and_ignores_only_directory_times(self):
+        replay = probe.build_replay
+
+        def layer(demo=3, parent=9, data=b"a", mtime=4):
+            return archive([("demo", None, demo), ("var", None, parent), ("var/data", data, mtime)])
+
+        result = replay.directory_variants(layer())
+        for job, seconds, _ in replay.BUILDS:
+            self.assertEqual(result[job], probe.digest(layer(seconds, 0)))
+        self.assertNotEqual(result, replay.directory_variants(layer(data=b"b")))
+        self.assertNotEqual(result, replay.directory_variants(layer(mtime=5)))
+        with self.assertRaises(ValueError):
+            replay.directory_variants(archive([("var", None, 2)]))
+
+    def test_replay_checks_the_full_config_and_layers(self):
+        replay = probe.build_replay
+
+        def config(layers):
+            return json.dumps({"rootfs": {"diff_ids": ["sha256:" + k for k in layers]}}).encode()
+
+        layers = [str(i) * 64 for i in range(8)]
+        workdir, updates = {"test": "a" * 64}, {"test": "b" * 64}
+        expected = probe.digest(config(layers[:5] + ["a" * 64, "b" * 64, layers[7]]))
+        with patch.object(replay, "BUILDS", (("test", 10, expected),)):
+            self.assertTrue(replay.reproduce(config(layers), workdir, updates)["test"])
+            self.assertFalse(replay.reproduce(config(layers) + b" ", workdir, updates)["test"])
+            self.assertFalse(replay.reproduce(config(layers), updates, workdir)["test"])
+            self.assertFalse(replay.reproduce(config(layers[:7] + ["c" * 64]), workdir, updates)["test"])
+
     def test_wrapping_preserves_content_and_modified_diff_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(probe, "BASE", []), \
                 patch.object(probe, "LOCAL", {"layers": [None] * 3, "dpkgStatusSha256": probe.digest(b"test")}):

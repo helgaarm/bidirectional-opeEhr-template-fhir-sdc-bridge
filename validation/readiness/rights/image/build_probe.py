@@ -15,6 +15,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import build_replay
 from layers import MIB, PREFIX, digest, require, safe
 
 REFERENCE = HERE / "build-reference.json"
@@ -134,15 +135,16 @@ def metadata(path):
             obj = json.loads(body)
             if obj.get("config", {}).get("digest") == "sha256:" + config_key:
                 manifests.append(key)
-    return config_key, config, sorted(manifests), layers
+    return config_key, config, sorted(manifests), layers, blobs[config_key]
 
 
-def analyze(path):
+def analyze(path, *, replay=False):
     require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size < 1400 * MIB)
-    key, config, manifests, layers = metadata(path)
+    key, config, manifests, layers, raw = metadata(path)
     require(len(set(layers)) == len(layers))
     diff_ids = [d[7:] for d in config["rootfs"]["diff_ids"]]
     contents = {}
+    variants = {}
     with tarfile.open(path, "r|*") as saved:
         for entry in saved:
             blob = entry.name.removeprefix(PREFIX)
@@ -155,6 +157,8 @@ def analyze(path):
                 data = gzip.GzipFile(fileobj=io.BytesIO(data)).read(384 * MIB)
             require(len(data) < 384 * MIB and digest(data) == diff_ids[layers.index(blob)])
             contents[blob] = members(data)
+            if replay and blob in layers[-3:-1]:
+                variants[blob] = build_replay.directory_variants(data)
             del data
     require(set(contents) == set(layers))
     groups = {stage: summary(contents[blob]) for stage, blob in zip(STAGES, layers[-3:], strict=True)}
@@ -164,16 +168,20 @@ def analyze(path):
     final = summary(tree)
     del final["order"]
     require(tree["var/lib/dpkg/status"][1][2] == LOCAL["dpkgStatusSha256"])
-    return {"configId": key, "exportManifests": manifests, "diffIds": diff_ids,
-            "filesystem": final,
-            "updateGroups": update_groups(contents[layers[-2]]),
-            "configFields": {k: fingerprint(config.get(k)) for k in ("config", "created", "history")},
-            "stages": groups}
+    result = {"configId": key, "exportManifests": manifests, "diffIds": diff_ids,
+              "filesystem": final,
+              "updateGroups": update_groups(contents[layers[-2]]),
+              "configFields": {k: fingerprint(config.get(k)) for k in ("config", "created", "history")},
+              "stages": groups}
+    if replay:
+        result["replay"] = build_replay.reproduce(raw, variants[layers[-3]], variants[layers[-2]])
+    return result
 
 
 def compare(reference, actual):
     require(reference["configId"] == LOCAL["imageId"] and reference["diffIds"] == LOCAL["layers"])
     require(actual["diffIds"][:len(BASE)] == BASE)
+
     def changed(section):
         return {k: v for k, v in actual[section].items() if reference[section][k] != v}
 
@@ -203,22 +211,29 @@ def probe(log):
     with tempfile.TemporaryDirectory() as work:
         archive = Path(work) / "demo.tar"
         subprocess.run([*cli, "image", "save", "-o", str(archive), image], check=True, timeout=300)
-        actual = analyze(archive)
+        actual = analyze(archive, replay=True)
     result = compare(json.loads(REFERENCE.read_bytes()), actual)
     kind = ("config" if image[7:] == actual["configId"] else
             "export-manifest" if image[7:] in actual["exportManifests"] else "other")
     print("Build comparison " + json.dumps({"engine": info, "reportedId": image, "idKind": kind,
-                                            **result}, sort_keys=True))
+                                            "historicalIdMatches": actual["replay"], **result}, sort_keys=True))
+    if not all(actual["replay"].values()):
+        print("Historical image IDs differ after timestamp replay. Review changes before comparing builds.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--local-archive", type=Path)
+    source.add_argument("--replay-archive", type=Path)
     source.add_argument("--runtime-log", type=Path)
     args = parser.parse_args()
     os.umask(0o077)
-    if args.local_archive:
+    if args.replay_archive:
+        result = analyze(args.replay_archive, replay=True)
+        print(json.dumps(result["replay"], sort_keys=True))
+        require(all(result["replay"].values()))
+    elif args.local_archive:
         result = analyze(args.local_archive)
         require(result["configId"] == LOCAL["imageId"] and result["diffIds"] == LOCAL["layers"])
         print(json.dumps(result, sort_keys=True, indent=2))
