@@ -58,7 +58,6 @@ jobs:
           python3 -IB validation/authoring/test_independent_review.py -v
           python3 -IB validation/authoring/test_interview.py -v
           python3 -IB validation/authoring/test_independent_records.py -v
-          python3 -IB validation/authoring/test_migration.py -v
           python3 -IB validation/authoring/test_validate_publication.py -v
           python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
           python3 -IB validation/authoring/test_validate.py -v

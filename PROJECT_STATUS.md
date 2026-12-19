@@ -21,6 +21,10 @@
 
 ## Test results
 
+### Draft PR #18 workflow checks on 2026-12-19
+
+An empty cache reproduced the missing OPT schema error. The [reverse workflow](.github/workflows/reverse-validation.yml) now runs the five [migration tests](validation/authoring/test_migration.py) with their [replay](validation/authoring/verify_migration.py) after it prepares the pinned schemas and SDK. Both passed locally. The [canonical workflow](.github/workflows/canonical.yml) schema and fixture step also passed locally without the validator cache. Migration remains blocked pending clinical review.
+
 ### Interview and remaining Milestone 11 engineering checks on 2026-12-19
 
 The [Java and TypeScript matrix](validation/authoring/interview_matrix.mjs) matched all 984 complete ordered selections. It rejected a different patient answer for each and all 28 altered subject, source, composer or time headers even with renewed digests. [Seven specific interviews](validation/authoring/interview-evidence.json) passed linked R4 validation offline with the English fragment. Direct OPT inspection and SDK readback matched all seven with zero RM and Web Template violations. No validator ran inside the editor.

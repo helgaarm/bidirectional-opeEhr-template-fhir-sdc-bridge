@@ -90,6 +90,8 @@ jobs:
       - name: Check repeated measurements and the import review protocol
         run: |
           python3 -IB validation/authoring/verify_repeated_details.py --check
+          # The migration tests and replay both load the pinned OPT schemas and SDK.
+          python3 -IB validation/authoring/test_migration.py -v
           python3 -IB validation/authoring/verify_migration.py --check
 
       - name: Compare visible synthetic narratives alone at desktop and mobile widths
