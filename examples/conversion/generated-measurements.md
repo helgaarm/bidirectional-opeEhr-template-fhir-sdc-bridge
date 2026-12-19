@@ -1,5 +1,7 @@
 # Conversion report
 
+**Warning.** The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
+
 Conversion: conversion-db19f11342377a8237c56af5919a61b9
 
 Status: **review**; mode: extended; date: 2026-12-18.

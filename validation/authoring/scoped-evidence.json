@@ -152,7 +152,7 @@
         "definitionSha256": "e6e0ab28f3eb93dd6e353718ca948c4bdf4695550bbed1e467b907a2e01820b4",
         "sameDefinition": true
       },
-      "transferSha256": "6eec725d8df6c45a8fb5e55603ae22b38ef4462f6148548cbd89a95dca2ce70a"
+      "transferSha256": "f735f7d00fa63c7f4a7e1b33aa125fe3858e7d9464e4f9c68562e6985aa1f37c"
     },
     "opt": {
       "properties": {
@@ -181,7 +181,7 @@
         "definitionSha256": "82ed2ad0b73fca4753bf0a519187b6168bccfff0a2b3cdf888ecf4560e496ac3",
         "sameDefinition": true
       },
-      "transferSha256": "c99153ae2afc78c0d7a48232c6b8a1430284c4e582b2280a153a0fdb76479834"
+      "transferSha256": "c15c8eb66bcedcd8809d9c100594427e43ea2e6e3e56964b26052f7187bbc8cf"
     }
   },
   "controls": {

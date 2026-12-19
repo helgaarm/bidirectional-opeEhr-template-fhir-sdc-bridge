@@ -10,7 +10,7 @@
     },
     "measurementTemplate": {
       "file": "examples/data/measurements/model.json",
-      "sha256": "4f523d608355195ab59976f62c504eb61c5953d7cc0f01aad0ae875c2333b86f",
+      "sha256": "321ad4d2c7662c6a01b4a33c6a8dbc0edabd6cea4470e34b2e2e1514faa41d11",
       "extract": "/opt/xml",
       "extractSha256": "70823489ca71bf23d2f3edf38cd949a3cde9544f8e8c8834f239fb92150c1e3f"
     },
@@ -44,7 +44,7 @@
     },
     "medicineTemplate": {
       "file": "examples/reverse/generated-intake.json",
-      "sha256": "b833e687478b67da49fb97a7f8f54d0ac37821f42f60dbf166a747c4121022e4",
+      "sha256": "18f8dc84ca91e6c3b3d65db7a1b65edb93f35ed7088df67794e7165b7c62a695",
       "extract": "/opt/xml",
       "extractSha256": "75a299a0c86bab6f3b149ab81ad207b208b3cd7200d4a5e755b94b4adc16db1e"
     },

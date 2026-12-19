@@ -59,6 +59,7 @@ check_consumer "$temp/dotnet" dotnet "$temp/dotnet/bin/BridgeExample/debug/Bridg
 
 # Check the underlying CLI result as well. A refusal must withhold the draft itself.
 bridge=(java -Xmx256m -cp "$BRIDGE_CLASSPATH" org.openehr.bridge.Main)
+"${bridge[@]}" validate-conversion "$forward" examples/conversion/generated-measurements.json > "$temp/forward.verified.json"
 "${bridge[@]}" reverse "$reverse" extended 2026-12-18 > "$temp/extended.json"
 "${bridge[@]}" verify-reverse "$reverse" "$temp/extended.json" > "$temp/verified.json"
 code=0
@@ -77,24 +78,27 @@ python3 - "$temp" "$forward" "$reverse" <<'PY'
 import hashlib
 import json
 from pathlib import Path
-import re
 import sys
 
 temp, forward, reverse = map(Path, sys.argv[1:])
+warning = json.loads(Path("contracts/conversion-warning.json").read_bytes())
 
 def read(name):
     return json.loads((temp / name).read_bytes())
 
-def check(direction, fixture, total, target=None, projected=6, release=None):
+def conversion(path):
+    result = json.loads(path.read_bytes())
+    if result["report"].get("operationOutcome") != warning:
+        sys.exit("Missing or changed conversion warning")
+    return result
+
+def check(direction, fixture, total, target, projected=6, release=None):
     summaries = [read(f"{client}.{direction}.json") for client in ("java", "node", "dotnet")]
-    if target is None:
-        target = summaries[0].get("targetSha256")
-    if not isinstance(target, str) or not re.fullmatch("[0-9a-f]{64}", target):
-        sys.exit("Missing or invalid target digest")
     expected = {
         "status": "review", "projected": projected, "total": total,
         "sourceSha256": hashlib.sha256(fixture.read_bytes()).hexdigest(),
         "targetSha256": target,
+        "conversionWarningCode": "BRIDGE_CONVERSION_REVIEW",
     }
     if release is not None:
         expected["fhirVersion"] = release
@@ -102,23 +106,25 @@ def check(direction, fixture, total, target=None, projected=6, release=None):
         sys.exit("Unexpected conversion summary or integration mismatch")
     print(json.dumps(expected, separators=(",", ":")))
 
-strict = read("strict.json")
+strict = conversion(temp / "strict.json")
 if ("opt" in strict or strict["report"]["status"] != "blocked" or
         strict["report"]["coverage"]["structural"]["projected"] != 0):
     sys.exit("Unexpected strict conversion result")
-if read("verified.json")["replayVerified"] is not True:
-    sys.exit("Reverse replay failed")
-opt = read("extended.json")["opt"]
+if read("forward.verified.json")["replayVerified"] is not True or read("verified.json")["replayVerified"] is not True:
+    sys.exit("R4 replay failed")
+form = conversion(forward.with_name("generated-measurements.json"))["questionnaire"]
+compact = json.dumps(form, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+check("forward", forward, 7, hashlib.sha256(compact).hexdigest())
+opt = conversion(temp / "extended.json")["opt"]
 digest = hashlib.sha256(opt["xml"].encode("utf-8")).hexdigest()
-if opt["sha256"] != digest:
+if opt["sha256"] != digest or opt["xml"] != conversion(Path("examples/reverse/generated-intake.json"))["opt"]["xml"]:
     sys.exit("Unexpected draft XML digest")
-check("forward", forward, 7)
 check("reverse", reverse, 6, digest)
 forms = Path("examples/formats/fhir")
 for name, release in (("r4b", "4.3.0"), ("r5", "5.0.0")):
     if read(f"{name}.verified.json")["replayVerified"] is not True:
         sys.exit("Versioned replay failed")
-    result = json.loads((forms / f"generated-intake-{name}.json").read_bytes())
+    result = conversion(forms / f"generated-intake-{name}.json")
     digest = hashlib.sha256(result["opt"]["xml"].encode("utf-8")).hexdigest()
     if result["opt"]["sha256"] != digest or result["report"]["source"]["version"] != release:
         sys.exit("Unexpected draft digest or FHIR release")

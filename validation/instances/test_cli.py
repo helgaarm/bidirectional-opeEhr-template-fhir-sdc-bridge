@@ -31,6 +31,14 @@ class InstanceCliTests(unittest.TestCase):
         self.assertEqual(CLI["digest"](exported), doc["wire"]["target"]["sha256"])
         self.assertEqual(dump(parse((DIR / "composition.json").read_bytes())), exported)
         self.assertEqual(CLI["explain"](doc), (DIR / "review.md").read_bytes())
+        warning = parse((ROOT / "contracts/conversion-warning.json").read_bytes())
+        self.assertEqual(doc["report"]["operationOutcome"], warning)
+        self.assertEqual(CLI["explain"](doc).count(warning["issue"][0]["details"]["text"].encode()), 1)
+        changed = deepcopy(doc)
+        del changed["report"]["operationOutcome"]
+        self.assertFalse(self.runtime.schemas["result"].is_valid(changed))
+        with self.assertRaisesRegex(CLI["Refused"], "REPLAY_MISMATCH"):
+            self.runtime.replay(dump(changed), *REQUEST)
         # A valid semantic match with different bytes still has a different replay identity.
         with self.assertRaisesRegex(CLI["Refused"], "REPLAY_MISMATCH"):
             self.runtime.replay(saved, *REQUEST[:-1], SOURCE + b" ")
@@ -48,7 +56,7 @@ class InstanceCliTests(unittest.TestCase):
         for path, value in (
                 ("report.status", "accepted"), ("report.clinicalApproval", True),
                 ("report.validation.independent", "passed"), ("report.coverage.semantic", "verified"),
-                ("report.warnings", []), ("report.contextSha256", "missing"),
+                ("report.warnings", []), ("report.operationOutcome", {}), ("report.contextSha256", "missing"),
                 ("report.source.format", "composition"), ("wire.source.format", "flat"),
                 ("report.questionnaire.fhirVersion", "5.0.0"), ("report.mapping.version", "2.0.0"),
                 ("wire.target.format", "composition-xml"), ("trace", [])):

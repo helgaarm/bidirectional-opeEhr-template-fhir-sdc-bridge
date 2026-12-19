@@ -21,7 +21,9 @@ async function convert(argv) {
     shell: false, encoding: 'utf8', timeout: 30_000, maxBuffer: 1_048_576,
   });
   const { report, opt, canonical } = JSON.parse(stdout);
-  if (mode !== 'extended' || report.status !== 'review') throw new Error();
+  const conversionWarningCode = report.operationOutcome.issue[0].details.coding[0].code;
+  if (mode !== 'extended' || report.status !== 'review' ||
+      conversionWarningCode !== 'BRIDGE_CONVERSION_REVIEW') throw new Error();
   if (versioned && (report.source.version !== argv[1] || canonical.sources[0].version !== argv[1])) throw new Error();
   if (reverse && (opt.status !== 'draft' ||
       createHash('sha256').update(opt.xml, 'utf8').digest('hex') !== opt.sha256)) throw new Error();
@@ -29,6 +31,7 @@ async function convert(argv) {
   return {
     status: report.status, projected, total,
     sourceSha256: report.source.sha256, targetSha256: reverse ? opt.sha256 : report.target.sha256,
+    conversionWarningCode,
     ...(versioned ? { fhirVersion: report.source.version } : {}),
   };
 }

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { expect, test, type Page } from "@playwright/test"
+import { checkNotice, notice } from "./notice"
 
 const ready = { timeout: 30_000 }
 const api = "**/api/v1/run"
@@ -15,6 +16,7 @@ const fixture = async (file: string) => JSON.parse(await readFile(new URL("../..
 async function blank(page: Page) {
   await expect(page.getByRole("heading", { level: 1, name: "Family history", exact: true })).toBeVisible()
   await expect(summary(page)).toBeVisible()
+  await expect(notice(page)).toHaveCount(0)
   await expect(page.getByRole("radio", { checked: true })).toHaveCount(0)
   await expect(summary(page).locator("dd")).toHaveText(["Unanswered", "Unanswered", "Unanswered"])
   await expect(button(page, "Review answers")).toBeDisabled()
@@ -130,6 +132,7 @@ test("narrow review keeps each dated relative with their answer in both download
   expect(evidence).toMatchObject({ policy, status: "review", clinicalApproval: false,
     report: { bidirectionalReplay: true, verifiedClinicalBindings: 0, externalValidation: "not-run-in-core" } })
   expect(evidence.request).toEqual(request)
+  await checkNotice(page, evidence.report)
   expect(evidence.model).toEqual(await fixture("examples/clinical-models/family-history.json"))
 
   // The independent CBA case pins all identities, dates, parent links, markers and record metadata.
@@ -151,6 +154,7 @@ test("narrow review keeps each dated relative with their answer in both download
     "<p>Relative entry 2. Historical event on 2023-06-01. Prior symptom reported? Details absent.</p>" +
     "<p>Relative entry 3. Historical event on 2024-05-01. Prior symptom reported? Answer withheld.</p></div>" })
   await button(page, "Move Relative A up").click()
+  await expect(notice(page)).toHaveCount(0)
   await expect(button(page, "Download review")).toBeDisabled()
   await expect(button(page, "Review answers")).toBeEnabled()
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])

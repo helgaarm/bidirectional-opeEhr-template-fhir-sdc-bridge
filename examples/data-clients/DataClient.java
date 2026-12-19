@@ -1,6 +1,7 @@
 import java.nio.file.Path;
 import org.openehr.bridge.Bridge;
 import org.openehr.bridge.ClinicalData;
+import org.openehr.bridge.ConversionWarning;
 import org.openehr.bridge.Conversions;
 import org.openehr.bridge.JsonIO;
 
@@ -18,9 +19,11 @@ public final class DataClient {
             String from = args[0], date = "2026-12-18";
             var result = engine.convert(from, source, date);
             var report = result.required("report");
+            String warningCode = report.requiredAt("/operationOutcome/issue/0/details/coding/0/code").textValue();
             String inputHash = Bridge.sha256(source);
             String outputHash = Bridge.sha256(Conversions.compact(result.required("resource")));
             if (!"review".equals(report.path("status").textValue())
+                    || !ConversionWarning.CODE.equals(warningCode)
                     || !"synthetic-only".equals(report.path("mode").textValue())
                     || !report.path("clinicalApproval").isBoolean() || report.get("clinicalApproval").booleanValue()
                     || !"matched".equals(report.at("/validation/answerReadback").textValue())
@@ -35,7 +38,8 @@ public final class DataClient {
                     .put("answers", counts.required("answers").intValue())
                     .put("groups", counts.required("groups").intValue())
                     .put("missingOptional", counts.required("missingOptional").intValue())
-                    .put("sourceSha256", inputHash).put("targetSha256", outputHash);
+                    .put("sourceSha256", inputHash).put("targetSha256", outputHash)
+                    .put("conversionWarningCode", warningCode);
             System.out.println(JsonIO.MAPPER.writeValueAsString(summary));
         } catch (Exception failure) {
             System.err.println("Data conversion refused.");

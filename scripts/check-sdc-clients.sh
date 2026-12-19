@@ -82,11 +82,14 @@ with TemporaryDirectory() as directory:
         target_bytes = compact(resource).encode()
         if b'171.20' not in target_bytes:
             sys.exit('Expected a scaled measurement in every SDC target')
-        check(clients, op, request, {
+        expected = {
             'status': 'review', 'operation': op, 'sdcVersion': '3.0.0' if suffix else '4.0.0',
             'target': resource['resourceType'], 'traceEntries': traces,
             'sourceSha256': digest(request.read_bytes()), 'targetSha256': digest(target_bytes),
-        })
+        }
+        if op == 'populate':
+            expected['conversionWarningCode'] = 'BRIDGE_CONVERSION_REVIEW'
+        check(clients, op, request, expected)
 
     # Mutate only the response's first Quantity. The pinned Questionnaire and mapping stay intact.
     raw = (fixtures / 'observations/request.json').read_bytes()

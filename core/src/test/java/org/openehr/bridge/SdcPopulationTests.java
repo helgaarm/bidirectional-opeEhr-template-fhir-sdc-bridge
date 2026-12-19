@@ -47,6 +47,7 @@ public final class SdcPopulationTests {
     static void roundtrip(String name) throws Exception {
         var source = read(name, "request");
         var issued = run(source);
+        check(issued.at("/report/operationOutcome").equals(ConversionWarning.outcome()));
         check(same(issued.get("resource"),read(name, "resource")));
         check(issued.at("/resource/status").asText().equals("in-progress"));
         check(issued.at("/resource/authored").equals(source.at("/launch/authored")));
@@ -62,6 +63,8 @@ public final class SdcPopulationTests {
         check(same(next.get("population"), source));
         check(next.get("populationId").equals(issued.get("populationId")));
         var composed = run(next);
+        check(composed.at("/report/operationOutcome").equals(ConversionWarning.outcome()));
+        check(composed.at("/conversion/operationOutcome").equals(ConversionWarning.outcome()));
         check(!composed.at("/report/persisted").asBoolean(true));
         var agreed = JsonIO.read(Path.of("examples/data", name, "composition.json"));
         check(same(composed.get("resource"), JsonIO.parseDefinition(agreed)));

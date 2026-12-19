@@ -45,8 +45,29 @@
     },
     "report":{
       "type":"object","additionalProperties":false,
-      "required":["id","engineVersion","mappingPolicy","date","source","target","mode","status","canonicalSha256","coverage","losses","reviewRequired","validation","conformanceClaims"],
+      "required":["id","engineVersion","mappingPolicy","date","source","target","mode","status","canonicalSha256","coverage","losses","reviewRequired","validation","conformanceClaims","operationOutcome"],
       "properties":{
+        "operationOutcome": {
+          "const": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "warning",
+                "code": "informational",
+                "details": {
+                  "coding": [
+                    {
+                      "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+                      "version": "1.0.0",
+                      "code": "BRIDGE_CONVERSION_REVIEW"
+                    }
+                  ],
+                  "text": "The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use."
+                }
+              }
+            ]
+          }
+        },
         "id":{"type":"string","pattern":"^definition-[0-9a-f]{32}$"},
         "engineVersion":{"type":"string"},
         "mappingPolicy":{"type":"object"},

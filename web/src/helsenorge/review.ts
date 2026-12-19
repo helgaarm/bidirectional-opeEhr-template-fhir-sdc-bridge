@@ -1,5 +1,6 @@
 import { example, readFile, run, sha256, type Reply } from "../api.ts"
 import { section } from "../files.ts"
+import { requireConversionWarning } from "../results.ts"
 
 export const release = "4.0.1"
 export const languages = { nb: "Bokmål", nn: "Nynorsk", en: "English" }
@@ -16,6 +17,7 @@ export type Request = Settings & (
 export type Finding = { code: string; document: string; pointer: string; severity: "warning" | "error" }
 export type Variant = { language?: string; pointer: string }
 type Result = Settings & {
+  operationOutcome?: unknown
   status: "review" | "blocked"
   action: Request["action"]
   release: string
@@ -62,6 +64,7 @@ export async function review(request: Request, current: () => boolean): Promise<
   const input = { action, source, date, mode, ...extras }
   const reply = await run({ op: "helsenorge", release, ...input })
   const data: Result = JSON.parse(reply.result)
+  if (action === "project") requireConversionWarning(data.operationOutcome)
   const draft = data.status === "review" && (action === "project" || action === "localize")
   if (data.action !== action || data.release !== release || data.date !== date || data.mode !== mode
       || !["review", "blocked"].includes(data.status) || !Array.isArray(data.issues)

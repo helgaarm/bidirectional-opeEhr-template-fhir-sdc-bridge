@@ -124,6 +124,7 @@ public final class ClinicalData {
             if (source.findValue("text") != null) warnings.add("MATCHING_ITEM_TEXT_NORMALIZED");
         } else warnings.add("SUBJECT_AND_AUTHORED_FROM_CONTEXT").add("COMPOSER_AND_EVENT_NOT_STORED_IN_RESPONSE");
         if (ledger.trace.findValuesAsText("type").contains("quantity")) warnings.add("UNIT_RESTRICTED_BY_MAPPING_ONLY");
+        ConversionWarning.attach(report);
         result.set("trace", ledger.trace);
         result.set("resource", target);
         if (Conversions.compact(result).length > JsonIO.MAX_BYTES) throw new IllegalArgumentException("RESULT_LIMIT");

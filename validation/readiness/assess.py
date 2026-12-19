@@ -267,6 +267,7 @@ def assessment():
                  "validation/norway/locale/Probe.java", "validation/norway/locale/Probe.cs",
                  "validation/norway/locale/probe.mjs",
                  "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
+                 "contracts/conversion-warning.json", "validation/notice/validate.py", "validation/notice/test_warning.py",
                  "validation/readiness/clinical/decisions.json", "validation/readiness/clinical/test_coding.py",
                  "validation/authoring/test_model_safety.py", "validation/semantic/test_model_conversion.py",
                  "validation/norway/test_coding_scope.py",

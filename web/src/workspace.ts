@@ -1,4 +1,5 @@
 import { example, run, type Reply } from "./api.ts"
+import { requireConversionWarning } from "./results.ts"
 
 export const formats = {
   wt: "Web Template", fhir: "Questionnaire", opt14: "OPT 1.4 XML", adl14: "ADL 1.4",
@@ -38,6 +39,7 @@ export type Loss = { code: string; sourceId: string; pointer: string; document: 
 type Identity = { format: string; version: string; sha256?: string; templateId?: string }
 type Envelope = {
   report: {
+    operationOutcome: unknown
     id: string; date: string; mode: string; status: string; source: Identity; target: Identity
     engineVersion: string; losses: Loss[]; reviewRequired?: string[]
     coverage: { structural: { total: number; projected: number; metadataOnly: number }; semantic: { status: string } }
@@ -115,6 +117,7 @@ export async function convert(doc: Document): Promise<Workspace> {
 
 export function workspace(doc: Document, reply: Reply): Workspace {
   const { canonical, manifest, report, opt }: Envelope = JSON.parse(reply.result)
+  requireConversionWarning(report.operationOutcome)
   const reverse = doc.format === "fhir"
   const q = reverse ? doc.source : reply.target
   const questionnaire: Resource | undefined = q ? JSON.parse(q.replace(/^\uFEFF/, "")) : undefined
@@ -171,6 +174,7 @@ export function cardinality(value?: Bounds) {
 export function diagnostic(error: unknown) {
   const code = error instanceof Error && /^[A-Z0-9_]{3,70}$/.test(error.message) ? error.message : "LOCAL_ERROR"
   const hints: Record<string, string> = {
+    INVALID_REPLY: "The local conversion report could not be verified.",
     LOCAL_CONNECTION_FAILED: "Check that the loopback server is running.",
     INPUT_LIMIT: "Choose a non-empty file up to 256 KiB for JSON or 1 MiB for native formats.",
     BUSY: "The local worker is occupied. Wait for the other operation to finish and try again.",

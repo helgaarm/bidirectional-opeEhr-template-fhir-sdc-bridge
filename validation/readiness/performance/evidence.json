@@ -17,9 +17,9 @@
   "warmupsPerCasePerJvm": 100,
   "samplesPerCasePerJvm": 200,
   "collectionsByJvm": [
-    59,
-    59,
-    59
+    60,
+    60,
+    60
   ],
   "cases": {
     "inspect": {
@@ -30,137 +30,137 @@
         "outputSha256": "13287d0a07f1e1bacced29122236437786e2027b4b6f7ac2de283f14165a3434"
       },
       "calls": 600,
-      "totalNs": 7433005783,
-      "p50Ns": 8198471,
-      "p95Ns": 36983395,
-      "maxNs": 163267051,
-      "callsPerSecond": 80.721,
+      "totalNs": 3140334587,
+      "p50Ns": 2625257,
+      "p95Ns": 16071974,
+      "maxNs": 332026368,
+      "callsPerSecond": 191.062,
       "p50NsByJvm": [
-        6386967,
-        10442033,
-        9927205
+        2643150,
+        2617586,
+        2590185
       ],
-      "meanThreadAllocatedBytes": 2455533
+      "meanThreadAllocatedBytes": 2454854
     },
     "forward": {
       "bytes": {
         "input": 3341,
         "inputSha256": "c95abe5710e003ec4dbe976f20e8a84752fea72bca59c9338e25c64b0f8cc308",
-        "output": 22074,
-        "outputSha256": "f06303b4473ee5a316486bf17adaacee080940fcc202afc0ea6b3d27be6a56f3"
+        "output": 22541,
+        "outputSha256": "e9aaa8da91928653b7bd858bae4c915b913309c754b5112c95b8718aa04e6f73"
       },
       "calls": 600,
-      "totalNs": 13546686607,
-      "p50Ns": 15247645,
-      "p95Ns": 57446939,
-      "maxNs": 375495937,
-      "callsPerSecond": 44.291,
+      "totalNs": 5253119453,
+      "p50Ns": 4622219,
+      "p95Ns": 28406133,
+      "maxNs": 189751486,
+      "callsPerSecond": 114.218,
       "p50NsByJvm": [
-        11104088,
-        21868327,
-        16551434
+        6042896,
+        4758423,
+        4218147
       ],
-      "meanThreadAllocatedBytes": 3937604
+      "meanThreadAllocatedBytes": 3943657
     },
     "reverse": {
       "bytes": {
         "input": 1404,
         "inputSha256": "6ce605cf090dac92d1326caf3b242b1bb96d29e5feefc6b055d17692bebd7dfb",
-        "output": 34456,
-        "outputSha256": "b833e687478b67da49fb97a7f8f54d0ac37821f42f60dbf166a747c4121022e4"
+        "output": 34923,
+        "outputSha256": "18f8dc84ca91e6c3b3d65db7a1b65edb93f35ed7088df67794e7165b7c62a695"
       },
       "calls": 600,
-      "totalNs": 15782441730,
-      "p50Ns": 17124717,
-      "p95Ns": 61026497,
-      "maxNs": 422654587,
-      "callsPerSecond": 38.017,
+      "totalNs": 5781184802,
+      "p50Ns": 5378167,
+      "p95Ns": 27841284,
+      "maxNs": 352493350,
+      "callsPerSecond": 103.785,
       "p50NsByJvm": [
-        12320403,
-        22673937,
-        18037835
+        7955750,
+        5635409,
+        4536012
       ],
-      "meanThreadAllocatedBytes": 3875882
+      "meanThreadAllocatedBytes": 3896664
     },
     "response-new-plan": {
       "bytes": {
         "input": 1560,
         "inputSha256": "cab43024fa22989ba9c202c1d0d86927d59780771bcf2d3141ab5c86d40e463a",
-        "output": 6697,
-        "outputSha256": "b1500446e17c770c84fa0d1992b600aa513cedf4972e1659ebac310f34f2ee52"
+        "output": 7164,
+        "outputSha256": "337b83a99a29cb26eb4fb1ada18eb65ebf5b1ac043bc3b55c00fe0dc07d6680b"
       },
       "calls": 600,
-      "totalNs": 17767494400,
-      "p50Ns": 18602409,
-      "p95Ns": 65071330,
-      "maxNs": 1185506394,
-      "callsPerSecond": 33.77,
+      "totalNs": 6941078150,
+      "p50Ns": 6737440,
+      "p95Ns": 32633747,
+      "maxNs": 404478488,
+      "callsPerSecond": 86.442,
       "p50NsByJvm": [
-        14537698,
-        22841457,
-        20687589
+        8756526,
+        6628747,
+        5464291
       ],
-      "meanThreadAllocatedBytes": 4465151
+      "meanThreadAllocatedBytes": 4550309
     },
     "response-2": {
       "bytes": {
         "input": 1560,
         "inputSha256": "cab43024fa22989ba9c202c1d0d86927d59780771bcf2d3141ab5c86d40e463a",
-        "output": 6697,
-        "outputSha256": "b1500446e17c770c84fa0d1992b600aa513cedf4972e1659ebac310f34f2ee52"
+        "output": 7164,
+        "outputSha256": "337b83a99a29cb26eb4fb1ada18eb65ebf5b1ac043bc3b55c00fe0dc07d6680b"
       },
       "calls": 600,
-      "totalNs": 715930627,
-      "p50Ns": 282751,
-      "p95Ns": 5798951,
-      "maxNs": 30565815,
-      "callsPerSecond": 838.07,
+      "totalNs": 352578185,
+      "p50Ns": 241870,
+      "p95Ns": 1665109,
+      "maxNs": 24420601,
+      "callsPerSecond": 1701.75,
       "p50NsByJvm": [
-        280808,
-        312405,
-        265766
+        236221,
+        237654,
+        253437
       ],
-      "meanThreadAllocatedBytes": 261657
+      "meanThreadAllocatedBytes": 264068
     },
     "response-16": {
       "bytes": {
         "input": 4468,
         "inputSha256": "9fd4829d3297c9adb46f729af7033033f4cc6324ad4ff2f926594947a3a9be7e",
-        "output": 30140,
-        "outputSha256": "6090c8425ee46334cd150c545bb55550d78e2e585330e3d1b3167d101bf751b7"
+        "output": 30607,
+        "outputSha256": "ad58c9e6c92bebc791eeb4734b60f13beae0e67579856b82b842030d02954bf3"
       },
       "calls": 600,
-      "totalNs": 2356666443,
-      "p50Ns": 990675,
-      "p95Ns": 15711856,
-      "maxNs": 124697064,
-      "callsPerSecond": 254.597,
+      "totalNs": 1296414761,
+      "p50Ns": 830947,
+      "p95Ns": 8861516,
+      "maxNs": 46636195,
+      "callsPerSecond": 462.815,
       "p50NsByJvm": [
-        931317,
-        1116272,
-        964986
+        823696,
+        768494,
+        870806
       ],
-      "meanThreadAllocatedBytes": 1257167
+      "meanThreadAllocatedBytes": 1258655
     },
     "response-64": {
       "bytes": {
         "input": 17164,
         "inputSha256": "81588f123701f97df57900c8751519c2d44193b196b56f989fe45d26df7f5b2a",
-        "output": 110758,
-        "outputSha256": "a88f19397739ad59daadce17faa05a8b46a0e4423019b2ddca2c075830bd7a95"
+        "output": 111225,
+        "outputSha256": "3299b3b6242b0df16a6e561adc43d3acd42a5a44ce0b8319a180494a5d528e5f"
       },
       "calls": 600,
-      "totalNs": 9312419900,
-      "p50Ns": 10249035,
-      "p95Ns": 39876716,
-      "maxNs": 196619467,
-      "callsPerSecond": 64.43,
+      "totalNs": 4202640670,
+      "p50Ns": 3347793,
+      "p95Ns": 23746778,
+      "maxNs": 571848875,
+      "callsPerSecond": 142.767,
       "p50NsByJvm": [
-        7739960,
-        12058904,
-        10925270
+        3370411,
+        3426791,
+        3257018
       ],
-      "meanThreadAllocatedBytes": 4880602
+      "meanThreadAllocatedBytes": 4879626
     }
   }
 }

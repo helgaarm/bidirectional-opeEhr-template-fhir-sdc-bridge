@@ -1,5 +1,7 @@
 # Project status
 
+**After preview 1 · 19 December 2026.** [Conversion notice 1.0.0](docs/specifications/conversion-warning.md) is in the current source. Both directions emit a FHIR `OperationOutcome` for the host to use. [ADR 0029](docs/adr/0029-conversion-warning.md) keeps the notice separate from clinical content and from loss, validation and approval decisions. The published preview remains unchanged.
+
 **Source preview 0.1.0-preview.1 · 19 December 2026.** The owner approved synchronizing the whole reviewed project to main and publishing [the source preview with known issues](docs/releases/v0.1.0-preview.1.md). The [project-wide clinical review](docs/clinical/disposition.md) covers the [supported workflows](docs/specifications/support-matrix.md) through [Milestone 11](docs/research/milestone11-review.md). Only synthetic, offline evaluation is in scope. Independent clinical review, the activity publisher’s canonical URL and version algorithm, clinical writes, deployment and runtime redistribution remain open.
 
 ## Completed work
@@ -20,6 +22,14 @@
 | 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md), [independent family and R4 copy review](docs/adr/0024-independent-family-review.md), [SDC publication evidence](docs/adr/0025-sdc-publication-evidence.md), [exclusive choice review](docs/adr/0026-family-interview.md) and [migration review protocol](docs/specifications/import-migration-review.md) |
 
 ## Test results
+
+### Conversion warning on 19 December 2026
+
+The [notice contract](contracts/conversion-warning.json) and six result schemas cover cross-standard model and data conversions, prepopulation and composition extraction. The workbench presents the notice once, including blocked results. The local Java, Node.js and .NET clients demonstrate code-based handling. Keep older receipts with their source revision. Adapt strict readers before using the new result shape.
+
+All 37 core suites, 174 offline readiness tests, 34 Node workbench tests, 35 Chromium scenarios and 984 ordered interview comparisons passed. All 14 instance round trips matched the previous results. Three JVMs reproduced all 4,200 expected benchmark outputs. Removing only the warning restored the previous digests of all six conversion cases. Inspection was unchanged. Two clean builds matched on 139 Java classes, six web files and the golden result. The image inventory and Ubuntu findings are unchanged apart from the new build identifiers. Both release gates still refused production and distribution.
+
+HL7 Validator 7.0.10 found zero errors in the standalone notice for R4, R4B and R5. It flagged the missing narrative and local code system, plus an unresolved example value set for R4B. Removing the required severity or issue type failed in all three versions. The local EHRbase SDK and population rehearsal passed. The generated form and draft still have five separate R4 warnings. The 21 Norwegian CKM checks retained the prior native outputs. Only redacted evidence digests were updated for the private models. The new administrative notice brings the [coding inventory](docs/clinical/disposition.md) to 46 identities and three identifier namespaces.
 
 ### Project-wide clinical and coding review on 19 December 2026
 
@@ -247,6 +257,8 @@ The [two storage examples](examples/data/) store synthetic form answers in one d
 The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary templates, multiple clinical entries or events in the storage examples, STRUCTURED, CDR exchange, full SDC execution, live Helsenorge integration and a production API. [Security hardening](docs/security/security.md), system-wide dependency review, a complete software bill of materials and [redistribution clearance](docs/research/licensing-analysis.md) remain future gates.
 
 ## Current tasks and next steps
+
+Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Protect the complete result, including losses and verification evidence. Check older integrations for closed schemas and implement any local translation outside the replayed result.
 
 Bjartur coordinates routine revisions and evidence follow-up. Resolve the [G4, G5 and G8 cases](docs/clinical/disposition.md) with the responsible clinical reviewers before using those outputs. The [independent packet](docs/clinical/review.md) stays separate from these engineering decisions. This repository grants no account or task access. Material changes to intended use, clinical authority, security, licensing or architecture remain with the owner.
 

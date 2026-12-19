@@ -77,6 +77,9 @@ public final class ConversionTests {
         check(Bridge.validate("model", model).isEmpty(), "canonical shape and invariants");
         var source = JsonIO.MAPPER.readTree(input);
         var report = result.required("report");
+        check(ConversionWarning.outcome().equals(report.path("operationOutcome")), "conversion warning");
+        check(!model.toString().contains(ConversionWarning.CODE)
+                && !result.path("questionnaire").toString().contains(ConversionWarning.CODE), "report only");
         check(report.path("mode").asText().equals(mode), "requested mode");
         check(report.path("status").asText().equals(blocked ? "blocked" : "review"), "honest disposition");
         check(report.at("/coverage/semantic/status").asText().equals("not-assessed"), "unassessed meaning");
@@ -224,6 +227,14 @@ public final class ConversionTests {
     }
 
     private static void envelopeMutations(ObjectNode review, ObjectNode blocked, byte[] input) throws Exception {
+        var warning = ConversionWarning.outcome();
+        warning.remove("issue");
+        check(!warning.equals(ConversionWarning.outcome()), "fresh per caller");
+        invalidShape(blocked, r -> object(r, "/report").remove("operationOutcome"));
+        invalidShape(review, r -> object(r, "/report/operationOutcome/issue/0").put("severity", "information"));
+        var omitted = review.deepCopy();
+        object(omitted, "/report").remove("operationOutcome");
+        check(!Conversions.verify(input, bytes(omitted)), "missing warning fails replay");
         invalidShape(blocked, r -> r.set("questionnaire", review.get("questionnaire")));
         invalidShape(blocked, r -> object(r, "/report/target").put("sha256", "0".repeat(64)));
         invalidShape(blocked, r -> object(r, "/manifest/nodes/0").put("linkId", "phantom"));
@@ -237,6 +248,7 @@ public final class ConversionTests {
         check(Conversions.verify(input, bytes(review)) && Conversions.verify(input, bytes(blocked)),
                 "replay both dispositions");
         String summary = Conversions.explain(input, bytes(review));
+        check(summary.contains(ConversionWarning.TEXT), "warning in summary");
         check(summary.contains("6/7") && summary.contains("review") && summary.contains("not assessed")
                 && summary.contains("WT_UNSUPPORTED_RM_CLASS") && !summary.contains("Synthetic equipment checks"),
                 "summary includes coverage and limitations without source labels");

@@ -1,4 +1,5 @@
 import { section } from "../files.ts"
+import { requireConversionWarning, same } from "../results.ts"
 import { events, labels, type Request } from "./model.ts"
 
 export type Review = { request: Request; raw: string }
@@ -21,14 +22,6 @@ const scope = {
 
 export function matchesScope(report: Record<string, unknown>) {
   return Object.entries(scope).every(([key, value]) => report[key] === value)
-}
-
-function same(left: unknown, right: unknown): boolean {
-  if (left === right) return true
-  if (!left || !right || typeof left !== "object" || typeof right !== "object") return false
-  return Array.isArray(left) === Array.isArray(right)
-    && Object.keys(left).length === Object.keys(right).length
-    && Object.entries(right).every(([key, value]) => Object.hasOwn(left, key) && same(Reflect.get(left, key), value))
 }
 
 // Check the returned sample independently of the echoed choices. Native rows
@@ -101,6 +94,7 @@ async function sha256(raw: string) {
 export async function verifyReview(raw: string, sent: Request): Promise<Review> {
   const data = JSON.parse(raw)
   const { request, questionnaire, response, composition, execution, report } = data
+  requireConversionWarning(report.operationOutcome)
   if (data.policy !== sent.policy || data.status !== "review" || data.clinicalApproval !== false
       || !same(request, sent) || !matchesSample(data.sample, sent)
       || !matchesScope(report)

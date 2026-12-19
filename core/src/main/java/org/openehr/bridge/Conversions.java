@@ -86,6 +86,7 @@ public final class Conversions {
         report.set("losses", JsonIO.MAPPER.valueToTree(issues));
         report.putObject("validation").put("status", "not-run");
         report.putArray("conformanceClaims");
+        ConversionWarning.attach(report);
         if (compact(result).length > JsonIO.MAX_BYTES || !SchemaChecks.validate("conversion", result).isEmpty())
             throw new IllegalStateException("invalid-conversion-envelope");
         return result;
@@ -123,6 +124,7 @@ public final class Conversions {
             if(issue.path("required").asBoolean())required++;
         }
         var text=new StringBuilder("# Conversion report\n\n");
+        text.append("**Warning.** ").append(ConversionWarning.TEXT).append("\n\n");
         text.append("Conversion: ").append(report.path("id").asText()).append("\n\n")
             .append("Status: **").append(report.path("status").asText()).append("**; mode: ")
             .append(report.path("mode").asText()).append("; date: ").append(report.path("date").asText()).append(".\n\n")

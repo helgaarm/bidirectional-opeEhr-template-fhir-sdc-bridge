@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 static async Task<JsonDocument> RunBridge(string operation, string path)
 {
@@ -52,10 +53,17 @@ try
         || sourceSha256 is not { Length: 64 } || !sourceSha256.All(char.IsAsciiHexDigitLower)
         || report.GetProperty("targetSha256").GetString() != targetSha256)
         throw new InvalidDataException();
+    string? conversionWarningCode = null;
+    if (operation == "populate")
+    {
+        conversionWarningCode = report.GetProperty("operationOutcome").GetProperty("issue")[0]
+            .GetProperty("details").GetProperty("coding")[0].GetProperty("code").GetString();
+        if (conversionWarningCode != "BRIDGE_CONVERSION_REVIEW") throw new InvalidDataException();
+    }
     Console.WriteLine(JsonSerializer.Serialize(new
     {
-        status = "review", operation, sdcVersion, target, traceEntries, sourceSha256, targetSha256
-    }));
+        status = "review", operation, sdcVersion, target, traceEntries, sourceSha256, targetSha256, conversionWarningCode
+    }, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull }));
     return 0;
 }
 catch (Exception)

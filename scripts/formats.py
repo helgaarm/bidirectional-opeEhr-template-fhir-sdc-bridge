@@ -81,6 +81,7 @@ class Runtime:
         self.sdk = None
         self.policy = read_file(POLICY)
         require(digest(self.policy) == PIN)
+        self.warning = read_file(ROOT / "contracts/conversion-warning.json")
         deps = run([sys.executable, ROOT / "scripts/core.py", "--m2", m2.resolve(), "classpath"], ROOT).decode().strip()
         classes = self.work / "core"
         sources = sorted((ROOT / "core/src/main/java").rglob("*.java"))
@@ -226,7 +227,8 @@ class Runtime:
                                               "metadataOnly": len(nodes) - len(bound), "formItems": len(items)},
                                "semantic": {"status": "not-assessed"}},
                   "losses": losses, "reviewRequired": policy["review"],
-                  "validation": {"target": "not-run"}, "conformanceClaims": []}
+                  "validation": {"target": "not-run"}, "conformanceClaims": [],
+                  "operationOutcome": decode(self.warning)}
         result = {"schemaVersion": VERSION, "request": params, "canonical": model, "manifest": {"nodes": nodes},
                   "report": report, "evidence": evidence}
         if q:
@@ -251,6 +253,7 @@ def explain(result):
     report = result["report"]
     stats = report["coverage"]["structural"]
     text = ["# Clinical model projection review", "",
+            "**Warning.** " + report["operationOutcome"]["issue"][0]["details"]["text"], "",
             f"Run `{report['id']}` on {report['date']} with {report['engineVersion']} and policy {report['mappingPolicy']['version']}.",
             f"Source {result['request']['format']} ({report['source']['version']}) to FHIR {report['target']['version']}.",
             f"Mode {report['mode']}. Result **{report['status']}**.",
@@ -264,7 +267,7 @@ def explain(result):
     text += ["", "| Diagnostic | Count |", "|---|---:|"]
     from collections import Counter
     if result["request"].get("projection") == "opt-review":
-        text[2:2] = ["**Review only.** Links identify constraints in these exact bytes. "
+        text[4:4] = ["**Review only.** Links identify constraints in these exact bytes. "
                      "Do not use this draft to collect data or infer an action, timing or workflow.",
                      "Fixed names supply presentation text. Inspect the scoped terms, quantity limits, "
                      "repeated paths and omitted owners in the accompanying graph.", ""]

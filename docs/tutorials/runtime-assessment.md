@@ -52,20 +52,20 @@ set -eu
 umask 077
 out=$(mktemp -d)
 python3 -IB deployment/runtime.py --reproduce --image-archive "$out/bridge.tar"
-printf '%s  %s\n' '6ab1cf191e6fd48187ac48168e46d15afb85bd337bbdccae6a979d176d9c3f97' "$out/bridge.tar" | sha256sum --check --strict -
+printf '%s  %s\n' 'c3d5be17a99d0f8616c82b9cb35c77aa137cb18b375d17a24b75e40c1105fc6f' "$out/bridge.tar" | sha256sum --check --strict -
 ```
 
 | Measurement | Pinned SHA-256 |
 |---|---|
-| Uncompressed Docker and OCI tar | `6ab1cf191e6fd48187ac48168e46d15afb85bd337bbdccae6a979d176d9c3f97` |
-| OCI image manifest | `86c8f7f5e274327835d0ccea8f5e4b14d06ec2d33460dafab959ae7b97e3daf0` |
-| Loaded Docker config | `c7ad0e0e25f2adaf1b768a1e9feb98c450757242dcaf580f999c6fafd7d5e7d5` |
+| Uncompressed Docker and OCI tar | `c3d5be17a99d0f8616c82b9cb35c77aa137cb18b375d17a24b75e40c1105fc6f` |
+| OCI image manifest | `8d0dc5807f55017664a4eb3b6001aab5270df0d770900f8b01ac10affdda5697` |
+| Loaded Docker config | `72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020` |
 
 Each `Builder image` is the raw Engine result. Its ID can vary. Each `Verified archive` must match the first row and the final `Local image` must match the last. Compare the exported tar directly. Docker can add auxiliary records when saving a loaded image again. Work only with trusted, isolated synthetic builds. Never publish the archive.
 
 ## What passed locally
 
-The table covers the [clinical safety revision](../clinical/disposition.md). The older results below describe the earlier application layer. Recheck the two archive hashes and the final loaded image for each revision. The six older raw image IDs in the build probe are historical controls specific to the former sources.
+The table covers the [conversion warning](../specifications/conversion-warning.md) revision. The older results below describe the earlier application layer. Recheck the two archive hashes and the final loaded image for each revision. The six older raw image IDs in the build probe are historical controls specific to the former sources.
 
 The host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3. On 19 December 2026, the updated Linux amd64 container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. The updated wrapper passed 14 offline controls. The two reconstructed historical layouts produced identical archive bytes in an independent file comparison.
 

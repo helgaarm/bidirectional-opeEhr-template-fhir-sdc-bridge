@@ -138,6 +138,7 @@ public final class Helsenorge {
             report.remove("targetSha256");
         }
         report.put("status", check.blocked() ? "blocked" : "review");
+        if ("project".equals(request.action)) ConversionWarning.attach(report);
         if (compact(report).length > JsonIO.MAX_BYTES) throw new IllegalArgumentException("HN_LIMIT");
         return report;
     }
@@ -199,6 +200,7 @@ public final class Helsenorge {
         var report = run(request);
         if (!java.util.Arrays.equals(compact(report), saved)) throw new IllegalArgumentException("HN_REPLAY");
         StringBuilder out = new StringBuilder("# Helsenorge local review\n\n");
+        if (report.has("operationOutcome")) out.append("**Warning.** ").append(ConversionWarning.TEXT).append("\n\n");
         out.append("**").append(report.path("status").asText()).append("** · ")
                 .append(request.action).append(" · FHIR R4 4.0.1 · ").append(request.mode).append(" · ")
                 .append(request.date).append("\n\nRun ").append(report.path("id").asText())

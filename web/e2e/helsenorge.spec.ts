@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { expect, test, type Page } from "@playwright/test"
+import { checkNotice, notice } from "./notice"
 
 const ready = { timeout: 30_000 }
 const fixture = (name: string) => fileURLToPath(new URL("../../examples/helsenorge/" + name + ".json", import.meta.url))
@@ -29,6 +30,7 @@ test("project exact language drafts, preserve evidence and remove exports in str
     const draft = await saved(page, "Download draft")
     expect(draft).toEqual(await raw(key + "/questionnaire"))
     const report = JSON.parse(await saved(page, "Result JSON"))
+    await checkNotice(page, report)
     expect(report).toMatchObject({
       status: "review", action: "project", release: "4.0.1", sourceSha256: hash(await raw("follow-up")),
       mappingSha256: hash(await raw("translations")), targetSha256: hash(draft),
@@ -45,6 +47,7 @@ test("project exact language drafts, preserve evidence and remove exports in str
   await expect(page.getByText("Blocked", { exact: true })).toBeVisible(ready)
   await expect(button(page, "Preview")).toHaveCount(0)
   const blocked = JSON.parse(await saved(page, "Result JSON"))
+  await checkNotice(page, blocked)
   expect(blocked.status).toBe("blocked")
   expect(blocked).not.toHaveProperty("questionnaire")
 
@@ -111,6 +114,7 @@ test("inspect an R4 file with a supplied response, then localize a byte-bound so
   await input.setInputFiles(fixture("en/questionnaire"))
   await button(page, "Inspect form").click()
   await expect(button(page, "Response")).toBeVisible(ready)
+  await expect(notice(page)).toHaveCount(0)
   await expect(button(page, "Download draft")).toHaveCount(0)
   await button(page, "Response").click()
   await page.getByLabel("Response source").selectOption("upload")
@@ -127,6 +131,7 @@ test("inspect an R4 file with a supplied response, then localize a byte-bound so
   await page.getByLabel("Language tag").fill("nn")
   await button(page, "Create draft").click()
   expect(await saved(page, "Download draft")).toEqual(await raw("nn/questionnaire"))
+  await expect(notice(page)).toHaveCount(0)
   await input.setInputFiles(content(await raw("source") + "\n"))
   await expect(button(page, "Download draft")).toHaveCount(0)
   await button(page, "Create draft").click()

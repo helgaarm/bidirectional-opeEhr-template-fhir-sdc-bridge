@@ -4,6 +4,7 @@ import {
   FileText, LoaderCircle, Plus, RotateCcw, Trash2, UserRound, Users,
 } from "lucide-react"
 import { download, run } from "../api"
+import { ConversionNotice } from "../ConversionNotice"
 import {
   blank, events, example, labels, move, nextRelative, personalChoices, relativeChoices, submission,
   type Choice, type Draft, type Relative,
@@ -77,6 +78,7 @@ function Summary({ draft, result, review }: { draft: Draft; result?: Result; rev
     </p> : <p>{checked ? "The choices above match the returned sample. Editing any answer clears this review."
       : complete ? "Review the choices locally before downloading the results."
       : "Choose an answer for each person to review this interview."}</p>}
+    {checked && <ConversionNotice />}
     <button type="button" className="btn primary" disabled={!complete || result === "checking" || !!checked} onClick={review}>
       {result === "checking" ? <LoaderCircle className="spin" aria-hidden /> : <ClipboardCheck aria-hidden />}
       Review answers

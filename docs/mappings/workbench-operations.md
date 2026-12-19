@@ -2,6 +2,8 @@
 
 The [Java worker](../../web/server/Workbench.java) handles one synthetic request per process. The [loopback server](../../web/server/serve.py) pipes in a UTF-8 JSON object and reads a single compact JSON reply. The worker takes no command-line arguments. Run it in a trusted checkout with the project’s locked schemas, policies and classpath. The server routes optional ADL, OPT and OET readers separately.
 
+The workbench validates the [conversion warning](../specifications/conversion-warning.md) and displays it once for each cross-standard result. The complete result includes the structured notice. Standalone targets contain only native content.
+
 ## Command fields
 
 Every request includes `op` and `source`. Provide each document as its complete UTF-8 **text** in a JSON string. Use an array of such strings for `templates`. The worker rejects extra fields, duplicate keys, trailing JSON, invalid UTF-8 and mismatched types. No Java command accepts a file path, URL to retrieve, saved result, provider or executable. The separate [optional archetype operation](../../web/server/README.md) requires the actual R4 reverse result for independent replay before Archie export.

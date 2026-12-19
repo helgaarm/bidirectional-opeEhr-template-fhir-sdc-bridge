@@ -11,6 +11,7 @@ import { answer, project } from '../poc/response.mjs';
 const file = 'examples/poc/template.json';
 const fixture = readInput(file);
 const sample = readInput('examples/poc/answers.json').value;
+const warning = JSON.parse(readFileSync('contracts/conversion-warning.json', 'utf8'));
 const report = convert(fixture);
 const response = answer(report, sample);
 function run(...args) {
@@ -27,6 +28,7 @@ function mutate(change, preview = false) {
 test('deterministic CLI output and a separate response projection', t => {
   const first = run(file, '--answers', 'examples/poc/answers.json');
   assert.equal(first.status, 0);
+  assert.equal(first.stderr, '');
   assert.equal(first.stdout, readFileSync('examples/poc/result.json', 'utf8'));
   assert.deepEqual(JSON.parse(first.stdout).response, response);
   const folder = mkdtempSync(join(tmpdir(), 'bridge-'));
@@ -35,13 +37,30 @@ test('deterministic CLI output and a separate response projection', t => {
   writeFileSync(qr, JSON.stringify(response));
   const second = run(file, '--project', qr);
   assert.equal(second.status, 0);
-  const { projection } = JSON.parse(second.stdout);
+  assert.equal(second.stderr, '');
+  const { projection, report: projectedReport } = JSON.parse(second.stdout);
+  assert.deepEqual(projectedReport.operationOutcome, warning);
   assert.deepEqual(projection.map(x => [x.path, x.rmType, x.value]), [
     ['demo/review/checked', 'DV_BOOLEAN', false], ['demo/review/note', 'DV_TEXT', 'Practice session'],
   ]);
   assert.equal(report.questionnaire.meta, undefined);
   assert.equal(report.losses[0].code, 'description-omitted');
   assert.equal(report.manifest.source.sha256, sha(readFileSync(file)));
+});
+
+test('one independent warning accompanies each result without changing losses or FHIR resources', () => {
+  const first = convert(fixture);
+  const second = convert(fixture, true);
+  const rejected = mutate(([required]) => { required.dependsOn = ['note']; });
+  for (const { report, ...result } of [first, second, rejected]) {
+    assert.deepEqual(report, { operationOutcome: warning });
+    assert.doesNotMatch(JSON.stringify(result), /BRIDGE_CONVERSION_REVIEW/);
+    assert.equal(result.coverage.warnings, result.losses.filter(l => l.severity === 'warning').length);
+  }
+  assert.doesNotMatch(JSON.stringify(response), /BRIDGE_CONVERSION_REVIEW/);
+  first.report.operationOutcome.issue[0].details.text = 'changed';
+  assert.deepEqual(second.report.operationOutcome, warning);
+  assert.deepEqual(convert(fixture).report.operationOutcome, warning);
 });
 
 test('paths drive identity, labels and order do not. Exact bytes bind QR to model', () => {

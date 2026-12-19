@@ -1,5 +1,7 @@
 # Clinical model projection review
 
+**Warning.** The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
+
 Run `definition-192d3e0c606afe829a842a6980c8852b` on 2026-12-18 with definition-forms-0.1.1 and policy 0.1.1.
 Source oet (1.0.1) to FHIR 4.3.0.
 Mode extended. Result **review**.

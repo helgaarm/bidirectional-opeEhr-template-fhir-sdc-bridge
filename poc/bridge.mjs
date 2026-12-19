@@ -1,5 +1,11 @@
 // A bounded Web Template 2.3 projection experiment, not an OPT/RM parser.
-import { check, object, only, sha } from './input.mjs';
+import { check, object, only, readInput, sha } from './input.mjs';
+
+let warning;
+function conversionWarning() {
+  warning ??= readInput(new URL('../contracts/conversion-warning.json', import.meta.url)).value;
+  return structuredClone(warning);
+}
 
 const GROUPS = ['COMPOSITION', 'OBSERVATION', 'EVALUATION', 'EVENT', 'CLUSTER'];
 const SCALARS = new Map([
@@ -151,6 +157,7 @@ export function convert({ value: source, sha256 }, preview = false) {
     compositionGenerated: false,
     manifest,
     losses,
+    report: { operationOutcome: conversionWarning() },
   };
   if (!rejected) result.questionnaire = {
     resourceType: 'Questionnaire', url, status: 'draft', experimental: true, language: 'en', item: [root],

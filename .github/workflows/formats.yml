@@ -89,6 +89,8 @@ jobs:
           python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           python3 formats/validation/validate.py --cache "$RUNNER_TEMP/bridge-hl7" --fetch-only
+      - name: Validate the conversion notice and negative controls for R4, R4B and R5
+        run: python3 -IB validation/notice/validate.py
       - name: Rebuild SDC inventory and run inspection and validator controls
         run: |
           python3 formats/validation/test_runner.py -v

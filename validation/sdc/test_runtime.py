@@ -74,6 +74,8 @@ class Runtime(unittest.TestCase):
 
     def test_golden_routes(self):
         saved = self.work / "issued.json"
+        warning = json.loads((ROOT / "contracts/conversion-warning.json").read_bytes())
+        message = warning["issue"][0]["details"]["text"].encode()
         for op, path, target, review in cases():
             with self.subTest(operation=op, fixture=str(path.relative_to(ROOT))):
                 issued = self.invoke("sdc", op, path)
@@ -89,6 +91,18 @@ class Runtime(unittest.TestCase):
                 self.assertEqual(json.loads(self.invoke("sdc-verify", op, path, saved)),
                                  {"replayVerified": True, "clinicalEquivalence":"not-assessed"})
                 view = self.invoke("sdc-explain", op, path, saved)
+                altered = deepcopy(envelope)
+                if op in ("populate", "compose"):
+                    self.assertEqual(report["operationOutcome"], warning)
+                    self.assertEqual(view.count(message), 1)
+                    del altered["report"]["operationOutcome"]
+                    if op == "compose":
+                        self.assertEqual(envelope["conversion"]["operationOutcome"], warning)
+                else:
+                    self.assertNotIn("operationOutcome", report)
+                    self.assertNotIn(message, view)
+                    altered["report"]["operationOutcome"] = warning
+                self.assertFalse(self.contract.is_valid(altered))
                 if review:
                     self.assertTrue(view == review.read_bytes())
                 self.assertIn(report["id"].encode(), view)
@@ -110,6 +124,7 @@ class Runtime(unittest.TestCase):
         self.invoke("sdc-verify", "populate", changed, saved, code=3)
         self.invoke("sdc-export", "populate", source, saved, code=3, date="2026-12-19")
         for change in (raw + b"\n", raw.replace(b"171.20", b"171.2"), raw.replace(b"editable", b"overridden"),
+                       raw.replace(b"BRIDGE_CONVERSION_REVIEW", b"REMOVED"),
                        raw.replace(b'"clinicalApproval":false', b'"clinicalApproval":true')):
             self.assertTrue(change != raw)
             saved.write_bytes(change)

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowRightLeft, Download, Info, ListFilter, Search } from 'lucide-react'
 import { download, run } from '../api'
+import { requireConversionWarning } from '../results'
 import { compare, returnCommand, type Comparison, type Difference, type Pair, type Trip } from './compare'
 import './round-trip.css'
 
@@ -34,6 +35,7 @@ function Session(trip: Trip) {
     setError('')
     try {
       const reply = await run(command)
+      requireConversionWarning(JSON.parse(reply.result).report?.operationOutcome)
       setOutcome(reply)
       if (!reply.target) {
         setError('The return conversion was blocked. Review the return report for losses and exclusions.')

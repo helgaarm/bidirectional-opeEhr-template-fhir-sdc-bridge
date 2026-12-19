@@ -1,6 +1,8 @@
 # Local SDC examples for Java, Node.js and .NET
 
-Use the synthetic fixtures only. [Java](SdcClient.java) calls `SdcBridge.run` in memory and replays the entire saved envelope with `SdcBridge.verified`. [Node.js](client.mjs) and [.NET](dotnet/Program.cs) call the local Java CLI with argument arrays, a 30-second timeout and a 1 MiB result limit. All three require a synthetic review result with no persistence or clinical approval. They print a comparison summary and suppress the response, trace, warnings and child process diagnostics.
+Use the synthetic fixtures only. [Java](SdcClient.java) calls `SdcBridge.run` in memory and replays the entire saved envelope with `SdcBridge.verified`. [Node.js](client.mjs) and [.NET](dotnet/Program.cs) call the local Java CLI with argument arrays, a 30-second timeout and a 1 MiB result limit. All three require a synthetic review result with no persistence or clinical approval. They print a comparison summary and suppress the response, trace, warning arrays and child process diagnostics.
+
+The `populate` summary includes `conversionWarningCode` with value `BRIDGE_CONVERSION_REVIEW` from `report.operationOutcome.issue[0].details.coding[0].code`. Show the corresponding `details.text` to the reviewer. The [notice](../../contracts/conversion-warning.json) also accompanies `compose` in the core. The Observation examples stay within FHIR and omit this field.
 
 ## Run the shared check
 

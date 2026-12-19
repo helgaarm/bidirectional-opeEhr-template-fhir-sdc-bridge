@@ -109,6 +109,11 @@ public final class VersionedFhirTests {
             check(!SchemaChecks.validate("reverse", result).isEmpty(), "R4 shape kept separate");
             check(Arrays.equals(envelope, compact(reverse(source, release, mode))), "stable result");
             check(VersionedFhir.verify(source, release, envelope), "replay");
+            check(ConversionWarning.outcome().equals(result.at("/report/operationOutcome")), "cross-release warning");
+            check(VersionedFhir.explain(source, release, envelope).contains(ConversionWarning.TEXT), "warning in review");
+            var dropped = result.deepCopy();
+            object(dropped, "/report").remove("operationOutcome");
+            check(!VersionedFhir.verify(source, release, compact(dropped)), "missing warning");
             check(!VersionedFhir.verify(source, other, envelope), "release mismatch");
             check(!ReverseConversions.verify(source, envelope), "R4 cannot verify");
             check(VersionedFhir.explain(source, release, envelope).contains("FHIR " + name.toUpperCase(Locale.ROOT)

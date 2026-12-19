@@ -24,6 +24,7 @@ public final class NarrativeTransferTests {
     }
 
     private static void blocked(JsonNode result, String code) {
+        check(ScopedMappingTests.warningScope(result));
         check(result.size() == 2 && result.has("schemaVersion")
                 && "blocked".equals(result.at("/report/status").asText()));
         var actual = result.at("/report/issues/0/code").asText();
@@ -70,7 +71,9 @@ public final class NarrativeTransferTests {
         var before = Arrays.stream(inputs).map(byte[]::clone).toArray(byte[][]::new);
         var baseline = AbsenceTransfer.transferRecord(plain, format, "extended", DATE, layout, execution, pin);
         var result = AbsenceTransfer.transferNarrative(source, format, "extended", DATE, layout, execution, pin);
+        check(ScopedMappingTests.warningScope(result));
         var report = result.required("report");
+        check(report.path("operationOutcome").equals(ConversionWarning.outcome()));
         check("review".equals(report.path("status").asText()) && !report.path("clinicalApproval").asBoolean(true));
         check("absence-narrative/1.0.0".equals(report.path("policy").asText()));
         check(sha256(source.data()).equals(report.path("sourceDataSha256").asText()));
@@ -93,6 +96,9 @@ public final class NarrativeTransferTests {
         check(Arrays.equals(target.data(), AbsenceTransfer.extractNarrative(source, execution, pin, receipt, "data")));
         refuses(() -> AbsenceTransfer.extractRecord(source, execution, pin, receipt, "data"));
         refuses(() -> AbsenceTransfer.extractNarrative(source, execution, pin, compact(baseline), "data"));
+        var changed = result.deepCopy();
+        at(changed, "/report/operationOutcome/issue/0").put("severity", "error");
+        refuses(() -> AbsenceTransfer.extractNarrative(source, execution, pin, compact(changed), "data"));
         at(result, "/report/decoded").put("clinicalApproval", true);
         refuses(() -> AbsenceTransfer.extractNarrative(source, execution, pin, compact(result), "context"));
         blocked(AbsenceTransfer.transferNarrative(source, format, "strict", DATE, layout, execution, pin),

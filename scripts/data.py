@@ -197,6 +197,7 @@ def explain(result):
     r, w = result["report"], result["wire"]
     n = r["coverage"]
     lines = ["# Synthetic instance review", "",
+             "**Warning.** " + r["operationOutcome"]["issue"][0]["details"]["text"], "",
              f"Run `{w['id']}` on {r['date']} using {r['engineVersion']} and {r['mapping']['id']} {r['mapping']['version']}.",
              f"From {w['source']['format']} to {w['target']['format']}.",
              f"FHIR {r['questionnaire']['fhirVersion']} Questionnaire `{r['questionnaire']['canonical']}`.",

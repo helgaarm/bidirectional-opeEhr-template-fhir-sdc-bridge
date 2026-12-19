@@ -107,6 +107,8 @@ public final class FamilyInterviewTests {
         for (String format : List.of("sdc", "opt"))
             check(Arrays.equals(compact(out.required(format + "Manifest")), example("absence-manifests/" + format)));
         var report = out.required("report");
+        check(out.findValues("operationOutcome").size() == 1);
+        check(report.path("operationOutcome").equals(JsonIO.parse(JsonIO.read(Path.of("contracts/conversion-warning.json")))));
         check("absence-narrative/1.0.0".equals(report.path("transferPolicy").textValue()));
         check(report.path("bidirectionalReplay").asBoolean() && report.path("verifiedClinicalBindings").asInt(-1) == 0
                 && "not-run-in-core".equals(report.path("externalValidation").textValue())

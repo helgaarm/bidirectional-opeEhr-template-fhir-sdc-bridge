@@ -75,6 +75,10 @@ public final class ClinicalDataTests {
                 check(result.path("trace").size() == groups + count);
                 check(result.at("/report/coverage/semantic").asText().equals("not-assessed"));
                 check(result.at("/report/validation/independent").asText().equals("not-run"));
+                check(result.at("/report/operationOutcome").equals(ConversionWarning.outcome()));
+                var incomplete = result.deepCopy();
+                ((ObjectNode) incomplete.path("report")).remove("operationOutcome");
+                check(!bridge.verify(from,input,DAY,compact(incomplete)));
                 JsonNode original = JsonIO.parseDefinition(input);
                 var back = bridge.convert(to, compact(resource), DAY);
                 check(same(original,back.path("resource")));

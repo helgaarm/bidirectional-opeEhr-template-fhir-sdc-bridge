@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { createHash } from "node:crypto"
 import { expect, test, type Page } from "@playwright/test"
+import { checkNotice, notice } from "./notice"
 
 const ready = { timeout: 30_000 }
 const native = { timeout: 90_000 }
@@ -43,11 +44,13 @@ test("select, search and collapse the clinical tree, propose changes without rew
   const target = await save(page, /^FHIR Questionnaire/)
   expect(hash(target)).toBe("e8faf6fb8beeccdfff861800cc97f014d834673b385046b10c9e330af7a8e719")
   expect(change.targetSha256).toBe(hash(target))
+  const report = JSON.parse(await save(page, /^Conversion report/))
   const manifest = JSON.parse(await save(page, /^Mapping manifest/))
   expect(manifest.nodes).toHaveLength(14)
   expect(manifest.nodes.filter((n: { disposition: string }) => n.disposition === "projected")).toHaveLength(13)
   await page.keyboard.press("Escape")
   await expect(page.getByRole("dialog")).toHaveCount(0)
+  await checkNotice(page, report)
 })
 
 test("a blocked run clears the prior Questionnaire and previous synthetic answers", async ({ page }) => {
@@ -65,6 +68,8 @@ test("a blocked run clears the prior Questionnaire and previous synthetic answer
   await expect(page.getByRole("button", { name: /^FHIR Questionnaire|Draft QuestionnaireResponse/ })).toHaveCount(0)
   const report = JSON.parse(await save(page, /^Conversion report/))
   expect(report.status).toBe("blocked")
+  await button(page, "Close").click()
+  await checkNotice(page, report)
   expect(report.coverage.semantic.status).toBe("not-assessed")
   expect(report.coverage.structural.projected).toBe(0)
 })
@@ -97,6 +102,7 @@ test("upload an independent form, select R4 explicitly, inspect and export its e
   expect(result.opt.status).toBe("draft")
   if (!formats) await expect(page.getByRole("button", { name: /^Generate candidate archetype/ })).toBeDisabled()
   await button(page, "Close").click()
+  await checkNotice(page, result.report)
   await button(page, "Round trip").click()
   if (!formats) await expect(button(page, "Run round trip")).toBeDisabled()
 })
@@ -153,6 +159,26 @@ test("fresh return request receives only the draft and exposes actual changed co
   const diff = JSON.parse(await save(page, /Differences JSON/))
   expect(diff.counts).toMatchObject({ aligned: 13, sourceOnly: 1, returnOnly: 11 })
   expect(await save(page, /Returned OPT/)).toContain("schemas.openehr.org/v1")
+  await checkNotice(page, JSON.parse(await save(page, /Return report/)).report)
+})
+
+test("an altered warning cannot replace the workspace or supply a return report", async ({ page }) => {
+  await page.route("**/api/v1/run", async route => {
+    const reply = await (await route.fetch()).json()
+    const data = JSON.parse(reply.result)
+    data.report.operationOutcome.issue[0].details.text = "<b>Untrusted notice</b>"
+    await route.fulfill({ json: { ...reply, result: JSON.stringify(data) } })
+  })
+  await button(page, "Configure").click()
+  await button(page, "Convert").click()
+  await expect(page.getByRole("alert")).toContainText("INVALID_REPLY", ready)
+  await button(page, "Close").click()
+  await expect(notice(page)).toBeVisible()
+  await button(page, "Round trip").click()
+  await button(page, "Run round trip").click()
+  await expect(page.getByRole("alert")).toContainText("could not convert", ready)
+  await expect(page.getByRole("button", { name: /Return report|Returned OPT/ })).toHaveCount(0)
+  await expect(page.locator("body")).not.toContainText("Untrusted notice")
 })
 
 test("phone keyboard and pointer navigation, versioned profile and XML output", async ({ page }) => {
@@ -165,6 +191,7 @@ test("phone keyboard and pointer navigation, versioned profile and XML output", 
   await expect(page.getByLabel("Source FHIR release")).toHaveValue("5.0.0")
   await button(page, "Convert").click()
   await expect(page.getByRole("heading", { name: "Planning your appointment" })).toBeVisible(ready)
+  await expect(notice(page)).toBeVisible()
   await button(page, "Source & target").click()
   await expect(page.locator(".sources pre").last()).toContainText("schemas.openehr.org/v1")
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
@@ -189,6 +216,8 @@ test("native reader, translated ADL2 label selection and optional R4B", async ({
   const result = JSON.parse(await save(page, /^Complete result/))
   expect(result.report.target.version).toBe("4.3.0")
   expect(result.questionnaire.language).toBe("nb")
+  await button(page, "Close").click()
+  await checkNotice(page, result.report)
 })
 
 if (formats) test("Archie checks the R4 candidate, and the OPT reader returns a new Questionnaire", async ({ page }) => {

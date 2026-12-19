@@ -1,5 +1,7 @@
 # In-progress response from openEHR
 
+**Warning.** The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
+
 Run `sdc-fd44b010f1acf8e453df848839fef1a2` on 2026-12-18 using sdc-0.1.0, FHIR 4.0.1 and SDC 4.0.0.
 
 Synthetic review only. No record was saved. Clinical equivalence is unassessed. Independent validation runs separately.

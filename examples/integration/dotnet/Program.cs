@@ -36,7 +36,10 @@ try
     using var result = JsonDocument.Parse(await output);
     var report = result.RootElement.GetProperty("report");
     var status = report.GetProperty("status").GetString();
-    if (mode != "extended" || status != "review") throw new InvalidOperationException();
+    var conversionWarningCode = report.GetProperty("operationOutcome").GetProperty("issue")[0]
+        .GetProperty("details").GetProperty("coding")[0].GetProperty("code").GetString();
+    if (mode != "extended" || status != "review" || conversionWarningCode != "BRIDGE_CONVERSION_REVIEW")
+        throw new InvalidOperationException();
     var source = report.GetProperty("source");
     if (versioned && (source.GetProperty("version").GetString() != args[1] ||
         result.RootElement.GetProperty("canonical").GetProperty("sources")[0].GetProperty("version").GetString() != args[1]))
@@ -58,6 +61,7 @@ try
         total = counts.GetProperty("total").GetInt32(),
         sourceSha256 = source.GetProperty("sha256").GetString(),
         targetSha256,
+        conversionWarningCode,
         fhirVersion = versioned ? args[1] : null
     }, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull }));
     return 0;

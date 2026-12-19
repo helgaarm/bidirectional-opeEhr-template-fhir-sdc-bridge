@@ -43,6 +43,8 @@ The [candidate EVALUATION archetype](../../validation/archetype/README.md) repre
 
 ## Local UI transport
 
+For conversions, parse the `result` string and read the [standard warning](../../docs/specifications/conversion-warning.md) from `report.operationOutcome`. The Helsenorge project operation returns a standalone report with `operationOutcome` at the top level. Use the result status for the export decision. Retain the original result string for replay.
+
 The three routes below are internal to this UI. See [operations and byte identity](../../docs/mappings/workbench-operations.md) for the Java commands and result semantics.
 
 | Route | Response |

@@ -53,6 +53,16 @@ Open **http://127.0.0.1:4173/** on the same workstation. Keep it private and use
 
 **Definition conversion.** Inspect selected OPT, ADL and OET models, project review drafts to FHIR R4, R4B or R5 and read independently authored forms from those releases. A separate inspector checks selected STU 3 and STU 4 SDC extensions on R4. Strict mode blocks conversion where clinical equivalence is unproved. Extended drafts can lose codes and constraints even when they pass independent validation. Use synthetic definitions only.
 
+## Conversion notices
+
+Conversion reports between openEHR and FHIR include a [FHIR OperationOutcome](contracts/conversion-warning.json). A host application can display this warning or use the code in its own review policy.
+
+> The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
+
+Read `report.operationOutcome` on the conversion result. Match `issue[].details.coding[]` by system `https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices`, version `1.0.0` and code `BRIDGE_CONVERSION_REVIEW`. This project code is carried in a standard FHIR issue with severity `warning` and issue type `informational`. It contains no patient data. Always check the result status, losses and validation findings separately.
+
+See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
+
 ## Start here
 
 - [Norwegian modelling evidence](docs/research/norwegian-modelling.md), [profile rules](docs/mappings/helsenorge.md) and [validator results](docs/research/helsenorge-validation.md)

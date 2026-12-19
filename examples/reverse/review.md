@@ -1,5 +1,7 @@
 # Draft storage review
 
+**Warning.** The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
+
 The extended conversion on 2026-12-18 returned **review**. It projected 5/12 form items.
 
 FHIR R4 4.0.1 source SHA-256 `faf8f5b182d4e4e79aebc3e02077cfe7948b964859d041d96a9630e775148333`. Engine `r4-generic-storage-0.1.0`.

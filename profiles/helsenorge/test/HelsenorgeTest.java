@@ -58,6 +58,7 @@ public final class HelsenorgeTest {
     private static ObjectNode blocked(Request request, String expected) {
         var outcome = run(request);
         check("blocked".equals(outcome.path("status").asText()));
+        check(outcome.has("operationOutcome") == request.action().equals("project"));
         check(!outcome.has("questionnaire") && !outcome.has("targetSha256"));
         finding(outcome, expected);
         refuses(() -> Helsenorge.export(request, compact(outcome)));
@@ -78,6 +79,7 @@ public final class HelsenorgeTest {
                 var request = req(wt ? "project" : "localize", wt ? template : source, map, language);
                 var result = run(request);
                 check("review".equals(result.path("status").asText()));
+                check(result.has("operationOutcome") == wt);
                 check(result.path("productionReady").isBoolean() && !result.path("productionReady").asBoolean());
                 check(!result.path("profileAsserted").asBoolean(true) && !result.at("/questionnaire/meta").isObject());
                 check(result.at("/manifest/templateBindingVerified").asBoolean() == wt);
@@ -86,6 +88,8 @@ public final class HelsenorgeTest {
                 check(result.path("baseQuestionnaireSha256").asText().equals(Bridge.sha256(source)));
                 if (wt) {
                     check(result.at("/projection/losses").size() == 6);
+                    check(result.path("operationOutcome").equals(ConversionWarning.outcome()));
+                    check(result.path("operationOutcome").equals(result.at("/projection/operationOutcome")));
                     check(result.at("/projection/coverage/structural/projected").asInt() == 4);
                     check(result.has("openEhrManifest"));
                 }
@@ -96,6 +100,12 @@ public final class HelsenorgeTest {
                 check(verify(request, bytes));
                 check(Arrays.equals(q, Helsenorge.export(request, bytes)));
                 check(explain(request, bytes).contains(result.get("id").textValue()));
+                check(explain(request, bytes).contains(ConversionWarning.TEXT) == wt);
+                if (wt) {
+                    var removed = result.deepCopy();
+                    removed.remove("operationOutcome");
+                    check(!verify(request, compact(removed)));
+                }
                 result.put("profileAsserted", true);
                 check(!verify(request, compact(result)));
                 refuses(() -> Helsenorge.export(request, compact(result)));

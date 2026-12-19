@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(305px, 24vw, 375px);
   gap: 20px;
-  height: max(550px, calc(100dvh - 226px));
+  height: max(500px, calc(100dvh - 284px));
 }
 .board, .inspector {
   min-width: 0;
@@ -276,12 +276,12 @@
 }
 @media(max-width: 980px) {
   .mapping { grid-template-columns: minmax(0, 1fr); height: auto; }
-  .board { height: max(490px, calc(100dvh - 230px)); }
+  .board { height: max(490px, calc(100dvh - 308px)); }
   .inspector .inspect-body { max-width: 640px; }
 }
 @media(max-width: 650px) {
   .mapping { --gap: 41px; --pad: 10px; }
-  .board { height: max(475px, calc(100dvh - 245px)); }
+  .board { height: max(475px, calc(100dvh - 363px)); }
   .board .tools { padding-block: 10px; gap: 7px; flex-wrap: wrap; }
   .board .search { flex: 1; gap: 6px; font-size: 12px; padding: 0 7px; }
   .filter select { font-size: 12px; padding: 0 7px 0 27px; }

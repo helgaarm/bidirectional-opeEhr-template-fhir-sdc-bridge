@@ -25,7 +25,7 @@
       "sameSample": true,
       "falseMarker": "MARKER_MUST_BE_TRUE",
       "reproducedTarget": "opt",
-      "transferSha256": "56168c393c76d2198b114065f67cd49a2fddc232abc7fa3cdd82fdc2adeaa8f9"
+      "transferSha256": "e4b1c596d9a220f1a2c37c6e38c96b00bbeb37a12134e3ef12fbe1395a935784"
     },
     "opt": {
       "definitionSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
@@ -44,7 +44,7 @@
       "sameSample": true,
       "falseMarker": "MARKER_MUST_BE_TRUE",
       "reproducedTarget": "sdc",
-      "transferSha256": "aa72ce405fc902d411091f23c374e53c66f23f3dc546783855a71bd22109f5d2"
+      "transferSha256": "19af03859d55718e0bcf3b70d5326f013248a04420b338e6e3100736dbda0843"
     }
   }
 }

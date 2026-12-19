@@ -4,6 +4,7 @@ import {
   LoaderCircle, MessagesSquare, PackageOpen, RefreshCw,
 } from "lucide-react"
 import { QuestionnairePreview } from "../preview/QuestionnairePreview"
+import { ConversionNotice } from "../ConversionNotice"
 import { diagnostic } from "../workspace"
 import { Files, Findings, Save, Status } from "./Findings"
 import { languages, release, review, type Language, type Mode, type Request, type Review } from "./review"
@@ -115,6 +116,7 @@ function Output({ result }: { result: Review }) {
   const identity = form && typeof form.url === "string" ? form.url +
     (typeof form.version === "string" ? "|" + form.version : "") : ""
   return <>
+    {action === "project" && <ConversionNotice />}
     <section className="hn-card" aria-label="Review result">
       <div className="hn-head bar">
         <div>

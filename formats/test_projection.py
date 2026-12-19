@@ -23,6 +23,7 @@ ADL = (HERE / "adl/inspection.adl").read_bytes()
 OET = (HERE / "oet/inspection.oet").read_bytes()
 OPT = API["OPT"]["FIXTURES"]["synthetic"]("03-finite")
 SAVED = (FIX / "inspection-result.json").read_bytes()
+WARNING = json.loads((ROOT / "contracts/conversion-warning.json").read_bytes())
 
 
 class ProjectionTests(unittest.TestCase):
@@ -47,6 +48,25 @@ class ProjectionTests(unittest.TestCase):
         self.assertNotIn("questionnaire", strict)
         self.assertEqual(strict["canonical"]["form"]["items"], [])
         self.assertIn("STRICT_EQUIVALENCE_UNPROVEN", {l["code"] for l in strict["report"]["losses"]})
+
+    def test_conversion_warning_is_separate_and_replay_protected(self):
+        for mode, status in (("extended", "review"), ("strict", "blocked")):
+            result = self.runtime.convert("oet", OET, "4.3.0", mode, DAY, dependency=ADL)
+            self.assertEqual(result["report"]["status"], status)
+            warning = result["report"]["operationOutcome"]
+            self.assertEqual(warning, WARNING)
+            self.assertEqual(API["explain"](result).count(WARNING["issue"][0]["details"]["text"].encode()), 1)
+            self.assertEqual(API["compact"](result).count(b"BRIDGE_CONVERSION_REVIEW"), 1)
+            if status == "review":
+                self.assertEqual(API["compact"](result["questionnaire"]), (FIX / "generated/bound.json").read_bytes())
+            else:
+                self.assertNotIn("questionnaire", result)
+            warning["issue"][0]["details"]["text"] = "changed"
+            with self.assertRaises((ValidationError, ValueError)):
+                self.runtime.replay("oet", OET, API["compact"](result), ADL)
+            del result["report"]["operationOutcome"]
+            with self.assertRaises((ValidationError, ValueError)):
+                self.runtime.replay("oet", OET, API["compact"](result), ADL)
 
     def test_replay_and_changed_dependency(self):
         original = self.runtime.replay("oet", OET, SAVED, ADL)

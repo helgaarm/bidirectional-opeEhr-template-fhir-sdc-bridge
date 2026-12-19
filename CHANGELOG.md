@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a [machine-readable review warning](docs/specifications/conversion-warning.md) to cross-standard model and data reports in both directions. The workbench displays it and the Java, Node.js and .NET examples expose its code.
+- The new field is mandatory on these reports. Keep historical receipts and replay them using their original code revision. Regenerate reports from source for the updated bridge. The native artifacts and existing review gates are unchanged.
+
 ## 0.1.0-preview.1 · 19 December 2026
 
 First project-wide [source preview](docs/releases/v0.1.0-preview.1.md). The [clinical review](docs/clinical/disposition.md) records which coding and identity decisions apply to the synthetic examples and which workflows still require reconciliation.

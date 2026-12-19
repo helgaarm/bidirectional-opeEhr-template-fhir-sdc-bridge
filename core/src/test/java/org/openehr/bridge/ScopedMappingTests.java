@@ -31,12 +31,14 @@ public final class ScopedMappingTests {
     }
 
     private static void blocked(JsonNode result, String code) {
+        check(warningScope(result));
         check(result.size() == 2 && result.at("/report/status").asText().equals("blocked"));
         check(!result.has("native") && !result.has("manifest") && !result.has("model"));
         check(code == null || result.at("/report/issues/0/code").asText().equals(code));
     }
 
     private static void review(JsonNode reply) {
+        check(warningScope(reply));
         var report = reply.get("report");
         check(report.get("status").asText().equals("review"));
         for (var key : List.of("clinicalApproval", "standaloneEquivalent", "sourceReconstruction"))
@@ -44,6 +46,17 @@ public final class ScopedMappingTests {
         for (var key : List.of("semanticEquivalence", "behaviouralEquivalence"))
             check(report.get(key).asText().equals("not-assessed"));
         check(!report.get("markdown").asText().isBlank());
+    }
+
+    // A transfer has one warning on the summary. Embedded legs and independent single-format receipts have none.
+    static boolean warningScope(JsonNode result) {
+        var notices = result.findValues("operationOutcome");
+        var markdown = result.at("/report/markdown").asText();
+        if (!"transfer".equals(result.at("/report/operation").asText()))
+            return notices.isEmpty() && !markdown.contains(ConversionWarning.TEXT);
+        return notices.size() == 1 && result.at("/report/operationOutcome").equals(ConversionWarning.outcome())
+                && markdown.contains("**Warning.** " + ConversionWarning.TEXT)
+                && markdown.indexOf(ConversionWarning.TEXT) == markdown.lastIndexOf(ConversionWarning.TEXT);
     }
 
     private static ObjectNode pinned(byte[] nativeBytes, byte[] links, String fmt) {
@@ -155,6 +168,10 @@ public final class ScopedMappingTests {
         check(!imported.get("report").has("definitionHashMatched"));
         var transfer = transfer(input, declarations, pin, fmt, "extended", DATE, layout);
         review(transfer);
+        check(transfer.at("/report/operationOutcome").equals(JsonIO.parse(JsonIO.read(Path.of("contracts/conversion-warning.json")))));
+        var stripped = transfer.deepCopy();
+        object(stripped, "/report").remove("operationOutcome");
+        refuses(() -> extractTransfer(input, declarations, pin, compact(stripped), "native"));
         check(transfer.get("model").equals(imported.get("model")));
         check(transfer.at("/report/incoming").equals(imported.get("report")));
         check(transfer.at("/report/incoming/definitionSha256").equals(transfer.at("/report/outgoing/definitionSha256")));

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { readFile } from './api.ts'
 import { assets, display, section } from './files.ts'
+import { conversionWarning, requireConversionWarning } from './results.ts'
 import { cardinality, detect, diagnostic, workspace, type Format } from './workspace.ts'
 
 const text = (path: string) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8')
@@ -16,6 +17,20 @@ const envelope = (format: Format, input: string, result: string) => {
     result: JSON.stringify(fixture), explanation: 'fixture',
   })
 }
+
+test('conversion warning matches the pinned contract, including a single issue and coding', () => {
+  const expected = JSON.parse(text('contracts/conversion-warning.json'))
+  assert.deepEqual(conversionWarning, expected)
+  const [issue] = expected.issue
+  const { coding } = issue.details
+  requireConversionWarning({ issue: expected.issue, resourceType: expected.resourceType })
+  for (const altered of [
+    undefined, {}, { ...expected, id: 'other' }, { ...expected, issue: [issue, issue] },
+    { ...expected, issue: [{ ...issue, severity: 'error' }] },
+    { ...expected, issue: [{ ...issue, details: { ...issue.details, text: '<b>Approved</b>' } }] },
+    { ...expected, issue: [{ ...issue, details: { ...issue.details, coding: [{ ...coding[0], code: 'other' }] } }] },
+  ]) assert.throws(() => requireConversionWarning(altered), /INVALID_REPLY/)
+})
 
 test('detect the model family without treating business version as a release', () => {
   assert.equal(detect(text('examples/formats/fhir/intake-r5.json')), 'fhir')
@@ -55,6 +70,10 @@ test('join Web Template projections by IDs, including missing targets, constrain
   assert.equal(cardinality(w.rows[1].clinical?.occurrences), '0..*')
   assert.equal(assets(w)[0].raw, w.source)
   assert.equal(assets(w)[1].raw, w.target)
+  assert.equal(assets(w).find(file => file.filename === 'report.json')!.raw, section(w.result, 'report'))
+  const data = JSON.parse(w.result)
+  delete data.report.operationOutcome
+  assert.throws(() => workspace(w, { ...w, result: JSON.stringify(data) }), /INVALID_REPLY/)
   assert.ok(!assets({ ...w, target: '' }).some(v => v.filename === 'questionnaire.json'))
 })
 

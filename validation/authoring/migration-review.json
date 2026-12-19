@@ -274,7 +274,7 @@
   "norwegianCKM": {
     "redactedOnly": true,
     "subdomain": "1078.66.3",
-    "reviewSha256": "111bef098677c2a997e8671170ebd17034a86a917e9eb8dba2ad5bb58b6ce54b",
+    "reviewSha256": "6ad4fa0aff934a3842cd1226ad708b63c6da2e5d79ac64c3e0b3fb558728b68d",
     "cases": {
       "1078.60.865": {
         "asset": 2,
@@ -311,7 +311,7 @@
         "migration": "blocked"
       }
     },
-    "chemistryHistorySha256": "c8b76ed179743a917139fefbef84d7d1e1e1480a04d9b41ab848f3de346acefa",
+    "chemistryHistorySha256": "f426f7e8c77eeb6a6c741413d4900d0d09b1be164ea7d38cc815ab4e6985bc8b",
     "chemistryDefaultsApplied": 0
   }
 }

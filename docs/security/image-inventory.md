@@ -4,9 +4,9 @@
 
 ## Scope on 19 December 2026
 
-The [image CycloneDX 1.6 inventory](../../validation/readiness/rights/image/image.cdx.json) has 245 components. The [current inventory](../../validation/readiness/rights/image/evidence.json) binds the clinical revision to configuration SHA-256 `c7ad0e0e25f2adaf1b768a1e9feb98c450757242dcaf580f999c6fafd7d5e7d5`. Use [the verification procedure](../tutorials/runtime-assessment.md#verify-the-image) to check two uncached builds. Keep these archives private. The refreshed SBOM passed the [pinned CycloneDX schema check](dependency-assessment.md#repeat-the-checks).
+The [image CycloneDX 1.6 inventory](../../validation/readiness/rights/image/image.cdx.json) has 245 components. The [current inventory](../../validation/readiness/rights/image/evidence.json) binds the conversion warning revision to configuration SHA-256 `72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020`. Use [the verification procedure](../tutorials/runtime-assessment.md#verify-the-image) to check two uncached builds. Keep these archives private. The refreshed SBOM passed the [pinned CycloneDX schema check](dependency-assessment.md#repeat-the-checks).
 
-For the source preview we reproduced the earlier application layer exactly from the baseline checkout and locked dependencies. We recompiled the updated application and compared all staged entries. Ten Java sources, the TypeScript preview model and thirteen class files changed, including one new local class. The new [reference](../../validation/readiness/rights/image/build-reference.json) counts 316 application entries. The first seven layers, installed package database, licences, system libraries and dependency archives matched. We checked the reconstructed archive with the private Node base, reran both Ubuntu comparisons and refreshed the SBOM. This offline comparison is separate from the Docker workflow builds. Only the application layer changed.
+We reproduced the source preview's archive from its exact sources and previously verified layers before comparing the [conversion warning](../specifications/conversion-warning.md) revision. The [reference](../../validation/readiness/rights/image/build-reference.json) now counts 318 application entries. Seven Java sources and seven class files changed, including the new helper. The reverse report schema and synthetic model receipt also changed. The first seven layers match the earlier build. Package inventory and security checks use the private archive. Separate Docker workflow runs test the full build.
 
 | Included | Evidence | Limits |
 |---|---|---|
@@ -59,7 +59,7 @@ For an actual byte replay first follow the [runtime rehearsal](../tutorials/runt
 set -euo pipefail
 umask 077
 work=$(mktemp -d)
-docker image save sha256:c7ad0e0e25f2adaf1b768a1e9feb98c450757242dcaf580f999c6fafd7d5e7d5 | gzip -1 > "$work/demo.tar.gz"
+docker image save sha256:72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020 | gzip -1 > "$work/demo.tar.gz"
 docker image save sha256:171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670 | gzip -1 > "$work/node.tar.gz"
 python3 -IB "$dir/check.py" --archive "$work/demo.tar.gz" --node "$work/node.tar.gz"
 ```

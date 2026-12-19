@@ -27,6 +27,7 @@ public final class AbsenceRecordTests {
     private static ObjectNode parse(byte[] bytes) { return (ObjectNode) JsonIO.parse(bytes); }
 
     private static void review(JsonNode result) {
+        check(ScopedMappingTests.warningScope(result));
         var report = result.get("report");
         if (!"review".equals(report.path("status").textValue()))
             throw new AssertionError("Unexpected refusal " + report.at("/issues/0/code").asText());
@@ -37,6 +38,7 @@ public final class AbsenceRecordTests {
     }
 
     private static void blocked(JsonNode result, String code) {
+        check(ScopedMappingTests.warningScope(result));
         check(result.has("schemaVersion") && result.size() == 2 && "blocked".equals(result.at("/report/status").asText()));
         check(!result.at("/report/clinicalApproval").asBoolean(true));
         var actual = result.at("/report/issues/0/code").asText();
@@ -109,6 +111,7 @@ public final class AbsenceRecordTests {
         review(result);
         var report = result.get("report");
         check("absence-record/1.0.0".equals(report.path("policy").textValue()));
+        check(report.path("operationOutcome").equals(ConversionWarning.outcome()));
         check("independent-check-required".equals(report.path("recordValidation").textValue()));
         check((draft.opt() ? "COMPOSITION" : "QuestionnaireResponse").equals(report.path("sourceDataType").textValue()));
         check((draft.opt() ? "QuestionnaireResponse" : "COMPOSITION").equals(report.path("targetDataType").textValue()));

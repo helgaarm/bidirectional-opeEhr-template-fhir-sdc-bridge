@@ -96,6 +96,7 @@ public final class ReverseConversions {
                 .add("CONCEPTS_AND_UNITS").add("CONTEXT").add("SOURCE_CONSTRAINTS");
         report.putObject("validation").put("status", "not-run");
         report.putArray("conformanceClaims");
+        ConversionWarning.attach(report);
         if (Conversions.compact(result).length > JsonIO.MAX_BYTES) throw new IllegalArgumentException("output-limit");
         if (!SchemaChecks.validate(release.schema(), result).isEmpty()) throw new IllegalStateException("reverse-envelope");
         return result;
@@ -135,6 +136,7 @@ public final class ReverseConversions {
         var report = result.path("report");
         var coverage = report.at("/coverage/structural");
         var text = new StringBuilder("# Draft storage review\n\n");
+        text.append("**Warning.** ").append(ConversionWarning.TEXT).append("\n\n");
         text.append("The ").append(report.path("mode").asText()).append(" conversion on ")
                 .append(report.path("date").asText()).append(" returned **").append(report.path("status").asText())
                 .append("**. It projected ").append(coverage.path("projected").asInt()).append("/")

@@ -21,8 +21,13 @@ try {
       !['3.0.0', '4.0.0'].includes(sdcVersion) || !Array.isArray(trace) || trace.length !== report.traceEntries ||
       typeof sourceSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sourceSha256) ||
       targetSha256 !== report.targetSha256) throw Error();
-  console.log(JSON.stringify({ status, operation, sdcVersion, target, traceEntries: trace.length,
-    sourceSha256, targetSha256 }));
+  const summary = { status, operation, sdcVersion, target, traceEntries: trace.length, sourceSha256, targetSha256 };
+  if (operation === 'populate') {
+    const code = report.operationOutcome.issue[0].details.coding[0].code;
+    if (code !== 'BRIDGE_CONVERSION_REVIEW') throw Error();
+    summary.conversionWarningCode = code;
+  }
+  console.log(JSON.stringify(summary));
 } catch {
   // Child errors may contain the full command, request path or result.
   console.error('SDC request refused.');

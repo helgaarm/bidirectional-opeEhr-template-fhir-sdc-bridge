@@ -16,6 +16,8 @@ For initial acquisition only, use `python3 scripts/core.py --fetch build` in pla
 
 The script emits four summary lines, one per successful case below. It checks the clients' complete output streams against expected counts and independently computed hashes. Each client requires `review`, `synthetic-only`, a matched answer readback and no clinical approval. The clients suppress resource content, trace entries, source paths and child diagnostics.
 
+In both directions the summary includes `conversionWarningCode` with value `BRIDGE_CONVERSION_REVIEW`. The clients read the [conversion notice](../../contracts/conversion-warning.json) from `report.operationOutcome.issue[0].details.coding[0].code`. Show the corresponding `details.text` to the reviewer. The warning leaves the review status, existing findings and exported bytes unchanged.
+
 | Source | Expected resource | Answers | Groups | Missing optional items |
 |---|---|---:|---:|---:|
 | [Medicines response](../data/medicines/response.json) | [Composition](../data/medicines/composition.json) | 5 | 3 | 1 |

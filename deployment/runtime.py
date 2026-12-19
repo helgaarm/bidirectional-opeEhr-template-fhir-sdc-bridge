@@ -21,7 +21,7 @@ FIXTURES = {
     Path("mappings/openehr/r4-generic-storage.json"): "f28dfac6e9fdeeb844951b2a1ea7779a327e71f709812b4ccfbddc5b6ff5e9fa",
     CASE / "mapping.json": "a85e8add528042e900ec4cd0ec730a5682db7f0f4d3d6f29ee9837d1be29d18c",
     CASE / "questionnaire.json": "8bfaf4238cd722a54966fe927afa9f58a13ca57c28c1b8291a447c8c825aa307",
-    CASE / "model.json": "4f523d608355195ab59976f62c504eb61c5953d7cc0f01aad0ae875c2333b86f",
+    CASE / "model.json": "321ad4d2c7662c6a01b4a33c6a8dbc0edabd6cea4470e34b2e2e1514faa41d11",
 }
 REQUEST = "19849bd8001d2dcbec21e4f1598b2112ae8f90b35f07fb7a7635d194edec1a43"
 NOTICES = {

@@ -1,5 +1,7 @@
 # Synthetic instance review
 
+**Warning.** The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
+
 Run `wire-af5227c33cf013114327c3ae25259fbf` on 2026-12-18 using clinical-data-0.1.0 and synthetic-measurements 1.0.0.
 From response to composition.
 FHIR 4.0.1 Questionnaire `https://example.org/fhir/Questionnaire/measurement-notes|1.0.0`.

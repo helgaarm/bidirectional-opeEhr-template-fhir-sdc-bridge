@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 HERE = Path(__file__).resolve().parent
 NOTICES = runpy.run_path(str(HERE / "notices.py"))
 RECORD = HERE / "gaps.json"
-REPORT_SHA256 = "26280b7de67a13a86f872effab5584ae644f5c3a98b9c16b068694ac64db7753"
+REPORT_SHA256 = "e2775b1b9a8f45efc117bacb8aca552f901e194a303d24a4b7d7da5d656580e6"
 SUITES = ("noble", "noble-security", "noble-updates")
 INDEX = "main/binary-amd64/Packages.xz"
 # Exact InRelease bytes checked separately with the Ubuntu 2018 archive signing key.

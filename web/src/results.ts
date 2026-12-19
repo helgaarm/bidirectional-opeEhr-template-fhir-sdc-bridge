@@ -1,0 +1,30 @@
+// Clean workbench builds contain only web/src. The Node tests compare this
+// value against contracts/conversion-warning.json from the repository.
+export const conversionWarning = {
+  resourceType: "OperationOutcome",
+  issue: [{
+    severity: "warning",
+    code: "informational",
+    details: {
+      coding: [{
+        system: "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+        version: "1.0.0",
+        code: "BRIDGE_CONVERSION_REVIEW",
+      }],
+      text: "The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.",
+    },
+  }],
+} as const
+
+// Compare parsed JSON without imposing an order on object members.
+export function same(left: unknown, right: unknown): boolean {
+  if (left === right) return true
+  if (!left || !right || typeof left !== "object" || typeof right !== "object") return false
+  return Array.isArray(left) === Array.isArray(right)
+    && Object.keys(left).length === Object.keys(right).length
+    && Object.entries(right).every(([key, value]) => Object.hasOwn(left, key) && same(Reflect.get(left, key), value))
+}
+
+export function requireConversionWarning(outcome: unknown) {
+  if (!same(outcome, conversionWarning)) throw new Error("INVALID_REPLY")
+}

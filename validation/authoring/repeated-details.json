@@ -87,7 +87,7 @@
         "updatedPin": "MANIFEST_CONFLICT"
       },
       "transfer": {
-        "sha256": "a440c5f9d1c30b6c9d255e3b2c61208e33cc7d3396d9e6e51f274d3c03c35235",
+        "sha256": "80524c184245e71217f69fb545c941c7da41d916640ebae7273157f5046d6d11",
         "targetManifestSha256": "99f0412c1bfda8b32462ea0713274270462cc78616e6616616b9eac690b30b5a",
         "sameCompanionTree": true,
         "directPin": "MANIFEST_LOCK"
@@ -159,7 +159,7 @@
         "updatedPin": "CLINICAL_LOCK"
       },
       "transfer": {
-        "sha256": "cbcd8643127b3991326afb8f685eab51c620948ad3f5bc5938e140509d77167d",
+        "sha256": "6b2764ed2b4fd92db2ec0ce94d3ba9e4294afd6ebfef1316d796df0c08fac6e6",
         "targetManifestSha256": "36d05674d80c1b95f8b699e400c81b77fd466fb2ff55f78cc0764b4e9e5a9126",
         "sameCompanionTree": true
       }

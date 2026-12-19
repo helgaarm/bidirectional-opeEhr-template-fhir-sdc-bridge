@@ -5,7 +5,7 @@
   "dpkgTests": 1796,
   "feed": "https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2",
   "feedTimestamp": "2026-12-18T09:42:21",
-  "imageEvidenceSha256": "6c3fee517238df597d8178ebf4b6c4a711893ce30e4fb13317db2720406dbb16",
+  "imageEvidenceSha256": "49dc483c5f6cd65ecbd0e8c5e9b700baac75fb4c6f949c71edc3248661477768",
   "installed": 145,
   "noticeSeverity": {},
   "scope": "binary-version-candidates-only",

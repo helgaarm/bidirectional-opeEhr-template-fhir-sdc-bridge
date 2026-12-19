@@ -32,6 +32,8 @@ final class ScopedReview {
                 .put("sourceReconstruction", false).put("externalValidation", "not-run-in-core");
         if (!companionHash.isEmpty()) report.put("manifestSha256", companionHash);
         issues = report.putArray("issues");
+        // Only the cross-format summary gets the notice. A size refusal can finish the same report twice.
+        if ("transfer".equals(operation)) ConversionWarning.attach(report);
     }
 
     void issue(String code, String path, String detail) {
@@ -205,6 +207,7 @@ final class ScopedReview {
         StringBuilder text = new StringBuilder("# Clinical mapping review\n\n")
                 .append(report.get("standard").asText()).append(" · ").append(status)
                 .append("\n\nClinical and behavioural equivalence remain unassessed. Clinical use is blocked.\n\n");
+        if (report.has("operationOutcome")) text.append("**Warning.** ").append(ConversionWarning.TEXT).append("\n\n");
         // Only controlled identifiers, hashes and counters go into Markdown. No model prompts or free text.
         for (var name : List.of("id", "operation", "mode", "policy", "date", "layout", "modelId", "modelVersion",
                 "clinicalVersion", "sourceSha256", "definitionSha256", "nativeSha256", "manifestSha256",

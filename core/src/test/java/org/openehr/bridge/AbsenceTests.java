@@ -28,6 +28,7 @@ public final class AbsenceTests {
     }
 
     private static void blocked(JsonNode result, String code) {
+        check(ScopedMappingTests.warningScope(result));
         check(result.size() == 2 && result.has("schemaVersion") && result.at("/report/status").asText().equals("blocked"));
         check(!result.at("/report/clinicalApproval").asBoolean(true));
         if (code != null && !code.equals(result.at("/report/issues/0/code").asText()))
@@ -36,6 +37,7 @@ public final class AbsenceTests {
     }
 
     private static void review(JsonNode result) {
+        check(ScopedMappingTests.warningScope(result));
         var report = result.get("report");
         if (!report.get("status").asText().equals("review")) throw new AssertionError(report.at("/issues/0/code").asText());
         check(!report.get("clinicalApproval").asBoolean(true));
@@ -197,6 +199,7 @@ public final class AbsenceTests {
         var input = new AbsenceTransfer.Inputs(source.definition, source.manifest, source.pin, raw, side, Bridge.sha256(side));
         var route = source.cross(input);
         review(route);
+        check(route.at("/report/operationOutcome").equals(ConversionWarning.outcome()));
         check(route.get("model").equals(model) && route.get("sample").equals(sample));
         check(route.get("manifest").equals(JsonIO.parse(target.manifest)));
         var goal = target.encode(sample);

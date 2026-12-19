@@ -1,6 +1,7 @@
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import org.openehr.bridge.Bridge;
+import org.openehr.bridge.ConversionWarning;
 import org.openehr.bridge.Conversions;
 import org.openehr.bridge.JsonIO;
 import org.openehr.bridge.ReverseConversions;
@@ -20,7 +21,9 @@ public final class JavaBridge {
                 : reverse ? ReverseConversions.convert(source, mode, date)
                 : Conversions.convert(source, mode, date);
             var report = result.required("report");
-            if (!"extended".equals(mode) || !"review".equals(report.required("status").textValue())) {
+            String warningCode = report.requiredAt("/operationOutcome/issue/0/details/coding/0/code").textValue();
+            if (!"extended".equals(mode) || !"review".equals(report.required("status").textValue())
+                    || !ConversionWarning.CODE.equals(warningCode)) {
                 throw new IllegalStateException();
             }
 
@@ -36,7 +39,8 @@ public final class JavaBridge {
                 .put("projected", counts.required("projected").intValue())
                 .put("total", counts.required("total").intValue())
                 .put("sourceSha256", Bridge.sha256(source))
-                .put("targetSha256", target);
+                .put("targetSha256", target)
+                .put("conversionWarningCode", warningCode);
             if (versioned) {
                 String release = args[1];
                 if (!release.equals(report.at("/source/version").textValue()) ||

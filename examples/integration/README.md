@@ -2,6 +2,8 @@
 
 These examples use the same Java 21 converter in both directions, with a fixed review date of 2026-12-18. They print the status, structural counts and SHA-256 digests. The `reverse-fhir` examples also print the selected FHIR release. Keep full results private because they can contain source text, codes and expressions.
 
+Each successful summary includes `"conversionWarningCode":"BRIDGE_CONVERSION_REVIEW"`. All three clients read the code from `report.operationOutcome.issue[0].details.coding[0].code`. A receiving system can use the [warning](../../contracts/conversion-warning.json) to prompt a reviewer with `details.text`. The examples print only the code for this notice. The warning leaves the conversion status, losses, Questionnaire and OPT bytes unchanged.
+
 | Source and requested mode | Expected result | Meaning of `targetSha256` |
 | --- | --- | --- |
 | [Measurements Web Template](../conversion/measurements.json), extended | `review`, 6 of 7 nodes projected. The mandatory coded surface question is omitted. | Compact Questionnaire JSON |
@@ -22,7 +24,7 @@ python3 scripts/core.py --m2 "$BRIDGE_M2" --fetch build
 bash scripts/check-conversion-integrations.sh
 ```
 
-The [check](../../scripts/check-conversion-integrations.sh) prints four JSON lines in the table's order, one for each successful fixture. It compares the three consumers and verifies each source digest. It calls `verify-reverse` for R4 and `verify-reverse-fhir` to replay both saved intake envelopes, then checks the OPT digests against the XML bytes. It also checks the strict R4 CLI result for exit code 3, zero projected items and no `opt`. Matching summaries establish integration consistency. See the separate [R4 input validation](../../docs/research/reverse-fhir-validation.md) for standards checks.
+The [check](../../scripts/check-conversion-integrations.sh) prints four JSON lines in the table's order, one for each successful fixture. It compares the three consumers, verifies each source digest and checks the full warning against the shared contract. It replays the conversions with `validate-conversion`, `verify-reverse` and `verify-reverse-fhir`, then compares the target digests with the saved compact Questionnaire and UTF-8 XML. The strict R4 CLI result retains the warning and returns exit code 3 with zero projected items and no `opt`. Matching summaries establish integration consistency. See the separate [R4 input validation](../../docs/research/reverse-fhir-validation.md) for standards checks.
 
 ## Run one caller
 
@@ -73,13 +75,13 @@ dotnet "$client" reverse-fhir 5.0.0 "$forms/intake-r5.json" extended
 Expected summary for the R5 example
 
 ```json
-{"status":"review","projected":3,"total":3,"sourceSha256":"77dc93e50560845cc3d80b3d7d8cc3bd0933f090e0e840672ffbb1f218e1742e","targetSha256":"006a6cced283a27334d8729d0d83062b857d57b93c25645ed7a56b947a1974ce","fhirVersion":"5.0.0"}
+{"status":"review","projected":3,"total":3,"sourceSha256":"77dc93e50560845cc3d80b3d7d8cc3bd0933f090e0e840672ffbb1f218e1742e","targetSha256":"006a6cced283a27334d8729d0d83062b857d57b93c25645ed7a56b947a1974ce","conversionWarningCode":"BRIDGE_CONVERSION_REVIEW","fhirVersion":"5.0.0"}
 ```
 
 The two input profiles explicitly name different base releases. Swapping the selectors therefore fails in both directions. An input with no such markers could have the same JSON shape in both releases. Always obtain the release from a trusted source. The examples never attempt automatic detection.
 
-### Local trial on 2026-12-18
+### Local trial on 2026-12-19
 
-With OpenJDK 21.0.13, Node.js 24.22.3 and .NET SDK 10.0.405, all three callers agreed on the four successful summaries. The two saved versioned OPTs reproduced their SHA-256 digests, `3ace3a5d5fedd9b84f2a99f8af80ed21f35fc873b6ed0e807d1aea3acf4a4f16` for R4B and `006a6cced283a27334d8729d0d83062b857d57b93c25645ed7a56b947a1974ce` for R5.
+With OpenJDK 21.0.13, Node.js 24.22.3 and .NET SDK 10.0.405, all three callers agreed on the four successful summaries, including the warning code. The target digests matched the prior [Questionnaire validation](../../docs/research/evidence/milestone2-fhir-validation.json) (`input-2`) and [OPT readback](../../formats/validation/evidence/readback.json) for all three releases.
 
 Each caller also refused seven trials. These covered invalid input in both original directions, strict R4, strict R4B, both conflicting release selections and the [constrained R5 form](../formats/fhir/choices-r5.json) in extended mode. Each exited 1 with empty standard output and only the fixed refusal message on standard error. The refusal checks cover these examples only. They do not establish general detection of a release mismatch or clinical suitability of any draft.

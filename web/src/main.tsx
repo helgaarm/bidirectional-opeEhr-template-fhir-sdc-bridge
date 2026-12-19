@@ -15,6 +15,7 @@ import { SemanticReview } from "./review/SemanticReview"
 import { QuestionnairePreview } from "./preview/QuestionnairePreview"
 import { HelsenorgePanel } from "./helsenorge/HelsenorgePanel"
 import { FamilyHistory } from "./family/FamilyHistory"
+import { ConversionNotice } from "./ConversionNotice"
 
 const nav = [["Workbench", PanelsTopLeft], ["Model library", LibraryBig], ["Semantic review", Network],
   ["Helsenorge", Languages], ["Family history", Users]] as const
@@ -123,6 +124,7 @@ function App() {
           </nav>}
         </div>
         {w && <div className="page model" key={session}>
+          <ConversionNotice />
           {!w.target && tab !== "Report" && <p className="error">{w.format === "fhir"
             ? "Draft OPT blocked. You can inspect the original form in Source & target."
             : "Questionnaire projection blocked."} See Report for the reasons.</p>}

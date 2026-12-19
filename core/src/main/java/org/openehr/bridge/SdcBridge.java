@@ -135,6 +135,7 @@ public final class SdcBridge {
         if (op.equals("compose")) report.set("templateId", output.at("/conversion/template/id"));
         if (op.equals("populate")) report.set("templateId", output.get("templateId"));
         if (op.equals("aql")) report.set("templateId", output.at("/provenance/templateId"));
+        if (op.equals("populate") || op.equals("compose")) ConversionWarning.attach(report);
         if (compact(output).length > JsonIO.MAX_BYTES || compact(resource).length > LIMIT)
             throw new IllegalArgumentException("SDC_OUTPUT_LIMIT");
         return output;
@@ -150,8 +151,9 @@ public final class SdcBridge {
     private static String review(ObjectNode result) {
         var r = result.required("report");
         String op = r.path("operation").asText();
-        var text = new StringBuilder("# ").append(ROUTES.get(op)).append("\n\n")
-                .append("Run `").append(r.path("id").asText()).append("` on ").append(r.path("date").asText())
+        var text = new StringBuilder("# ").append(ROUTES.get(op)).append("\n\n");
+        if (r.has("operationOutcome")) text.append("**Warning.** ").append(ConversionWarning.TEXT).append("\n\n");
+        text.append("Run `").append(r.path("id").asText()).append("` on ").append(r.path("date").asText())
                 .append(" using ").append(VERSION).append(", FHIR 4.0.1 and SDC ").append(r.path("sdcVersion").asText())
                 .append(".\n\nSynthetic review only. No record was saved. Clinical equivalence is unassessed. ")
                 .append("Independent validation runs separately.\n\n")

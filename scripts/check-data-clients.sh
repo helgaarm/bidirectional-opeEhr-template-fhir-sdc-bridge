@@ -72,6 +72,7 @@ for folder, plan, answers, groups in [(medicines, intake, 5, 3), (measurements, 
         check([direction, *plan, source], {
             "status": "review", "from": direction, "answers": answers, "groups": groups, "missingOptional": 1,
             "sourceSha256": sha256(source.read_bytes()), "targetSha256": sha256(compact(folder / target)),
+            "conversionWarningCode": "BRIDGE_CONVERSION_REVIEW",
         })
 
 invalid = work / "DO-NOT-ECHO input.json"

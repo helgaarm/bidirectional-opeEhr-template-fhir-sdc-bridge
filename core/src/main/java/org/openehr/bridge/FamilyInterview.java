@@ -161,6 +161,7 @@ public final class FamilyInterview {
                     .put("semanticEquivalence", "not-assessed").put("behaviouralEquivalence", "not-assessed");
             sdc.export(result, report, "questionnaire", "response");
             opt.export(result, report, "opt", "composition");
+            ConversionWarning.attach(report);
             return ScopedMappings.bounded(result);
         } catch (RuntimeException failed) {
             throw new IllegalArgumentException(REPLAY);

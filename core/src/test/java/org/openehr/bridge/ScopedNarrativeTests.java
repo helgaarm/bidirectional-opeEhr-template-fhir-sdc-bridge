@@ -139,6 +139,7 @@ public final class ScopedNarrativeTests {
         var baseline = imported(source, manifest);
         var result = narrate(source, manifest, pin, "sdc", "extended", DATE);
         var report = result.required("report");
+        check(result.findValues("operationOutcome").isEmpty());
         check(result.size() == 5 && "review".equals(report.path("status").asText()));
         check("scoped-narrative/1.0.0".equals(report.path("policy").asText()));
         check(!report.path("clinicalApproval").asBoolean(true) && "not-assessed".equals(report.path("semanticEquivalence").asText()));

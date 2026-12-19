@@ -2,25 +2,27 @@
 
 The [benchmark](../../validation/readiness/performance/Benchmark.java) exercises the generic Java API with fixed synthetic examples. The [sample](../../validation/readiness/performance/evidence.json) records timings, allocations, case sizes and SHA-256 digests. Performance sign-off remains open. These measurements cover one caller in a warm JVM. They cannot establish a service capacity, clinical safety or a production latency objective.
 
-## Local sample on 2026-12-18
+## Local sample on 2026-12-19
 
-All 4,200 measured calls matched the expected bytes across three JVMs. With two groups, **the median was 18.60 ms including plan setup and 0.28 ms reusing the same plan and context**. Reuse here is limited to an identical synthetic request context. A different context requires a fresh validated binding.
+All 4,200 measured calls matched the expected bytes across three JVMs. With two groups, **the median was 6.74 ms including plan setup and 0.24 ms reusing the same plan and context**. Reuse here is limited to an identical synthetic request context. A different context requires a fresh validated binding.
 
 | Operation | Input bytes | Output bytes | p50 ms | p95 ms | Calls/s | Mean KiB allocated/call |
 |---|---:|---:|---:|---:|---:|---:|
-| Inspect Web Template | 3,341 | 1,628 | 8.20 | 36.98 | 80.7 | 2,398 |
-| Web Template → R4 | 3,341 | 22,074 | 15.25 | 57.45 | 44.3 | 3,845 |
-| R4 → draft OPT | 1,404 | 34,456 | 17.12 | 61.03 | 38.0 | 3,785 |
-| 2 groups, new plan | 1,560 | 6,697 | 18.60 | 65.07 | 33.8 | 4,360 |
-| 2 groups, reused plan | 1,560 | 6,697 | 0.28 | 5.80 | 838.1 | 256 |
-| 16 groups, reused plan | 4,468 | 30,140 | 0.99 | 15.71 | 254.6 | 1,228 |
-| 64 groups, reused plan | 17,164 | 110,758 | 10.25 | 39.88 | 64.4 | 4,766 |
+| Inspect Web Template | 3,341 | 1,628 | 2.63 | 16.07 | 191.1 | 2,397 |
+| Web Template → R4 | 3,341 | 22,541 | 4.62 | 28.41 | 114.2 | 3,851 |
+| R4 → draft OPT | 1,404 | 34,923 | 5.38 | 27.84 | 103.8 | 3,805 |
+| 2 groups, new plan | 1,560 | 7,164 | 6.74 | 32.63 | 86.4 | 4,444 |
+| 2 groups, reused plan | 1,560 | 7,164 | 0.24 | 1.67 | 1701.8 | 258 |
+| 16 groups, reused plan | 4,468 | 30,607 | 0.83 | 8.86 | 462.8 | 1,229 |
+| 64 groups, reused plan | 17,164 | 111,225 | 3.35 | 23.75 | 142.8 | 4,765 |
 
-Increasing from 16 to 64 groups raised mean allocation 3.9-fold and median latency 10.3-fold. The three sizes do not establish a scaling law. Each JVM recorded 59 collections during measurement. Forward medians varied from 11.10 to 21.87 ms between JVMs. The slowest new-plan call took 1.19 seconds.
+Increasing from 16 to 64 groups raised mean allocation 3.9-fold and median latency 4.0-fold. The three sizes do not establish a scaling law. Each JVM recorded 60 collections during measurement. Forward medians varied from 4.22 to 6.04 ms between JVMs. The slowest new-plan call took 404 ms.
 
-The shared Linux amd64 host exposed four processors to OpenJDK 21.0.13, with a cgroup quota of four CPU equivalents and a 16 GiB memory limit. Other Java, Python and Chromium work ran concurrently. The shared cgroup reported throttling in 1,344 of 1,349 quota periods over the launcher run, including compilation. The counters cover all processes in that group. The JVM used serial GC and `-Xms256m -Xmx256m`. Python 3.12.14 launched each JVM separately using the [locked dependencies](../../core/dependencies.sha256), including Jackson core and databind 2.22.4. Both timing and the amount of work performed by the JVM can vary with scheduling, compilation and collection.
+The shared Linux amd64 host exposed four processors to OpenJDK 21.0.13, with a cgroup quota of four CPU equivalents and a 16 GiB memory limit. Other Java, Python and Chromium work ran concurrently. The shared cgroup reported throttling in all 738 quota periods over the launcher run, including compilation. The counters cover all processes in that group. The JVM used serial GC and `-Xms256m -Xmx256m`. Python 3.12.14 launched each JVM separately using the [locked dependencies](../../core/dependencies.sha256), including Jackson core and databind 2.22.4. Both timing and the amount of work performed by the JVM can vary with scheduling, compilation and collection.
 
 ## Scope and controls
+
+The [conversion notice](../specifications/conversion-warning.md) adds 467 bytes to each of the six conversion results. For this check, removing exactly that JSON field reproduced the seven previous SHA-256 digests, including the unchanged inspection output. The timings reflect a fresh sample on a shared host. Differences from the previous run cannot be attributed to the notice alone.
 
 - **Inspect and forward.** [Web Template 2.3](../../examples/conversion/measurements.json) has seven clinical nodes. `Conversions.inspect` imports the template and validates the canonical model. `Conversions.convert` in extended mode also creates a base R4 4.0.1 Questionnaire and report. Only six nodes project. The [expected envelope](../../examples/conversion/generated-measurements.json) still reports the omitted mandatory coded question.
 - **Reverse.** `ReverseConversions.convert` in extended mode imports the [independent R4 form](../../examples/reverse/inputs/medication-intake.json) and emits a [draft OPT XML v1 envelope](../../examples/reverse/generated-intake.json). All six items project to proposed storage. Semantics remain unassessed in both definition conversions.

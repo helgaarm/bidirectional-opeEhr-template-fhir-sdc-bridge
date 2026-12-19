@@ -34,6 +34,9 @@ public final class ReverseTests {
         byte[] bytes = compact(result);
         check(Arrays.equals(bytes, JsonIO.read(FIXTURES.resolve("generated-" + name + ".json"))), "golden bytes");
         check(ReverseConversions.verify(source, bytes), "verified");
+        check(ConversionWarning.outcome().equals(result.at("/report/operationOutcome")), "warning on either disposition");
+        check(!result.path("opt").toString().contains(ConversionWarning.CODE), "warning outside OPT");
+        check(ReverseConversions.explain(source, bytes).contains(ConversionWarning.TEXT), "warning in explanation");
         check(!ReverseConversions.verify((new String(source, UTF_8) + " ").getBytes(UTF_8), bytes), "exact input");
         check(result.at("/report/status").asText().equals(projected == 0 ? "blocked" : "review"), "status");
         check(result.at("/report/coverage/semantic/status").asText().equals("not-assessed"), "semantics");
@@ -103,6 +106,9 @@ public final class ReverseTests {
         refused(() -> ReverseConversions.exportOpt(source, compact(altered)), "forged XML");
         refused(() -> ReverseConversions.explain(source, compact(altered)), "forged explanation");
         var noLosses = good.deepCopy();
+        var changedWarning = good.deepCopy();
+        ((ObjectNode) changedWarning.at("/report/operationOutcome/issue/0/details")).put("text", "Replacement");
+        check(!ReverseConversions.verify(source, compact(changedWarning)), "altered conversion warning");
         ((com.fasterxml.jackson.databind.node.ArrayNode)noLosses.at("/report/losses")).remove(0);
         check(!ReverseConversions.verify(source,compact(noLosses)), "dropped loss");
         var old = System.getProperty("bridge.reversePolicy");
