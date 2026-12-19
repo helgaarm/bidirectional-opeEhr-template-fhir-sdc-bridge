@@ -36,7 +36,7 @@ The [previous inventory](https://github.com/helgaarm/bidirectional-opeEhr-templa
 3. The [image checker](../../validation/readiness/rights/image/check.py) independently reads the final package database. Replacing the seven exact target versions with their previous values must reproduce the original digest of all 145 package names, architectures and versions. All copyright file digests matched the previous image.
 4. The [comparison](../../validation/readiness/rights/image/notices.py) resolved all 1,796 dpkg tests in the reviewed feed. The [offline projection](../../validation/readiness/rights/image/thresholds.json) retains package names, version thresholds and severity for 154 notices. The checker uses `dpkg --compare-versions` for 344 distinct package and version pairs over 83 binaries. The [result](../../validation/readiness/rights/image/usn.json) contains **zero candidates** and lists all 62 installed packages without a matching threshold.
 
-This check covers binary versions only. Full OVAL applicability, unfixed vulnerabilities, exploitability, the host kernel and uncovered software remain unassessed. Repeat the review against the exact deployment artifact and a current feed before distribution. Keep [OSV results](advisory-scan.md) separate.
+The [follow-up on the 62 packages](ubuntu-coverage.md) found six medium-priority CVE records for three installed binaries. None provides a fixed Noble version. The other 59 have no matching CVE test in that snapshot. Full OVAL applicability, exploitability, the host kernel and uncovered software remain unassessed. Repeat the review against the exact deployment artifact and a current feed before distribution. Keep [OSV results](advisory-scan.md) separate.
 
 ## Reproduce
 

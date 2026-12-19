@@ -28,6 +28,7 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(set(record["openRequirements"]), {
             "qualified-independent-clinical-review", "secure-operating-environment",
             "content-and-redistribution-rights", "ubuntu-image-security-recheck-before-distribution",
+            "ubuntu-unresolved-package-review",
             "supported-deployment-and-capacity", "per-mapping-conformance-and-owner-approval",
         })
         for path in ("deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh",
@@ -62,6 +63,9 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(image["usnComparisons"], 344)
         self.assertEqual(image["usnThresholdCoverage"], 83)
         self.assertEqual(image["usnWithoutThreshold"], 62)
+        gaps = image["unresolvedUbuntuCoverage"]
+        self.assertEqual(gaps["cveUnlisted"] + gaps["cveExistenceOnly"], image["usnWithoutThreshold"])
+        self.assertEqual(gaps["nobleDecisions"], {"deferred": 4, "ignored": 2})
         self.assertEqual(image["usnPackageCandidates"], 0)
         self.assertEqual(image["usnCandidateComparisons"], 0)
         self.assertEqual(image["noticeSeverity"], {})

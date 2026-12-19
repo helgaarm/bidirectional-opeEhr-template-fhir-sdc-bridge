@@ -8,6 +8,7 @@ import runpy
 
 FAMILIES = ("helsenorge", "image", "java", "models", "npm", "nuget", "validator", "wheels")
 NOTICES = runpy.run_path(str(Path(__file__).with_name("image") / "notices.py"))
+GAPS = runpy.run_path(str(Path(__file__).with_name("image") / "gaps.py"))
 
 
 def require(ok):
@@ -94,7 +95,8 @@ def reconcile(evidence):
     reports = {key: evidence(path + key + "/evidence.json") for key in FAMILIES if key != "image"}
     for key in FAMILIES:
         evidence(path + key + "/check.py", raw=True)
-    for extra in ("image/layers.py", "image/notices.py", "image/thresholds.json", "validator/members.tsv", "reconcile.py"):
+    for extra in ("image/layers.py", "image/notices.py", "image/thresholds.json", "image/gaps.py",
+                  "image/build_probe.py", "image/build-reference.json", "validator/members.tsv", "reconcile.py"):
         evidence(path + extra, raw=True)
     bom = evidence(base + "supply/bridge.cdx.json")
     for source in ("supply/inventory.py", "supply/probe_readers.py"):
@@ -107,7 +109,10 @@ def reconcile(evidence):
     require(all(reports[group]["redistribution"] == "blocked" for group in ("java", "nuget", "models")))
     raw = evidence(path + "image/evidence.json", raw=True).encode()
     image = json.loads(raw)
-    review = ubuntu_review(raw, evidence(path + "image/usn.json"))
+    usn = evidence(path + "image/usn.json", raw=True).encode()
+    review = ubuntu_review(raw, json.loads(usn))
+    gaps = GAPS["review"](raw, usn, evidence(path + "image/gaps.json", raw=True).encode())
+    require(gaps["packages"] == review["usnWithoutThreshold"])
     output = evidence(path + "image/image.cdx.json")
     require(output["metadata"]["component"]["version"] == "sha256:" + image["imageId"]
             and output["compositions"][0]["aggregate"] == "incomplete")
@@ -123,6 +128,6 @@ def reconcile(evidence):
         "workbenchInputs": modes,
         "syntheticImage": {
             "id": image["imageId"], "componentCount": len(output["components"]),
-            "coverage": "incomplete", **review,
+            "coverage": "incomplete", "unresolvedUbuntuCoverage": gaps, **review,
         },
     }

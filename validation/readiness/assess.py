@@ -169,6 +169,8 @@ def open_requirements(image):
                     "supported-deployment-and-capacity", "per-mapping-conformance-and-owner-approval"]
     if image["usnPackageCandidates"]:
         requirements.append("ubuntu-image-security-updates")
+    if image.get("unresolvedUbuntuCoverage", {}).get("packages"):
+        requirements.append("ubuntu-unresolved-package-review")
     return requirements
 
 

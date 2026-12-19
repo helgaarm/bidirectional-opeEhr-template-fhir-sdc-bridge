@@ -21,6 +21,12 @@
 
 ## Test results
 
+### Draft PR #18 package coverage and image identity on 2026-12-19
+
+The [coverage review](docs/security/ubuntu-coverage.md) traced all 62 binaries without Ubuntu notice thresholds to 50 source versions and to signed archive indexes. Of these, 59 had no matching CVE test. Three matched presence tests for six medium-priority records. Canonical deferred four and marked two ignored for Noble. No fixed version was listed. Review remains mandatory before distribution.
+
+All 146 local checks passed across the wrapper, security, advisory, inventory, rights, clinical and readiness suites. Both refusal gates held. The full source replay, private image and Node archive checks and local build fingerprint replay passed. The earlier hosted builds retained different IDs without layer details. Fresh runs now compare the tested image against the local reference without uploading it. Cross-builder reproducibility remains unproven.
+
 ### Draft PR #18 Ubuntu remediation on 2026-12-19
 
 The [patched synthetic image](docs/security/image-inventory.md) updates login, passwd, dpkg, perl-base and wget. The refreshed Noble feed added curl and libcurl4t64 and raised the Perl threshold. The old versions reproduced eight matches across six notices. The actual rebuilt image returned [zero candidates](validation/readiness/rights/image/usn.json) from 344 comparisons covering 83 of 145 binaries. The other 62 have no matching threshold. The [offline replay](validation/readiness/rights/image/notices.py) checks the recorded inventory against the full pinned set of applicable version limits.

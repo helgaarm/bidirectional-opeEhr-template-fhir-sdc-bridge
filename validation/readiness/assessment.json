@@ -194,6 +194,23 @@
       "id": "d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a",
       "noticeSeverity": {},
       "ubuntuPackages": 145,
+      "unresolvedUbuntuCoverage": {
+        "cveExistenceOnly": 3,
+        "cveRecords": 6,
+        "cveUnlisted": 59,
+        "exactBySuite": {
+          "noble": 38,
+          "noble-security": 1,
+          "noble-updates": 24
+        },
+        "nobleDecisions": {
+          "deferred": 4,
+          "ignored": 2
+        },
+        "packages": 62,
+        "sources": 50,
+        "versionThresholds": 0
+      },
       "usnCandidateComparisons": 0,
       "usnComparisons": 344,
       "usnFeedTimestamp": "2026-12-18T09:42:21",
@@ -383,8 +400,12 @@
     "validation/readiness/rebuild-evidence.json": "1ad5228dd94316e9e85eb95112001a1b9fda4fa6b4d67e351896d581727c0d87",
     "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
     "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
+    "validation/readiness/rights/image/build-reference.json": "bd7734559e7cc20f7fc022c7c6f122e52bed16a27e60267324778ea3570c1243",
+    "validation/readiness/rights/image/build_probe.py": "b3589a17990b808746a72c4c7259058a79200d6e56a8f5c88771b3727d810377",
     "validation/readiness/rights/image/check.py": "12dcc92379488f64c871a59973b74a300f66687cbef716a5ecaeffd2e919cd4f",
     "validation/readiness/rights/image/evidence.json": "f25f7727443d28bca4c174eb92c5fc1da09f275814d9467dfb57e335b39bcd33",
+    "validation/readiness/rights/image/gaps.json": "361efc5fbb38eb9da35884c35053f9e51a1be02760d346886739d60e99b3eb83",
+    "validation/readiness/rights/image/gaps.py": "b53548d32e60ea6ce0e37af2a41f4bbcaf32517bb01232120bbcb9f3cfff5aee",
     "validation/readiness/rights/image/image.cdx.json": "52ab441c65609bc464ea5031c07959449a4c0724e124a50f0331774140be0f33",
     "validation/readiness/rights/image/layers.py": "4ac46335d13216183240c80f7dafb6c79f2363aa797fb2e7ac58f6817fdd10b5",
     "validation/readiness/rights/image/notices.py": "4ebaebb2f4fc02607c98f184fbc1f62aeb69b28770a1eebc388cb2bad288e0ad",
@@ -398,7 +419,7 @@
     "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
     "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
     "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
-    "validation/readiness/rights/reconcile.py": "02723d678ad4569b5fdbc924894178b96efada2943a017f6a9b0146f726f60ce",
+    "validation/readiness/rights/reconcile.py": "c075035f03445ba12f1ae20ba2a306d9ad9aa7b3726635d1f10295c4454a3f37",
     "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
     "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
     "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
@@ -478,7 +499,8 @@
     "content-and-redistribution-rights",
     "ubuntu-image-security-recheck-before-distribution",
     "supported-deployment-and-capacity",
-    "per-mapping-conformance-and-owner-approval"
+    "per-mapping-conformance-and-owner-approval",
+    "ubuntu-unresolved-package-review"
   ],
   "optionalHelsenorge": {
     "editor": {

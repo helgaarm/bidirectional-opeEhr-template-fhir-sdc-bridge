@@ -1,0 +1,984 @@
+{
+  "assessment": "unresolved",
+  "coverage": {
+    "cveExistenceOnly": 3,
+    "cveRecords": 6,
+    "cveUnlisted": 59,
+    "exactBySuite": {
+      "noble": 38,
+      "noble-security": 1,
+      "noble-updates": 24
+    },
+    "nobleDecisions": {
+      "deferred": 4,
+      "ignored": 2
+    },
+    "packages": 62,
+    "sources": 50,
+    "versionThresholds": 0
+  },
+  "cveTimestamp": "2026-12-18T10:10:59",
+  "imageEvidenceSha256": "f25f7727443d28bca4c174eb92c5fc1da09f275814d9467dfb57e335b39bcd33",
+  "index": "main/binary-amd64/Packages.xz",
+  "limits": [
+    "Index matches compare metadata only. Installed file integrity is unassessed.",
+    "Existence tests give no fixed version. Unlisted packages may still be affected."
+  ],
+  "packages": {
+    "adduser": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.137ubuntu1"
+      },
+      "source": "adduser",
+      "sourceVersion": "3.137ubuntu1",
+      "version": "3.137ubuntu1"
+    },
+    "base-files": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "13ubuntu10",
+        "noble-updates": "13ubuntu10.5"
+      },
+      "source": "base-files",
+      "sourceVersion": "13ubuntu10.5",
+      "version": "13ubuntu10.5"
+    },
+    "base-passwd": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.6.3build1"
+      },
+      "source": "base-passwd",
+      "sourceVersion": "3.6.3build1",
+      "version": "3.6.3build1"
+    },
+    "bash": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "5.2.21-2ubuntu4"
+      },
+      "source": "bash",
+      "sourceVersion": "5.2.21-2ubuntu4",
+      "version": "5.2.21-2ubuntu4"
+    },
+    "dash": {
+      "arch": "amd64",
+      "cveStatus": "existence-only",
+      "cves": {
+        "CVE-2026-102473": "medium",
+        "CVE-2026-102474": "medium"
+      },
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "0.5.12-6ubuntu5"
+      },
+      "source": "dash",
+      "sourceVersion": "0.5.12-6ubuntu5",
+      "version": "0.5.12-6ubuntu5"
+    },
+    "debconf": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.5.86ubuntu1"
+      },
+      "source": "debconf",
+      "sourceVersion": "1.5.86ubuntu1",
+      "version": "1.5.86ubuntu1"
+    },
+    "debianutils": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "5.17build1"
+      },
+      "source": "debianutils",
+      "sourceVersion": "5.17build1",
+      "version": "5.17build1"
+    },
+    "e2fsprogs": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.47.0-2.4~exp1ubuntu4",
+        "noble-updates": "1.47.0-2.4~exp1ubuntu4.1"
+      },
+      "source": "e2fsprogs",
+      "sourceVersion": "1.47.0-2.4~exp1ubuntu4.1",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    "findutils": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "4.9.0-5build1"
+      },
+      "source": "findutils",
+      "sourceVersion": "4.9.0-5build1",
+      "version": "4.9.0-5build1"
+    },
+    "fontconfig": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.15.0-1.1ubuntu2"
+      },
+      "source": "fontconfig",
+      "sourceVersion": "2.15.0-1.1ubuntu2",
+      "version": "2.15.0-1.1ubuntu2"
+    },
+    "fontconfig-config": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.15.0-1.1ubuntu2"
+      },
+      "source": "fontconfig",
+      "sourceVersion": "2.15.0-1.1ubuntu2",
+      "version": "2.15.0-1.1ubuntu2"
+    },
+    "fonts-dejavu-core": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.37-8"
+      },
+      "source": "fonts-dejavu",
+      "sourceVersion": "2.37-8",
+      "version": "2.37-8"
+    },
+    "fonts-dejavu-mono": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.37-8"
+      },
+      "source": "fonts-dejavu",
+      "sourceVersion": "2.37-8",
+      "version": "2.37-8"
+    },
+    "grep": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.11-4build1"
+      },
+      "source": "grep",
+      "sourceVersion": "3.11-4build1",
+      "version": "3.11-4build1"
+    },
+    "hostname": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.23+nmu2ubuntu2"
+      },
+      "source": "hostname",
+      "sourceVersion": "3.23+nmu2ubuntu2",
+      "version": "3.23+nmu2ubuntu2"
+    },
+    "init-system-helpers": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.66ubuntu1"
+      },
+      "source": "init-system-helpers",
+      "sourceVersion": "1.66ubuntu1",
+      "version": "1.66ubuntu1"
+    },
+    "libacl1": {
+      "arch": "amd64",
+      "cveStatus": "existence-only",
+      "cves": {
+        "CVE-2026-54369": "medium",
+        "CVE-2026-54370": "medium"
+      },
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2.3.2-1build1",
+        "noble-updates": "2.3.2-1build1.1"
+      },
+      "source": "acl",
+      "sourceVersion": "2.3.2-1build1.1",
+      "version": "2.3.2-1build1.1"
+    },
+    "libassuan0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.5.6-1build1"
+      },
+      "source": "libassuan",
+      "sourceVersion": "2.5.6-1build1",
+      "version": "2.5.6-1build1"
+    },
+    "libaudit-common": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1:3.1.2-2.1build1",
+        "noble-updates": "1:3.1.2-2.1ubuntu0.1"
+      },
+      "source": "audit",
+      "sourceVersion": "1:3.1.2-2.1ubuntu0.1",
+      "version": "1:3.1.2-2.1ubuntu0.1"
+    },
+    "libaudit1": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1:3.1.2-2.1build1",
+        "noble-updates": "1:3.1.2-2.1ubuntu0.1"
+      },
+      "source": "audit",
+      "sourceVersion": "1:3.1.2-2.1ubuntu0.1",
+      "version": "1:3.1.2-2.1ubuntu0.1"
+    },
+    "libcap-ng0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "0.8.4-2build2"
+      },
+      "source": "libcap-ng",
+      "sourceVersion": "0.8.4-2build2",
+      "version": "0.8.4-2build2"
+    },
+    "libcom-err2": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.47.0-2.4~exp1ubuntu4",
+        "noble-updates": "1.47.0-2.4~exp1ubuntu4.1"
+      },
+      "source": "e2fsprogs",
+      "sourceVersion": "1.47.0-2.4~exp1ubuntu4.1",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    "libcrypt1": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1:4.4.36-4build1"
+      },
+      "source": "libxcrypt",
+      "sourceVersion": "1:4.4.36-4build1",
+      "version": "1:4.4.36-4build1"
+    },
+    "libdb5.3t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "5.3.28+dfsg2-7"
+      },
+      "source": "db5.3",
+      "sourceVersion": "5.3.28+dfsg2-7",
+      "version": "5.3.28+dfsg2-7"
+    },
+    "libdebconfclient0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "0.271ubuntu3"
+      },
+      "source": "cdebconf",
+      "sourceVersion": "0.271ubuntu3",
+      "version": "0.271ubuntu3"
+    },
+    "libext2fs2t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.47.0-2.4~exp1ubuntu4",
+        "noble-updates": "1.47.0-2.4~exp1ubuntu4.1"
+      },
+      "source": "e2fsprogs",
+      "sourceVersion": "1.47.0-2.4~exp1ubuntu4.1",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    "libffi8": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.4.6-1build1"
+      },
+      "source": "libffi",
+      "sourceVersion": "3.4.6-1build1",
+      "version": "3.4.6-1build1"
+    },
+    "libfontconfig1": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.15.0-1.1ubuntu2"
+      },
+      "source": "fontconfig",
+      "sourceVersion": "2.15.0-1.1ubuntu2",
+      "version": "2.15.0-1.1ubuntu2"
+    },
+    "libgmp10": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2:6.3.0+dfsg-2ubuntu6",
+        "noble-updates": "2:6.3.0+dfsg-2ubuntu6.1"
+      },
+      "source": "gmp",
+      "sourceVersion": "2:6.3.0+dfsg-2ubuntu6.1",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1"
+    },
+    "libgpg-error0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.47-3build2",
+        "noble-updates": "1.47-3build2.1"
+      },
+      "source": "libgpg-error",
+      "sourceVersion": "1.47-3build2.1",
+      "version": "1.47-3build2.1"
+    },
+    "libhogweed6t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "3.9.1-2.2build1",
+        "noble-updates": "3.9.1-2.2build1.1"
+      },
+      "source": "nettle",
+      "sourceVersion": "3.9.1-2.2build1.1",
+      "version": "3.9.1-2.2build1.1"
+    },
+    "libidn2-0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2.3.7-2build1",
+        "noble-updates": "2.3.7-2build1.1"
+      },
+      "source": "libidn2",
+      "sourceVersion": "2.3.7-2build1.1",
+      "version": "2.3.7-2build1.1"
+    },
+    "libjansson4": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.14-2build2"
+      },
+      "source": "jansson",
+      "sourceVersion": "2.14-2build2",
+      "version": "2.14-2build2"
+    },
+    "libkeyutils1": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.6.3-3build1"
+      },
+      "source": "keyutils",
+      "sourceVersion": "1.6.3-3build1",
+      "version": "1.6.3-3build1"
+    },
+    "libksba8": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.6.6-1build1"
+      },
+      "source": "libksba",
+      "sourceVersion": "1.6.6-1build1",
+      "version": "1.6.6-1build1"
+    },
+    "libldap2": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2.6.7+dfsg-1~exp1ubuntu8",
+        "noble-updates": "2.6.10+dfsg-0ubuntu0.24.04.1"
+      },
+      "source": "openldap",
+      "sourceVersion": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "version": "2.6.10+dfsg-0ubuntu0.24.04.1"
+    },
+    "liblz4-1": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.9.4-1build1",
+        "noble-updates": "1.9.4-1build1.1"
+      },
+      "source": "lz4",
+      "sourceVersion": "1.9.4-1build1.1",
+      "version": "1.9.4-1build1.1"
+    },
+    "libmd0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.1.0-2build1",
+        "noble-updates": "1.1.0-2build1.1"
+      },
+      "source": "libmd",
+      "sourceVersion": "1.1.0-2build1.1",
+      "version": "1.1.0-2build1.1"
+    },
+    "libnettle8t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "3.9.1-2.2build1",
+        "noble-updates": "3.9.1-2.2build1.1"
+      },
+      "source": "nettle",
+      "sourceVersion": "3.9.1-2.2build1.1",
+      "version": "3.9.1-2.2build1.1"
+    },
+    "libnpth0t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.6-3.1build1"
+      },
+      "source": "npth",
+      "sourceVersion": "1.6-3.1build1",
+      "version": "1.6-3.1build1"
+    },
+    "libproc2-0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2:4.0.4-4ubuntu3",
+        "noble-updates": "2:4.0.4-4ubuntu3.3"
+      },
+      "source": "procps",
+      "sourceVersion": "2:4.0.4-4ubuntu3.3",
+      "version": "2:4.0.4-4ubuntu3.3"
+    },
+    "libpsl5t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "0.21.2-1.1build1"
+      },
+      "source": "libpsl",
+      "sourceVersion": "0.21.2-1.1build1",
+      "version": "0.21.2-1.1build1"
+    },
+    "libreadline8t64": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "8.2-4build1"
+      },
+      "source": "readline",
+      "sourceVersion": "8.2-4build1",
+      "version": "8.2-4build1"
+    },
+    "librtmp1": {
+      "arch": "amd64",
+      "cveStatus": "existence-only",
+      "cves": {
+        "CVE-2026-112060": "medium",
+        "CVE-2026-112061": "medium"
+      },
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2.4+20151223.gitfa8646d.1-2build7"
+      },
+      "source": "rtmpdump",
+      "sourceVersion": "2.4+20151223.gitfa8646d.1-2build7",
+      "version": "2.4+20151223.gitfa8646d.1-2build7"
+    },
+    "libseccomp2": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2.5.5-1ubuntu3",
+        "noble-updates": "2.5.5-1ubuntu3.1"
+      },
+      "source": "libseccomp",
+      "sourceVersion": "2.5.5-1ubuntu3.1",
+      "version": "2.5.5-1ubuntu3.1"
+    },
+    "libselinux1": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "3.5-2ubuntu2",
+        "noble-updates": "3.5-2ubuntu2.1"
+      },
+      "source": "libselinux",
+      "sourceVersion": "3.5-2ubuntu2.1",
+      "version": "3.5-2ubuntu2.1"
+    },
+    "libsemanage-common": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.5-1build5"
+      },
+      "source": "libsemanage",
+      "sourceVersion": "3.5-1build5",
+      "version": "3.5-1build5"
+    },
+    "libsemanage2": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.5-1build5"
+      },
+      "source": "libsemanage",
+      "sourceVersion": "3.5-1build5",
+      "version": "3.5-1build5"
+    },
+    "libsepol2": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.5-2build1"
+      },
+      "source": "libsepol",
+      "sourceVersion": "3.5-2build1",
+      "version": "3.5-2build1"
+    },
+    "libss2": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.47.0-2.4~exp1ubuntu4",
+        "noble-updates": "1.47.0-2.4~exp1ubuntu4.1"
+      },
+      "source": "e2fsprogs",
+      "sourceVersion": "1.47.0-2.4~exp1ubuntu4.1",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    "libunistring5": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.1-2build1",
+        "noble-updates": "1.1-2build1.1"
+      },
+      "source": "libunistring",
+      "sourceVersion": "1.1-2build1.1",
+      "version": "1.1-2build1.1"
+    },
+    "libxxhash0": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "0.8.2-2build1"
+      },
+      "source": "xxhash",
+      "sourceVersion": "0.8.2-2build1",
+      "version": "0.8.2-2build1"
+    },
+    "logsave": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "1.47.0-2.4~exp1ubuntu4",
+        "noble-updates": "1.47.0-2.4~exp1ubuntu4.1"
+      },
+      "source": "e2fsprogs",
+      "sourceVersion": "1.47.0-2.4~exp1ubuntu4.1",
+      "version": "1.47.0-2.4~exp1ubuntu4.1"
+    },
+    "mawk": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.3.4.20240123-1build1"
+      },
+      "source": "mawk",
+      "sourceVersion": "1.3.4.20240123-1build1",
+      "version": "1.3.4.20240123-1build1"
+    },
+    "pinentry-curses": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "1.2.1-3ubuntu5"
+      },
+      "source": "pinentry",
+      "sourceVersion": "1.2.1-3ubuntu5",
+      "version": "1.2.1-3ubuntu5"
+    },
+    "procps": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2:4.0.4-4ubuntu3",
+        "noble-updates": "2:4.0.4-4ubuntu3.3"
+      },
+      "source": "procps",
+      "sourceVersion": "2:4.0.4-4ubuntu3.3",
+      "version": "2:4.0.4-4ubuntu3.3"
+    },
+    "readline-common": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "8.2-4build1"
+      },
+      "source": "readline",
+      "sourceVersion": "8.2-4build1",
+      "version": "8.2-4build1"
+    },
+    "sensible-utils": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "0.0.22"
+      },
+      "source": "sensible-utils",
+      "sourceVersion": "0.0.22",
+      "version": "0.0.22"
+    },
+    "sysvinit-utils": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "3.08-6ubuntu3"
+      },
+      "source": "sysvinit",
+      "sourceVersion": "3.08-6ubuntu3",
+      "version": "3.08-6ubuntu3"
+    },
+    "tzdata": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-security",
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "2024a-2ubuntu1",
+        "noble-security": "2026f-0ubuntu0.24.04.1",
+        "noble-updates": "2026f-0ubuntu0.24.04.1"
+      },
+      "source": "tzdata",
+      "sourceVersion": "2026f-0ubuntu0.24.04.1",
+      "version": "2026f-0ubuntu0.24.04.1"
+    },
+    "ubuntu-keyring": {
+      "arch": "all",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble"
+      ],
+      "indexVersions": {
+        "noble": "2023.11.28.1"
+      },
+      "source": "ubuntu-keyring",
+      "sourceVersion": "2023.11.28.1",
+      "version": "2023.11.28.1"
+    },
+    "unminimize": {
+      "arch": "amd64",
+      "cveStatus": "unlisted",
+      "cves": {},
+      "exactIn": [
+        "noble-updates"
+      ],
+      "indexVersions": {
+        "noble": "0.2",
+        "noble-updates": "0.2.1"
+      },
+      "source": "unminimize",
+      "sourceVersion": "0.2.1",
+      "version": "0.2.1"
+    }
+  },
+  "scope": "installed-binaries-without-usn-threshold",
+  "sha256": {
+    "CVE-2026-102473.json": "e5c562785028cfc92859e29f15b6981d14c373633807e09fd393cc645e7b2a71",
+    "CVE-2026-102474.json": "6474673ef95f26a7819749903d44d191829fbf230a7d35be37b3ca28b63092db",
+    "CVE-2026-112060.json": "d6b400b6510797cc0138acb8d14bacf94e96b5f1b5e6d5fd3aad608a2cfa11d0",
+    "CVE-2026-112061.json": "d40a38b668bc9fe433219f7a6560d7c99bdbf2f9f8684fc0e7f68c9ad7a7d831",
+    "CVE-2026-54369.json": "d2134526cdc903f013318f484c643b7a30308d589888b3800409454b1e20fd1a",
+    "CVE-2026-54370.json": "c9527d3d68b7e0bf83e39c66304c5ce899300472583fd7724dd9df58551f0266",
+    "cve.bz2": "603a8b5916f415464c70456c08f71ae92b7cb39fd0de3745c16b701f3054dbad",
+    "noble-InRelease": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+    "noble-Packages.xz": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451",
+    "noble-security-InRelease": "0ba60d213ba7e63c6978e92df45412b78adff794b500d1b8b457006055922e7d",
+    "noble-security-Packages.xz": "bbf90267c1264ce8aeddfd326852d6e6e7da48f73ee9b8b4cb74844d931aa727",
+    "noble-updates-InRelease": "2a3732bcd054f2f44cb7ff3f2cb45dd81f009f87bd2abca1237f1a79bd2032c3",
+    "noble-updates-Packages.xz": "ea0b9a7c2e73e14d1cadeb6024a7c103ed1187396a209b717965527c63532801",
+    "usn.bz2": "1a8a1918468f4ff09e8b423d4c3f96840c825353d6cb70c480e1dab6e0492ee8"
+  },
+  "snapshot": "20261219T070000Z",
+  "ubuntuTriage": {
+    "CVE-2026-102473": {
+      "noble": "deferred",
+      "source": "dash",
+      "updatedAt": "2026-10-15T20:00:36.630457+00:00"
+    },
+    "CVE-2026-102474": {
+      "noble": "deferred",
+      "source": "dash",
+      "updatedAt": "2026-10-15T19:57:10.480468+00:00"
+    },
+    "CVE-2026-112060": {
+      "noble": "deferred",
+      "source": "rtmpdump",
+      "updatedAt": "2026-10-28T15:46:52.556813+00:00"
+    },
+    "CVE-2026-112061": {
+      "noble": "deferred",
+      "source": "rtmpdump",
+      "updatedAt": "2026-10-28T15:53:17.924649+00:00"
+    },
+    "CVE-2026-54369": {
+      "noble": "ignored",
+      "source": "acl",
+      "updatedAt": "2026-10-28T17:34:23.789001+00:00"
+    },
+    "CVE-2026-54370": {
+      "noble": "ignored",
+      "source": "acl",
+      "updatedAt": "2026-10-28T17:33:48.617067+00:00"
+    }
+  },
+  "usnReportSha256": "f3e250262cda05c148a7763f46244d6fa4d406f075f3283caf20f6c528e72c86",
+  "usnTimestamp": "2026-12-18T09:42:21"
+}

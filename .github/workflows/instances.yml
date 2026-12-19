@@ -51,7 +51,9 @@ jobs:
           python3 -IB validation/readiness/rights/validator/check.py --jar "$POC_CACHE/validator_cli.jar"
           python3 -B deployment/test_runtime.py -v
           python3 -IB deployment/noble.py --fetch
-          python3 -B deployment/runtime.py --docker
+          set -o pipefail
+          python3 -B deployment/runtime.py --docker | tee "$RUNNER_TEMP/bridge-demo.log"
+          python3 -IB validation/readiness/rights/image/build_probe.py --runtime-log "$RUNNER_TEMP/bridge-demo.log"
 
   responses:
     runs-on: ubuntu-24.04
