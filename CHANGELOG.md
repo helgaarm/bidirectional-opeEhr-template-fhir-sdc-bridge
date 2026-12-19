@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tested the [unchanged warning vocabulary with HL7’s public R4 and R5 service](profiles/conversion-warning/terminology.md#public-trial). Added offline checks for the exact request bytes and results. The bridge still runs without a public service.
+
 - Verified the unchanged conversion warning on [isolated R4 and R5 terminology endpoints](profiles/conversion-warning/terminology.md). Added installed and inline vocabulary checks, version fallback controls and guidance for hosted services.
 
 - Added [optional warning verification with a local ValueSet](profiles/conversion-warning/review.md). The bound profile checks the original receipt without terminology warnings. A separate readable copy passes the view profile without narrative warnings. The original notice, host contract and generated clinical artifacts are unchanged.

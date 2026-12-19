@@ -31,4 +31,8 @@ Blaze accepted the exact code and returned the identical definition through look
 
 FHIRsmith ([BSD-3-Clause](https://github.com/HealthIntersections/FHIRsmith/blob/v1.2.1/LICENSE), image revision `eb0e97f0cf188e32dfabd10d16327a2f1366dac6`) is a pinned verification tool. Blaze (Apache-2.0, image revision `24a6810824fbfd88379aa83b8a4240afdbde93f0`) was used only for comparison. Neither image is included in a bridge distribution. No dependency redistribution clearance is implied. Upstream image contents require separate review before deployment.
 
-Only public documentation and metadata were checked for [external options](../../profiles/conversion-warning/terminology.md#can-i-use-an-external-service). A public service could cache requests or record inputs. The runner accepts no arbitrary endpoint. No external submission, server registration, live integration or change to the default privacy boundary is part of this decision.
+The original local decision covered public documentation and metadata for [external options](../../profiles/conversion-warning/terminology.md#can-i-use-an-external-service). A public service could cache requests or record inputs. The local runner accepts no arbitrary endpoint.
+
+### Subsequent owner-approved public trial
+
+On 19 December 2026 a [separate test](../../profiles/conversion-warning/terminology.md#public-trial) supplied only the reviewed bridge vocabulary to HL7’s public R4 and R5 service. The [offline helper](../../validation/notice/public_terminology.py) prepares exact request bytes and checks saved results. It makes no network requests. The local runner, clinical conversion, privacy defaults and publication status remain unchanged.

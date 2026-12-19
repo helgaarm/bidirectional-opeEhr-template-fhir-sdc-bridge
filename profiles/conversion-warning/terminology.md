@@ -58,14 +58,47 @@ A mismatch or missing dependency fails the replay. Keep the original [offline HL
 
 ## Can I use an external service?
 
-Yes, subject to provider policy and support for this particular dictionary. **Use a controlled FHIRsmith deployment for repeatable verification.** Preload both reviewed resources or first verify support for the inline parameters. Select a service with suitable authentication, retention, logging, location, licensing and availability commitments before any operational use.
+**Yes for design-time testing.** The [public trial](#public-trial) verified the unchanged code with HL7’s public service when the request supplied the dictionary. A developer can repeat those terminology checks without installing a local server. The bridge itself needs no terminology server to convert or display a notice. Keep a controlled deployment for reproducible validation. Use a service with appropriate authentication, retention, logging, location, licensing and availability commitments for operational use.
 
 | Candidate | Public evidence checked 19 December 2026 | Limitation |
 |---|---|---|
-| HL7 [R4](https://tx.fhir.org/r4/metadata) and [R5](https://tx.fhir.org/r5/metadata) | Both advertised FHIRsmith 1.2.1, lookup and both validation operations. | [HL7 usage guidance](https://github.com/FHIR/ig-registry/blob/master/tx-registry-doco.md#locations) reserves this ecosystem for design and publication. The R4B metadata request returned 404. |
+| HL7 [R4](https://tx.fhir.org/r4/metadata) and [R5](https://tx.fhir.org/r5/metadata) | Both ran FHIRsmith 1.2.1 and verified the supplied vocabulary. | [HL7 usage guidance](https://github.com/FHIR/ig-registry/blob/master/tx-registry-doco.md#locations) reserves this public ecosystem for design and publication. The [R4B metadata request](https://tx.fhir.org/r4b/metadata) returned 404. |
+| [HAPI public test server](https://hapi.fhir.org/) | [R4](https://hapi.fhir.org/baseR4/metadata), [R4B](https://hapi.fhir.org/baseR4B/metadata) and [R5](https://hapi.fhir.org/baseR5/metadata) advertise terminology operations. | Test system only. Inline vocabulary support was not verified. |
 | [HL7 Nordics R4](https://tx-nordics.fhir.org/fhir/r4/metadata) | The [Nordic registry](https://fhir.github.io/ig-registry/hl7-nordics-tx-servers.json) lists an R4 service. Its metadata identified Ontoserver 6.32.3. | Its [CodeSystem documentation](https://ontoserver.csiro.au/docs/6.32.3/api-fhir-codesystem.html) describes type-level validation against a known CodeSystem and rejects inline `codeSystem`. Arrange vocabulary management with the operator before relying on it. |
 | Private FHIRsmith or licensed [Ontoserver](https://ontoserver.csiro.au/docs/6.32.4/api-fhir-codesystem.html) | An operator can control the terminology content. | Test the complete URI, exact versions, stored expansion, failure cases and retention policy on that particular deployment. |
 
-Only public documentation, registries and capability metadata were read externally. No bridge vocabulary or validation request was sent to a public terminology service. No public endpoint was shown to host this code. The same software version can run with different content and policies. Do not send reports, forms or patient data. Keep all clinical conversion independent of external service availability.
+Only HL7’s `tx.fhir.org` received the bridge vocabulary. The other options were assessed from documentation and public metadata. Do not send reports, forms or patient data. A public server may retain requests. Its content and behavior can change.
+
+## Public trial
+
+On 19 December 2026, eight anonymous HTTPS POSTs tested the project vocabulary at `https://tx.fhir.org/r4` and `https://tx.fhir.org/r5`. Both advertised [CodeSystemAsParameter](https://hl7.org/fhir/uv/tx-ecosystem/en/requirements.html#passing-codesystem-resources-in-requests). Each check used a FHIR JSON `Parameters` body. Only the fixed coding, experimental one-concept dictionary with the exact English definition, and single-code ValueSet were used. The entire system URI, including `#conversion-notices`, was preserved.
+
+| Body | Operation and parameters | Observed on R4 and R5 |
+|---|---|---|
+| `reference` | `CodeSystem/$validate-code` with `url`, `code`, `version` | HTTP 200, `result=false`, `not-found`. Neither endpoint could resolve the named dictionary from the reference alone. |
+| `dictionary` | `CodeSystem/$validate-code` with `codeSystem` and `coding` | HTTP 200, `result=true`, exact system, code and version. The informational `MSG_EXPERIMENTAL` concerns the supplied CodeSystem. |
+| `lookup` | `CodeSystem/$lookup` with `coding` and the dictionary as `tx-resource` | HTTP 200. The definition matched `details.text` exactly. The display was the code itself. |
+| `membership` | `ValueSet/$validate-code` with `valueSet`, `coding` and the dictionary as `tx-resource` | HTTP 200, `result=true`, exact coding, no issues. |
+
+The [evidence](../../validation/notice/public-terminology-evidence.json) records UTC times, request and response hashes and structured results. For each operation both endpoints returned identical response bytes. The caller supplied the meaning. This establishes compatibility with that vocabulary, without implying HL7 endorsement, registration or persistence. A returned coding version does not establish ValueSet version enforcement. Continue checking the full notice locally. These direct operations did not validate a complete `OperationOutcome` or run the HL7 CLI against a public server.
+
+### Reproduce the request bytes offline
+
+Use Python 3.12 from the repository root. The [helper](../../validation/notice/public_terminology.py) does not send requests. It accepts only the four names above for output. The tests check the recorded request hashes and reject changes to the coding and wording.
+
+```sh
+set -eu
+umask 077
+trial=$(mktemp -d)
+python3 -IB validation/notice/test_public_terminology.py -v
+for body in reference dictionary lookup membership
+do
+  python3 -IB validation/notice/public_terminology.py --request "$body" > "$trial/$body.json"
+done
+```
+
+For an explicitly authorized repeat, inspect these files first. Check each endpoint’s `/metadata` and save the FHIR JSON as `r4-meta.json` or `r5-meta.json`. Use the table in order. POST only those reviewed bytes to the indicated operation under the matching base. Use `application/fhir+json` for Content-Type and Accept, TLS verification, no redirects, no credentials, a 35-second timeout and a 1 MiB response limit. Do not upload any resource for storage.
+
+The offline capture check expects the four request files and metadata in the same private folder. For each release and body, save the raw response in e.g. `r4-dictionary.result`, the UTC start time in `r4-dictionary.time` (format `%Y-%m-%dT%H:%M:%SZ`) and curl’s `%{http_code} %{content_type} %{size_download}` in `r4-dictionary.status`. Run `python3 -IB validation/notice/public_terminology.py --capture "$trial"`. The checker expects the observed media type, FHIRsmith version and diagnostic pattern. Investigate any difference before accepting a new baseline. Hashes identify captured bytes and do not authenticate the remote service. Keep raw captures private.
 
 See [ADR 0032](../../docs/adr/0032-warning-terminology.md) for source versions, interoperability limits and the second server comparison.

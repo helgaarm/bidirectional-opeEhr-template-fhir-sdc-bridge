@@ -23,6 +23,12 @@
 
 ## Test results
 
+### Public terminology trial on 19 December 2026
+
+HL7’s public `tx.fhir.org` endpoints for R4 4.0.1 and R5 5.0.0 could not resolve the reference alone. With the bridge vocabulary supplied inline, both confirmed the original coding and ValueSet membership and returned the exact warning definition. [Eight observed operations](validation/notice/public-terminology-evidence.json) cover four requests per endpoint. The only data submitted was the public bridge vocabulary. The service flagged the experimental dictionary at information level. [The trial guide](profiles/conversion-warning/terminology.md#public-trial) distinguishes testing from operational use.
+
+Four offline tests check the request boundaries and results. Neither CI nor conversion contacts the public terminology service. R4B remains unverified on a public server. There is no new clinical approval, public registration or version change.
+
 ### Local terminology verification on 19 December 2026
 
 [FHIRsmith 1.2.1](profiles/conversion-warning/terminology.md) returned the original system, version, code and definition on R4 and R5. [The reproducible record](validation/notice/terminology-evidence.json) covers 64 operations in two isolated instances, with installed or request-supplied terminology. Exact validation succeeded, an unrelated code and a case change failed, and a different coding version or URI could not be resolved. Both releases accepted an omitted coding version and a request for ValueSet version `1.0.1`. Keep the original version rules. Both clean runs produced the same evidence. Eight new tests passed.
@@ -284,7 +290,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 ## Current tasks and next steps
 
-Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. Requalify native R4B support when an appropriate endpoint is available. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
+Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. HAPI advertises a public R4B test endpoint. Compatibility with the inline vocabulary remains untested there. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
 
 Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Use the [integration checks](examples/notice/) when adopting a new bridge revision. Keep translations outside the replayed result and have the intended audience review them. Do not assume the issuer or the absence of clinical risk from a matching notice.
 

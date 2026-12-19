@@ -1,0 +1,111 @@
+{
+  "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+  "coding": {
+    "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+    "version": "1.0.0",
+    "code": "BRIDGE_CONVERSION_REVIEW"
+  },
+  "valueSet": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/ValueSet/bridge-conversion-notices|1.0.0",
+  "requests": {
+    "reference": {
+      "operation": "CodeSystem/$validate-code",
+      "sha256": "05bd62f2aff43ecfce2811714f8260714379b87b63bf8a90cf6a24a1f1785463"
+    },
+    "dictionary": {
+      "operation": "CodeSystem/$validate-code",
+      "sha256": "5547ff2463804b8b8b6e44ff6f4fc8b3ebd4cc88d2f7223f2d505500ebb462da"
+    },
+    "lookup": {
+      "operation": "CodeSystem/$lookup",
+      "sha256": "6417081646dad08860516a919af715a3c8f1f626c3d333b2477ae8e7b2b7e553"
+    },
+    "membership": {
+      "operation": "ValueSet/$validate-code",
+      "sha256": "4acc34003756cc9f7413a024f58c69a66734ddff763aa6a9daa8ec5762ccf4d6"
+    }
+  },
+  "observations": {
+    "r4": {
+      "base": "https://tx.fhir.org/r4",
+      "fhirVersion": "4.0.1",
+      "server": "FHIRsmith 1.2.1",
+      "metadataSha256": "5df3bad5b24de894423e0be5b387226530f1eb60b7740427397184294aea4e9a",
+      "codeSystemAsParameter": true,
+      "checks": {
+        "reference": {
+          "startedUtc": "2026-12-19T23:32:44Z",
+          "http": 200,
+          "responseSha256": "871f5b389d29f69c12e1aee1da04146e1b5d0ad1eda46c69b4bd09d13576b701",
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "dictionary": {
+          "startedUtc": "2026-12-19T23:32:48Z",
+          "http": 200,
+          "responseSha256": "8230b7795f2b76dd0ce9707ed8ea611055742cdffe66bb1c3e2d4890e9119044",
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        },
+        "lookup": {
+          "startedUtc": "2026-12-19T23:32:53Z",
+          "http": 200,
+          "responseSha256": "4e013d75386dd6a6d1d499d2ac8a16da9c2c7efc25dc1d432ade99c09c81003f",
+          "definitionSha256": "17a8d243da169bd8d260903f37dc923608a27e5c03c163230d9ef1471cc5b379",
+          "display": "BRIDGE_CONVERSION_REVIEW"
+        },
+        "membership": {
+          "startedUtc": "2026-12-19T23:32:53Z",
+          "http": 200,
+          "responseSha256": "a72f553e52371941acc18a17fb604640859b3904a836385ee86520326f0c15ba",
+          "result": true,
+          "issues": []
+        }
+      }
+    },
+    "r5": {
+      "base": "https://tx.fhir.org/r5",
+      "fhirVersion": "5.0.0",
+      "server": "FHIRsmith 1.2.1",
+      "metadataSha256": "a54bf506a18d6ab4e57b139ee5335d6720167a3c6916f7b23e67c9b477e6f995",
+      "codeSystemAsParameter": true,
+      "checks": {
+        "reference": {
+          "startedUtc": "2026-12-19T23:32:48Z",
+          "http": 200,
+          "responseSha256": "871f5b389d29f69c12e1aee1da04146e1b5d0ad1eda46c69b4bd09d13576b701",
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "dictionary": {
+          "startedUtc": "2026-12-19T23:32:49Z",
+          "http": 200,
+          "responseSha256": "8230b7795f2b76dd0ce9707ed8ea611055742cdffe66bb1c3e2d4890e9119044",
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        },
+        "lookup": {
+          "startedUtc": "2026-12-19T23:32:53Z",
+          "http": 200,
+          "responseSha256": "4e013d75386dd6a6d1d499d2ac8a16da9c2c7efc25dc1d432ade99c09c81003f",
+          "definitionSha256": "17a8d243da169bd8d260903f37dc923608a27e5c03c163230d9ef1471cc5b379",
+          "display": "BRIDGE_CONVERSION_REVIEW"
+        },
+        "membership": {
+          "startedUtc": "2026-12-19T23:32:54Z",
+          "http": 200,
+          "responseSha256": "a72f553e52371941acc18a17fb604640859b3904a836385ee86520326f0c15ba",
+          "result": true,
+          "issues": []
+        }
+      }
+    }
+  }
+}
