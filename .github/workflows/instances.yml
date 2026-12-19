@@ -50,6 +50,7 @@ jobs:
           python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --fetch-only
           python3 -IB validation/readiness/rights/validator/check.py --jar "$POC_CACHE/validator_cli.jar"
           python3 -B deployment/test_runtime.py -v
+          python3 -IB deployment/noble.py --fetch
           python3 -B deployment/runtime.py --docker
 
   responses:

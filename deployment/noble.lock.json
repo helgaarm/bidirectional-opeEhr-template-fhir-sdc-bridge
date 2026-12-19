@@ -1,0 +1,63 @@
+{
+  "snapshot": "20261219T070000Z",
+  "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+  "InRelease": {
+    "sha256": "0ba60d213ba7e63c6978e92df45412b78adff794b500d1b8b457006055922e7d",
+    "size": 126127
+  },
+  "Packages.xz": {
+    "sha256": "bbf90267c1264ce8aeddfd326852d6e6e7da48f73ee9b8b4cb74844d931aa727",
+    "size": 1315752
+  },
+  "packages": {
+    "curl": {
+      "from": "8.5.0-2ubuntu10.16",
+      "version": "8.5.0-2ubuntu10.17",
+      "path": "pool/main/c/curl/curl_8.5.0-2ubuntu10.17_amd64.deb",
+      "size": 226490,
+      "sha256": "b981dd27b940902363c8d29a508971b0158e910c80600fed8b4067bad7c52faa"
+    },
+    "dpkg": {
+      "from": "1.22.6ubuntu6.6",
+      "version": "1.22.6ubuntu6.7",
+      "path": "pool/main/d/dpkg/dpkg_1.22.6ubuntu6.7_amd64.deb",
+      "size": 1281700,
+      "sha256": "50bac6c36952bc5cef45d6c1feb6d103569d823560e2668dab3d7594eb684c7b"
+    },
+    "libcurl4t64": {
+      "from": "8.5.0-2ubuntu10.16",
+      "version": "8.5.0-2ubuntu10.17",
+      "path": "pool/main/c/curl/libcurl4t64_8.5.0-2ubuntu10.17_amd64.deb",
+      "size": 344790,
+      "sha256": "02325919a8fcfda5f0cd5de7516409530adad2ef7e11cf1b7cf78afd33121c2c"
+    },
+    "login": {
+      "from": "1:4.13+dfsg1-4ubuntu3.2",
+      "version": "1:4.13+dfsg1-4ubuntu3.4",
+      "path": "pool/main/s/shadow/login_4.13+dfsg1-4ubuntu3.4_amd64.deb",
+      "size": 202592,
+      "sha256": "6b746d6b5a1181d3b966edcaa7c7fa7cdeda5049153ba6f41cfeedae973616b0"
+    },
+    "passwd": {
+      "from": "1:4.13+dfsg1-4ubuntu3.2",
+      "version": "1:4.13+dfsg1-4ubuntu3.4",
+      "path": "pool/main/s/shadow/passwd_4.13+dfsg1-4ubuntu3.4_amd64.deb",
+      "size": 844800,
+      "sha256": "58a25490f051a4e0d40407d908d619c60c0dfecf23fa6bc1fb8af3c93227a892"
+    },
+    "perl-base": {
+      "from": "5.38.2-3.2ubuntu0.7",
+      "version": "5.38.2-3.2ubuntu0.9",
+      "path": "pool/main/p/perl/perl-base_5.38.2-3.2ubuntu0.9_amd64.deb",
+      "size": 1829902,
+      "sha256": "ce5c683479917ff4b70b0b2f772820a80cbe4ac6860a84091d05a4cf5921eba7"
+    },
+    "wget": {
+      "from": "1.21.4-1ubuntu4.5",
+      "version": "1.21.4-1ubuntu4.6",
+      "path": "pool/main/w/wget/wget_1.21.4-1ubuntu4.6_amd64.deb",
+      "size": 334910,
+      "sha256": "2789f3ed752ecb402b9318b3e94799d87324678b6877ffb8c6d6f098c1fd1694"
+    }
+  }
+}

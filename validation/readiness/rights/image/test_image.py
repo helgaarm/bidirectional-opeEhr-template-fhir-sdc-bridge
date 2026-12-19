@@ -45,6 +45,14 @@ class ImageTests(unittest.TestCase):
                 layers.doc(files, "demo")
         self.assertIsNone(layers.doc(files, "missing"))
 
+    def test_exact_archive_update_set(self):
+        installed = json.loads(check.RECORD.read_bytes())["installed"]
+        check.verify_updates(installed)
+        for pkg in sorted(check.NOBLE["NAMES"] | {"bash"}):
+            changed = [dict(row, version="9:99") if row["package"] == pkg else row for row in installed]
+            with self.subTest(package=pkg), self.assertRaises(ValueError):
+                check.verify_updates(changed)
+
     def test_paths_and_ambiguous_layers(self):
         for names in [("../outside",), ("/outside",), ("demo/value", "demo/value"), ("demo/.wh.value",)]:
             raw = io.BytesIO()
@@ -69,13 +77,56 @@ class ImageTests(unittest.TestCase):
         self.assertTrue(notices.older("1:4.13+dfsg1-4ubuntu3.2", "1:4.13+dfsg1-4ubuntu3.4"))
         self.assertFalse(notices.older("2:1", "1:99"))
         self.assertFalse(notices.older("1.0", "1.0"))
-        data = json.loads(notices.RECORD.read_bytes())
-        self.assertEqual(data["comparisons"], 341)
+        data = notices.review(check.RECORD.read_bytes())
+        self.assertEqual(notices.encode(data), notices.RECORD.read_bytes())
+        self.assertEqual(data["dpkgTests"], 1796)
+        self.assertEqual(data["testsWithThresholdAndNotice"], 1796)
+        self.assertEqual(data["comparisons"], 344)
         self.assertEqual(data["coverage"], 83)
         self.assertEqual(len(data["withoutThreshold"]), 62)
-        self.assertEqual(data["noticeSeverity"]["USN-9867-1"], "High")
-        self.assertEqual({c["package"] for c in data["candidates"]},
-                         {"dpkg", "login", "passwd", "perl-base", "wget"})
+        self.assertEqual(data["candidates"], [])
+        self.assertEqual(data["noticeSeverity"], {})
+
+    def test_historical_versions_still_trigger_all_eight_thresholds(self):
+        # Restore the observed versions at 029d703 in memory. Perl has two independent fixes.
+        rows = [
+            ("curl", "8.5.0-2ubuntu10.16", "8.5.0-2ubuntu10.17", "USN-9886-1"),
+            ("dpkg", "1.22.6ubuntu6.6", "1.22.6ubuntu6.7", "USN-9815-1"),
+            ("libcurl4t64", "8.5.0-2ubuntu10.16", "8.5.0-2ubuntu10.17", "USN-9886-1"),
+            ("login", "1:4.13+dfsg1-4ubuntu3.2", "1:4.13+dfsg1-4ubuntu3.4", "USN-9867-1"),
+            ("passwd", "1:4.13+dfsg1-4ubuntu3.2", "1:4.13+dfsg1-4ubuntu3.4", "USN-9867-1"),
+            ("perl-base", "5.38.2-3.2ubuntu0.7", "5.38.2-3.2ubuntu0.8", "USN-9806-1"),
+            ("perl-base", "5.38.2-3.2ubuntu0.7", "5.38.2-3.2ubuntu0.9", "USN-9884-1"),
+            ("wget", "1.21.4-1ubuntu4.5", "1.21.4-1ubuntu4.6", "USN-9811-1"),
+        ]
+        image = json.loads(check.RECORD.read_bytes())
+        by_name = {p["package"]: p for p in image["installed"]}
+        for name, old, _, _ in rows:
+            by_name[name]["version"] = old
+        data = notices.review(notices.encode(image))
+        self.assertEqual(data["candidates"], [
+            {"package": name, "installed": old, "fixed": fixed, "notices": [notice]}
+            for name, old, fixed, notice in rows])
+        self.assertEqual(data["noticeSeverity"], {
+            notice: "High" if notice == "USN-9867-1" else "Medium" for _, _, _, notice in rows})
+
+    def test_changed_feed_projection_and_package_names_are_refused(self):
+        raw = check.RECORD.read_bytes()
+        with self.assertRaises(ValueError):
+            notices.feed(notices.THRESHOLDS)
+        altered = json.loads(notices.THRESHOLDS.read_bytes())
+        del altered["thresholds"]["perl-base"]["USN-9884-1"]
+        with patch.object(notices, "THRESHOLDS") as path, self.assertRaises(ValueError):
+            path.read_bytes.return_value = notices.encode(altered)
+            notices.review(raw)
+        with patch.object(notices, "collect", return_value=altered), self.assertRaises(ValueError):
+            notices.review(raw, object())
+        for name in ("login", "bash"):  # Include a package without a matching feed threshold.
+            image = json.loads(raw)
+            entry, = [p for p in image["installed"] if p["package"] == name]
+            entry["package"] = "replacement"
+            with self.subTest(package=name), self.assertRaises(ValueError):
+                notices.review(notices.encode(image))
 
 
 if __name__ == "__main__":

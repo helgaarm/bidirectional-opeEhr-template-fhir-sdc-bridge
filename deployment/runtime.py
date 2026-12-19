@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import lzma
 import os
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 JARS = runpy.run_path(str(ROOT / "scripts/locked_jars.py"))
+NOBLE = runpy.run_path(str(HERE / "noble.py"))
 CASE = Path("examples/data/measurements")
 FIXTURES = {
     Path("mappings/openehr/r4-generic-storage.json"): "f28dfac6e9fdeeb844951b2a1ea7779a327e71f709812b4ccfbddc5b6ff5e9fa",
@@ -116,6 +118,7 @@ def docker(context, reproduce):
     if not endpoint.startswith("unix:///"):
         raise SystemExit("The synthetic exercise requires Docker on a local Unix socket.")
     cli = ["docker", "--host", endpoint]
+    NOBLE["stage"](context / "updates")
     copy(HERE / "Dockerfile", context / "Dockerfile")
 
     def build():
@@ -164,5 +167,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, LookupError, subprocess.SubprocessError):
+    except (OSError, ValueError, LookupError, lzma.LZMAError, subprocess.SubprocessError):
         raise SystemExit("Exercise failed. Check locked caches, local tools and the last completed step.") from None

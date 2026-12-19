@@ -21,6 +21,12 @@
 
 ## Test results
 
+### Draft PR #18 Ubuntu remediation on 2026-12-19
+
+The [patched synthetic image](docs/security/image-inventory.md) updates login, passwd, dpkg, perl-base and wget. The refreshed Noble feed added curl and libcurl4t64 and raised the Perl threshold. The old versions reproduced eight matches across six notices. The actual rebuilt image returned [zero candidates](validation/readiness/rights/image/usn.json) from 344 comparisons covering 83 of 145 binaries. The other 62 have no matching threshold. The [offline replay](validation/readiness/rights/image/notices.py) checks the recorded inventory against the full pinned set of applicable version limits.
+
+Two uncached builds and one subsequent build agreed on image ID `d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a`. VFS ran out of space starting a container after the paired builds. The separate [isolated run](docs/tutorials/runtime-assessment.md) on the same ID passed SDK checks and HL7 validation with zero errors and five expected warnings. All 135 local tests across the wrapper, security, advisory, inventory, rights, clinical and readiness suites passed. The 245-component image inventory passed CycloneDX 1.6 schema validation. Distribution and production remain blocked. Recheck current advisories for the actual deployment image.
+
 ### Draft PR #18 workflow checks on 2026-12-19
 
 An empty cache reproduced the missing OPT schema error. The [reverse workflow](.github/workflows/reverse-validation.yml) now runs the five [migration tests](validation/authoring/test_migration.py) with their [replay](validation/authoring/verify_migration.py) after it prepares the pinned schemas and SDK. Both passed locally. The [canonical workflow](.github/workflows/canonical.yml) schema and fixture step also passed locally without the validator cache. Migration remains blocked pending clinical review.
@@ -228,4 +234,4 @@ Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemi
 
 Follow the [clinical review checklist](docs/research/norwegian-question-context.md#what-must-be-settled-before-a-data-mapping) before any data mapping. Confirm the named branches and absence rules, 34 external answer assertions, SYSVAK event identity, workflow and timing, translation quality and rights. Keep CKM derivatives private.
 
-Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, rebuild against a reviewed patched base, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.
+Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, refresh the deployment image notice checks, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

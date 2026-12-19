@@ -20,18 +20,20 @@ python3 validation/instances/openehr/validate.py --fetch-only
 python3 scripts/validate-questionnaires.py --fetch-only
 ```
 
-For Docker, also acquire the two pinned Linux amd64 images from the [Dockerfile](../../deployment/Dockerfile). The build may consult the registry if a base is missing. The exercise copies the Node executable and its licence into the Java image and uses built-in SQLite. No npm install or web server is needed.
+For Docker, acquire the pinned Linux amd64 images and [seven Ubuntu security updates](../security/image-inventory.md#ubuntu-review) from the [reviewed snapshot](../../deployment/noble.lock.json). Keep `COMPARISON_CACHE` set to the private absolute directory prepared above. The [acquisition tool](../../deployment/noble.py) downloads only the reviewed public release, index and packages into its own subdirectory. It refuses a changed or partial cache. Only `--fetch` can download. Pull both images before building to avoid a registry request for a missing base.
 
 ```sh
 docker pull --platform linux/amd64 node@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 docker pull --platform linux/amd64 eclipse-temurin@sha256:a14f6874e06bff96fbb3eba067a30fdb3581cf6ec59e1666b0e32b8635242138
+python3 -IB deployment/noble.py --fetch
+python3 -IB deployment/noble.py
 ```
 
-**Keep the exercise isolated.** The [image inspection](../security/image-inventory.md) found four Ubuntu security notices across five package versions. Do not deploy or distribute this image.
+**Keep the exercise isolated.** The [Dockerfile](../../deployment/Dockerfile) verifies Ubuntu’s signed release in the base image and installs the digest-checked packages without network access. The build checks every installed package before and after installation. The [image inspection](../security/image-inventory.md) describes the remaining limits. Do not deploy or distribute this image.
 
 ## Run one check
 
-Run `python3 deployment/test_runtime.py -v` to exercise five refusal controls without a daemon. They cover changed cache bytes, symlinks, a remote daemon, inconsistent image IDs and unexpected command arguments. Then choose one run mode.
+Run `python3 -B deployment/test_runtime.py -v` for nine checks without a daemon. These cover changed cache bytes, unexpected files, symlinks, the signed index and package pins, a remote daemon, inconsistent image IDs and unexpected command arguments. Then choose one run mode.
 
 | Command | What runs |
 |---|---|
@@ -43,9 +45,9 @@ The wrapper sends a temporary build context containing the selected fixtures, so
 
 ## What passed locally
 
-On 2026-12-18 the host and Linux amd64 container passed the same [fixed exercise](../../deployment/runtime.mjs). The host used Debian OpenJDK 21.0.13 and Node 24.22.3. The container used Temurin 21.0.13.1 and Node 24.24.0. All five wrapper refusal controls passed.
+The host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3. On 19 December 2026, the updated Linux amd64 container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. All nine wrapper checks passed.
 
-The [licensing update](../security/image-inventory.md) produced the same image ID on two uncached builds and a third single build with rootless Docker 29.9.2 and BuildKit 0.34.0. The ID is `sha256:ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528`. Earlier multi-file Node copies changed the layer hash. Separate file copies reproduced. The local VFS driver exhausted disk space while starting the container after both builds with about 9 GiB initially free. After reclaiming disposable build data, the matching single build completed the exercise. Allow additional storage for VFS layers, the running container and private archives. Cross-host reproducibility and attestation remain open.
+Two builds with caching disabled and a separate single build produced `sha256:d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a` on rootless Docker 29.9.2 with VFS. The first two builds matched, then VFS ran out of space starting the container. After reclaiming trial caches, the third build ran the complete exercise. Allow ample free space for VFS copies and private archives. A timestamped deletion of the ldconfig auxiliary cache made an earlier pair differ. The [installer](../../deployment/install-noble.sh) now empties that disposable cache and keeps the system loader cache. Reproducibility across builders and attestation remain open.
 
 1. The wrapper split the canonical Composition out of the [population request](../../examples/sdc/population/measurements/request.json) before running the test. SQLite stored the exact bytes by synthetic subject and snapshot ID. A different subject and an unknown snapshot each returned no record. The retrieved bytes reconstructed the pinned request with its original context.
 2. [Archie 3.13.0 and EHRbase SDK 2.37.0](../../validation/instances/openehr/ValidateComposition.java) reported zero RM and Web Template violations for the retrieved Composition. The SDK can normalize number spellings. Population used the original retrieved bytes.

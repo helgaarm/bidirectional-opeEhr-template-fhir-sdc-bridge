@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 from urllib.parse import unquote
 
@@ -162,6 +163,15 @@ def dependency_counts(osv, severity, bom):
             "advisoriesByScope": {k: len(active.get(k, ())) for k in sorted(osv["entries"]) if k != "baseline"}}
 
 
+def open_requirements(image):
+    requirements = ["qualified-independent-clinical-review", "secure-operating-environment",
+                    "content-and-redistribution-rights", "ubuntu-image-security-recheck-before-distribution",
+                    "supported-deployment-and-capacity", "per-mapping-conformance-and-owner-approval"]
+    if image["usnPackageCandidates"]:
+        requirements.append("ubuntu-image-security-updates")
+    return requirements
+
+
 def assessment():
     hashes = {}
 
@@ -257,7 +267,8 @@ def assessment():
                  "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
                  "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
                  "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",
-                 "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py"):
+                 "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py",
+                 "deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh"):
         hashes[path] = digest(ROOT / path)
     per_case = len(measure["collectionsByJvm"]) * measure["samplesPerCasePerJvm"]
     require(per_case > 0 and len(measure["cases"]) == 7 and
@@ -284,19 +295,17 @@ def assessment():
                for name in ("instances", "workbench", "sdc", "semantic")}
     hn = {"sdf": fhir(read("helsenorge/fhir/evidence.json")),
           "editor": fhir(read("helsenorge/fhir/authoring-evidence.json"))}
+    distribution = RIGHTS["reconcile"](evidence)
     return {
-        "schemaVersion": 1, "asOf": "2026-12-18", "scope": "synthetic-offline-engineering",
+        "schemaVersion": 1, "asOf": "2026-12-19", "scope": "synthetic-offline-engineering",
         "selectedSourceSha256": source_digest(),
         "productionReady": False, "clinicalApproval": False, "releaseAuthorized": False,
-        "distributionAuthorized": False, "distributionReview": RIGHTS["reconcile"](evidence),
+        "distributionAuthorized": False, "distributionReview": distribution,
         "clinicalReview": {"status": "independent-review-required", "inputScenarios": len(packet["scenarios"]),
                            "counterexamples": [
             "event-after-authorship", "historical-time-in-separate-provenance",
             "current-use-and-retained-names", "conflicting-history-context"]},
-        "openRequirements": ["qualified-independent-clinical-review", "secure-operating-environment",
-                             "content-and-redistribution-rights", "ubuntu-image-security-updates",
-                             "supported-deployment-and-capacity",
-                             "per-mapping-conformance-and-owner-approval"],
+        "openRequirements": open_requirements(distribution["syntheticImage"]),
         "modelTrips": [{k: m[k] for k in ("case", "direction", "sourceNodes", "aligned", "added", "dropped",
                                           "byteEqual", "semanticEquivalence")} for m in models],
         "instanceTrips": instances(read("instances/roundtrip.json"), sdk),
@@ -325,7 +334,7 @@ def main():
             return 0 if args.check else 2
         sys.stdout.buffer.write(data)
         return 0
-    except (OSError, KeyError, TypeError, ValueError, IndexError):
+    except (OSError, KeyError, TypeError, ValueError, IndexError, subprocess.SubprocessError):
         sys.exit("Evidence missing, changed or inconsistent. Review it before refreshing the record.")
 
 

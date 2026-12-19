@@ -5,15 +5,17 @@ from email import message_from_string
 import json
 from pathlib import Path
 import re
+import runpy
 import sys
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
+NOBLE = runpy.run_path(str(ROOT / "deployment/noble.py"))
 sys.path.insert(0, str(HERE))
 from layers import digest, doc, file, read, require
 
-IMAGE = "ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528"
+IMAGE = "d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a"
 NODE = "171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670"
 STATUS = "var/lib/dpkg/status"
 OS = "usr/lib/os-release"
@@ -21,10 +23,27 @@ JDK = "opt/java/openjdk/release"
 LEGAL = "opt/java/openjdk/legal/"
 NOTICES = ("LICENSE", "core/NOTICES.md")
 PINNED = ("deployment/Dockerfile", "deployment/runtime.py", "deployment/runtime.mjs",
+          "deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh",
           "deployment/compile.sh", "core/dependencies.sha256", "comparison/java/runtime.tsv",
           "validation/instances/openehr/runtime.tsv", "scripts/hl7-validator.lock.json", *NOTICES)
 RECORD = HERE / "evidence.json"
 BOM = HERE / "image.cdx.json"
+# Ordered package name, architecture and version lines from the verified pre-update image at 029d703.
+BEFORE = "fc1f9c1573200c53df40f2e0d65658e2f3d88825d33fcc0ba1512890b0af9969"
+
+
+def verify_updates(installed):
+    """Prove the complete inventory delta, including packages outside the USN projection."""
+    expected = NOBLE["lock"]()["packages"].copy()
+    before = []
+    for item in installed:
+        name, arch, version = item["package"], item["arch"], item["version"]
+        if name in expected:
+            patch = expected.pop(name)
+            require(arch == "amd64" and version == patch["version"])
+            version = patch["from"]
+        before.append(f"{name} {arch} {version}\n")
+    require(not expected and digest("".join(before).encode()) == BEFORE)
 
 
 def selected(name):
@@ -102,6 +121,7 @@ def sbom(data):
     require(all(data[k] in (ROOT / "deployment/Dockerfile").read_text()
                 for k in ("nodeSha256", "nodeLicenceSha256")))
     require(len(data["installed"]) == 145 and len(data["jdkLegal"]) == 38)
+    verify_updates(data["installed"])
     inventory = json.loads((HERE.parents[1] / "supply/bridge.cdx.json").read_bytes())
     # A JAR shared between the two JVMs has one component identity and two locations.
     files = application()

@@ -1,9 +1,13 @@
 """Join the lock inventory to the historical byte checks, six reviews and image findings."""
 from collections import Counter
 import csv
+import json
+from pathlib import Path
 import re
+import runpy
 
 FAMILIES = ("helsenorge", "image", "java", "models", "npm", "nuget", "validator", "wheels")
+NOTICES = runpy.run_path(str(Path(__file__).with_name("image") / "notices.py"))
 
 
 def require(ok):
@@ -70,14 +74,27 @@ def workbench(report, bom, readers):
             "coverage": "incomplete"}
 
 
+def ubuntu_review(raw, review):
+    """Recompute the pinned binary comparisons even when the recorded candidate list is empty."""
+    require(review == NOTICES["review"](raw) and review["scope"] == "binary-version-candidates-only")
+    return {
+        "ubuntuPackages": review["installed"], "usnScope": review["scope"],
+        "usnFeedTimestamp": review["feedTimestamp"], "usnComparisons": review["comparisons"],
+        "usnThresholdCoverage": review["coverage"], "usnWithoutThreshold": len(review["withoutThreshold"]),
+        "usnPackageCandidates": len({c["package"] for c in review["candidates"]}),
+        "usnCandidateComparisons": len(review["candidates"]),
+        "noticeSeverity": Counter(review["noticeSeverity"].values()),
+    }
+
+
 def reconcile(evidence):
     """Read through the assessment's digest recorder. No network or cache access."""
     base = "validation/readiness/"
     path = base + "rights/"
-    reports = {key: evidence(path + key + "/evidence.json") for key in FAMILIES}
+    reports = {key: evidence(path + key + "/evidence.json") for key in FAMILIES if key != "image"}
     for key in FAMILIES:
         evidence(path + key + "/check.py", raw=True)
-    for extra in ("image/layers.py", "image/notices.py", "validator/members.tsv", "reconcile.py"):
+    for extra in ("image/layers.py", "image/notices.py", "image/thresholds.json", "validator/members.tsv", "reconcile.py"):
         evidence(path + extra, raw=True)
     bom = evidence(base + "supply/bridge.cdx.json")
     for source in ("supply/inventory.py", "supply/probe_readers.py"):
@@ -88,14 +105,16 @@ def reconcile(evidence):
     require(len(rows) == len(bom["components"]) and {c["purl"] for c in bom["components"]} == {r["purl"] for r in rows})
     require(reports["npm"]["redistributionApproved"] is False)
     require(all(reports[group]["redistribution"] == "blocked" for group in ("java", "nuget", "models")))
-    image = reports["image"]
-    review = evidence(path + "image/usn.json")
+    raw = evidence(path + "image/evidence.json", raw=True).encode()
+    image = json.loads(raw)
+    review = ubuntu_review(raw, evidence(path + "image/usn.json"))
     output = evidence(path + "image/image.cdx.json")
     require(output["metadata"]["component"]["version"] == "sha256:" + image["imageId"]
             and output["compositions"][0]["aggregate"] == "incomplete")
     packages = {p["package"]: p["version"] for p in image["installed"]}
-    require(len(packages) == review["installed"] and all(
-        packages[c["package"]] == c["installed"] for c in review["candidates"]))
+    binaries = [c for c in output["components"] if c["bom-ref"].startswith("pkg:deb/ubuntu/")]
+    require(len(packages) == len(image["installed"]) == len(binaries) == review["ubuntuPackages"]
+            and packages == {c["name"]: c["version"] for c in binaries})
     return {
         "status": "redistribution-blocked",
         "registryArchiveChecks": match_archives(bom, reports),
@@ -104,8 +123,6 @@ def reconcile(evidence):
         "workbenchInputs": modes,
         "syntheticImage": {
             "id": image["imageId"], "componentCount": len(output["components"]),
-            "coverage": "incomplete", "ubuntuPackages": len(packages),
-            "usnThresholdCoverage": review["coverage"], "usnPackageCandidates": len(review["candidates"]),
-            "noticeSeverity": Counter(review["noticeSeverity"].values()),
+            "coverage": "incomplete", **review,
         },
     }

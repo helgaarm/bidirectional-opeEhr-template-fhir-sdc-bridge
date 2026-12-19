@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 11
 
+Updated seven Ubuntu packages in the [synthetic container](docs/security/image-inventory.md) using a signed, dated snapshot. Added offline verification of the full installed package list and all 344 reviewed Ubuntu version comparisons. The earlier vulnerable versions still trigger all six notices in regression tests.
+
 Added [exclusive family-history choices](docs/mappings/family-interview.md) to the local workbench, Java library and CLI. Review and download require explicit selections and a successful replay in both directions. The generic preview, expression engine and reverse projection reject marked forms. Added [independent record checks](docs/research/independent-records.md), [repeated measurement controls](docs/research/repeated-details.md) and a [review procedure for legacy imports](docs/specifications/import-migration-review.md). Clinical authority and publisher evidence remain outstanding.
 
 Added [read-only SDC declaration checks](docs/mappings/sdc-publication.md). `scoped check-sdc` identifies the missing URL and version algorithm separately. `scoped compare-sdc` checks independently pinned files and refuses other changes. The activity interview remains blocked. Independent import now compares items without generating a temporary canonical or comparison rule.
@@ -32,7 +34,7 @@ Added [opt-review 0.1.0](docs/adr/0015-opt-review.md) for source-specific R4 dra
 
 Indexed [Norwegian CKM variants](docs/research/norwegian-ckm.md) with offline source review, independent Archie comparisons, seven operational template checks and a partial Bokmål R4 draft rehearsal. No change to conversion rules.
 
-Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. Four Ubuntu security notices remain open in the pinned base.
+Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. The initial inspection found four Ubuntu security notices in the pinned base.
 
 Corrected the runtime classification of six Python dependencies and generated separate [workbench inventories](docs/security/dependency-assessment.md#workbench-configurations) for the base and reader-enabled configurations.
 

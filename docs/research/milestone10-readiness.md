@@ -16,7 +16,7 @@
 | Performance | [4,200 calls](performance-assessment.md) in three JVMs reproduced expected bytes. Forward and reverse medians were 15.25 and 17.12 ms on a contended machine. | One caller on small examples. Establish workload, resource limits, cancellation, concurrency and latency targets before sizing a service. |
 | Build | [Two clean builds](../../validation/readiness/rebuild-evidence.json) at the [Milestone 11 interview review](milestone11-review.md) agreed on 137 Java class files, six web files and one golden conversion. The earlier Milestone 10 image rehearsal returned one image ID from two uncached builds. | Same toolchain and dependencies. No independent cross-host build, signed artefact, release container or distribution approval. |
 | Dependencies | [CycloneDX 1.6](../security/dependency-assessment.md) records 299 locked components. [OSV](../security/advisory-scan.md) returned zero matches across 421 current versions and reproduced 40 IDs on nine controls. The [licensing follow-up](../security/licensing-follow-up.md) verified 280 registry archives. | Six primary licence findings remain, alongside embedded terms, schema and terminology rights. |
-| Demo image | [245-component inventory](../security/image-inventory.md) covers the local build, including 145 Ubuntu packages. | Four Ubuntu notices across five packages, including one high severity notice. Sixty-two packages had no matching version threshold. Distribution remains blocked. |
+| Demo image | [245-component inventory](../security/image-inventory.md) covers the patched local build, including 145 Ubuntu packages. Seven updates cleared all six reviewed notices. | Sixty-two packages had no matching version threshold. Recheck the proposed deployment image and operating environment before distribution. |
 
 See the [support matrix](../specifications/support-matrix.md) for earlier R4B, R5, ADL and OET experiments. The aggregated checks above cover the stated versions and cases only.
 
@@ -34,7 +34,7 @@ The [SDF definitions](helsenorge-validation.md) produced **15 errors in ten of e
 |---|---|---|
 | P0 | Clinical authority independent of implementation | Specify intended use and exclusions for each direction. Resolve G3–G5 and G8, review all omissions and re-test counterexamples against a signed interpretation. Apply H1–H3 only for Helsenorge. |
 | P0 | Security, privacy and system owners | Select a data boundary. Verify least privilege, identity, legal basis, logging, retention, network isolation, incident recovery and reader isolation independently. |
-| P0 | Engineering and licence review | Keep optional readers isolated. Verify a patched base and recheck all Ubuntu findings. Review notices, remaining licence gaps and each model and code system. Complete an artefact-level SBOM and fresh scans for the proposed distribution. |
+| P0 | Engineering and licence review | Keep optional readers isolated. Recheck the actual deployment image against current Ubuntu notices. Review notices, remaining licence gaps and each model and code system. Complete an artefact-level SBOM and fresh scans for the proposed distribution. |
 | P1 | Integration and operations | Exercise an authorized test CDR with rejection, replay, conflicts and rollback. Measure the actual workload and validate every supported profile, terminology binding and version independently. |
 | Final | Project owner | Review residual risk and exact release contents. Merging, publishing packages and releasing remain separate decisions. |
 

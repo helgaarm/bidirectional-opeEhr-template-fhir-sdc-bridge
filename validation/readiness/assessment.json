@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-19",
   "baseAndSelectedProfiles": {
     "instances": {
       "fixture": {
@@ -191,14 +191,16 @@
     "syntheticImage": {
       "componentCount": 245,
       "coverage": "incomplete",
-      "id": "ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528",
-      "noticeSeverity": {
-        "High": 1,
-        "Medium": 3
-      },
+      "id": "d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a",
+      "noticeSeverity": {},
       "ubuntuPackages": 145,
-      "usnPackageCandidates": 5,
-      "usnThresholdCoverage": 83
+      "usnCandidateComparisons": 0,
+      "usnComparisons": 344,
+      "usnFeedTimestamp": "2026-12-18T09:42:21",
+      "usnPackageCandidates": 0,
+      "usnScope": "binary-version-candidates-only",
+      "usnThresholdCoverage": 83,
+      "usnWithoutThreshold": 62
     },
     "workbenchInputs": {
       "base": {
@@ -220,10 +222,13 @@
     "comparison/summary.json": "408ee8fef8f9c48475c79348cbcf912c6a5cdbf859b383416fea7a15699b1d48",
     "comparison/typescript/verify.mjs": "60b76581ab40b36d485739a95f48192b85eade2716ba663f1ce4d118eb34c085",
     "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
-    "deployment/Dockerfile": "3d29279989cdbf91dcab96808c7a643e20e9c5fb6bd6325e3e267203e7f65ee8",
+    "deployment/Dockerfile": "c02c3780a83eb2975c41e1cc1a1a02bd0555e1058925623e7b2bea8790f31669",
     "deployment/compile.sh": "97c93578e2af5fbfc5e6c8179f4d53188e3e85586ac9ac4eb6e6347dbb70d814",
+    "deployment/install-noble.sh": "0d806881e2a8146783c978808636aed6a962476d492def799d01b4e2f69686a8",
+    "deployment/noble.lock.json": "2356266b2dfb4c33fcb15a13611875fa04cffabea37dec8f2e73e26ebc81370a",
+    "deployment/noble.py": "944b04c1782cf869899f2462a9beb226f4e70eeaf67ad3ca9381b27aafa1e965",
     "deployment/runtime.mjs": "f1737ed932f61ec12eb4bd1ec8a0271a96e4a62d8a5b95dcfe19003de04f5a0c",
-    "deployment/runtime.py": "a856047604a288f4f7d98629a2acdf00ad8568771bf626511b6c26053399da6c",
+    "deployment/runtime.py": "3a41727b96d28af4f5260b93656b061493ab06194419ebca8077728b9767aef7",
     "docs/research/evidence/model-roundtrips.json": "4b83232a21485b335562ecf36db148fd633d99ea8add021b2f1579af628b7b8a",
     "examples/absence-contexts/composition.json": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
     "examples/absence-contexts/opt.json": "4aea9b3b9eb7a506bc31fe013e356f40a118320a6c27cabfb81ba0ef038da986",
@@ -378,12 +383,13 @@
     "validation/readiness/rebuild-evidence.json": "1ad5228dd94316e9e85eb95112001a1b9fda4fa6b4d67e351896d581727c0d87",
     "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
     "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
-    "validation/readiness/rights/image/check.py": "34a78bf67f2d5ffebf73ce9b2c298b42cd8341b61c44f88420f83c7b33b3e202",
-    "validation/readiness/rights/image/evidence.json": "15cfd3fe1a1c27a72b2f77e2e9948ba5c2e6a3897a5eb148891fcdaaa35637fb",
-    "validation/readiness/rights/image/image.cdx.json": "93ab0ca15198a26233bab084bedd5691da7d1ef1f3496d6c7354a8275b990342",
+    "validation/readiness/rights/image/check.py": "12dcc92379488f64c871a59973b74a300f66687cbef716a5ecaeffd2e919cd4f",
+    "validation/readiness/rights/image/evidence.json": "f25f7727443d28bca4c174eb92c5fc1da09f275814d9467dfb57e335b39bcd33",
+    "validation/readiness/rights/image/image.cdx.json": "52ab441c65609bc464ea5031c07959449a4c0724e124a50f0331774140be0f33",
     "validation/readiness/rights/image/layers.py": "4ac46335d13216183240c80f7dafb6c79f2363aa797fb2e7ac58f6817fdd10b5",
-    "validation/readiness/rights/image/notices.py": "d6b0b0bf71cf410397fb8cb9040cf100018f80139efa0504029016cfde9f8646",
-    "validation/readiness/rights/image/usn.json": "7c82ff3d2d2ed14d142e7253f2b141d860c4fe05a53c7035bfda853a575dfb93",
+    "validation/readiness/rights/image/notices.py": "4ebaebb2f4fc02607c98f184fbc1f62aeb69b28770a1eebc388cb2bad288e0ad",
+    "validation/readiness/rights/image/thresholds.json": "bcd877fd876aa69c6c04fd032f73b5e4eb845aa70c23998fad301ad00b87dade",
+    "validation/readiness/rights/image/usn.json": "f3e250262cda05c148a7763f46244d6fa4d406f075f3283caf20f6c528e72c86",
     "validation/readiness/rights/java/check.py": "e73d5d4af910c978dc5d3d0749ee38c990581f319c5738be1a231c1e7455c5ce",
     "validation/readiness/rights/java/evidence.json": "2b3c431e47b5ebc2e87ffcad23e02c603b9bb42c684a0ab9b6e394c6c343e557",
     "validation/readiness/rights/models/check.py": "3f0409f1283d2db3f0cbf024db702cd6b817b9a117125a9710ccbb49bd857567",
@@ -392,7 +398,7 @@
     "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
     "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
     "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
-    "validation/readiness/rights/reconcile.py": "17335c07a89cb1f9220785bae88f84d1d98fe2692cadf58cb286d59b1c02bcdb",
+    "validation/readiness/rights/reconcile.py": "02723d678ad4569b5fdbc924894178b96efada2943a017f6a9b0146f726f60ce",
     "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
     "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
     "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
@@ -470,7 +476,7 @@
     "qualified-independent-clinical-review",
     "secure-operating-environment",
     "content-and-redistribution-rights",
-    "ubuntu-image-security-updates",
+    "ubuntu-image-security-recheck-before-distribution",
     "supported-deployment-and-capacity",
     "per-mapping-conformance-and-owner-approval"
   ],

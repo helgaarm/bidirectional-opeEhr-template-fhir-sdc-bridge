@@ -1,62 +1,17 @@
 {
-  "candidates": [
-    {
-      "fixed": "1.22.6ubuntu6.7",
-      "installed": "1.22.6ubuntu6.6",
-      "notices": [
-        "USN-9815-1"
-      ],
-      "package": "dpkg"
-    },
-    {
-      "fixed": "1:4.13+dfsg1-4ubuntu3.4",
-      "installed": "1:4.13+dfsg1-4ubuntu3.2",
-      "notices": [
-        "USN-9867-1"
-      ],
-      "package": "login"
-    },
-    {
-      "fixed": "1:4.13+dfsg1-4ubuntu3.4",
-      "installed": "1:4.13+dfsg1-4ubuntu3.2",
-      "notices": [
-        "USN-9867-1"
-      ],
-      "package": "passwd"
-    },
-    {
-      "fixed": "5.38.2-3.2ubuntu0.8",
-      "installed": "5.38.2-3.2ubuntu0.7",
-      "notices": [
-        "USN-9806-1"
-      ],
-      "package": "perl-base"
-    },
-    {
-      "fixed": "1.21.4-1ubuntu4.6",
-      "installed": "1.21.4-1ubuntu4.5",
-      "notices": [
-        "USN-9811-1"
-      ],
-      "package": "wget"
-    }
-  ],
-  "comparisons": 341,
+  "candidates": [],
+  "comparisons": 344,
   "coverage": 83,
-  "dpkgTests": 1785,
+  "dpkgTests": 1796,
   "feed": "https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2",
-  "feedTimestamp": "2026-12-17T11:45:24",
-  "imageEvidenceSha256": "15cfd3fe1a1c27a72b2f77e2e9948ba5c2e6a3897a5eb148891fcdaaa35637fb",
+  "feedTimestamp": "2026-12-18T09:42:21",
+  "imageEvidenceSha256": "f25f7727443d28bca4c174eb92c5fc1da09f275814d9467dfb57e335b39bcd33",
   "installed": 145,
-  "noticeSeverity": {
-    "USN-9806-1": "Medium",
-    "USN-9811-1": "Medium",
-    "USN-9815-1": "Medium",
-    "USN-9867-1": "High"
-  },
+  "noticeSeverity": {},
   "scope": "binary-version-candidates-only",
-  "sha256": "20e1337c5f4478ec65b32a82375cf95e9fa30813519611ad45fdc9bb6727a341",
-  "testsWithThresholdAndNotice": 1785,
+  "sha256": "1a8a1918468f4ff09e8b423d4c3f96840c825353d6cb70c480e1dab6e0492ee8",
+  "testsWithThresholdAndNotice": 1796,
+  "thresholdsSha256": "bcd877fd876aa69c6c04fd032f73b5e4eb845aa70c23998fad301ad00b87dade",
   "withoutThreshold": [
     "adduser",
     "base-files",
