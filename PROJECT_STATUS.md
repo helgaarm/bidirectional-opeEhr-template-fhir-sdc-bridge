@@ -23,11 +23,17 @@
 
 ## Test results
 
+### Local terminology verification on 19 December 2026
+
+[FHIRsmith 1.2.1](profiles/conversion-warning/terminology.md) returned the original system, version, code and definition on R4 and R5. [The reproducible record](validation/notice/terminology-evidence.json) covers 64 operations in two isolated instances, with installed or request-supplied terminology. Exact validation succeeded, an unrelated code and a case change failed, and a different coding version or URI could not be resolved. Both releases accepted an omitted coding version and a request for ValueSet version `1.0.1`. Keep the original version rules. Both clean runs produced the same evidence. Eight new tests passed.
+
+[ADR 0032](docs/adr/0032-warning-terminology.md) records the separate Blaze R4 result, the stored expansion error and the HL7 CLI refusal of loopback HTTP. The direct FHIR REST checks leave the existing offline results intact. No native R4B server result, public vocabulary availability or integrated CLI result is claimed. No clinical artifact, contract, host behavior or released version changed.
+
 ### Local warning vocabulary and narrative on 19 December 2026
 
 [ADR 0031](docs/adr/0031-warning-membership.md) keeps the 1.0.0 issue and all emitted receipts intact. With [the optional binding](profiles/conversion-warning/review.md), only `dom-6` remains on original notices in R4, R4B and R5. A separate generated review copy passed all three view profiles with no errors or warnings. [The evidence](validation/notice/review-evidence.json) covers ten original checks and corresponding copies, 32 receipt refusals and 37 view refusals per release. The binding-only control still accepts an altered version. Every full profile rejects it. Each of the three host languages passed 30 checks, including refusal of a substituted view.
 
-All eight pinned R4B packages lacked the referenced example ValueSet. No replacement HL7 definition was created. The required project binding verifies membership locally. General terminology server resolution of the original URI remains unverified. The baseline and original profile evidence files reproduced unchanged.
+All eight pinned R4B packages lacked the referenced example ValueSet. No replacement HL7 definition was created. The required project binding verifies membership locally. The subsequent [server experiment](profiles/conversion-warning/terminology.md) tested the original URI on two implementations. The baseline and original profile evidence files reproduced unchanged.
 
 ### Illustration and independent notice profiles on 19 December 2026
 
@@ -277,6 +283,8 @@ The [two storage examples](examples/data/) store synthetic form answers in one d
 The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary templates, multiple clinical entries or events in the storage examples, STRUCTURED, CDR exchange, full SDC execution, live Helsenorge integration and a production API. [Security hardening](docs/security/security.md), system-wide dependency review, a complete software bill of materials and [redistribution clearance](docs/research/licensing-analysis.md) remain future gates.
 
 ## Current tasks and next steps
+
+Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. Requalify native R4B support when an appropriate endpoint is available. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
 
 Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Use the [integration checks](examples/notice/) when adopting a new bridge revision. Keep translations outside the replayed result and have the intended audience review them. Do not assume the issuer or the absence of clinical risk from a matching notice.
 

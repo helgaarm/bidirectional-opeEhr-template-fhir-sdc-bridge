@@ -71,6 +71,8 @@ This contract follows `v0.1.0-preview.1`. The six closed result schemas now requ
 
 ## Verification
 
+For an independent check of the dictionary and membership, [run the isolated terminology replay](../../profiles/conversion-warning/terminology.md). It compares the full coding and definition on R4 and R5 and includes an inline dictionary experiment. Keep the exact host and profile checks, including R4B. A terminology response can supply an omitted version and cannot check the wording in a particular receipt. The replay is separate from the offline HL7 CLI results below.
+
 **[Optional membership and narrative checks](../../profiles/conversion-warning/review.md)** keep the original receipt intact. A pinned one-code ValueSet and profile verify the system, code and version with one remaining warning for the absent narrative. For a readable FHIR view, copy the trusted generated narrative onto a separately verified copy. The original issue stays byte-identical. The host helpers reject the view as a receipt. [ADR 0031](../adr/0031-warning-membership.md) documents the offline terminology boundary.
 
 To check the bridge-specific code, version and wording with HL7 Validator 7.0.10, [select the matching warning profile](../../profiles/conversion-warning/README.md). The [profile checks](../../validation/notice/profile-evidence.json) are separate from the base FHIR results below. Each release rejected all 30 altered notices. The original terminology and narrative warnings remain visible. See [ADR 0030](../adr/0030-warning-profiles.md).

@@ -101,6 +101,12 @@ jobs:
         run: |
           python3 -IB validation/notice/validate_review.py > "$RUNNER_TEMP/notice-review.json"
           cmp validation/notice/review-evidence.json "$RUNNER_TEMP/notice-review.json"
+      - name: Check the original coding with installed and inline terminology on isolated R4 and R5 servers
+        run: |
+          docker pull --platform linux/amd64 ghcr.io/healthintersections/fhirsmith@sha256:f16cca652f100d7732f3e12910627c8086d27ca9dc1f97e7d3ee0a3b3d67a4de
+          python3 -IB validation/notice/test_terminology.py -v
+          python3 -IB validation/notice/validate_terminology.py > "$RUNNER_TEMP/notice-tx.json"
+          cmp validation/notice/terminology-evidence.json "$RUNNER_TEMP/notice-tx.json"
       - name: Rebuild SDC inventory and run inspection and validator controls
         run: |
           python3 formats/validation/test_runner.py -v

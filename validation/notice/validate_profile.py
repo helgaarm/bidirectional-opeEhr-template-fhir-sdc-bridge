@@ -149,26 +149,33 @@ def check_profiled(outcome, url, version, notice, errors):
     expected.update(("error", key, path) for key, path in errors)
     require(BASE["diagnostics"](outcome) == expected, f"Unexpected {version} profile diagnostics")
 
+def dictionary(details, label="project"):
+    """Experimental only. The fragmentless control is never loaded by the terminology server."""
+    require(label in ("project", "control"), "Unexpected dictionary")
+    coding, = details["coding"]
+    system = coding["system"] if label == "project" else coding["system"].replace("#", "/")
+    return {
+        "resourceType": "CodeSystem", "id": label, "url": system, "version": coding["version"],
+        "name": "Notice" + label.title(), "status": "draft", "experimental": True, "caseSensitive": True,
+        "content": "complete", "count": 1, "concept": [{"code": coding["code"], "definition": details["text"]}],
+        "text": {"status": "generated", "div": '<div xmlns="http://www.w3.org/1999/xhtml">'
+                 f'<p>Experimental {system} | {coding["version"]}</p>'
+                 f'<p>{coding["code"]} {details["text"]}</p></div>'},
+    }
+
+
 def dictionary_check(folder, version, raw, sd):
     """Check the profile itself and isolate what a complete dictionary alone can detect."""
     (folder / "terms").mkdir()
     (folder / "profile.json").write_bytes(sd)
     expected = {"profile.json": []}
     details = decode(raw)["issue"][0]["details"]
-    coding, = details["coding"]
     warnings = BASE["notice_warnings"](version)
-    for label, system in [("project", coding["system"]), ("control", coding["system"].replace("#", "/"))]:
-        # Private experiment only. Neither dictionary is a published vocabulary or an alias.
-        dictionary = {
-            "resourceType": "CodeSystem", "id": label, "url": system, "version": coding["version"],
-            "name": "Notice" + label.title(), "status": "draft", "experimental": True, "caseSensitive": True,
-            "content": "complete", "count": 1, "concept": [{"code": coding["code"], "definition": details["text"]}],
-            "text": {"status": "generated", "div": '<div xmlns="http://www.w3.org/1999/xhtml">'
-                     f'<p>Experimental {system} | {coding["version"]}</p>'
-                     f'<p>{coding["code"]} {details["text"]}</p></div>'},
-        }
+    for label in ("project", "control"):
+        terms = dictionary(details, label)
+        system = terms["url"]
         filename = f"{label}-system.json"
-        data = json.dumps(dictionary).encode()
+        data = json.dumps(terms).encode()
         (folder / "terms" / filename).write_bytes(data)
         (folder / filename).write_bytes(data)
         expected[filename] = []

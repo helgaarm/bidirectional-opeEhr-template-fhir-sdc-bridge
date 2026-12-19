@@ -69,6 +69,8 @@ To check the warning independently, [run the HL7 FHIR Validator with the matchin
 
 For hosts that need terminology verification or a readable FHIR copy, [use the optional ValueSet and profiles](profiles/conversion-warning/review.md). The original receipt retains one narrative warning. The separate review copy preserves its entire issue and passed the selected profiles with zero findings beyond `All OK`.
 
+[Verify the code with a local terminology server](profiles/conversion-warning/terminology.md) or review [external service options](profiles/conversion-warning/terminology.md#can-i-use-an-external-service). Isolated R4 and R5 checks preserved the full URI, version and definition. Keep the host version check, since a server can accept an omitted version.
+
 See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
 
 ## Start here

@@ -59,6 +59,8 @@ Inspect `"$work/bound-result.json"` and `"$work/view-result.json"`. The bound re
 
 ## Reproduce the evidence
 
+For a separate test of dictionary resolution on R4 and R5, see the [local terminology server run](terminology.md). It also covers inline vocabularies and the limits of public services. The offline steps below remain independent of any server.
+
 After cache preparation, run the [baseline checks](README.md#run-the-checks) first, then the following from the repository root.
 
 ```sh

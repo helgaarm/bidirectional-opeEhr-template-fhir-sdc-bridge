@@ -278,6 +278,8 @@ def assessment():
                  "profiles/conversion-warning/view/r4b.json", "profiles/conversion-warning/view/r5.json",
                  "validation/notice/validate_review.py", "validation/notice/test_review.py",
                  "validation/notice/review-evidence.json", "examples/notice/narrative.json",
+                 "validation/notice/validate_terminology.py", "validation/notice/terminology.mjs",
+                 "validation/notice/test_terminology.py", "validation/notice/terminology-evidence.json",
                  "examples/notice/BridgeNotice.java", "examples/notice/BridgeNotice.cs", "examples/notice/bridge-notice.mjs",
                  "validation/readiness/clinical/decisions.json", "validation/readiness/clinical/test_coding.py",
                  "validation/authoring/test_model_safety.py", "validation/semantic/test_model_conversion.py",

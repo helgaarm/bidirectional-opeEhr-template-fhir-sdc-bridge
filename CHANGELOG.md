@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verified the unchanged conversion warning on [isolated R4 and R5 terminology endpoints](profiles/conversion-warning/terminology.md). Added installed and inline vocabulary checks, version fallback controls and guidance for hosted services.
+
 - Added [optional warning verification with a local ValueSet](profiles/conversion-warning/review.md). The bound profile checks the original receipt without terminology warnings. A separate readable copy passes the view profile without narrative warnings. The original notice, host contract and generated clinical artifacts are unchanged.
 
 - Added an [illustrated guide](docs/tutorials/using-the-bridge.md) for both model directions and a separate completed-response example.

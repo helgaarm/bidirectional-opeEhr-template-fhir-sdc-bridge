@@ -1,0 +1,445 @@
+{
+  "server": "FHIRsmith 1.2.1",
+  "image": "ghcr.io/healthintersections/fhirsmith@sha256:f16cca652f100d7732f3e12910627c8086d27ca9dc1f97e7d3ee0a3b3d67a4de",
+  "network": "none",
+  "cores": {
+    "hl7.fhir.r4.core.tgz": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091",
+    "hl7.fhir.r5.core.tgz": "74b27cd1bfce9e80eaceac431edf230b0945a443564fbf5512f82e5fa50a80d4"
+  },
+  "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+  "codeSystemSha256": "9791d5361bb3de90706bf1a46057128e87546222723ff8c8238505dc89fa389f",
+  "valueSetSha256": "02c8d81e748a15da71995a7f52f0112d86bb60793b1b88f104da6a0b2cdbad8e",
+  "coding": {
+    "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+    "version": "1.0.0",
+    "code": "BRIDGE_CONVERSION_REVIEW"
+  },
+  "valueSet": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/ValueSet/bridge-conversion-notices|1.0.0",
+  "receiptChecks": {
+    "4.0.1": 6,
+    "4.3.0": 2,
+    "5.0.0": 2
+  },
+  "operationsPerRelease": {
+    "installed": 19,
+    "inline": 13
+  },
+  "installed": {
+    "4.0.1": {
+      "lookup": {
+        "definitionSha256": "17a8d243da169bd8d260903f37dc923608a27e5c03c163230d9ef1471cc5b379",
+        "display": "BRIDGE_CONVERSION_REVIEW"
+      },
+      "CodeSystem/$validate-code": {
+        "exact": {
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "status-check",
+            "invalid-code"
+          ]
+        },
+        "changedCase": {
+          "result": false,
+          "issues": [
+            "status-check",
+            "invalid-code"
+          ]
+        },
+        "wrongVersion": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "missingFragment": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "changedFragment": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "slashInstead": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "missingVersion": {
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        }
+      },
+      "ValueSet/$validate-code": {
+        "exact": {
+          "result": true,
+          "issues": []
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "changedCase": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "wrongVersion": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "changedFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "slashInstead": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingVersion": {
+          "result": true,
+          "issues": []
+        },
+        "set-1.0.1": {
+          "result": true,
+          "issues": []
+        },
+        "set-9.9.9": {
+          "http": 422,
+          "issues": [
+            "not-found"
+          ]
+        }
+      }
+    },
+    "5.0.0": {
+      "lookup": {
+        "definitionSha256": "17a8d243da169bd8d260903f37dc923608a27e5c03c163230d9ef1471cc5b379",
+        "display": "BRIDGE_CONVERSION_REVIEW"
+      },
+      "CodeSystem/$validate-code": {
+        "exact": {
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "status-check",
+            "invalid-code"
+          ]
+        },
+        "changedCase": {
+          "result": false,
+          "issues": [
+            "status-check",
+            "invalid-code"
+          ]
+        },
+        "wrongVersion": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "missingFragment": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "changedFragment": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "slashInstead": {
+          "result": false,
+          "issues": [
+            "not-found"
+          ]
+        },
+        "missingVersion": {
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        }
+      },
+      "ValueSet/$validate-code": {
+        "exact": {
+          "result": true,
+          "issues": []
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "changedCase": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "wrongVersion": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "changedFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "slashInstead": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingVersion": {
+          "result": true,
+          "issues": []
+        },
+        "set-1.0.1": {
+          "result": true,
+          "issues": []
+        },
+        "set-9.9.9": {
+          "http": 422,
+          "issues": [
+            "not-found"
+          ]
+        }
+      }
+    }
+  },
+  "inline": {
+    "4.0.1": {
+      "before": {
+        "result": false,
+        "issues": [
+          "not-found"
+        ]
+      },
+      "expansionOnly": {
+        "result": false,
+        "issues": [
+          "not-found"
+        ]
+      },
+      "after": {
+        "result": false,
+        "issues": [
+          "not-found"
+        ]
+      },
+      "codeSystem": {
+        "exact": {
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "status-check",
+            "invalid-code"
+          ]
+        }
+      },
+      "valueSetWithTxResource": {
+        "exact": {
+          "result": true,
+          "issues": []
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "changedCase": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "wrongVersion": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "changedFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "slashInstead": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingVersion": {
+          "result": true,
+          "issues": []
+        }
+      }
+    },
+    "5.0.0": {
+      "before": {
+        "result": false,
+        "issues": [
+          "not-found"
+        ]
+      },
+      "expansionOnly": {
+        "result": false,
+        "issues": [
+          "not-found"
+        ]
+      },
+      "after": {
+        "result": false,
+        "issues": [
+          "not-found"
+        ]
+      },
+      "codeSystem": {
+        "exact": {
+          "result": true,
+          "issues": [
+            "status-check"
+          ]
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "status-check",
+            "invalid-code"
+          ]
+        }
+      },
+      "valueSetWithTxResource": {
+        "exact": {
+          "result": true,
+          "issues": []
+        },
+        "otherCode": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "changedCase": {
+          "result": false,
+          "issues": [
+            "invalid-code",
+            "not-in-vs"
+          ]
+        },
+        "wrongVersion": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "changedFragment": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "slashInstead": {
+          "result": false,
+          "issues": [
+            "not-found",
+            "not-in-vs"
+          ]
+        },
+        "missingVersion": {
+          "result": true,
+          "issues": []
+        }
+      }
+    }
+  }
+}
