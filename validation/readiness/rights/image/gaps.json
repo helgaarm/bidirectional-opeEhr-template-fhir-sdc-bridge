@@ -18,7 +18,7 @@
     "versionThresholds": 0
   },
   "cveTimestamp": "2026-12-18T10:10:59",
-  "imageEvidenceSha256": "f25f7727443d28bca4c174eb92c5fc1da09f275814d9467dfb57e335b39bcd33",
+  "imageEvidenceSha256": "f7691dc3aac494a8f8156c32822843b0db1198997e7ea22e89406a3477eab39a",
   "index": "main/binary-amd64/Packages.xz",
   "limits": [
     "Index matches compare metadata only. Installed file integrity is unassessed.",
@@ -979,6 +979,6 @@
       "updatedAt": "2026-10-28T17:33:48.617067+00:00"
     }
   },
-  "usnReportSha256": "f3e250262cda05c148a7763f46244d6fa4d406f075f3283caf20f6c528e72c86",
+  "usnReportSha256": "cbf862359b4e0da887f287706280fbac7238658aed30642e6e50b5904330850c",
   "usnTimestamp": "2026-12-18T09:42:21"
 }

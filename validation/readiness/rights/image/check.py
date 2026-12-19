@@ -22,7 +22,7 @@ OS = "usr/lib/os-release"
 JDK = "opt/java/openjdk/release"
 LEGAL = "opt/java/openjdk/legal/"
 NOTICES = ("LICENSE", "core/NOTICES.md")
-PINNED = ("deployment/Dockerfile", "deployment/runtime.py", "deployment/runtime.mjs",
+PINNED = ("deployment/Dockerfile", "deployment/runtime.py", "deployment/runtime.mjs", "deployment/reproducible.py",
           "deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh",
           "deployment/compile.sh", "core/dependencies.sha256", "comparison/java/runtime.tsv",
           "validation/instances/openehr/runtime.tsv", "scripts/hl7-validator.lock.json", *NOTICES)

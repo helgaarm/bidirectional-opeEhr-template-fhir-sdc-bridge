@@ -1,0 +1,31 @@
+# Mitigation options for the six open Ubuntu records
+
+**19 December 2026 UTC · Local synthetic exercise only.** Keep all six records open. Canonical supplies no fixed Noble version for these three packages. Keep the [current image](image-inventory.md) isolated and retain its dependency set for reproducibility. For a separate candidate, first evaluate a supported runtime that omits the curl dependency chain. It has the fewest observed ties to this exercise. No replacement image or risk acceptance is approved here.
+
+## Vendor decisions
+
+All six live Canonical JSON records returned HTTP 200 on 19 December. Each matched the saved response byte for byte and had the [recorded SHA-256 digest](../../validation/readiness/rights/image/gaps.json). All six have Ubuntu priority **medium** and empty mitigation and security notice fields. The [Noble OVAL tests](ubuntu-coverage.md#what-the-62-represent) check package presence only. Debian's tracker, checked the same day, provides context for evaluating alternatives. Its version decisions apply to Debian packages.
+
+| Installed binary and source | Canonical decision for Ubuntu 24.04 LTS | Debian comparison |
+|---|---|---|
+| `libacl1` 2.3.2-1build1.1 from `acl` | [CVE-2026-54369](https://ubuntu.com/security/cves/CVE-2026-54369.json) and [CVE-2026-54370](https://ubuntu.com/security/cves/CVE-2026-54370.json) are **ignored**. Canonical judged the API and traversal changes too intrusive to backport. | [54369](https://security-tracker.debian.org/tracker/CVE-2026-54369) and [54370](https://security-tracker.debian.org/tracker/CVE-2026-54370) list 2.4.0-1 as fixed in forky and sid. |
+| `dash` 0.5.12-6ubuntu5 | [CVE-2026-102473](https://ubuntu.com/security/cves/CVE-2026-102473.json) and [CVE-2026-102474](https://ubuntu.com/security/cves/CVE-2026-102474.json) are **deferred**. The 15 October maintainer notes reported no upstream fix at that time. | [102473](https://security-tracker.debian.org/tracker/CVE-2026-102473) and [102474](https://security-tracker.debian.org/tracker/CVE-2026-102474) list unstable as unfixed with urgency `unimportant`. |
+| `librtmp1` 2.4+20151223.gitfa8646d.1-2build7 from `rtmpdump` | [CVE-2026-112060](https://ubuntu.com/security/cves/CVE-2026-112060.json) and [CVE-2026-112061](https://ubuntu.com/security/cves/CVE-2026-112061.json) are **deferred**. | [112060](https://security-tracker.debian.org/tracker/CVE-2026-112060) and [112061](https://security-tracker.debian.org/tracker/CVE-2026-112061) remain undetermined even for 2.6-1 in forky and sid. |
+
+## What the exercise uses
+
+The review used the [saved Linux amd64 image](../../validation/readiness/rights/image/evidence.json) with configuration ID beginning `d5b369260afb`. The [layer reader](../../validation/readiness/rights/image/layers.py) verified the configuration and layers. The final dpkg status digest and the three package copyright digests matched the inventory. The review compared installed dependencies, file links, direct ELF library imports using `readelf --dynamic`, and the [build](../../deployment/Dockerfile) and [runtime](../../deployment/runtime.mjs) commands. It did not execute image code, trace indirect calls or test exploitability.
+
+| Component | Observed use | Mitigation and tradeoff |
+|---|---|---|
+| RTMP | The installed chain is `curl` → `libcurl4t64` → `librtmp1`. Direct ELF imports confirm both links. The `rtmpdump` command package is absent. The fixed Node exercise invokes Java and tar. Neither the Node executable nor the Java launcher directly imports libcurl or librtmp. | Keep acquisition outside the image and networking disabled. Test a minimal final stage without all three packages. Preserve the independent acquisition checks and verify the resulting dependency tree. Deleting the shared library alone would leave libcurl with a missing dependency. |
+| ACL | The `acl` command package and its `getfacl` and `setfacl` tools are absent. This narrows the command-specific concern in 54370. The library remains present for 54369. The build uses `cp`, and the runtime uses `tar` to unpack locked HL7 archives. Both executables and `sed` import `libacl.so.1`. | Keep the archives pinned and extraction in the private temporary directory. Prefer an independently supported base with an explicit fix. A custom backport requires API and compatibility testing plus ongoing maintenance. Moving extraction into the build could reduce runtime dependencies but changes the package layout, licence review and validation procedure. |
+| Shell | The image marks `dash` essential. `/bin` points to `usr/bin` and `/usr/bin/sh` points to dash. The [installer](../../deployment/install-noble.sh) and [compiler](../../deployment/compile.sh) use the shell. The runtime starts Node directly and uses fixed executable arguments. | Retain only reviewed build scripts and the fixed noninteractive launch. A shell-free final stage would still need a maintained builder and checks for indirect helper use. Removing dash from this base or redirecting `/bin/sh` can break package maintenance and builds. |
+
+## Conditions for a change
+
+Retain the [wrapper's isolation](../../deployment/runtime.py), including UID 10001, no network, a read-only root, dropped capabilities and a bounded temporary filesystem. These controls limit exposure. The shell also runs during privileged package installation, so the runtime controls alone cannot address build risk.
+
+Preserve notices and review source and relinking obligations before any redistribution. The installed ACL notice includes GPL and LGPL terms. The RTMP notice distinguishes GPL programs from the LGPL library. The dash notice lists BSD, public-domain and GPL material by file. Reassess the exact files, common licence texts and any modifications in each stage under the [distribution review](licensing-follow-up.md).
+
+Recheck the six vendor decisions and signed indexes whenever a fix, base change or broader input path is proposed. For each candidate, inspect the actual archive and dependency closure, regenerate the SBOM, repeat the [coverage checks](ubuntu-coverage.md#repeat-the-package-review), and rerun the [synthetic exercise](../tutorials/runtime-assessment.md). Keep production and distribution blocked pending separate review. The other 59 binaries without a matching CVE test remain outside this assessment.

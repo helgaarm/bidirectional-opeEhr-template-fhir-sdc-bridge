@@ -33,21 +33,41 @@ python3 -IB deployment/noble.py
 
 ## Run one check
 
-Run `python3 -B deployment/test_runtime.py -v` for nine checks without a daemon. These cover changed cache bytes, unexpected files, symlinks, the signed index and package pins, a remote daemon, inconsistent image IDs and unexpected command arguments. Then choose one run mode.
+Run `python3 -B deployment/test_runtime.py -v` for the wrapper and packaging controls. They cover changed cache bytes, unsafe paths, release and package pins, directory metadata, archive order, inconsistent builds, changed loaded identities and refused exports. Then choose one run mode.
 
 | Command | What runs |
 |---|---|
-| `python3 deployment/runtime.py --docker` | Build a local image and run it once with no network. |
-| `python3 deployment/runtime.py --reproduce` | Build twice with the build cache disabled, require equal local image IDs and run the matching image once. |
+| `python3 -IB deployment/runtime.py --docker` | Build once, assemble the pinned archive, load it, verify the local identity and run with no network. |
+| `python3 -IB deployment/runtime.py --reproduce` | Build twice without cache, verify both archive digests and run the verified image once. |
 | `python3 deployment/runtime.py` | Compile and run on the host in private temporary directories. Enforce egress restrictions at the host boundary. |
 
 The wrapper sends a temporary build context containing the selected fixtures, sources and verified dependencies. It runs the [core](../../core/dependencies.sha256), the SDK and the [HL7 CLI](../../scripts/hl7-validator.lock.json) in separate JVMs. The [SDK base](../../comparison/java/runtime.tsv) and [instance libraries](../../validation/instances/openehr/runtime.tsv) share a classpath. Docker uses UID and GID 10001, a read-only root, no added mounts from the host, no Linux capabilities, no privilege escalation, a 1 GiB non-executable temporary filesystem, two CPUs and a 192-process limit. No port is published.
 
+## Verify the image
+
+The [packaging decision](../adr/0027-reproducible-synthetic-image.md) applies only to this exact Linux amd64 demonstration. Allow several GiB of temporary space in addition to Docker storage. VFS can require considerably more space than overlay2. The default command discards the temporary saves. To keep a private, untagged copy, select a fresh file outside the checkout after preparing the caches.
+
+```bash
+set -eu
+umask 077
+out=$(mktemp -d)
+python3 -IB deployment/runtime.py --reproduce --image-archive "$out/bridge.tar"
+printf '%s  %s\n' '6ee047f6899c92a911294262d43a7f024ceeb8319e6421170a9c8f02d88792aa' "$out/bridge.tar" | sha256sum --check --strict -
+```
+
+| Measurement | Pinned SHA-256 |
+|---|---|
+| Uncompressed Docker and OCI tar | `6ee047f6899c92a911294262d43a7f024ceeb8319e6421170a9c8f02d88792aa` |
+| OCI image manifest | `b91fb30e51070f89ede0eb7164bcdc7fd3f2ebaee1b5b5039553290f26d2d3f0` |
+| Loaded Docker config | `d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a` |
+
+Each `Builder image` is the raw Engine result. Its ID can vary. Each `Verified archive` must match the first row and the final `Local image` must match the last. Compare the exported tar directly. Docker can add auxiliary records when saving a loaded image again. Work only with trusted, isolated synthetic builds. Never publish the archive.
+
 ## What passed locally
 
-The host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3. On 19 December 2026, the updated Linux amd64 container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. All nine wrapper checks passed.
+The host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3. On 19 December 2026, the updated Linux amd64 container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. The updated wrapper passed 14 offline controls. The two reconstructed historical layouts produced identical archive bytes in an independent file comparison.
 
-Two builds with caching disabled and a separate single build produced `sha256:d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a` on rootless Docker 29.9.2 with VFS. The first two builds matched, then VFS ran out of space starting the container. After reclaiming trial caches, the third build ran the complete exercise. Allow ample free space for VFS copies and private archives. A timestamped deletion of the ldconfig auxiliary cache made an earlier pair differ. The [installer](../../deployment/install-noble.sh) now empties that disposable cache and keeps the system loader cache. The [six hosted builds](../security/ubuntu-coverage.md#why-the-docker-ids-need-separate-evidence) differed in directory timestamps. One also differed in archive order and directory headers. Reproducibility across builders and attestation remain open.
+Before deterministic packaging, two builds with caching disabled and a separate single build produced `sha256:d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a` on rootless Docker 29.9.2 with VFS. The first two builds matched, then VFS ran out of space starting the container. After reclaiming trial caches, the third build ran the complete exercise. Allow ample free space for VFS copies and private archives. A timestamped deletion of the ldconfig auxiliary cache made an earlier pair differ. The [installer](../../deployment/install-noble.sh) now empties that disposable cache and keeps the system loader cache. The [six hosted builds](../security/ubuntu-coverage.md#why-the-docker-ids-need-separate-evidence) differed in directory timestamps. One also differed in archive order and directory headers. The new wrapper checks the final archive and loaded ID. Independent attestation remains open.
 
 1. The wrapper split the canonical Composition out of the [population request](../../examples/sdc/population/measurements/request.json) before running the test. SQLite stored the exact bytes by synthetic subject and snapshot ID. A different subject and an unknown snapshot each returned no record. The retrieved bytes reconstructed the pinned request with its original context.
 2. [Archie 3.13.0 and EHRbase SDK 2.37.0](../../validation/instances/openehr/ValidateComposition.java) reported zero RM and Web Template violations for the retrieved Composition. The SDK can normalize number spellings. Population used the original retrieved bytes.

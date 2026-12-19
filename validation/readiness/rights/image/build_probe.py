@@ -97,6 +97,7 @@ def update_groups(entries):
 
 def metadata(path):
     # Read one local Engine save. Some stores compress each OCI blob individually.
+    require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size < 1400 * MIB)
     blobs = {}
     manifest = None
     total = 0
@@ -127,7 +128,7 @@ def metadata(path):
     config = json.loads(blobs[config_key])
     require((config["architecture"], config["os"]) == ("amd64", "linux"))
     diff_ids = config["rootfs"]["diff_ids"]
-    require(len(layers) == len(diff_ids) and all(re.fullmatch(ID, d) for d in diff_ids))
+    require(len(set(layers)) == len(layers) == len(diff_ids) and all(re.fullmatch(ID, d) for d in diff_ids))
     require([v[7:] for v in diff_ids[:len(BASE)]] == BASE)
     manifests = []
     for key, body in blobs.items():
@@ -138,29 +139,36 @@ def metadata(path):
     return config_key, config, sorted(manifests), layers, blobs[config_key]
 
 
-def analyze(path, *, replay=False):
-    require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size < 1400 * MIB)
-    key, config, manifests, layers, raw = metadata(path)
-    require(len(set(layers)) == len(layers))
-    diff_ids = [d[7:] for d in config["rootfs"]["diff_ids"]]
-    contents = {}
-    variants = {}
+def verified_layers(path, layers, diff_ids):
+    """Read only the selected blobs, checking both the transport and uncompressed digests."""
+    seen = set()
     with tarfile.open(path, "r|*") as saved:
         for entry in saved:
-            blob = entry.name.removeprefix(PREFIX)
-            if blob not in layers:
+            if not entry.name.startswith(PREFIX) or entry.name[len(PREFIX):] not in layers:
                 continue
-            require(entry.isfile() and entry.size <= 384 * MIB)
+            blob = entry.name[len(PREFIX):]
+            require(entry.isfile() and entry.size <= 384 * MIB and blob not in seen)
+            seen.add(blob)
             data = saved.extractfile(entry).read()
             require(digest(data) == blob)
             if data.startswith(b"\x1f\x8b"):
                 data = gzip.GzipFile(fileobj=io.BytesIO(data)).read(384 * MIB)
             require(len(data) < 384 * MIB and digest(data) == diff_ids[layers.index(blob)])
-            contents[blob] = members(data)
-            if replay and blob in layers[-3:]:
-                variants[blob] = build_replay.variants(STAGES[layers[-3:].index(blob)], data)
+            yield blob, data
             del data
-    require(set(contents) == set(layers))
+    require(seen == set(layers))
+
+
+def analyze(path, *, replay=False):
+    key, config, manifests, layers, raw = metadata(path)
+    diff_ids = [d[7:] for d in config["rootfs"]["diff_ids"]]
+    contents = {}
+    variants = {}
+    for blob, data in verified_layers(path, layers, diff_ids):
+        contents[blob] = members(data)
+        if replay and blob in layers[-3:]:
+            variants[blob] = build_replay.variants(STAGES[layers[-3:].index(blob)], data)
+        del data
     groups = {stage: summary(contents[blob]) for stage, blob in zip(STAGES, layers[-3:], strict=True)}
     tree = {}
     for blob in layers:

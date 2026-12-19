@@ -52,7 +52,7 @@ jobs:
           python3 -B deployment/test_runtime.py -v
           python3 -IB deployment/noble.py --fetch
           set -o pipefail
-          python3 -B deployment/runtime.py --docker | tee "$RUNNER_TEMP/bridge-demo.log"
+          python3 -IB deployment/runtime.py --reproduce | tee "$RUNNER_TEMP/bridge-demo.log"
           python3 -IB validation/readiness/rights/image/build_probe.py --runtime-log "$RUNNER_TEMP/bridge-demo.log"
 
   responses:

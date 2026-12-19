@@ -21,6 +21,12 @@
 
 ## Test results
 
+### Draft PR #18 reproducible image and mitigation review on 2026-12-19
+
+The [packaging step](docs/adr/0027-reproducible-synthetic-image.md) verifies the raw build and produces an untagged archive with a pinned digest. Both historical layouts reconstructed from the local save gave byte-identical output. The independent image reader reproduced the complete 245-component SBOM, and the resulting image reproduced all six historical Docker IDs. The offline suite passed 169 tests, including 14 wrapper and packaging controls. Both readiness refusals held. CI now requires two uncached builds and a verified Docker load before the isolated exercise.
+
+Fresh Canonical responses matched all six prior records. The [mitigation review](docs/security/ubuntu-mitigations.md) prioritizes a separate runtime trial without the curl dependency chain. The current software and all six findings remain in place. Seven [readiness requirements](validation/readiness/assessment.json) remain open, including clinical review, mapping approval, secure operations, rights, capacity and two Ubuntu reviews. No production or distribution approval follows from reproducibility.
+
 ### Draft PR #18 package coverage and image identity on 2026-12-19
 
 The [coverage review](docs/security/ubuntu-coverage.md) traced all 62 binaries without Ubuntu notice thresholds to 50 source versions and to signed archive indexes. Of these, 59 had no matching CVE test. Three matched presence tests for six medium-priority records. Canonical deferred four and marked two ignored for Noble. No fixed version was listed. Review remains mandatory before distribution.

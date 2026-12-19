@@ -1,14 +1,18 @@
 """Offline refusal controls for the synthetic runtime wrapper. No daemon or package downloads."""
 from hashlib import sha256
+import io
+import json
 import lzma
 import os
 from pathlib import Path
 import subprocess
+import tarfile
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import noble
+import reproducible as pack
 import runtime
 
 
@@ -111,21 +115,117 @@ class RuntimeChecks(unittest.TestCase):
                 runtime.docker(None, False)
             invoke.assert_not_called()
 
-    def test_reproduction_mismatch_prevents_run(self):
-        images = ["sha256:" + char * 64 for char in ("a", "b")]
+    def test_double_build_uses_no_cache_and_runs_only_the_verified_identity(self):
+        raw = ["sha256:" + char * 64 for char in ("a", "b")]
+
+        def checked(cli, build, repeat, export):
+            self.assertTrue(repeat)
+            self.assertEqual([build(), build()], raw)
+            return "sha256:" + pack.CONFIG
+
         with TemporaryDirectory() as folder, patch.dict(os.environ, DOCKER_HOST="unix:///local"), \
-                patch.object(subprocess, "check_output", side_effect=images), \
+                patch.object(subprocess, "check_output", side_effect=raw) as invoke, \
                 patch.dict(runtime.NOBLE, stage=lambda target: None), \
-                patch.object(subprocess, "run") as run, patch("builtins.print"):
-            with self.assertRaises(SystemExit):
-                runtime.docker(Path(folder), True)
-            run.assert_not_called()
+                patch.object(runtime.runpy, "run_path", return_value={"produce": checked}), \
+                patch.object(subprocess, "run") as run:
+            runtime.docker(Path(folder), True)
+            for call in invoke.call_args_list:
+                self.assertIn("--no-cache", call.args[0])
+                self.assertIn("--network=none", call.args[0])
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_args.args[0][-1], "sha256:" + pack.CONFIG)
+            self.assertIn("--pull=never", run.call_args.args[0])
+            self.assertIn("--read-only", run.call_args.args[0])
 
     def test_unexpected_input_is_redacted(self):
         result = subprocess.run(["python3", runtime.__file__, "DO-NOT-ECHO"], capture_output=True, timeout=10)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, b"")
         self.assertNotIn(b"DO-NOT-ECHO", result.stderr)
+
+
+class PackagingTests(unittest.TestCase):
+    @staticmethod
+    def fixture(entries):
+        body = io.BytesIO()
+        with tarfile.open(fileobj=body, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+            for name, value, mtime in entries:
+                entry = tarfile.TarInfo(name)
+                entry.mtime = mtime
+                if value is None:
+                    entry.type = tarfile.DIRTYPE
+                    tar.addfile(entry)
+                else:
+                    entry.size = len(value)
+                    tar.addfile(entry, io.BytesIO(value))
+            size = tar.offset + 1024
+        return body.getvalue()[:size]
+
+    def test_only_the_declared_parent_and_workdir_times_change(self):
+        demo = ("demo", None, 234)
+        live = ("usr", None, 0)
+        file = ("usr/file", b"fixture", 56)
+        with patch.object(pack, "PARENTS", {"usr": 123}):
+            actual, original = pack.stage_bytes("updates", self.fixture([demo, live, file]))
+            self.assertEqual(original, 234)
+            self.assertEqual(actual, self.fixture([("demo", None, 0), ("usr", None, 123), file]))
+            with self.assertRaises(ValueError):
+                pack.stage_bytes("updates", self.fixture([demo, ("usr", None, 222), file]))
+
+    def test_directory_duplicates_paths_trailing_bytes_and_extra_files_refused(self):
+        item = ("demo", None, 10)
+        for data in [self.fixture([item, item]), self.fixture([("../outside", None, 0)]),
+                     self.fixture([item, ("added", b"extra", 0)]),
+                     self.fixture([item]) + b"extra", self.fixture([item])[:-1]]:
+            with self.assertRaises(ValueError):
+                pack.stage_bytes("workdir", data)
+
+    def test_archive_order_and_headers_are_reproducible(self):
+        with TemporaryDirectory() as directory:
+            one, two = Path(directory) / "first", Path(directory) / "second"
+            files = {"z": b"z", "alpha": b"x"}
+            self.assertEqual(pack.write_archive(one, files), pack.write_archive(two, dict(reversed(files.items()))))
+            self.assertEqual(one.read_bytes(), two.read_bytes())
+            with tarfile.open(one) as tar:
+                self.assertEqual(tar.getnames(), ["alpha", "z"])
+                self.assertTrue(all(m.mtime == m.uid == m.gid == 0 for m in tar))
+            with self.assertRaises(FileExistsError):
+                pack.write_archive(one, files)
+
+    def test_different_archive_prevents_load(self):
+        def fake(source, target, raw):
+            target.write_bytes(b"test")
+            return raw
+
+        with patch.object(pack, "assemble", side_effect=fake), patch("builtins.print"), \
+                patch.object(subprocess, "run") as command:
+            with self.assertRaises(SystemExit):
+                pack.produce(["docker"], iter(["a", "b"]).__next__, True)
+            self.assertEqual([c.args[0][2] for c in command.call_args_list], ["save", "save"])
+
+    def test_load_and_export_require_verified_local_identity_and_all_layers(self):
+        def fake(source, target, raw):
+            target.write_bytes(b"test")
+            return pack.digest(b"test")
+
+        identity = "sha256:" + pack.CONFIG
+        layers = ["sha256:" + key for key in pack.IDS]
+        with TemporaryDirectory() as directory, patch.object(pack, "assemble", side_effect=fake), \
+                patch.object(pack, "ARCHIVE", pack.digest(b"test")), patch.object(subprocess, "run"), \
+                patch("builtins.print"), patch.object(subprocess, "check_output") as inspect:
+            path = Path(directory) / "verified.tar"
+            for image, chain in [("wrong", layers), (identity, layers[::-1]), (identity, layers[:-1])]:
+                inspect.return_value = image + " " + json.dumps(chain)
+                with self.assertRaises(ValueError):
+                    pack.produce(["docker"], lambda: "sample", False, path)
+                self.assertFalse(path.exists())
+            inspect.return_value = identity + " " + json.dumps(layers)
+            self.assertEqual(pack.produce(["docker"], lambda: "sample", True, path), identity)
+            self.assertEqual(path.read_bytes(), b"test")
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            for invalid in (path, pack.ROOT / "forbidden-output.tar"):
+                with self.assertRaises(ValueError):
+                    pack.produce(["docker"], lambda: self.fail("unexpected build"), False, invalid)
 
 
 if __name__ == "__main__":

@@ -270,7 +270,8 @@ def assessment():
                  "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
                  "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",
                  "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py",
-                 "deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh"):
+                 "deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh",
+                 "deployment/reproducible.py"):
         hashes[path] = digest(ROOT / path)
     per_case = len(measure["collectionsByJvm"]) * measure["samplesPerCasePerJvm"]
     require(per_case > 0 and len(measure["cases"]) == 7 and
