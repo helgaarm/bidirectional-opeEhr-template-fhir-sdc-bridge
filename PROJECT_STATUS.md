@@ -31,6 +31,8 @@ All 37 core suites, 174 offline readiness tests, 34 Node workbench tests, 35 Chr
 
 HL7 Validator 7.0.10 found zero errors in the standalone notice for R4, R4B and R5. It flagged the missing narrative and local code system, plus an unresolved example value set for R4B. Removing the required severity or issue type failed in all three versions. The local EHRbase SDK and population rehearsal passed. The generated form and draft still have five separate R4 warnings. The 21 Norwegian CKM checks retained the prior native outputs. Only redacted evidence digests were updated for the private models. The new administrative notice brings the [coding inventory](docs/clinical/disposition.md) to 46 identities and three identifier namespaces.
 
+The independent [workbench R4 check](docs/research/workbench-fhir-validation.md) initially caught a stale digest for the complete vital signs report. Rerunning the validator confirmed identical resource bytes and messages. Only the report digest and its evidence reference changed. All four staging tests passed.
+
 ### Project-wide clinical and coding review on 19 December 2026
 
 The [decisions](docs/clinical/disposition.md) and [ADR 0028](docs/adr/0028-clinical-review-boundaries.md) cover both directions of model and data exchange, SDC behaviours and workbench presentation. The reviewed synthetic fixtures contain 45 distinct coded identities plus three identifier namespaces. The registry cross-check covers all twelve mapping files. No new terminology equivalences or clinical approvals were inferred.

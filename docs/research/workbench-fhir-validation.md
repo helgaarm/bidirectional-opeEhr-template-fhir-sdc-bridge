@@ -9,6 +9,8 @@ On 2026-12-18 the [HL7 Validator CLI 7.0.10](https://github.com/hapifhir/org.hl7
 | [Measurements Questionnaire](../../examples/data/measurements/questionnaire.json) | Missing narrative, offline language check | None |
 | [Measurements response](../../validation/workbench/fhir/measurements-response.json) | Missing narrative | None |
 
+On 19 December 2026 we repeated this check with the [conversion notice](../specifications/conversion-warning.md). Only the SHA-256 of the complete vital signs conversion result changed. Removing exactly the notice restored the previous digest. All four resource digests, controls and validator messages matched. The four staging tests now include a missing or changed warning and verify that the Questionnaire carries no notice code.
+
 ## What the two previews establish
 
 The [runner](../../validation/workbench/fhir/check.py) invokes the prebuilt Java core with `convert web/examples/vital-signs.json extended 2026-12-18`. It checks the source and target digests in the conversion report and submits the original bytes of the embedded Questionnaire to HL7. The report remains in `review` status. The [mapping losses](../mappings/web-template-r4.md) include unenforced unit-specific constraints. The draft omits the body position question.

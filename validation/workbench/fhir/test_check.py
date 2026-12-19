@@ -54,6 +54,15 @@ class Staging(unittest.TestCase):
         with self.assertRaises(SystemExit):
             CHECK["stage"](self.folder, self.envelope, self.measurements, self.measurements)
 
+    def test_warning_is_outside_the_validated_resource(self):
+        self.assertNotIn(b"BRIDGE_CONVERSION_REVIEW", CHECK["child"](self.envelope, "questionnaire"))
+        for field in (b"operationOutcome", b"BRIDGE_CONVERSION_REVIEW"):
+            with self.subTest(field=field):
+                self.assertEqual(self.envelope.count(field), 1)
+                altered = self.envelope.replace(field, b"unrecognized")
+                with self.assertRaisesRegex(SystemExit, "Unexpected conversion warning"):
+                    CHECK["stage"](self.folder, altered, self.vitals, self.measurements)
+
     def test_controls_and_probe(self):
         def case(name):
             return json.loads((self.folder / (name + ".json")).read_bytes())

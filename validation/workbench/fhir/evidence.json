@@ -78,7 +78,7 @@
       "kind": "fixture",
       "validatedBytesSha256": "e8faf6fb8beeccdfff861800cc97f014d834673b385046b10c9e330af7a8e719",
       "sourceSha256": "8f0be9b28a51877b4b113bafe23e24b888f1340f5b399d2ac6f7e456f8a39562",
-      "containerSha256": "da0b3759cec9237b7d33f9fa87c189b211c08679c4369bd30130607b5ab07a93",
+      "containerSha256": "2a61ef5539830f481c218686d39a996a2f74bfba0538032fa863fc36adb5e8ce",
       "matchedExpectation": true,
       "messages": {
         "warning/dom-6": 1,

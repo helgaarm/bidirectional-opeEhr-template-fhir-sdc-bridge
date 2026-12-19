@@ -50,6 +50,8 @@ def stage(folder, envelope, unlinked, linked):
     source = digest(read(TEMPLATE))
     projection = child(envelope, "questionnaire")
     report = decode(envelope)["report"]
+    require(report.get("operationOutcome") == decode(read(ROOT / "contracts/conversion-warning.json")),
+            "Unexpected conversion warning")
     q = decode(projection)
     require(report["status"] == "review" and report["mode"] == "extended"
             and report["source"]["version"] == "2.3" and report["source"]["sha256"] == source
