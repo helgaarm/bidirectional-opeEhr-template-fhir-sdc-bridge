@@ -25,7 +25,9 @@ def archive(entries):
             else:
                 item.size = len(payload)
                 out.addfile(item, io.BytesIO(payload))
-    return stream.getvalue()
+        size = out.offset + 2 * tarfile.BLOCKSIZE
+    # Match Docker's two trailing zero blocks instead of Python's full record padding.
+    return stream.getvalue()[:size]
 
 
 def save(path, compressed, changed=False):
@@ -64,12 +66,38 @@ class BuildIdentityTests(unittest.TestCase):
 
         layers = [str(i) * 64 for i in range(8)]
         workdir, updates = {"test": "a" * 64}, {"test": "b" * 64}
+        app = {"test": layers[7]}
         expected = probe.digest(config(layers[:5] + ["a" * 64, "b" * 64, layers[7]]))
         with patch.object(replay, "BUILDS", (("test", 10, expected),)):
-            self.assertTrue(replay.reproduce(config(layers), workdir, updates)["test"])
-            self.assertFalse(replay.reproduce(config(layers) + b" ", workdir, updates)["test"])
-            self.assertFalse(replay.reproduce(config(layers), updates, workdir)["test"])
-            self.assertFalse(replay.reproduce(config(layers[:7] + ["c" * 64]), workdir, updates)["test"])
+            self.assertTrue(replay.reproduce(config(layers), workdir, updates, app)["test"])
+            self.assertFalse(replay.reproduce(config(layers) + b" ", workdir, updates, app)["test"])
+            self.assertFalse(replay.reproduce(config(layers), updates, workdir, app)["test"])
+            self.assertFalse(replay.reproduce(config(layers), workdir, updates, {"test": "c" * 64})["test"])
+
+    def test_archive_layouts_are_reversible_only_for_the_known_directory_headers(self):
+        replay = probe.build_replay
+        source = [("demo", None, 3), ("etc", None, 0), ("var", None, 0), ("var-old", b"A", 3),
+                  ("var/keep", b"B", 4)]
+        extra = [(k, None, 0) for k in replay.EXTRA]
+        lexical = archive(source)
+        path_order = archive(sorted(source + extra, key=lambda r: r[0].split("/")))
+        for layer in (lexical, path_order):
+            self.assertEqual(replay.layouts(layer, True), (lexical, path_order))
+            self.assertEqual(replay.variants("updates", layer), replay.variants("updates", lexical))
+        for row in [(extra[0][0], b"unexpected", 0), (extra[0][0], None, 1)]:
+            with self.assertRaises(ValueError):
+                replay.layouts(archive(sorted(source + [row] + extra[1:], key=lambda r: r[0].split("/"))), True)
+
+    def test_application_order_does_not_hide_changes_to_payload_or_time(self):
+        replay = probe.build_replay
+        source = [("demo", None, 0), ("demo-a", b"fixture", 0), ("demo/a", b"a", 0)]
+        expected = replay.variants("application", archive(source))
+        other = archive([source[0], source[2], source[1]])
+        self.assertEqual(expected, replay.variants("application", other))
+        self.assertEqual(expected[replay.PATH_ORDER_JOB], probe.digest(other))
+        self.assertEqual(len(set(expected.values())), 2)
+        for changed in [("demo/a", b"b", 0), ("demo/a", b"a", 1)]:
+            self.assertNotEqual(expected, replay.variants("application", archive(source[:2] + [changed])))
 
     def test_wrapping_preserves_content_and_modified_diff_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(probe, "BASE", []), \

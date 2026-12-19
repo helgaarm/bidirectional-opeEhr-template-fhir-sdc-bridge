@@ -157,8 +157,8 @@ def analyze(path, *, replay=False):
                 data = gzip.GzipFile(fileobj=io.BytesIO(data)).read(384 * MIB)
             require(len(data) < 384 * MIB and digest(data) == diff_ids[layers.index(blob)])
             contents[blob] = members(data)
-            if replay and blob in layers[-3:-1]:
-                variants[blob] = build_replay.directory_variants(data)
+            if replay and blob in layers[-3:]:
+                variants[blob] = build_replay.variants(STAGES[layers[-3:].index(blob)], data)
             del data
     require(set(contents) == set(layers))
     groups = {stage: summary(contents[blob]) for stage, blob in zip(STAGES, layers[-3:], strict=True)}
@@ -174,7 +174,7 @@ def analyze(path, *, replay=False):
               "configFields": {k: fingerprint(config.get(k)) for k in ("config", "created", "history")},
               "stages": groups}
     if replay:
-        result["replay"] = build_replay.reproduce(raw, variants[layers[-3]], variants[layers[-2]])
+        result["replay"] = build_replay.reproduce(raw, *(variants[blob] for blob in layers[-3:]))
     return result
 
 
@@ -218,7 +218,7 @@ def probe(log):
     print("Build comparison " + json.dumps({"engine": info, "reportedId": image, "idKind": kind,
                                             "historicalIdMatches": actual["replay"], **result}, sort_keys=True))
     if not all(actual["replay"].values()):
-        print("Historical image IDs differ after timestamp replay. Review changes before comparing builds.")
+        print("Historical image IDs differ after layout replay. Review changes before comparing builds.")
 
 
 def main():
