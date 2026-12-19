@@ -267,7 +267,7 @@
       "version": "9.4-3ubuntu6.3"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
       "name": "curl",
       "properties": [
         {
@@ -280,12 +280,12 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "8.5.0-2ubuntu10.16"
+          "value": "8.5.0-2ubuntu10.17"
         }
       ],
-      "purl": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
       "type": "library",
-      "version": "8.5.0-2ubuntu10.16"
+      "version": "8.5.0-2ubuntu10.17"
     },
     {
       "bom-ref": "pkg:deb/ubuntu/dash@0.5.12-6ubuntu5?arch=amd64&distro=noble",
@@ -393,7 +393,7 @@
       "version": "2.4.4-2ubuntu17.7"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.6?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.7?arch=amd64&distro=noble",
       "name": "dpkg",
       "properties": [
         {
@@ -406,12 +406,12 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "1.22.6ubuntu6.6"
+          "value": "1.22.6ubuntu6.7"
         }
       ],
-      "purl": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.6?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/dpkg@1.22.6ubuntu6.7?arch=amd64&distro=noble",
       "type": "library",
-      "version": "1.22.6ubuntu6.6"
+      "version": "1.22.6ubuntu6.7"
     },
     {
       "bom-ref": "pkg:deb/ubuntu/e2fsprogs@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
@@ -1191,7 +1191,7 @@
       "version": "2.42-4ubuntu2.12"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
       "name": "libcurl4t64",
       "properties": [
         {
@@ -1204,12 +1204,12 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "8.5.0-2ubuntu10.16"
+          "value": "8.5.0-2ubuntu10.17"
         }
       ],
-      "purl": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.16?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
       "type": "library",
-      "version": "8.5.0-2ubuntu10.16"
+      "version": "8.5.0-2ubuntu10.17"
     },
     {
       "bom-ref": "pkg:deb/ubuntu/libdb5.3t64@5.3.28%2Bdfsg2-7?arch=amd64&distro=noble",
@@ -2577,7 +2577,7 @@
       "version": "2.39-0ubuntu8.13"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/login@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/login@1%3A4.13%2Bdfsg1-4ubuntu3.4?arch=amd64&distro=noble",
       "name": "login",
       "properties": [
         {
@@ -2590,12 +2590,12 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "1:4.13+dfsg1-4ubuntu3.2"
+          "value": "1:4.13+dfsg1-4ubuntu3.4"
         }
       ],
-      "purl": "pkg:deb/ubuntu/login@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/login@1%3A4.13%2Bdfsg1-4ubuntu3.4?arch=amd64&distro=noble",
       "type": "library",
-      "version": "1:4.13+dfsg1-4ubuntu3.2"
+      "version": "1:4.13+dfsg1-4ubuntu3.4"
     },
     {
       "bom-ref": "pkg:deb/ubuntu/logsave@1.47.0-2.4~exp1ubuntu4.1?arch=amd64&distro=noble",
@@ -2766,7 +2766,7 @@
       "version": "0.25.3-4ubuntu2.2"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/passwd@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/passwd@1%3A4.13%2Bdfsg1-4ubuntu3.4?arch=amd64&distro=noble",
       "name": "passwd",
       "properties": [
         {
@@ -2779,15 +2779,15 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "1:4.13+dfsg1-4ubuntu3.2"
+          "value": "1:4.13+dfsg1-4ubuntu3.4"
         }
       ],
-      "purl": "pkg:deb/ubuntu/passwd@1%3A4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/passwd@1%3A4.13%2Bdfsg1-4ubuntu3.4?arch=amd64&distro=noble",
       "type": "library",
-      "version": "1:4.13+dfsg1-4ubuntu3.2"
+      "version": "1:4.13+dfsg1-4ubuntu3.4"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.7?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.9?arch=amd64&distro=noble",
       "name": "perl-base",
       "properties": [
         {
@@ -2800,12 +2800,12 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "5.38.2-3.2ubuntu0.7"
+          "value": "5.38.2-3.2ubuntu0.9"
         }
       ],
-      "purl": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.7?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/perl-base@5.38.2-3.2ubuntu0.9?arch=amd64&distro=noble",
       "type": "library",
-      "version": "5.38.2-3.2ubuntu0.7"
+      "version": "5.38.2-3.2ubuntu0.9"
     },
     {
       "bom-ref": "pkg:deb/ubuntu/pinentry-curses@1.2.1-3ubuntu5?arch=amd64&distro=noble",
@@ -3039,7 +3039,7 @@
       "version": "2.39.3-9ubuntu6.7"
     },
     {
-      "bom-ref": "pkg:deb/ubuntu/wget@1.21.4-1ubuntu4.5?arch=amd64&distro=noble",
+      "bom-ref": "pkg:deb/ubuntu/wget@1.21.4-1ubuntu4.6?arch=amd64&distro=noble",
       "name": "wget",
       "properties": [
         {
@@ -3052,12 +3052,12 @@
         },
         {
           "name": "bridge:sourceVersion",
-          "value": "1.21.4-1ubuntu4.5"
+          "value": "1.21.4-1ubuntu4.6"
         }
       ],
-      "purl": "pkg:deb/ubuntu/wget@1.21.4-1ubuntu4.5?arch=amd64&distro=noble",
+      "purl": "pkg:deb/ubuntu/wget@1.21.4-1ubuntu4.6?arch=amd64&distro=noble",
       "type": "library",
-      "version": "1.21.4-1ubuntu4.5"
+      "version": "1.21.4-1ubuntu4.6"
     },
     {
       "bom-ref": "pkg:deb/ubuntu/zlib1g@1%3A1.3.dfsg-3.1ubuntu2.3?arch=amd64&distro=noble",
@@ -5698,7 +5698,7 @@
         }
       ],
       "type": "container",
-      "version": "sha256:ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528"
+      "version": "sha256:d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a"
     }
   },
   "specVersion": "1.6",

@@ -1,16 +1,20 @@
 {
   "applicationArchives": 97,
-  "dpkgStatusSha256": "d7dff5d722192380324ae58be0a135f5a9c8470d16b1e7d1891efc68c87b5802",
-  "imageId": "ff8bc2768c6bcdc2947ec3a6ebc7427e11d2708e77b3dd80a620deab2e0ef528",
+  "dpkgStatusSha256": "8b6d8609b4da6e6bc0a4dd42c5199e996f323f4237b5688f797e042da91a879f",
+  "imageId": "d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a",
   "inputs": {
     "LICENSE": "92c7c2e1a77b25328276e5ad6a4397205a8eecab97a92fd0c8e5ecc2ef11208a",
     "comparison/java/runtime.tsv": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
     "core/NOTICES.md": "e37986be5801eaac5ebe42ddc4a28b252b6b89084d4601a425bf76fee7e30ee6",
     "core/dependencies.sha256": "bb097213557f6e790e7f96fd9c9ddde3b7f8b9f9ec424c630f293f08c711ddd6",
-    "deployment/Dockerfile": "3d29279989cdbf91dcab96808c7a643e20e9c5fb6bd6325e3e267203e7f65ee8",
+    "deployment/Dockerfile": "c02c3780a83eb2975c41e1cc1a1a02bd0555e1058925623e7b2bea8790f31669",
     "deployment/compile.sh": "97c93578e2af5fbfc5e6c8179f4d53188e3e85586ac9ac4eb6e6347dbb70d814",
+    "deployment/install-noble.sh": "0d806881e2a8146783c978808636aed6a962476d492def799d01b4e2f69686a8",
+    "deployment/noble.lock.json": "2356266b2dfb4c33fcb15a13611875fa04cffabea37dec8f2e73e26ebc81370a",
+    "deployment/noble.py": "944b04c1782cf869899f2462a9beb226f4e70eeaf67ad3ca9381b27aafa1e965",
+    "deployment/reproducible.py": "ff043a6f09086dc3c9735a67f903be01e4d0e8f802e6ee3afff23ab265a6a3e8",
     "deployment/runtime.mjs": "f1737ed932f61ec12eb4bd1ec8a0271a96e4a62d8a5b95dcfe19003de04f5a0c",
-    "deployment/runtime.py": "a856047604a288f4f7d98629a2acdf00ad8568771bf626511b6c26053399da6c",
+    "deployment/runtime.py": "913d0e6ebd41f85ea34ae0ae5c85db9c66646d08c1bf256756fd06cf318c0fc8",
     "scripts/hl7-validator.lock.json": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
     "validation/instances/openehr/runtime.tsv": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb"
   },
@@ -108,8 +112,8 @@
       "copyrightSha256": "a7c131b21e6e73b3b085a7d9f1637b68f5f92b832cc6f462e0c978fbe7841ccb",
       "package": "curl",
       "source": "curl",
-      "sourceVersion": "8.5.0-2ubuntu10.16",
-      "version": "8.5.0-2ubuntu10.16"
+      "sourceVersion": "8.5.0-2ubuntu10.17",
+      "version": "8.5.0-2ubuntu10.17"
     },
     {
       "arch": "amd64",
@@ -156,8 +160,8 @@
       "copyrightSha256": "6511e06b27f2297fde6ee8fb2e59807b7712dda61837ca00a0980da1e5df07ac",
       "package": "dpkg",
       "source": "dpkg",
-      "sourceVersion": "1.22.6ubuntu6.6",
-      "version": "1.22.6ubuntu6.6"
+      "sourceVersion": "1.22.6ubuntu6.7",
+      "version": "1.22.6ubuntu6.7"
     },
     {
       "arch": "amd64",
@@ -460,8 +464,8 @@
       "copyrightSha256": "a7c131b21e6e73b3b085a7d9f1637b68f5f92b832cc6f462e0c978fbe7841ccb",
       "package": "libcurl4t64",
       "source": "curl",
-      "sourceVersion": "8.5.0-2ubuntu10.16",
-      "version": "8.5.0-2ubuntu10.16"
+      "sourceVersion": "8.5.0-2ubuntu10.17",
+      "version": "8.5.0-2ubuntu10.17"
     },
     {
       "arch": "amd64",
@@ -988,8 +992,8 @@
       "copyrightSha256": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5",
       "package": "login",
       "source": "shadow",
-      "sourceVersion": "1:4.13+dfsg1-4ubuntu3.2",
-      "version": "1:4.13+dfsg1-4ubuntu3.2"
+      "sourceVersion": "1:4.13+dfsg1-4ubuntu3.4",
+      "version": "1:4.13+dfsg1-4ubuntu3.4"
     },
     {
       "arch": "amd64",
@@ -1060,16 +1064,16 @@
       "copyrightSha256": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5",
       "package": "passwd",
       "source": "shadow",
-      "sourceVersion": "1:4.13+dfsg1-4ubuntu3.2",
-      "version": "1:4.13+dfsg1-4ubuntu3.2"
+      "sourceVersion": "1:4.13+dfsg1-4ubuntu3.4",
+      "version": "1:4.13+dfsg1-4ubuntu3.4"
     },
     {
       "arch": "amd64",
       "copyrightSha256": "657ac19622868be1f2bf8ac3823a952b28c7a2a467f61353743e9c9d89291921",
       "package": "perl-base",
       "source": "perl",
-      "sourceVersion": "5.38.2-3.2ubuntu0.7",
-      "version": "5.38.2-3.2ubuntu0.7"
+      "sourceVersion": "5.38.2-3.2ubuntu0.9",
+      "version": "5.38.2-3.2ubuntu0.9"
     },
     {
       "arch": "amd64",
@@ -1164,8 +1168,8 @@
       "copyrightSha256": "c58cb5a2d94f35f0e9b0f1a038d48b73477aa12782ff17328c21d8a86f5f99d5",
       "package": "wget",
       "source": "wget",
-      "sourceVersion": "1.21.4-1ubuntu4.5",
-      "version": "1.21.4-1ubuntu4.5"
+      "sourceVersion": "1.21.4-1ubuntu4.6",
+      "version": "1.21.4-1ubuntu4.6"
     },
     {
       "arch": "amd64",
@@ -1223,11 +1227,9 @@
     "2e36c9beb4490ae9c5454c71f2e9a281387ed8063bde91d64ed5c4bfbf4dbde6",
     "bdbe47404274dcabd3049dffc4b04bb29bfbfaeef3f1a89d1a9d26242e5cdf50",
     "9c230e59676a18b7a536c7fb9d18aecc1aba1c1e99f2a2c70728296c1c940235",
-    "892bd045bf90a20efe45b2bb7f3acb9132f72c0259754f3a1c7ed82d225c5258",
-    "bbeaa96c9c79c8b4af44b581535908064b3961bb497056a7e4284a438aae69ee",
-    "e6254af4dc4a3a6e78a610f122ed70b7fa62b851173119e8879cd819f64981d9",
-    "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
-    "63c0a873e50c85108d64145b2117c9d8535ce509d97b0d5f0fe7b6f0583fcb73"
+    "b5ea0b6dfd8392bab56d7f234a5c41407eda19261fd1921003cb1eea1b2935fc",
+    "79fb3479aae12c4f8c41ef1762b6b6ec1f58f3f47374faf847fbe7fbe795a5f1",
+    "57aa5f84856c9f40b90202baac30d62510a2708a983e8acb72da44df8d651d40"
   ],
   "node": "24.24.0",
   "nodeImageId": "171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670",

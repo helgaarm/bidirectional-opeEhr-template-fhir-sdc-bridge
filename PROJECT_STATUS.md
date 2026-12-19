@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 10, Norwegian CKM chemistry defaults.** The [history investigation](docs/research/norwegian-chemistry-defaults.md) builds on [draft PR #16](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/16). Keep the bridge local and synthetic. Distribution, production, clinical use and live service integration remain blocked. No merge or release.
+**Milestone 11 · [Local synthetic engineering review](docs/research/milestone11-review.md).** The [family-history editor](docs/mappings/family-interview.md) now keeps unanswered, explicit No, withheld answers and absent details distinct. Repeated measurements and independently authored records have [documented boundaries](docs/specifications/support-matrix.md). Qualified clinical review and the publisher’s canonical URL and version algorithm for the separate [activity interview](docs/mappings/sdc-publication.md) remain outstanding. Clinical use, publication and distribution stay blocked.
 
 ## Completed work
 
@@ -17,8 +17,107 @@
 | 8 | [React workbench](docs/tutorials/milestone8-workbench.md), [local server](web/server/README.md), [form preview](docs/mappings/workbench-renderer.md), [mapping decisions](docs/mappings/workbench-review.md), [model comparison](docs/mappings/workbench-comparison.md), downloads and [validation](docs/research/milestone8-validation.md) |
 | 9 | [Helsenorge R4 drafts](docs/tutorials/milestone9-helsenorge.md), [authoring comparisons](docs/mappings/helsenorge-authoring.md), [Norwegian terminology and translations](docs/research/norwegian-modelling.md), [workbench](docs/mappings/helsenorge-panel.md), [QR checks](docs/mappings/helsenorge-response.md), [Task inspection](docs/mappings/helsenorge-tasks.md), [three clients](examples/helsenorge-clients/) and [validation](docs/research/milestone9-validation.md) |
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
+| 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md), [independent family and R4 copy review](docs/adr/0024-independent-family-review.md), [SDC publication evidence](docs/adr/0025-sdc-publication-evidence.md), [exclusive choice review](docs/adr/0026-family-interview.md) and [migration review protocol](docs/specifications/import-migration-review.md) |
 
 ## Test results
+
+### Draft PR #18 reproducible image and mitigation review on 2026-12-19
+
+The [packaging step](docs/adr/0027-reproducible-synthetic-image.md) verifies the raw build and produces an untagged archive with a pinned digest. Both historical layouts reconstructed from the local save gave byte-identical output. The independent image reader reproduced the complete 245-component SBOM, and the resulting image reproduced all six historical Docker IDs. The offline suite passed 169 tests, including 14 wrapper and packaging controls. Both readiness refusals held. CI now requires two uncached builds and a verified Docker load before the isolated exercise.
+
+Fresh Canonical responses matched all six prior records. The [mitigation review](docs/security/ubuntu-mitigations.md) prioritizes a separate runtime trial without the curl dependency chain. The current software and all six findings remain in place. Seven [readiness requirements](validation/readiness/assessment.json) remain open, including clinical review, mapping approval, secure operations, rights, capacity and two Ubuntu reviews. No production or distribution approval follows from reproducibility.
+
+### Draft PR #18 package coverage and image identity on 2026-12-19
+
+The [coverage review](docs/security/ubuntu-coverage.md) traced all 62 binaries without Ubuntu notice thresholds to 50 source versions and to signed archive indexes. Of these, 59 had no matching CVE test. Three matched presence tests for six medium-priority records. Canonical deferred four and marked two ignored for Noble. No fixed version was listed. Review remains mandatory before distribution.
+
+All 150 local checks passed across the wrapper, security, advisory, inventory, rights, clinical and readiness suites. Both refusal gates held. The full source replay, private image and Node archive checks and local build fingerprint replay passed. The [build replay](docs/security/ubuntu-coverage.md#why-the-docker-ids-need-separate-evidence) reproduced six logged Docker IDs on `1b3b3f9`, `77145b9` and `9a5c4ab`. Five needed directory timestamp changes. The sixth also needed a different archive order and seven redundant directory headers. All measured file contents and the installed package database matched the local image. The build itself is unchanged. Cross-builder byte reproducibility remains open.
+
+### Draft PR #18 Ubuntu remediation on 2026-12-19
+
+The [patched synthetic image](docs/security/image-inventory.md) updates login, passwd, dpkg, perl-base and wget. The refreshed Noble feed added curl and libcurl4t64 and raised the Perl threshold. The old versions reproduced eight matches across six notices. The actual rebuilt image returned [zero candidates](validation/readiness/rights/image/usn.json) from 344 comparisons covering 83 of 145 binaries. The other 62 have no matching threshold. The [offline replay](validation/readiness/rights/image/notices.py) checks the recorded inventory against the full pinned set of applicable version limits.
+
+Two uncached builds and one subsequent build agreed on image ID `d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a`. VFS ran out of space starting a container after the paired builds. The separate [isolated run](docs/tutorials/runtime-assessment.md) on the same ID passed SDK checks and HL7 validation with zero errors and five expected warnings. All 135 local tests across the wrapper, security, advisory, inventory, rights, clinical and readiness suites passed. The 245-component image inventory passed CycloneDX 1.6 schema validation. Distribution and production remain blocked. Recheck current advisories for the actual deployment image.
+
+### Draft PR #18 workflow checks on 2026-12-19
+
+An empty cache reproduced the missing OPT schema error. The [reverse workflow](.github/workflows/reverse-validation.yml) now runs the five [migration tests](validation/authoring/test_migration.py) with their [replay](validation/authoring/verify_migration.py) after it prepares the pinned schemas and SDK. Both passed locally. The [canonical workflow](.github/workflows/canonical.yml) schema and fixture step also passed locally without the validator cache. Migration remains blocked pending clinical review.
+
+### Interview and remaining Milestone 11 engineering checks on 2026-12-19
+
+The [Java and TypeScript matrix](validation/authoring/interview_matrix.mjs) matched all 984 complete ordered selections. It rejected a different patient answer for each and all 28 altered subject, source, composer or time headers even with renewed digests. [Seven specific interviews](validation/authoring/interview-evidence.json) passed linked R4 validation offline with the English fragment. Direct OPT inspection and SDK readback matched all seven with zero RM and Web Template violations. No validator ran inside the editor.
+
+The [hand-authored record check](validation/authoring/independent-records.json) transferred in both directions and refused all 16 adverse transfers. Each of its five separate R4 controls retained only the missing-narrative warning. All five openEHR inputs passed the native checks, including the other patient. [Repeated detail checks](validation/authoring/repeated-details.json) verified 31 sample changes, both definition transfers and eight optional-group refusals. Both native validators accepted an altered repeat maximum. The comparison detected it. [Migration checks](validation/authoring/migration-review.json) matched two independent imports, two authored revisions and redacted Norwegian CKM receipts. There was no migration.
+
+All 37 Java suites, 65 Python authoring tests, 11 schema checks, 27 cross-language contract cases, 32 web unit tests and 15 server tests passed. All 30 Chromium scenarios passed with the offline readers enabled. An earlier browser check overlapped a second client on the single-worker service and timed out. The isolated suite passed. A fresh browser download matched the reviewed two-relative bundle byte for byte. Seven widths from 320 through 1420 pixels showed no horizontal overflow. Separate Chromium checks reproduced four visible narratives and detected 11 changes.
+
+The [older authoring](docs/research/authoring-validation.md), scoped, family, terminology and publisher controls reproduced, including the two unresolved SDC errors. The private CKM replay and 102 Norwegian tests passed. [Two clean builds](validation/readiness/rebuild-evidence.json) agreed on 137 Java class files, six web assets and the reference conversion. Security, dependency inventory, rights, smoke and readiness checks reproduced. Both release gates returned the expected refusal. These are local engineering results.
+
+### SDC publication checks on 2026-12-19
+
+[HL7 Validator 7.0.10](validation/authoring/publication-standards.json) checked six inputs under base R4 and the regular SDC 4.0.0 profile. The original and narrated activity draft kept both errors. On a separate control, removing either declaration isolated its error. The bridge agreed on all six. The [HL7 contact example](validation/authoring/publisher-evidence.json) exercised four checks and twelve comparisons, including eight refusals. No declaration was copied to another form.
+
+All 36 Java suites passed, including 545 publication checks. The 52 authoring tests, 11 schema checks, 27 contract examples across Java, TypeScript with Node.js and .NET, private CKM replay and 102 Norwegian controls passed. Two clean local builds matched on 135 Java class files, six web files and the golden conversion. Security, inventory and readiness checks reproduced. Both release gates refused use as expected.
+
+### Independent mapping and narrative review on 2026-12-19
+
+[Five synthetic histories](validation/authoring/family-review.json) matched the expected data, identity, event and field assignments in both directions. The bridge rejected 22 additional transfers, including a swap with identical native bytes to a valid reordering. Separately, [reconstruction of 22 earlier changes](docs/research/family-refusal-review.md) confirmed that seven passed both SDK checks and direct OPT inspection. The earlier archive index incorrectly named the third relative as respondent. The patient answered about that relative. The data was unchanged.
+
+The [R4 review copy](validation/authoring/activity-narrative.json) cleared `dom-6`. HL7 Validator 7.0.10 reported zero R4 errors or warnings with a temporary fragment for English. The copy and untouched input still lack the canonical and version algorithm required by the tested SDC 4.0.0 profile. [Chromium](validation/authoring/rendered-review.json) reproduced four summaries at both widths and detected 11 alterations. Structured checks caught a condition change invisible in the text.
+
+All 35 Java suites passed, including 168 additional histories each way. All 48 authoring tests, 11 schema checks, 27 contract examples across Java, TypeScript with Node.js and .NET, the private CKM replay and 102 Norwegian controls passed. Two local builds agreed on 134 Java class files, six web files and the golden conversion. Both readiness gates still refused release.
+
+### SDK exception and FHIR warning investigation on 2026-12-18
+
+All four incompatible DV_TEXT substitutions reached `NoSuchElementException` in the SDK’s Web Template walk. Each preserved typed JSON and XML with zero Archie violations. The direct OPT comparison and bridge rejected each type. The [ten controls](validation/authoring/dv-text-evidence.json) separate a missing TEXT input, key ordering and a compatible test-only OPT. An interrupted SDK call has no verdict.
+
+All [six transfers](validation/authoring/narrative-standards.json) preserved the neutral model, occurrences, structured answers and full COMPOSITION. The original language and `dom-6` warnings reproduced. HL7 Validator 7.0.10 returned zero errors and warnings on the form under R4 and SDC 4.0.0 and all three linked R4 responses with [opt-in English narratives](docs/mappings/family-composition.md#check-a-narrated-response) and the isolated `en` fragment. Replacing the fragment with `fr` restored a language warning. A false summary passed HL7 and failed the bridge. No general terminology or clinical validation follows.
+
+The [earlier four projected forms](validation/authoring/scoped-terms.json) also reached zero R4 and SDC warnings with temporary English and verified UCUM 2.2 fragments. Both SDC slice messages and the independent input’s missing-narrative warning remain recorded. All four unit changes were refused, including a valid mass code outside the allowed pair.
+
+All 33 Java suites, 40 authoring tests, 11 schema checks and 27 transport fixtures in Java, TypeScript with Node.js and .NET passed. The earlier authoring, scoped, absence and record controls reproduced. The private Norwegian CKM replay and 102 tests passed. Two local builds matched on 134 Java class files, six web files and the golden conversion. Both release gates still refuse.
+
+### Full records and repeated family history on 2026-12-18
+
+The [two-way replay](validation/authoring/composition-evidence.json) preserved the original definition and all five occurrences. The direct sample conversion and both transfers agreed on the exact target files. Two [additional histories](validation/authoring/family-repeats.json) preserved the patient’s false or true answer about a third relative after a withheld answer and missing details. A fourth relative exceeded the collection limit and was refused.
+
+All three complete synthetic records passed Archie and EHRbase Web Template checks, direct OPT comparison, SDK readback and typed XML projection. Each linked R4 response retained offline language and missing narrative warnings. The [independent SDK](validation/authoring/composition-standards.json) reported zero violations for 11 of 18 altered records. The bridge rejected all 18. The separate DV_TEXT substitution raised an SDK exception and was excluded from that count. See the [follow-up investigation](docs/research/validation-diagnostics.md).
+
+All 31 Java suites, 11 schema tests, five new validation tests and 27 contract examples in Java, TypeScript with Node.js and .NET passed. The earlier scoped and absence checks reproduced. The private Norwegian CKM replay and 102 tests passed. Two clean builds matched on 133 Java class files, six web files and one golden example. The offline assessment reproduced both release refusals.
+
+### Family history and absence on 2026-12-18
+
+Both [explicit transfers](docs/research/absence-validation.md) reproduced all 53 definition properties and five occurrences of the original synthetic family-history example. The index person's false answer, a relative's withheld answer with its exact code system and version, and another relative's missing details remained distinct. A separate definition exercised seven distinguishable states per format. Strict and ordinary conversion still refused the original case.
+
+All 29 Java suites, nine schema tests, four new validator controls and 25 transport fixtures in Java, TypeScript with Node.js and .NET passed. The clean checkout also reproduced the pinned outputs and [standards checks](validation/authoring/absence-standards.json). The R4 and SDC 4.0.0 Questionnaire checks each reported one offline language warning. The linked R4 response had language and missing narrative warnings. No validation errors occurred on the expected outputs. The OPT passed XML and SDK checks. The ITEM_TREE passed XML and typed readback with zero Archie RM violations. Earlier draft and refusal tests remained green.
+
+Structural validation accepted a false technical marker, two markers together and a swap between relatives. Direct checks caught all three in both formats. Two builds reproduced 130 Java class files, six web files and one golden file. Production and distribution gates remained closed.
+
+### Bidirectional mappings on 2026-12-18
+
+Three neutral definitions each produced a Questionnaire and an OPT. An independent R4 Questionnaire and an independent XML template each produced the opposite format via 0.3.0. [All eight drafts](docs/research/scoped-validation.md) returned the complete declaration tree with a pinned companion. The new direct transfers matched the two individual steps. Family history permits absent details in a required group and was withheld on both sides. Strict mode withheld all projections. No source reconstruction or clinical equivalence was claimed.
+
+HL7 Validator 7.0.10 found no errors on the four outputs under R4 or the SDC 4.0.0 Questionnaire profile. Each run reported four offline terminology warnings. SDC added two informational slice messages. The independent R4 input had two warnings. All five OPTs passed ITS-XML and XMLBeans and produced SDK Web Templates. [Changed bounds, conditions, units and XML constraints](validation/authoring/scoped-standards.json) demonstrate the need for direct readback.
+
+All 26 Java suites passed, including 1,190 mapping, 162 FHIR and 180 OPT checks for this policy. Eight schema tests, four validator controls and 21 transport fixtures passed across Java, TypeScript with Node and .NET as applicable. The earlier paired evidence, the private Norwegian replay and 102 Norwegian tests passed. The [readiness assessment](validation/readiness/assessment.json) reproduced. Both release refusal gates returned 2.
+
+### Clinical context, time, absence and measurement constraints on 2026-12-18
+
+The original three [synthetic examples](examples/clinical-models/) passed [direct sample checks](validation/authoring/constraints.json). A relative's event must fall inside its declared history period. False, zero, omitted fields, explicit empty fields and versioned absence codes remain distinct. A repeated reading can require a specific number of decimal places in one unit and a different range in another. [Both original paired writers withhold these definitions](docs/research/clinical-constraints.md).
+
+All 23 Java suites passed, including 439 scoped model checks, 173 time checks and 247 quantity checks. Seven schema tests and seven Python comparisons passed. All 17 transport fixtures passed Java, TypeScript with Node and .NET. The three earlier R4 and OPT pairs reproduced with the same one offline English language warning. The 38-source Norwegian snapshot, 102 offline tests, readiness checks and two clean builds passed. Production and distribution safeguards each returned 2 as expected.
+
+### Independent clinical authoring on 2026-12-18
+
+Three [synthetic review pairs](validation/authoring/evidence.json) preserve 10 structural bindings. No clinical binding is verified. The fourth definition passes model validation. The writers refuse its finite count and per-unit constraints. Both outputs are withheld in strict mode. The [standards checks](validation/authoring/standards.json) found zero HL7 errors and one offline English language warning. All three OPTs passed XSD, XMLBeans and SDK projection. All 30 directed comparison controls detected the changes.
+
+The 20 Java suites passed, including 183 authoring checks. Six independent schema tests and five validator harness tests passed. All 11 fixtures passed transport checks across Java, TypeScript with Node and .NET. Two clean local builds matched. The existing 38-source CKM snapshot, 102 Norwegian tests, the separate international ADL probe and the independent SDC fixture were rechecked. Clinical meaning and runtime behaviour remain unverified.
+
+### Self-registration and SYSVAK on 2026-12-18
+
+The [private replay](validation/norway/README.md#review-question-context-privately) accounts for all 60 elements in the two pinned OPTs. All 29 projected questions and their options are unchanged. Eighteen adjacent notes and seven group notes identify the 31 withheld elements. No answers, defaults, approved bindings or ACTION transitions were added. The prior package still reproduces, including the original 42 warnings.
+
+All 102 Norwegian offline tests, nine OPT review tests, six reader tests and eight projection tests passed. HL7 Validator 7.0.10 accepted both new drafts and four local dictionaries in eight positive checks with no errors or warnings. Of 11 controls, a syntactically valid misplaced note passed HL7 and failed the bridge location check as expected. Both pages passed offline Chromium 156 desktop, mobile and print checks. The readiness suite and clean builds passed. Production and distribution refusal gates both returned 2. See [redacted results](validation/norway/context-evidence.json).
 
 ### Clinical chemistry history on 2026-12-18
 
@@ -97,6 +196,26 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0026](docs/adr/0026-family-interview.md) limits capture to fixed synthetic events tied to the patient respondent. [Independent records](docs/research/independent-records.md) show why a valid record and fresh transport digests cannot establish subject identity. [Repeated detail checks](docs/research/repeated-details.md) preserve written scale through companion constraints. Optional multi-field groups remain blocked. The [migration procedure](docs/specifications/import-migration-review.md) requires revision-specific evidence and retains every earlier refusal.
+
+[ADR 0025](docs/adr/0025-sdc-publication-evidence.md) keeps publication identity out of clinical item comparison. The [regular profile](docs/research/sdc-publication-rules.md) requires the URL. Business version `1.2.0` triggers `sdc-2` but supplies no comparison rule. No publisher evidence was located for this draft. The checker never resolves a URL, executes a comparator, rewrites a form or grants approval.
+
+[ADR 0024](docs/adr/0024-independent-family-review.md) keeps the ordered evidence mandatory. Identical native bytes can be attributed to different people. A missing trusted assignment cannot be reconstructed. The [standards comparison](docs/research/family-absence-standards.md) leaves both explicit markers in place. No clinical authority has verified the local meaning of `withheld`. The optional R4 copy has no publication metadata added.
+
+[ADR 0023](docs/adr/0023-family-validation-diagnostics.md) keeps optional English summaries, narrowly scoped terminology inputs and explicit SDK exceptions separate from the original checks. A conforming XHTML summary can still be wrong. The bridge compares it against structured answers and pinned occurrence context. Clinical review of the language and the independent input remains open.
+
+[ADR 0022](docs/adr/0022-family-history-composition.md) requires a separately pinned execution file and the complete native data digest. The clinical event scope stays independent of the record start. This route assumes one historical EVALUATION for the index patient, with relatives identified separately. External terminology and archetype resolution, template governance, independent clinical approval and CDR acceptance are outstanding.
+
+[ADR 0021](docs/adr/0021-explicit-absence.md) limits the fragment route to an explicitly selected review policy, an eligible Boolean branch and two independently pinned companion files per format. Technical fields require a review of how forms display and enforce them. The response is in progress and the ITEM_TREE is a fragment. The separate record policy checks a full COMPOSITION only with additional evidence. Standalone conversion, clinical equivalence and authorization remain open.
+
+[ADR 0020](docs/adr/0020-scoped-mappings.md) requires external declarations for the missing clinical meaning and independent readback of the native structure. A hash alone cannot establish the trustworthiness of supplied declarations. The fixed OPT EVALUATION wrapper is provisional. The ballot extension package is isolated to offline validation. Neither the mappings nor the reports authorize clinical records.
+
+[ADR 0019](docs/adr/0019-scoped-clinical-model.md) keeps clinical scopes, interval boundaries and value policies in the intermediate model. Samples use a version and digest independent of form wording. Synthetic reference IDs cannot verify clinical provenance or identity. No migration, equivalence claim, timeline inference or clinical approval follows.
+
+[ADR 0018](docs/adr/0018-independent-authoring.md) separates new neutral authoring from the previous 0.1.0 import contracts. A changed clinical subject can leave the Questionnaire unchanged. The OPT can detect a changed clinical digest without expressing the subject. Reviewers need the source and manifest. No implicit import migration or clinical write is authorized.
+
+[ADR 0017](docs/adr/0017-ckm-question-context.md) limits the display notes to separate private copies. Twelve authoring selectors miss a higher name. One allowed value does not require a value to be present. All 34 external answer assertions remain unverified. No clinical data mapping or rights clearance follows.
+
 [ADR 0016](docs/adr/0016-ckm-review-package.md) keeps private package identifiers independent of terminology mappings and limits narrative additions to separate copies. Clinical use, distribution and automatic correction remain blocked.
 
 [ADR 0015](docs/adr/0015-opt-review.md) scopes review links to exact OPT bytes and XML locations. The original clinical paths stay visible. Names, links, unverified terms and candidate default matches convey no data mapping authority.
@@ -121,6 +240,10 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry. Resolve missing context in self-registration and SYSVAK before any data mapping. Review the 34 external binding occurrences, translation quality and model rights. Keep CKM derivatives private.
+Bjartur can track the two publisher declarations and review a separately supplied revision with [the comparison procedure](docs/mappings/sdc-publication.md#when-a-revision-is-available). Until then, preserve both errors and keep publication blocked. Continue independent clinical review of the [corrected assignments and absence distinctions](docs/research/independent-family-review.md). Review the [new interview evidence](validation/authoring/interview-evidence.json), including intact reordering, withheld answers and the absent collection. Retain the existing restrictions on unpinned records, precision and optional groups. No model migration or clinical deployment is authorized.
 
-Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, rebuild against a reviewed patched base, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.
+Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry.
+
+Follow the [clinical review checklist](docs/research/norwegian-question-context.md#what-must-be-settled-before-a-data-mapping) before any data mapping. Confirm the named branches and absence rules, 34 external answer assertions, SYSVAK event identity, workflow and timing, translation quality and rights. Keep CKM derivatives private.
+
+Follow the [prioritized review requirements](docs/research/milestone10-readiness.md). Resolve clinical hazards with qualified independent reviewers, refresh the deployment image notice checks, verify the exact deployment inventory and isolation, clear distribution rights and verify an operating boundary before considering an authorized CDR trial. For Helsenorge only, confirm [published defects](docs/research/helsenorge-validation.md), [renderer behaviour](docs/research/helsenorge-refero.md) and actual NHN acceptance. Any live integration, merge, release or package publication requires explicit approval.

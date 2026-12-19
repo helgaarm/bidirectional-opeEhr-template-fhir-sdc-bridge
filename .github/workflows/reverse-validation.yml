@@ -6,7 +6,7 @@ permissions:
 jobs:
   roundtrip:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       BRIDGE_M2: .cache/m2
     steps:
@@ -37,10 +37,68 @@ jobs:
             --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
           npm ci --prefix contracts/typescript --ignore-scripts --no-fund --no-audit
           python3 scripts/core.py --fetch build
-          python3 -IB scripts/prepare-xml-cache.py opt
+          python3 -IB scripts/prepare-xml-cache.py instances
           python3 scripts/validate-reverse-opt.py --fetch-only
+          python3 -IB validation/instances/openehr/validate.py --fetch-only
+          python3 -IB validation/instances/rmxml/check.py --fetch-only
           bash comparison/typescript/prepare.sh
           python3 scripts/validate-questionnaires.py --cache .cache/hl7 --sdc-extensions --fetch-only
+          curl -qfsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 2097152 --retry 2 \
+            https://packages.fhir.org/hl7.fhir.uv.extensions.r4/5.3.0-ballot-tc1 \
+            -o .cache/hl7/hl7.fhir.uv.extensions.r4-5.3.0-ballot-tc1.tgz
+          echo '5f5d1e88052d615453e6b7a1eb4f885df36590f14b52974e5860485d16819bd9  .cache/hl7/hl7.fhir.uv.extensions.r4-5.3.0-ballot-tc1.tgz' | sha256sum -c -
+
+      - name: Validate independent authoring outputs with HL7 and the openEHR SDK
+        run: python3 -IB validation/authoring/verify.py --standards
+
+      - name: Reproduce scoped mappings and check the exact drafts against R4, SDC and OPT
+        run: |
+          python3 -IB validation/authoring/verify_scoped.py --stage "$RUNNER_TEMP/scoped-targets"
+          python3 -IB validation/authoring/validate_scoped.py --check "$RUNNER_TEMP/scoped-targets"
+          python3 -IB validation/authoring/validate_scoped_terms.py --check "$RUNNER_TEMP/scoped-targets"
+          python3 -IB validation/authoring/validate_activity.py --stage "$RUNNER_TEMP/activity" "$RUNNER_TEMP/scoped-targets"
+
+      - name: Check the two SDC publication requirements with independent omission controls
+        run: |
+          python3 -IB validation/authoring/validate_publication.py --check "$RUNNER_TEMP/scoped-targets" "$RUNNER_TEMP/activity"
+          python3 -IB validation/authoring/verify_publisher.py --check
+
+      - name: Validate family-history drafts, response and ITEM_TREE with explicit absence
+        run: |
+          python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_absence.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Check full synthetic COMPOSITIONs against the OPT, RM and family history
+        run: |
+          python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_composition.py --check "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_family_repeats.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Distinguish SDK exceptions and verify offline FHIR warning controls
+        run: |
+          python3 -IB validation/authoring/validate_dv_text.py --check "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/validate_narrative.py --stage "$RUNNER_TEMP/narrated" "$RUNNER_TEMP/absence-targets"
+
+      - name: Check identity and coded absence for the same repeated native paths
+        run: python3 -IB validation/authoring/review_family.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Verify reviewed interview exports and independently authored records
+        run: |
+          python3 -IB validation/authoring/verify_interview.py --check "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/verify_independent_records.py --check "$RUNNER_TEMP/absence-targets"
+
+      - name: Check repeated measurements and the import review protocol
+        run: |
+          python3 -IB validation/authoring/verify_repeated_details.py --check
+          # The migration tests and replay both load the pinned OPT schemas and SDK.
+          python3 -IB validation/authoring/test_migration.py -v
+          python3 -IB validation/authoring/verify_migration.py --check
+
+      - name: Compare visible synthetic narratives alone at desktop and mobile widths
+        run: |
+          npm ci --prefix web --ignore-scripts --no-fund --no-audit
+          (cd web && npx --no-install playwright install --with-deps chromium)
+          node validation/authoring/review_rendered.mjs --check "$RUNNER_TEMP/narrated" --activity "$RUNNER_TEMP/activity/questionnaire.json"
 
       - name: Check independent forms and selected SDC definitions using the HL7 validator
         run: |

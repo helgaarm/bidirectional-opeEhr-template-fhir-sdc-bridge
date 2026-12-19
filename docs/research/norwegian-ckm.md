@@ -112,6 +112,8 @@ The two OBSERVATION occurrences share a path. The unnamed `opt-11` allows 0..* o
 
 ### Private R4 review copies
 
+A [separate follow-up](norwegian-question-context.md) shows the missing context for self-registration and SYSVAK in private Bokmål pages. The original six copies, validator results and loss reports below remain unchanged.
+
 On 18 December 2026 the [private package replay](../../validation/norway/README.md#verify-the-private-review-package) matched all original hashes. It generated six separate partial drafts and four local CodeSystems. There is no change to either converter policy. See [ADR 0016](../adr/0016-ckm-review-package.md) for identity and scope. The [redacted evidence](../../validation/norway/package-evidence.json) contains file hashes, affected question IDs, comparison flags and independent validator outcomes.
 
 | Check on the same six drafts | Original opt-review | Private copies |

@@ -97,12 +97,26 @@ function limitation(input: ObjectValue, item: Item, r5: boolean): string | undef
   if (unknown) return `Unsupported field “${unknown}”.`
 }
 
+// Inspect even descendants hidden behind an unsupported group or extension.
+// A renamed resource must never offer the technical flags as independent answers.
+function reservedItems(items: unknown, depth = 1): boolean {
+  // The JSON reader already enforces a nesting limit. Beyond the preview
+  // depth, parse() independently stops the whole form with a size error.
+  return Array.isArray(items) && depth <= 16 && items.some(item => object(item) && (
+    (text(item.linkId) && /^bridge-(absent|no-child|empty|reason-[0-9]+)$/i.test(item.linkId.trim())) ||
+    (text(item.text) && /^\[bridge\]/i.test(item.text.trimStart())) || reservedItems(item.item, depth + 1)
+  ))
+}
+
 export function buildForm(q: ObjectValue, release: string, session = false): Form {
   const r5 = release === '5.0.0'
   const title = text(q.title) ? q.title : text(q.name) ? q.name : text(q.id) ? q.id : 'Questionnaire'
   const blocked = (issue: string): Form => ({ title, items: [], issue })
   if (q.resourceType !== 'Questionnaire' || !['4.0.1', '4.3.0', '5.0.0'].includes(release)
       || (session && release !== '4.0.1') || 'fhirVersion' in q) return blocked('Check the Questionnaire and FHIR release.')
+  if ([q.id, q.url].some(v => text(v) && /(^|\/)bridge-absence-[0-9a-f]{24}$/i.test(v)) || reservedItems(q.item)) {
+    return blocked('Absence choices require a verified mapping. Use Family history for the separate synthetic example.')
+  }
   const base = 'http://hl7.org/fhir/StructureDefinition/Questionnaire'
   const meta = object(q.meta) ? q.meta : {}
   if ('security' in meta || 'extension' in meta || 'effectivePeriod' in q

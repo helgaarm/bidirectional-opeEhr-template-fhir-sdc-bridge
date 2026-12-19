@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-19",
+  "clinicalApproval": false,
+  "publicationAuthorized": false,
+  "externalValidation": "not-run-in-core",
+  "packageSha256": "d785be8474c7ec7988e32e326430d9ca4aeb2cac4a1f195022e4d6f7dc5c5291",
+  "sha256": {
+    "published": "dcb6c66ead7ebb85a3757d1d6bf585bc06e791a4b62ea4a1d924b01b8e5ce1e6",
+    "no-url": "b87b368c4c715d64feced2b43487c4ccb3344b19fb1125dbecf18c3d8704f6ec",
+    "no-algorithm": "bb9ee49082b28532a2e6d6ee046654772264d67c55b28e5e88e29d21c4f1404c",
+    "neither": "e0d7b75bf18b132897ad16f4609ab22e2668da5d79e4c6b4aa752dbef57539e6",
+    "reordered-items": "40242b75f6c485ad19c3683c55fb73295d0ad665221f12cc1e4bb837523007d9",
+    "lost-version": "92a6e7ca5682b1ee5a5d54eb4ed89f519f3add98afdb28de5ab15c48a4c921f1",
+    "lost-other-extension": "889584835a5f9838021310a2349788ab741bdc4d0dd37836a94967c04f845f23"
+  },
+  "check": {
+    "published": {
+      "status": "review",
+      "refusals": []
+    },
+    "no-url": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_URL_REQUIRED"
+      ]
+    },
+    "no-algorithm": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_VERSION_ALGORITHM_REQUIRED"
+      ]
+    },
+    "neither": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_URL_REQUIRED",
+        "SDC_VERSION_ALGORITHM_REQUIRED"
+      ]
+    }
+  },
+  "compareToPublished": {
+    "published": {
+      "status": "review",
+      "refusals": []
+    },
+    "no-url": {
+      "status": "review",
+      "refusals": []
+    },
+    "no-algorithm": {
+      "status": "review",
+      "refusals": []
+    },
+    "neither": {
+      "status": "review",
+      "refusals": []
+    }
+  },
+  "negativeControls": {
+    "incomplete": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_URL_REQUIRED"
+      ]
+    },
+    "lost-url": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_CONTENT_CHANGED"
+      ]
+    },
+    "lost-algorithm": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_CONTENT_CHANGED"
+      ]
+    },
+    "wrong-source-pin": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_SOURCE_LOCK"
+      ]
+    },
+    "wrong-candidate-pin": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_CANDIDATE_LOCK"
+      ]
+    },
+    "reordered-items": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_CONTENT_CHANGED"
+      ]
+    },
+    "lost-version": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_CONTENT_CHANGED"
+      ]
+    },
+    "lost-other-extension": {
+      "status": "blocked",
+      "refusals": [
+        "SDC_CONTENT_CHANGED"
+      ]
+    }
+  }
+}

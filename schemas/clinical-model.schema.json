@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:clinical-model:0.3.0",
+  "title": "ClinicalModel",
+  "description": "Scoped clinical authoring. Validate scope, context inventory, constraints and bindings in the graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "status",
+    "language",
+    "title",
+    "context",
+    "clinical",
+    "presentation",
+    "bindings",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.3.0"
+    },
+    "id": {
+      "$ref": "#/$defs/AuthorId"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$(?![\\s\\S])"
+    },
+    "status": {
+      "type": "string",
+      "const": "draft"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "nb",
+        "nn"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/AuthorText"
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "subject",
+          "event-time",
+          "occurrence-identity",
+          "recorded-time",
+          "missingness",
+          "respondent",
+          "performer",
+          "encounter",
+          "protocol",
+          "state",
+          "provenance"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 11,
+      "uniqueItems": true
+    },
+    "clinical": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CareNode"
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "presentation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AuthorItem"
+      },
+      "minItems": 0,
+      "maxItems": 96
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AuthorBinding"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AuthorCondition"
+      },
+      "minItems": 0,
+      "maxItems": 32
+    }
+  },
+  "$defs": {
+    "AuthorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9-]{0,47}$(?![\\s\\S])"
+    },
+    "AuthorText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "[^\\s]"
+    },
+    "CareCode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "version",
+        "code"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "[^\\s]"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "[^\\s]"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "[^\\s]"
+        }
+      }
+    },
+    "AuthorOccurrences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AuthorLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "inclusive"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 25,
+          "pattern": "^-?(0|[1-9][0-9]{0,11})(\\.[0-9]{1,10})?$(?![\\s\\S])"
+        },
+        "inclusive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AuthorTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "version",
+        "code",
+        "status"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "[^\\s]"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "[^\\s]"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "[^\\s]"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "unresolved"
+          ]
+        }
+      }
+    },
+    "AuthorItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "parentId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "group",
+            "question",
+            "display"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/AuthorText"
+        }
+      }
+    },
+    "AuthorBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clinicalId",
+        "presentationId"
+      ],
+      "properties": {
+        "clinicalId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "presentationId": {
+          "$ref": "#/$defs/AuthorId"
+        }
+      }
+    },
+    "AuthorCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceId",
+        "targetId",
+        "expected"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "enable-when-boolean"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "targetId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "expected": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CareTimeRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "precision",
+        "zone"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "point",
+            "interval"
+          ]
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "day",
+            "minute",
+            "second",
+            "millisecond"
+          ]
+        },
+        "zone": {
+          "type": "string",
+          "enum": [
+            "none",
+            "offset"
+          ]
+        },
+        "startInclusive": {
+          "type": "boolean"
+        },
+        "endInclusive": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "interval"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "startInclusive",
+              "endInclusive"
+            ]
+          }
+        }
+      ]
+    },
+    "CareScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requires",
+        "effective"
+      ],
+      "properties": {
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "respondent",
+              "performer",
+              "encounter",
+              "protocol",
+              "state",
+              "provenance"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "effective": {
+          "$ref": "#/$defs/CareTimeRule"
+        },
+        "recorded": {
+          "$ref": "#/$defs/CareTimeRule"
+        },
+        "withinParent": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "CareAbsence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowEmpty"
+      ],
+      "properties": {
+        "allowEmpty": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CareCode"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      }
+    },
+    "CareCollection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "count"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "count": {
+          "$ref": "#/$defs/AuthorOccurrences"
+        }
+      }
+    },
+    "CareCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "max": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "CareUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "symbol",
+        "system",
+        "version",
+        "code"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "[^\\s]"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "[^\\s]"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "[^\\s]"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "[^\\s]"
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "lower": {
+          "$ref": "#/$defs/AuthorLimit"
+        },
+        "upper": {
+          "$ref": "#/$defs/AuthorLimit"
+        },
+        "precisionMode": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "maximum"
+          ]
+        }
+      }
+    },
+    "CareNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "definition",
+        "subject",
+        "timing",
+        "occurs",
+        "scopeId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "parentId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "field",
+            "group"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/AuthorText"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "[^\\s]"
+        },
+        "subject": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "relative",
+            "respondent"
+          ]
+        },
+        "timing": {
+          "type": "string",
+          "enum": [
+            "current",
+            "historical",
+            "event"
+          ]
+        },
+        "occurs": {
+          "$ref": "#/$defs/AuthorOccurrences"
+        },
+        "valueType": {
+          "type": "string",
+          "enum": [
+            "boolean",
+            "text",
+            "count",
+            "quantity"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CareUnit"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuthorTerm"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "scopeId": {
+          "$ref": "#/$defs/AuthorId"
+        },
+        "scope": {
+          "$ref": "#/$defs/CareScope"
+        },
+        "collection": {
+          "$ref": "#/$defs/CareCollection"
+        },
+        "absence": {
+          "$ref": "#/$defs/CareAbsence"
+        },
+        "countRange": {
+          "$ref": "#/$defs/CareCount"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "field"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "valueType"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "valueType": {
+                "const": "quantity"
+              }
+            },
+            "required": [
+              "valueType"
+            ]
+          },
+          "then": {
+            "required": [
+              "units"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "field"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "absence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "group"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "collection"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "valueType": {
+                "const": "count"
+              }
+            },
+            "required": [
+              "valueType"
+            ]
+          },
+          "then": {
+            "required": [
+              "countRange"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

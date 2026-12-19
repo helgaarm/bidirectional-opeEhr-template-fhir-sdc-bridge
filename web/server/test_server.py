@@ -86,6 +86,22 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(mime, serve.JSON)
         return json.loads(data)
 
+    def test_family_choices_only(self):
+        source = example("examples/family-interview/choices.json")
+        with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            reply = self.post(dict(op="family", source=source))
+            result = json.loads(reply["result"])
+            self.assertEqual(result["request"], json.loads(source))
+            self.assertIs(result["clinicalApproval"], False)
+            self.assertEqual(result["composition"]["_type"], "COMPOSITION")
+            self.assertEqual(result["response"]["status"], "in-progress")
+            self.assertEqual((reply["target"], reply["explanation"]), ("", ""))
+            bad = source.replace("withheld", "synthetic-secret")
+            self.assertEqual(self.post(dict(op="family", source=bad), 422), {"error": "INTERVIEW_REQUEST"})
+            self.assertEqual(self.post(dict(op="family", source=source, execution="{}"), 422),
+                             {"error": "WORKBENCH_INVALID_REQUEST"})
+        self.assertEqual(out.getvalue() + err.getvalue(), "")
+
     def test_private_java_suite(self):
         tests = [*self.worker[:-1], "org.openehr.bridge.WorkbenchTests"]
         code, result = serve.invoke(tests, b"", serve.ROOT, serve.environment(self.work), 90)

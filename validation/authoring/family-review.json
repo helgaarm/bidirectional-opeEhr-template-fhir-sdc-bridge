@@ -1,0 +1,522 @@
+{
+  "scope": "synthetic-family-history-independent-checks",
+  "date": "2026-12-19",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "policy": "absence-record/1.0.0",
+  "baselineSha256": "42cc01f8a1b9e33e6b282664edee7c15052b903292569492fc9e7ce29a171f87",
+  "inputs": {
+    "composition.json": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+    "family-history.json": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+    "response.json": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+    "family-history.opt": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+    "items.xml": "9e1df3b5642465521c79a60b6e3c4165f20b1ba16dd88e8b1905e7b57d25129d"
+  },
+  "respondent": "index",
+  "patientBoolean": false,
+  "reason": {
+    "system": "urn:example:synthetic-absence",
+    "version": "1",
+    "code": "withheld"
+  },
+  "relatives": {
+    "a": {
+      "day": "2024-05-01",
+      "field": "statement",
+      "state": "withheld",
+      "link": "bridge-reason-1",
+      "node": "at0007",
+      "label": "[Bridge] Absence reason 1: withheld",
+      "value": true
+    },
+    "b": {
+      "day": "2023-06-01",
+      "field": null,
+      "state": "details-absent",
+      "link": "bridge-absent",
+      "node": "at0006",
+      "label": "[Bridge] Details collection absent",
+      "value": true
+    },
+    "c": {
+      "day": "2025-06-12",
+      "field": "answer-c",
+      "state": "negative",
+      "link": "related",
+      "node": "at0005",
+      "label": "Prior symptom",
+      "value": false
+    },
+    "d": {
+      "day": "2025-06-13",
+      "field": "answer-d",
+      "state": "positive",
+      "link": "related",
+      "node": "at0005",
+      "label": "Prior symptom",
+      "value": true
+    }
+  },
+  "reorderedIntact": [
+    [
+      "abc",
+      "cba"
+    ],
+    [
+      "acd",
+      "adc"
+    ]
+  ],
+  "sameNativeDifferentAttribution": [
+    "adc",
+    "exchanged"
+  ],
+  "bothDirections": {
+    "ab": {
+      "order": [
+        "a",
+        "b"
+      ],
+      "sha256": {
+        "sample.json": "af3b4e05854893ac0f9181aad7da36a18f9453ff74918df745e1d91ba6116998",
+        "execution.json": "448852fb9bef06067a373bb951d87ce89aaa25f3b2b283632d45948fd005eb03",
+        "response.json": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+        "sdc-context.json": "8b4eaa42514d976188934d9ff7dba3756257439c6c8f86e9a164a6e2fcc0a2a2",
+        "composition.json": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+        "opt-context.json": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+        "to-opt.json": "9106011bfd126b1e8c89d0214377c1bfba726320ad258a375ca3e549a847764f",
+        "to-sdc.json": "4314a7042de98a2269f4be243d6416eee112e922eedffedf0f3e7c38069899a0"
+      }
+    },
+    "abc": {
+      "order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "sha256": {
+        "sample.json": "6f79eb7a7c645b9a399a3cbbb3f91378d6454540124b8356a1015d4a4291000d",
+        "execution.json": "5269881cd6e5ef92a819be1aba326966db408dd98edcd9b072f1b99dd004a380",
+        "response.json": "50a66cc2c06dd83768500da6f3c4979cfde8dde81e1d3f2e1ab800d0e5e9eca9",
+        "sdc-context.json": "d47f6e84c42782ff2fc380ac98e1ed99c7291d3d681d4a44edb2290d05cc069f",
+        "composition.json": "0548bcee90dd92cd4f38ce6559dfd1dc5bddc4d87ca91209e4d74c11a2a5bf36",
+        "opt-context.json": "53e7690e5b14f12b1a6b12c8b01605f938e7a0469c0f74a98066881e1c634c66",
+        "to-opt.json": "129c3d6f748e93f224871f8824883cc165ec2042538995ecf7760a3c290d1863",
+        "to-sdc.json": "29a0693d178b0d8d990b37ccc1072fd943bd97b4ca0a4c5346a048801a160a2f"
+      }
+    },
+    "cba": {
+      "order": [
+        "c",
+        "b",
+        "a"
+      ],
+      "sha256": {
+        "sample.json": "92d5f191640d2361577e7b788eb04dc69e98685e1ca22a8db630c81089758a63",
+        "execution.json": "2e4e0a337d7be30cb5023f23a292cf93d61728d8b688fbfddd8d10c662734cdc",
+        "response.json": "76a01e92f9efa38a139b6844a0b3ebe6eb562f0d272403f0b7a3a702541f3286",
+        "sdc-context.json": "b9d2614c8ec31c394338aaef8ec51807a5098d0a55dca09039a65381890f86f1",
+        "composition.json": "84ec044e2a27b3cf6d80a218a7b4e0b6dc8a1a90c2af988fbcb8ff7789bf8dc0",
+        "opt-context.json": "cb8d3ddbeeb2b8deee1ded3be47afcd0462ca6f9f0f5acb2aeb34cf911370e82",
+        "to-opt.json": "7b025c0073b38c7575ce37a60b1694bbaca4ff30fbcb6b42aefb0792e8a0e0b6",
+        "to-sdc.json": "2acd881332e3b81c757f25cec9e1e9a85a8f06d7fe2490bf4e3df37acfdb5cfb"
+      }
+    },
+    "acd": {
+      "order": [
+        "a",
+        "c",
+        "d"
+      ],
+      "sha256": {
+        "sample.json": "069b45e9c69213b6dd330e6c3b9eaccb02c89051a8420765b3c59f5fb92cc00a",
+        "execution.json": "b7ee93ac41515a609a3ef70637771cc861aa8d39e2549e06e2ae92930195615f",
+        "response.json": "c4097ec6ff23ea78005b8a5b9cd34d2c0604c06bce6abea3a538b34a95943719",
+        "sdc-context.json": "9a80c4435048d1927688278486c2834128d29b707c934a99389d5b93ae197bbc",
+        "composition.json": "a8309c1df34f58a42d0ea886a8066eff2b409496cd7fa2a925538edf092ec9e3",
+        "opt-context.json": "c7dd4b5c60b414e424cc501923b238fb286a3d89916f92a7673e9807020a3119",
+        "to-opt.json": "c6508894a631fe268e7a7fd53fe215fc8e340b1d7616dcb304395a0438016aa1",
+        "to-sdc.json": "a081a79dfa9ad04229716c9280014571231fc399f90e11c02c3d41bc3ebcc8fb"
+      }
+    },
+    "adc": {
+      "order": [
+        "a",
+        "d",
+        "c"
+      ],
+      "sha256": {
+        "sample.json": "f16e8551ec02808192ef126dd6870726527e6848f851473238e7e67e7fa72e36",
+        "execution.json": "fb10044813229347755e08c5d511a1cfb93fe6d4a97ec8683cf4eddd5c37bd7f",
+        "response.json": "d0a37d2151b186605129c0ced9673e87c357e367cd5bc21ffecb8e33a6010ea4",
+        "sdc-context.json": "9a3b8c1963d0305375dc970418bac7d3bcbf5729a1b0e923689764bc5f35a81f",
+        "composition.json": "3890e613c6e8f97b1aaf94c2c6ddcfda2e346d592f33d94f04cb17be56bb64bf",
+        "opt-context.json": "d7adffbc3d0fc468619bcae7231e9fec820b3f25bf0e70f02bf991ec26d5da3f",
+        "to-opt.json": "bdfc5b3f35ab4c77f9a2eb1e9e91f007c779e08e5f13656b68df728af106efac",
+        "to-sdc.json": "cdf13e20501c8e46aa446cb2af173c1ad5383689862995524bc842ddfcff984e"
+      }
+    }
+  },
+  "blocked": {
+    "sdc": {
+      "exchanged": {
+        "sha256": "d0a37d2151b186605129c0ced9673e87c357e367cd5bc21ffecb8e33a6010ea4",
+        "contextSha256": "2f86ef426d88b130680ef0b24c9d7f4dd8371f237b1846ff8a4e52d746f73552",
+        "phase": "decode",
+        "blocked": "SAMPLE_LOCK"
+      },
+      "omitted": {
+        "sha256": "a3a6dc897fb532aa6e0826f8e0c8fe588b09c3d9d4d22e23d5880d8fc0bbc39c",
+        "contextSha256": "caec2f6377afbeff38cd57f4627e09523d36ce2a7838ef0e7203869721cc3c21",
+        "phase": "decode",
+        "blocked": "QR_ITEM"
+      },
+      "no-value": {
+        "sha256": "462bae48c8199278fbc45b011e13cba391afe9e4ae5e2d9432bd24232978d253",
+        "contextSha256": "745a1ac3ff69e3fc6bd38bf772014169cd7e476f4120e386f3641c5edf1bf9cc",
+        "phase": "decode",
+        "blocked": "QR_ITEM"
+      },
+      "false-marker": {
+        "sha256": "310381dd960383800d0d4bacf6ec68e1abebe3dd54caae5686cfe67ed213984b",
+        "contextSha256": "62d54c1d947764ca3739bb44e9ff9500af02ab545536b77e8e15c5963104557e",
+        "phase": "decode",
+        "blocked": "MARKER_MUST_BE_TRUE"
+      },
+      "masked": {
+        "sha256": "5dbf8c9c657481f082c949cb39b51d6e68637b6aae8f9c57ef2828354a10a741",
+        "contextSha256": "393031ba931ae0158885a23563d5710817f731ba22f7a0a06a345f0ed8b8c3ba",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "value-and-reason": {
+        "sha256": "26e6ab302648ee63b7e501bb15060d92299ccfa884e4fa7aaf1da9560036bfb7",
+        "contextSha256": "5156e91399812b0cd5b7d9043343f7d368921ef465a992bfe1aff9998f9dc703",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "declined": {
+        "sha256": "088862bb4018cc00ae1ddbad32ee52b5d1c2b7a63363eda59fbca0104bd0a521",
+        "contextSha256": "bb0e08a2a830f4b9cab2ccaa62de72a4428e44a187ba1ca3a2417964b7e2139f",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "local-code": {
+        "sha256": "44bde5dcb7091a29b9dcf3abf2aeed26c39a5b5516e5ec62bea0c4aa22710608",
+        "contextSha256": "8c8d06cfd09e57c804a48e257d200bec236b68d1d337530bdbea8ea2ce9dc1f3",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "item-extension": {
+        "sha256": "906b53a2411c4b011a104bb4655dc29f719e8c83bef54c6d23db71fea36ce2e8",
+        "contextSha256": "385af07d79fdd0be286699ebcbebb3791d9fa4c841c6d9998c17ed12aa3e3021",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "answer-extension": {
+        "sha256": "41fd7b52d6e4b03755f3e217382d85abf5d1e76131b1041f2e29e5b4e0fd99c0",
+        "contextSha256": "1babee7e6948fd633c78d58b82c009d38bcb44ba442a8d2c73059a95f7dcc9b3",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "duplicate": {
+        "sha256": "53b255678c1d7b3fef416a3802f7b89616b0fbd2fb3878f294c88ffcc3a2c125",
+        "contextSha256": "c5240d1190a8d9daeadd3447d71337741ba09cc2ae178dd4486508ec268d9a6e",
+        "phase": "decode",
+        "blocked": "QR_ANSWER"
+      },
+      "different-session": {
+        "phase": "encode",
+        "blocked": "EXECUTION_BINDING"
+      }
+    },
+    "opt": {
+      "exchanged": {
+        "sha256": "3890e613c6e8f97b1aaf94c2c6ddcfda2e346d592f33d94f04cb17be56bb64bf",
+        "contextSha256": "1253c19034985508e125d1bfad61579cb87f3d97f2560369272cedf81f266997",
+        "phase": "decode",
+        "blocked": "SAMPLE_LOCK"
+      },
+      "omitted": {
+        "sha256": "8ea4918d17af02681aed24f01920882798ab604d0e9006eb7bb04694d53ecdb2",
+        "contextSha256": "8b4a03c028c51a8b71e5300cce397003d0ee15dca5f795ee61fea184d927569d",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "no-value": {
+        "sha256": "69795e84282193acb38582e490902aae02829067918afb3cdb884578ea3bb92e",
+        "contextSha256": "817ae532a7c387f2c39fdec5e2cd80e445341551bbd28c766c7128d468fbab41",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "false-marker": {
+        "sha256": "f15c8136de1246cca94190f337b4d7da178f2624a8c61bd935a46207fd5fad3d",
+        "contextSha256": "dfa8f1c832bbef296a08840219d2a3235000ef4adf8ecef5f72d21d344dfbbdc",
+        "phase": "decode",
+        "blocked": "MARKER_MUST_BE_TRUE"
+      },
+      "masked": {
+        "sha256": "0402fc91b2b80f396ec0c17fd50bfb841c999ecef1c4a97ddbafd77938ee4850",
+        "contextSha256": "af9eb90c06bd2729937c580117869f71cfb3df6eba6a6354d402f062a8e3464b",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "value-and-reason": {
+        "sha256": "c6e30e3862057a90f0265851888288296db9d436df48e33af381dcb5b8dd33e8",
+        "contextSha256": "a9aded5c8699fe9c39b94abbb7abfb6becd5236d4e82240e8032eee4a60627db",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "wrong-group": {
+        "sha256": "8e289d5adeacc6690570f4b8379ef464d35b62bec1fb5178680c7fc0afc62ce7",
+        "contextSha256": "5ace837b5b9a4fdbb455d0927b53978f39fa6b317a606752c76bdc59bdb99c35",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "with-reason": {
+        "sha256": "aaef891c94178991084ecdf600e601a0e92485084d4562f05a100ad4f2bb4e4c",
+        "contextSha256": "248ba444ed20e69bd3e497ba72b0ee6bd21ae63a348a41cd54ab133bd46e6f1f",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "reason-alone": {
+        "sha256": "1af56f0692153ac4a173410ee1afdc696dd2045b95e4c44683b8d801fb24a7e9",
+        "contextSha256": "8be41e9b7dd6e037fc86688613b88e0d3ba607465eb18c0ccfda0ca4628e5385",
+        "phase": "decode",
+        "blocked": "ABSENCE_COMPOSITION_ITEM"
+      },
+      "different-session": {
+        "phase": "decode",
+        "blocked": "EXECUTION_BINDING"
+      }
+    }
+  },
+  "sdk": {
+    "tools": {
+      "clinicalApproval": false,
+      "lxml": "6.1.1",
+      "libxml2": "2.14.6",
+      "schemaRelease": "ITS-XML 1.0.2",
+      "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+      "xmlbeans": "3.1.0",
+      "ehrbaseSdk": "2.37.0",
+      "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+      "archie": "3.13.0",
+      "extraRuntimeLockSha256": "3b62b42e806a91b17b89eaa2b6e857995c368a1169f6be444187e6d6797d33bb",
+      "rmSchemaLockSha256": "c9ca847151553b03f3604e44c2637730fa3728e9e75bee155eca0d5b899a5d33"
+    },
+    "results": {
+      "ab": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "abc": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "cba": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "acd": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "adc": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "exchanged": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "omitted": {
+        "rmViolations": 1,
+        "templateViolations": null,
+        "directOpt": "existence"
+      },
+      "no-value": {
+        "rmViolations": 1,
+        "templateViolations": null,
+        "directOpt": "existence"
+      },
+      "false-marker": {
+        "rmViolations": 0,
+        "templateViolations": 0,
+        "directOpt": "matched"
+      },
+      "masked": {
+        "rmViolations": 0,
+        "templateViolations": 1,
+        "directOpt": "existence"
+      },
+      "value-and-reason": {
+        "rmViolations": 1,
+        "templateViolations": null,
+        "directOpt": "matched"
+      },
+      "wrong-group": {
+        "rmViolations": 1,
+        "templateViolations": null,
+        "directOpt": "existence"
+      },
+      "with-reason": {
+        "rmViolations": 0,
+        "templateViolations": 1,
+        "directOpt": "existence"
+      },
+      "reason-alone": {
+        "rmViolations": 1,
+        "templateViolations": null,
+        "directOpt": "existence"
+      }
+    }
+  },
+  "hl7": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "englishFragmentSha256": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+    "fhir": "4.0.1",
+    "questionnaire": "required",
+    "terminologyServer": false,
+    "http": false,
+    "linkedR4": {
+      "ab": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "abc": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "cba": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "acd": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "adc": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "exchanged": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "omitted": [
+        {
+          "severity": "error",
+          "id": "QUESTIONNAIRE_QR_ITEM_GROUP_REQUIRED",
+          "expression": "QuestionnaireResponse.item[0].item[2]"
+        },
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "no-value": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "false-marker": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "masked": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "value-and-reason": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "declined": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "local-code": [
+        {
+          "severity": "error",
+          "id": "Terminology_TX_NoValid_16",
+          "expression": "QuestionnaireResponse.item[0].item[2].item[0].answer[0].value.ofType(boolean).extension[0].value.ofType(code)"
+        },
+        {
+          "severity": "error",
+          "id": "UNABLE_TO_INFER_CODESYSTEM",
+          "expression": "QuestionnaireResponse.item[0].item[2].item[0].answer[0].value.ofType(boolean).extension[0].value.ofType(code)"
+        },
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "item-extension": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "answer-extension": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ],
+      "duplicate": [
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "QuestionnaireResponse"
+        }
+      ]
+    }
+  }
+}

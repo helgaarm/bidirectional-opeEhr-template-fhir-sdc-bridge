@@ -65,6 +65,8 @@ Use the exact loopback host and port. The POST requires a matching HTTP Origin, 
 
 Errors use a fixed JSON code such as `{"error":"INVALID_REQUEST"}`. A malformed or abandoned connection may simply close. The server suppresses request logs, tracebacks and worker diagnostics.
 
+The [family interview](../../docs/mappings/family-interview.md) accepts only `op` equal to `family` and `source`, a string with at most 4096 UTF-8 bytes. Use the [synthetic choices](../../examples/family-interview/choices.json). The worker reads two pinned files from the checkout. Only the complete `result` carries the review, with empty `target` and `explanation`. An unavailable example, incomplete choice or failed replay yields no record.
+
 ## Limits and privacy
 
 - Eight HTTP connections, one active command, 10 seconds to read the request and a 10-second socket timeout. Excess connections may close. Closing the tab does not cancel a running worker.

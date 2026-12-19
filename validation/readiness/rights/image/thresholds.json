@@ -1,0 +1,737 @@
+{
+  "dpkgTests": 1796,
+  "feed": "https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2",
+  "feedTimestamp": "2026-12-18T09:42:21",
+  "noticeSeverity": {
+    "USN-6663-3": "None",
+    "USN-6718-3": "Medium",
+    "USN-6733-2": "Medium",
+    "USN-6737-2": "Medium",
+    "USN-6754-2": "Medium",
+    "USN-6804-1": "Medium",
+    "USN-6852-1": "Medium",
+    "USN-6937-1": "Low",
+    "USN-6944-1": "Medium",
+    "USN-6947-1": "Medium",
+    "USN-6986-1": "Medium",
+    "USN-7000-1": "Medium",
+    "USN-7012-1": "Medium",
+    "USN-7104-1": "Low",
+    "USN-7145-1": "Medium",
+    "USN-7162-1": "Low",
+    "USN-7257-1": "Medium",
+    "USN-7259-1": "Medium",
+    "USN-7275-2": "Medium",
+    "USN-7278-1": "Low",
+    "USN-7281-1": "Medium",
+    "USN-7287-1": "Medium",
+    "USN-7306-1": "Medium",
+    "USN-7314-1": "Medium",
+    "USN-7412-1": "Medium",
+    "USN-7412-2": "None",
+    "USN-7414-1": "Medium",
+    "USN-7423-1": "Medium",
+    "USN-7424-1": "Medium",
+    "USN-7434-1": "Medium",
+    "USN-7528-1": "Medium",
+    "USN-7542-1": "Medium",
+    "USN-7559-1": "Medium",
+    "USN-7580-1": "Medium",
+    "USN-7619-1": "Medium",
+    "USN-7634-1": "Medium",
+    "USN-7635-1": "Medium",
+    "USN-7676-1": "Medium",
+    "USN-7678-1": "Medium",
+    "USN-7751-1": "Medium",
+    "USN-7760-1": "Medium",
+    "USN-7761-1": "Medium",
+    "USN-7768-1": "Low",
+    "USN-7786-1": "Medium",
+    "USN-7847-1": "Medium",
+    "USN-7849-1": "Low",
+    "USN-7899-1": "Medium",
+    "USN-7919-1": "Medium",
+    "USN-7924-1": "Medium",
+    "USN-7946-1": "High",
+    "USN-7954-1": "Medium",
+    "USN-7963-1": "Medium",
+    "USN-7980-1": "Medium",
+    "USN-7993-1": "Medium",
+    "USN-8005-1": "Medium",
+    "USN-8022-2": "Medium",
+    "USN-8039-1": "Medium",
+    "USN-8043-1": "Medium",
+    "USN-8051-1": "Medium",
+    "USN-8062-1": "Medium",
+    "USN-8084-1": "Medium",
+    "USN-8086-1": "Medium",
+    "USN-8091-1": "None",
+    "USN-8093-1": "Medium",
+    "USN-8119-1": "Medium",
+    "USN-8155-1": "Medium",
+    "USN-8193-1": "Medium",
+    "USN-8227-1": "Medium",
+    "USN-8229-1": "Medium",
+    "USN-8233-1": "Medium",
+    "USN-8249-1": "Medium",
+    "USN-8251-1": "Medium",
+    "USN-8284-1": "Medium",
+    "USN-8319-1": "Medium",
+    "USN-8362-1": "Low",
+    "USN-8402-1": "Medium",
+    "USN-8414-1": "High",
+    "USN-8436-1": "None",
+    "USN-8477-1": "Medium",
+    "USN-8477-2": "Medium",
+    "USN-8477-3": "Medium",
+    "USN-8480-1": "Medium",
+    "USN-8487-1": "Medium",
+    "USN-8495-1": "Medium",
+    "USN-8495-2": "None",
+    "USN-8510-1": "Medium",
+    "USN-8512-1": "Medium",
+    "USN-8525-1": "Medium",
+    "USN-8543-1": "Medium",
+    "USN-8543-2": "None",
+    "USN-8565-1": "Medium",
+    "USN-8572-1": "Medium",
+    "USN-8585-1": "Medium",
+    "USN-8601-1": "Medium",
+    "USN-8611-1": "Medium",
+    "USN-8625-1": "None",
+    "USN-8626-1": "Medium",
+    "USN-8651-1": "Medium",
+    "USN-8670-1": "Low",
+    "USN-8678-1": "Medium",
+    "USN-8684-1": "Medium",
+    "USN-8685-1": "Low",
+    "USN-8687-1": "Medium",
+    "USN-8688-1": "None",
+    "USN-8691-1": "Medium",
+    "USN-8692-1": "Medium",
+    "USN-8697-1": "Medium",
+    "USN-8699-1": "Medium",
+    "USN-8702-1": "Medium",
+    "USN-8706-1": "Low",
+    "USN-8709-1": "Low",
+    "USN-8711-1": "Low",
+    "USN-8720-1": "Low",
+    "USN-8736-2": "Medium",
+    "USN-8737-2": "Medium",
+    "USN-8775-1": "Medium",
+    "USN-8790-1": "Medium",
+    "USN-8813-1": "Medium",
+    "USN-8820-1": "Medium",
+    "USN-8847-1": "High",
+    "USN-8881-1": "Medium",
+    "USN-8899-1": "Medium",
+    "USN-8932-1": "Medium",
+    "USN-8944-1": "None",
+    "USN-8945-1": "None",
+    "USN-8954-1": "Medium",
+    "USN-8956-1": "High",
+    "USN-8974-1": "Medium",
+    "USN-8996-1": "High",
+    "USN-9001-1": "None",
+    "USN-9006-1": "Medium",
+    "USN-9065-1": "Medium",
+    "USN-9187-1": "Medium",
+    "USN-9196-1": "Medium",
+    "USN-9202-1": "Medium",
+    "USN-9214-1": "Medium",
+    "USN-9225-1": "None",
+    "USN-9259-2": "Medium",
+    "USN-9275-1": "Medium",
+    "USN-9276-1": "Medium",
+    "USN-9444-1": "Medium",
+    "USN-9466-1": "Medium",
+    "USN-9627-1": "Medium",
+    "USN-9720-1": "Medium",
+    "USN-9730-1": "High",
+    "USN-9755-1": "Medium",
+    "USN-9787-1": "Medium",
+    "USN-9794-1": "Medium",
+    "USN-9806-1": "Medium",
+    "USN-9811-1": "Medium",
+    "USN-9815-1": "Medium",
+    "USN-9867-1": "High",
+    "USN-9884-1": "Medium",
+    "USN-9886-1": "Medium"
+  },
+  "sha256": "1a8a1918468f4ff09e8b423d4c3f96840c825353d6cb70c480e1dab6e0492ee8",
+  "testsWithThresholdAndNotice": 1796,
+  "thresholds": {
+    "adduser": {},
+    "apt": {
+      "USN-8996-1": "2.8.4ubuntu0.1"
+    },
+    "base-files": {},
+    "base-passwd": {},
+    "bash": {},
+    "binutils": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "binutils-common": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "binutils-x86-64-linux-gnu": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "bsdutils": {
+      "USN-8091-1": "1:2.39.3-9ubuntu6.5",
+      "USN-8702-1": "1:2.39.3-9ubuntu6.6",
+      "USN-9444-1": "1:2.39.3-9ubuntu6.7"
+    },
+    "ca-certificates": {
+      "USN-8436-1": "20260601~24.04.1",
+      "USN-8944-1": "20260816ubuntu0.24.04.1",
+      "USN-9001-1": "20260816ubuntu0.24.04.2",
+      "USN-9225-1": "20261130ubuntu0.24.04.1"
+    },
+    "coreutils": {
+      "USN-8697-1": "9.4-3ubuntu6.3"
+    },
+    "curl": {
+      "USN-6718-3": "8.5.0-2ubuntu10.1",
+      "USN-6944-1": "8.5.0-2ubuntu10.2",
+      "USN-7012-1": "8.5.0-2ubuntu10.4",
+      "USN-7104-1": "8.5.0-2ubuntu10.5",
+      "USN-7162-1": "8.5.0-2ubuntu10.6",
+      "USN-8062-1": "8.5.0-2ubuntu10.7",
+      "USN-8084-1": "8.5.0-2ubuntu10.8",
+      "USN-8227-1": "8.5.0-2ubuntu10.9",
+      "USN-8487-1": "8.5.0-2ubuntu10.10",
+      "USN-8525-1": "8.5.0-2ubuntu10.11",
+      "USN-8651-1": "8.5.0-2ubuntu10.12",
+      "USN-8670-1": "8.5.0-2ubuntu10.13",
+      "USN-8820-1": "8.5.0-2ubuntu10.15",
+      "USN-8932-1": "8.5.0-2ubuntu10.16",
+      "USN-9886-1": "8.5.0-2ubuntu10.17"
+    },
+    "dash": {},
+    "debconf": {},
+    "debianutils": {},
+    "diffutils": {
+      "USN-8692-1": "1:3.10-1ubuntu0.1"
+    },
+    "dirmngr": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "dpkg": {
+      "USN-7768-1": "1.22.6ubuntu6.5",
+      "USN-8249-1": "1.22.6ubuntu6.6",
+      "USN-9815-1": "1.22.6ubuntu6.7"
+    },
+    "e2fsprogs": {},
+    "findutils": {},
+    "fontconfig": {},
+    "fontconfig-config": {},
+    "fonts-dejavu-core": {},
+    "fonts-dejavu-mono": {},
+    "gcc-14-base": {
+      "USN-9787-1": "14.2.0-4ubuntu2~24.04.2"
+    },
+    "gnupg": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "gnupg-utils": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "gpg": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "gpg-agent": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "gpgconf": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "gpgsm": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "gpgv": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "grep": {},
+    "gzip": {
+      "USN-8512-1": "1.12-1ubuntu3.2"
+    },
+    "hostname": {},
+    "init-system-helpers": {},
+    "keyboxd": {
+      "USN-7412-1": "2.4.4-2ubuntu17.2",
+      "USN-7412-2": "2.4.4-2ubuntu17.3",
+      "USN-7946-1": "2.4.4-2ubuntu17.4",
+      "USN-8720-1": "2.4.4-2ubuntu17.6"
+    },
+    "libacl1": {},
+    "libapt-pkg6.0t64": {
+      "USN-8996-1": "2.8.4ubuntu0.1"
+    },
+    "libassuan0": {},
+    "libattr1": {
+      "USN-8691-1": "1:2.5.2-1ubuntu0.1"
+    },
+    "libaudit-common": {},
+    "libaudit1": {},
+    "libbinutils": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "libblkid1": {
+      "USN-8091-1": "2.39.3-9ubuntu6.5",
+      "USN-8702-1": "2.39.3-9ubuntu6.6",
+      "USN-9444-1": "2.39.3-9ubuntu6.7"
+    },
+    "libbrotli1": {
+      "USN-8956-1": "1.1.0-2ubuntu0.1"
+    },
+    "libbz2-1.0": {
+      "USN-8685-1": "1.0.8-5.1ubuntu0.1"
+    },
+    "libc-bin": {
+      "USN-6737-2": "2.39-0ubuntu8.1",
+      "USN-6804-1": "2.39-0ubuntu8.2",
+      "USN-7259-1": "2.39-0ubuntu8.4",
+      "USN-7634-1": "2.39-0ubuntu8.5",
+      "USN-7760-1": "2.39-0ubuntu8.6",
+      "USN-8005-1": "2.39-0ubuntu8.7",
+      "USN-8611-1": "2.39-0ubuntu8.8",
+      "USN-8737-2": "2.39-0ubuntu8.9",
+      "USN-9065-1": "2.39-0ubuntu8.12",
+      "USN-9730-1": "2.39-0ubuntu8.13"
+    },
+    "libc6": {
+      "USN-6737-2": "2.39-0ubuntu8.1",
+      "USN-6804-1": "2.39-0ubuntu8.2",
+      "USN-7259-1": "2.39-0ubuntu8.4",
+      "USN-7634-1": "2.39-0ubuntu8.5",
+      "USN-7760-1": "2.39-0ubuntu8.6",
+      "USN-8005-1": "2.39-0ubuntu8.7",
+      "USN-8611-1": "2.39-0ubuntu8.8",
+      "USN-8737-2": "2.39-0ubuntu8.9",
+      "USN-9065-1": "2.39-0ubuntu8.12",
+      "USN-9730-1": "2.39-0ubuntu8.13"
+    },
+    "libcap-ng0": {},
+    "libcap2": {
+      "USN-7287-1": "1:2.66-5ubuntu2.2",
+      "USN-8193-1": "1:2.66-5ubuntu2.4"
+    },
+    "libcom-err2": {},
+    "libcrypt1": {},
+    "libctf-nobfd0": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "libctf0": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "libcurl4t64": {
+      "USN-6718-3": "8.5.0-2ubuntu10.1",
+      "USN-6944-1": "8.5.0-2ubuntu10.2",
+      "USN-7012-1": "8.5.0-2ubuntu10.4",
+      "USN-7104-1": "8.5.0-2ubuntu10.5",
+      "USN-7162-1": "8.5.0-2ubuntu10.6",
+      "USN-8062-1": "8.5.0-2ubuntu10.7",
+      "USN-8084-1": "8.5.0-2ubuntu10.8",
+      "USN-8227-1": "8.5.0-2ubuntu10.9",
+      "USN-8487-1": "8.5.0-2ubuntu10.10",
+      "USN-8525-1": "8.5.0-2ubuntu10.11",
+      "USN-8651-1": "8.5.0-2ubuntu10.12",
+      "USN-8670-1": "8.5.0-2ubuntu10.13",
+      "USN-8820-1": "8.5.0-2ubuntu10.15",
+      "USN-8932-1": "8.5.0-2ubuntu10.16",
+      "USN-9886-1": "8.5.0-2ubuntu10.17"
+    },
+    "libdb5.3t64": {},
+    "libdebconfclient0": {},
+    "libexpat1": {
+      "USN-7000-1": "2.6.1-2ubuntu0.1",
+      "USN-7145-1": "2.6.1-2ubuntu0.2",
+      "USN-7424-1": "2.6.1-2ubuntu0.3",
+      "USN-8022-2": "2.6.1-2ubuntu0.4",
+      "USN-8790-1": "2.6.1-2ubuntu0.5",
+      "USN-8813-1": "2.6.1-2ubuntu0.6",
+      "USN-9196-1": "2.6.1-2ubuntu0.7",
+      "USN-9276-1": "2.6.1-2ubuntu0.8",
+      "USN-9720-1": "2.6.1-2ubuntu0.9"
+    },
+    "libext2fs2t64": {},
+    "libffi8": {},
+    "libfontconfig1": {},
+    "libfreetype6": {
+      "USN-8086-1": "2.13.2+dfsg-1ubuntu0.1",
+      "USN-8881-1": "2.13.2+dfsg-1ubuntu0.2"
+    },
+    "libgcc-s1": {
+      "USN-9787-1": "14.2.0-4ubuntu2~24.04.2"
+    },
+    "libgcrypt20": {
+      "USN-8319-1": "1.10.3-2ubuntu0.1",
+      "USN-8711-1": "1.10.3-2ubuntu0.2"
+    },
+    "libgmp10": {},
+    "libgnutls30t64": {
+      "USN-6733-2": "3.8.3-1.1ubuntu3.1",
+      "USN-7281-1": "3.8.3-1.1ubuntu3.3",
+      "USN-7635-1": "3.8.3-1.1ubuntu3.4",
+      "USN-8043-1": "3.8.3-1.1ubuntu3.5",
+      "USN-8284-1": "3.8.3-1.1ubuntu3.6"
+    },
+    "libgpg-error0": {},
+    "libgprofng0": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "libgssapi-krb5-2": {
+      "USN-6947-1": "1.20.1-6ubuntu2.1",
+      "USN-7257-1": "1.20.1-6ubuntu2.3",
+      "USN-7314-1": "1.20.1-6ubuntu2.5",
+      "USN-7542-1": "1.20.1-6ubuntu2.6",
+      "USN-8585-1": "1.20.1-6ubuntu2.7",
+      "USN-9202-1": "1.20.1-6ubuntu2.12"
+    },
+    "libhogweed6t64": {},
+    "libidn2-0": {},
+    "libjansson4": {},
+    "libk5crypto3": {
+      "USN-6947-1": "1.20.1-6ubuntu2.1",
+      "USN-7257-1": "1.20.1-6ubuntu2.3",
+      "USN-7314-1": "1.20.1-6ubuntu2.5",
+      "USN-7542-1": "1.20.1-6ubuntu2.6",
+      "USN-8585-1": "1.20.1-6ubuntu2.7",
+      "USN-9202-1": "1.20.1-6ubuntu2.12"
+    },
+    "libkeyutils1": {},
+    "libkrb5-3": {
+      "USN-6947-1": "1.20.1-6ubuntu2.1",
+      "USN-7257-1": "1.20.1-6ubuntu2.3",
+      "USN-7314-1": "1.20.1-6ubuntu2.5",
+      "USN-7542-1": "1.20.1-6ubuntu2.6",
+      "USN-8585-1": "1.20.1-6ubuntu2.7",
+      "USN-9202-1": "1.20.1-6ubuntu2.12"
+    },
+    "libkrb5support0": {
+      "USN-6947-1": "1.20.1-6ubuntu2.1",
+      "USN-7257-1": "1.20.1-6ubuntu2.3",
+      "USN-7314-1": "1.20.1-6ubuntu2.5",
+      "USN-7542-1": "1.20.1-6ubuntu2.6",
+      "USN-8585-1": "1.20.1-6ubuntu2.7",
+      "USN-9202-1": "1.20.1-6ubuntu2.12"
+    },
+    "libksba8": {},
+    "libldap2": {},
+    "liblz4-1": {},
+    "liblzma5": {
+      "USN-7414-1": "5.6.1+really5.4.5-1ubuntu0.2",
+      "USN-8362-1": "5.6.1+really5.4.5-1ubuntu0.3",
+      "USN-8945-1": "5.6.1+really5.4.5-1ubuntu0.4"
+    },
+    "libmd0": {},
+    "libmount1": {
+      "USN-8091-1": "2.39.3-9ubuntu6.5",
+      "USN-8702-1": "2.39.3-9ubuntu6.6",
+      "USN-9444-1": "2.39.3-9ubuntu6.7"
+    },
+    "libncursesw6": {
+      "USN-8709-1": "6.4+20240113-1ubuntu2.2"
+    },
+    "libnettle8t64": {},
+    "libnghttp2-14": {
+      "USN-6754-2": "1.59.0-1ubuntu0.1",
+      "USN-8233-1": "1.59.0-1ubuntu0.3",
+      "USN-8495-1": "1.59.0-1ubuntu0.4",
+      "USN-8495-2": "1.59.0-1ubuntu0.5"
+    },
+    "libnpth0t64": {},
+    "libp11-kit0": {
+      "USN-8687-1": "0.25.3-4ubuntu2.2"
+    },
+    "libpam-modules": {
+      "USN-7580-1": "1.5.3-5ubuntu5.4",
+      "USN-7761-1": "1.5.3-5ubuntu5.5",
+      "USN-8601-1": "1.5.3-5ubuntu5.6",
+      "USN-8688-1": "1.5.3-5ubuntu5.7"
+    },
+    "libpam-modules-bin": {
+      "USN-7580-1": "1.5.3-5ubuntu5.4",
+      "USN-7761-1": "1.5.3-5ubuntu5.5",
+      "USN-8601-1": "1.5.3-5ubuntu5.6",
+      "USN-8688-1": "1.5.3-5ubuntu5.7"
+    },
+    "libpam-runtime": {
+      "USN-7580-1": "1.5.3-5ubuntu5.4",
+      "USN-7761-1": "1.5.3-5ubuntu5.5",
+      "USN-8601-1": "1.5.3-5ubuntu5.6",
+      "USN-8688-1": "1.5.3-5ubuntu5.7"
+    },
+    "libpam0g": {
+      "USN-7580-1": "1.5.3-5ubuntu5.4",
+      "USN-7761-1": "1.5.3-5ubuntu5.5",
+      "USN-8601-1": "1.5.3-5ubuntu5.6",
+      "USN-8688-1": "1.5.3-5ubuntu5.7"
+    },
+    "libpcre2-8-0": {
+      "USN-8974-1": "10.42-4ubuntu2.2"
+    },
+    "libpng16-16t64": {
+      "USN-7924-1": "1.6.43-5ubuntu0.1",
+      "USN-7963-1": "1.6.43-5ubuntu0.3",
+      "USN-7993-1": "1.6.43-5ubuntu0.4",
+      "USN-8039-1": "1.6.43-5ubuntu0.5",
+      "USN-8251-1": "1.6.43-5ubuntu0.6",
+      "USN-8899-1": "1.6.43-5ubuntu0.7"
+    },
+    "libproc2-0": {},
+    "libpsl5t64": {},
+    "libreadline8t64": {},
+    "librtmp1": {},
+    "libsasl2-2": {
+      "USN-9275-1": "2.1.28+dfsg1-5ubuntu3.2"
+    },
+    "libsasl2-modules-db": {
+      "USN-9275-1": "2.1.28+dfsg1-5ubuntu3.2"
+    },
+    "libseccomp2": {},
+    "libselinux1": {},
+    "libsemanage-common": {},
+    "libsemanage2": {},
+    "libsepol2": {},
+    "libsframe1": {
+      "USN-7306-1": "2.42-4ubuntu2.4",
+      "USN-7423-1": "2.42-4ubuntu2.5",
+      "USN-7847-1": "2.42-4ubuntu2.6",
+      "USN-7899-1": "2.42-4ubuntu2.7",
+      "USN-7919-1": "2.42-4ubuntu2.8",
+      "USN-9214-1": "2.42-4ubuntu2.11",
+      "USN-9794-1": "2.42-4ubuntu2.12"
+    },
+    "libsmartcols1": {
+      "USN-8091-1": "2.39.3-9ubuntu6.5",
+      "USN-8702-1": "2.39.3-9ubuntu6.6",
+      "USN-9444-1": "2.39.3-9ubuntu6.7"
+    },
+    "libsqlite3-0": {
+      "USN-7528-1": "3.45.1-1ubuntu2.3",
+      "USN-7676-1": "3.45.1-1ubuntu2.4",
+      "USN-7751-1": "3.45.1-1ubuntu2.5",
+      "USN-8480-1": "3.45.1-1ubuntu2.6",
+      "USN-8565-1": "3.45.1-1ubuntu2.7",
+      "USN-8775-1": "3.45.1-1ubuntu2.8",
+      "USN-9259-2": "3.45.1-1ubuntu2.12"
+    },
+    "libss2": {},
+    "libssh-4": {
+      "USN-7619-1": "0.10.6-2ubuntu0.1",
+      "USN-7849-1": "0.10.6-2ubuntu0.2",
+      "USN-8051-1": "0.10.6-2ubuntu0.3",
+      "USN-8093-1": "0.10.6-2ubuntu0.4",
+      "USN-8699-1": "0.10.6-2ubuntu0.5",
+      "USN-9187-1": "0.10.6-2ubuntu0.6"
+    },
+    "libssl3t64": {
+      "USN-6663-3": "3.0.13-0ubuntu3.1",
+      "USN-6937-1": "3.0.13-0ubuntu3.2",
+      "USN-6986-1": "3.0.13-0ubuntu3.4",
+      "USN-7278-1": "3.0.13-0ubuntu3.5",
+      "USN-7786-1": "3.0.13-0ubuntu3.6",
+      "USN-7980-1": "3.0.13-0ubuntu3.7",
+      "USN-8155-1": "3.0.13-0ubuntu3.9",
+      "USN-8414-1": "3.0.13-0ubuntu3.11",
+      "USN-8625-1": "3.0.13-0ubuntu3.12",
+      "USN-8678-1": "3.0.13-0ubuntu3.15",
+      "USN-8847-1": "3.0.13-0ubuntu3.16",
+      "USN-9466-1": "3.0.13-0ubuntu3.18"
+    },
+    "libstdc++6": {
+      "USN-9787-1": "14.2.0-4ubuntu2~24.04.2"
+    },
+    "libsystemd0": {
+      "USN-7559-1": "255.4-1ubuntu8.8",
+      "USN-8119-1": "255.4-1ubuntu8.14",
+      "USN-8402-1": "255.4-1ubuntu8.16",
+      "USN-8626-1": "255.4-1ubuntu8.17"
+    },
+    "libtasn1-6": {
+      "USN-7275-2": "4.19.0-3ubuntu0.24.04.1",
+      "USN-7954-1": "4.19.0-3ubuntu0.24.04.2"
+    },
+    "libtinfo6": {
+      "USN-8709-1": "6.4+20240113-1ubuntu2.2"
+    },
+    "libudev1": {
+      "USN-7559-1": "255.4-1ubuntu8.8",
+      "USN-8119-1": "255.4-1ubuntu8.14",
+      "USN-8402-1": "255.4-1ubuntu8.16",
+      "USN-8626-1": "255.4-1ubuntu8.17"
+    },
+    "libunistring5": {},
+    "libuuid1": {
+      "USN-8091-1": "2.39.3-9ubuntu6.5",
+      "USN-8702-1": "2.39.3-9ubuntu6.6",
+      "USN-9444-1": "2.39.3-9ubuntu6.7"
+    },
+    "libxxhash0": {},
+    "libzstd1": {
+      "USN-9627-1": "1.5.5+dfsg2-2ubuntu0.1"
+    },
+    "locales": {
+      "USN-6737-2": "2.39-0ubuntu8.1",
+      "USN-6804-1": "2.39-0ubuntu8.2",
+      "USN-7259-1": "2.39-0ubuntu8.4",
+      "USN-7634-1": "2.39-0ubuntu8.5",
+      "USN-7760-1": "2.39-0ubuntu8.6",
+      "USN-8005-1": "2.39-0ubuntu8.7",
+      "USN-8611-1": "2.39-0ubuntu8.8",
+      "USN-8737-2": "2.39-0ubuntu8.9",
+      "USN-9065-1": "2.39-0ubuntu8.12",
+      "USN-9730-1": "2.39-0ubuntu8.13"
+    },
+    "login": {
+      "USN-9867-1": "1:4.13+dfsg1-4ubuntu3.4"
+    },
+    "logsave": {},
+    "mawk": {},
+    "mount": {
+      "USN-8091-1": "2.39.3-9ubuntu6.5",
+      "USN-8702-1": "2.39.3-9ubuntu6.6",
+      "USN-9444-1": "2.39.3-9ubuntu6.7"
+    },
+    "ncurses-base": {
+      "USN-8709-1": "6.4+20240113-1ubuntu2.2"
+    },
+    "ncurses-bin": {
+      "USN-8709-1": "6.4+20240113-1ubuntu2.2"
+    },
+    "openssl": {
+      "USN-6663-3": "3.0.13-0ubuntu3.1",
+      "USN-6937-1": "3.0.13-0ubuntu3.2",
+      "USN-6986-1": "3.0.13-0ubuntu3.4",
+      "USN-7278-1": "3.0.13-0ubuntu3.5",
+      "USN-7786-1": "3.0.13-0ubuntu3.6",
+      "USN-7980-1": "3.0.13-0ubuntu3.7",
+      "USN-8155-1": "3.0.13-0ubuntu3.9",
+      "USN-8414-1": "3.0.13-0ubuntu3.11",
+      "USN-8625-1": "3.0.13-0ubuntu3.12",
+      "USN-8678-1": "3.0.13-0ubuntu3.15",
+      "USN-8847-1": "3.0.13-0ubuntu3.16",
+      "USN-9466-1": "3.0.13-0ubuntu3.18"
+    },
+    "p11-kit": {
+      "USN-8687-1": "0.25.3-4ubuntu2.2"
+    },
+    "p11-kit-modules": {
+      "USN-8687-1": "0.25.3-4ubuntu2.2"
+    },
+    "passwd": {
+      "USN-9867-1": "1:4.13+dfsg1-4ubuntu3.4"
+    },
+    "perl-base": {
+      "USN-7434-1": "5.38.2-3.2ubuntu0.1",
+      "USN-7678-1": "5.38.2-3.2ubuntu0.2",
+      "USN-8684-1": "5.38.2-3.2ubuntu0.4",
+      "USN-8736-2": "5.38.2-3.2ubuntu0.6",
+      "USN-9006-1": "5.38.2-3.2ubuntu0.7",
+      "USN-9806-1": "5.38.2-3.2ubuntu0.8",
+      "USN-9884-1": "5.38.2-3.2ubuntu0.9"
+    },
+    "pinentry-curses": {},
+    "procps": {},
+    "readline-common": {},
+    "sed": {
+      "USN-8229-1": "4.9-2ubuntu0.24.04.1"
+    },
+    "sensible-utils": {},
+    "sysvinit-utils": {},
+    "tar": {
+      "USN-8477-1": "1.35+dfsg-3ubuntu0.1",
+      "USN-8477-2": "1.35+dfsg-3ubuntu0.3",
+      "USN-8477-3": "1.35+dfsg-3ubuntu0.4",
+      "USN-8510-1": "1.35+dfsg-3ubuntu0.2",
+      "USN-9755-1": "1.35+dfsg-3ubuntu0.5"
+    },
+    "tzdata": {},
+    "ubuntu-keyring": {},
+    "unminimize": {},
+    "util-linux": {
+      "USN-8091-1": "2.39.3-9ubuntu6.5",
+      "USN-8702-1": "2.39.3-9ubuntu6.6",
+      "USN-9444-1": "2.39.3-9ubuntu6.7"
+    },
+    "wget": {
+      "USN-6852-1": "1.21.4-1ubuntu4.1",
+      "USN-8543-1": "1.21.4-1ubuntu4.3",
+      "USN-8543-2": "1.21.4-1ubuntu4.5",
+      "USN-8572-1": "1.21.4-1ubuntu4.4",
+      "USN-9811-1": "1.21.4-1ubuntu4.6"
+    },
+    "zlib1g": {
+      "USN-8706-1": "1:1.3.dfsg-3.1ubuntu2.2",
+      "USN-8954-1": "1:1.3.dfsg-3.1ubuntu2.3"
+    }
+  }
+}

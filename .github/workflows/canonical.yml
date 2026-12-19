@@ -46,6 +46,22 @@ jobs:
       - name: Check schemas, fixtures and evidence references
         run: |
           python3 scripts/check-schemas.py -v
+          python3 -IB validation/authoring/test_constraints.py -v
+          python3 -IB validation/authoring/test_validate_scoped.py -v
+          python3 -IB validation/authoring/test_validate_scoped_terms.py -v
+          python3 -IB validation/authoring/verify_scoped.py
+          python3 -IB validation/authoring/test_validate_absence.py -v
+          python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/test_validate_composition.py -v
+          python3 -IB validation/authoring/test_validate_dv_text.py -v
+          python3 -IB validation/authoring/test_validate_narrative.py -v
+          python3 -IB validation/authoring/test_independent_review.py -v
+          python3 -IB validation/authoring/test_interview.py -v
+          python3 -IB validation/authoring/test_independent_records.py -v
+          python3 -IB validation/authoring/test_validate_publication.py -v
+          python3 -IB validation/authoring/verify_composition.py --stage "$RUNNER_TEMP/absence-targets"
+          python3 -IB validation/authoring/test_validate.py -v
+          python3 -IB validation/authoring/verify.py
           python3 scripts/conversion-examples.py
           python3 scripts/check-conversion-schema.py -v
           python3 scripts/check-reverse.py -v

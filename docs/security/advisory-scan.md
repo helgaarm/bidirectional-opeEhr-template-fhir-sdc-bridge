@@ -1,6 +1,6 @@
 # Dependency advisories for Milestone 10
 
-**OSV returned no matches for the 421 current public package versions on 2026-12-18 at 16:56:12 UTC.** All nine historical controls returned the expected advisories. This check cannot establish that all vulnerabilities are known or that a deployment is safe. The [Ubuntu notice review](image-inventory.md#ubuntu-review) separately identified five packages below fix thresholds. Production remains blocked.
+**OSV returned no matches for the 421 current public package versions on 2026-12-18 at 16:56:12 UTC.** All nine historical controls returned the expected advisories. This check cannot establish that all vulnerabilities are known or that a deployment is safe. The [Ubuntu notice review](image-inventory.md#ubuntu-review) separately tracks the 19 December updates to seven installed binaries. Production remains blocked.
 
 The [current report](../../validation/readiness/advisories/osv.json) records the input hashes, scope counts, query digest and every match. All matches belong exclusively to the historical `baseline` scope. The [CycloneDX inventory](../../validation/readiness/supply/bridge.cdx.json) tracks additional assets and distribution scope separately.
 

@@ -12,6 +12,27 @@ function form(...item: unknown[]) {
   return buildForm({ resourceType: 'Questionnaire', status: 'draft', item }, '4.0.1')
 }
 
+test('technical absence alternatives block every generic answer and expression session', () => {
+  const regular = { linkId: 'personal', type: 'boolean', text: 'Prior symptom' }
+  const id = 'bridge-absence-' + 'e'.repeat(24)
+  const item = [regular, { type: 'group', repeats: true, linkId: 'family',
+    extension: [{ url: 'urn:test:hidden' }], item: [{ ...regular, linkId: 'renamed', text: '  [BRIDGE] reason' }] }]
+  const scenarios = [{ item }, { id }, { url: 'https://example.org/' + id },
+    ...['bridge-absent', 'bridge-no-child', 'bridge-empty', 'BRIDGE-reason-10'].map(linkId => ({
+      item: [regular, { ...regular, linkId }]
+    }))]
+  for (const release of ['4.0.1', '4.3.0', '5.0.0']) for (const fields of scenarios) {
+    for (const session of (release === '4.0.1' ? [true, false] : [false])) {
+      const f = buildForm({ resourceType: 'Questionnaire', status: 'draft', item: [regular], ...fields }, release, session)
+      assert.match(f.issue!, /Absence choices/)
+      assert.equal(f.items.length, 0)
+      assert.equal(f.session, undefined)
+      assert.equal(preview(f).json, null)
+    }
+  }
+  assert.equal(form({ ...regular, linkId: 'bridge-reasoning', text: 'Withheld' }).items.length, 1)
+})
+
 test('linked draft matches the exact response checked by the HL7 fixture', () => {
   const f = buildForm(JSON.parse(file('examples/data/measurements/questionnaire.json')), '4.0.1')
   const items = f.items[0].rows[0].items

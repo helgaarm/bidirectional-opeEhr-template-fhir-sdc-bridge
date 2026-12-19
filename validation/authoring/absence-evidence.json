@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-18",
+  "scope": "synthetic-family-history",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "sourceSha256": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+  "sampleSha256": "1c00e5932bd3ca43355d736b4757b39982b62140e577b6b8584cb3b3bd3e82f0",
+  "strict": "STRICT_REQUIRES_NATIVE",
+  "formats": {
+    "sdc": {
+      "definitionSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+      "manifestSha256": "d34856b1482b191934d9cfeb8bd8637ec24aee4905f91d85060dbe5916be9da2",
+      "dataSha256": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+      "contextSha256": "8b4eaa42514d976188934d9ff7dba3756257439c6c8f86e9a164a6e2fcc0a2a2",
+      "properties": {
+        "combined": 9,
+        "companion": 26,
+        "contract": 2,
+        "native": 16
+      },
+      "clinicalNodes": 4,
+      "technicalNodes": 2,
+      "sameDefinition": true,
+      "sameSample": true,
+      "falseMarker": "MARKER_MUST_BE_TRUE",
+      "reproducedTarget": "opt",
+      "transferSha256": "56168c393c76d2198b114065f67cd49a2fddc232abc7fa3cdd82fdc2adeaa8f9"
+    },
+    "opt": {
+      "definitionSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+      "manifestSha256": "de9d4aa16445985e2fd5f5319e1316b72b245c76d7027a22fce00c0645c03d56",
+      "dataSha256": "9e1df3b5642465521c79a60b6e3c4165f20b1ba16dd88e8b1905e7b57d25129d",
+      "contextSha256": "4aea9b3b9eb7a506bc31fe013e356f40a118320a6c27cabfb81ba0ef038da986",
+      "properties": {
+        "combined": 7,
+        "companion": 28,
+        "contract": 2,
+        "native": 16
+      },
+      "clinicalNodes": 4,
+      "technicalNodes": 2,
+      "sameDefinition": true,
+      "sameSample": true,
+      "falseMarker": "MARKER_MUST_BE_TRUE",
+      "reproducedTarget": "sdc",
+      "transferSha256": "aa72ce405fc902d411091f23c374e53c66f23f3dc546783855a71bd22109f5d2"
+    }
+  }
+}

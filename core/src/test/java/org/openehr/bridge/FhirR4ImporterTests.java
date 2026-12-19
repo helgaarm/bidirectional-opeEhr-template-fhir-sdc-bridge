@@ -27,6 +27,7 @@ public final class FhirR4ImporterTests {
 
     public static void main(String[] args) throws Exception {
         independent();
+        reservedChoices();
         existingDefinitions();
         syntax();
         scope();
@@ -324,6 +325,20 @@ public final class FhirR4ImporterTests {
         for (String input : List.of(FORM + " {}", FORM.replace("\"status\":","\"status\":\"draft\",\"status\":"),
                 FORM + " ".repeat(256 * 1024),FORM.replace("Same","\\ud800"), FORM.replace("Same","x".repeat(65537)),
                 FORM.replace("\"status\":","\"extra\":1e-9999,\"status\":"))) reject(input);
+    }
+
+    private static void reservedChoices() {
+        for (String example : List.of(FORM.replace("now", "bridge-absent"),
+                FORM.replace("prior", "BRIDGE-reason-2"), FORM.replace("Same", " [Bridge] Changed ID"),
+                FORM.replace("https://example.org/q", "https://example.org/bridge-absence-" + "a".repeat(24)))) {
+            var source = example.getBytes(UTF_8);
+            var retained = FhirR4Importer.importQuestionnaire(source);
+            check(retained.excluded().size() == 4 && retained.issues().stream()
+                    .anyMatch(i -> i.code().equals("Q_ABSENCE_POLICY_REQUIRED")), "exclude entire technical form");
+            var draft = ReverseConversions.convert(source, "extended", "2026-12-19");
+            check(draft.at("/report/status").asText().equals("blocked") && !draft.has("opt"),
+                    "never turn markers into clinical fields");
+        }
     }
 
     private static void reject(String input) {

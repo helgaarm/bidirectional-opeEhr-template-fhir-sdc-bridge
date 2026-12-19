@@ -1,0 +1,375 @@
+{
+  "scope": "synthetic-native-constraints",
+  "semanticEquivalence": "not-assessed",
+  "unverified": [
+    "clinical-meaning",
+    "terminology",
+    "rendering",
+    "behavioural-equivalence",
+    "context",
+    "absence-reasons",
+    "unit-limits-and-precision",
+    "source-reconstruction"
+  ],
+  "clinicalApproval": false,
+  "lxml": "6.1.1",
+  "libxml2": "2.14.6",
+  "schemaRelease": "ITS-XML 1.0.2",
+  "sourcesLockSha256": "32680b078b7a48a75501b083f81291110bf54c5a2644f32d5dc48ddf6d928b08",
+  "xmlbeans": "3.1.0",
+  "ehrbaseSdk": "2.37.0",
+  "runtimeLockSha256": "88d0a34d383da2249e3d61ca1d91b0de503c283106b73ee316f9ca61fb4f7acb",
+  "openEhr": {
+    "cases": {
+      "episode-review": {
+        "optSha256": "4106162b224307b224d1f923b8f055711f5f926cc87095ecc9a945e212d76add",
+        "xsd": "valid",
+        "xmlbeansValidation": "valid",
+        "sdkProjection": "2.3",
+        "webTemplateSha256": "f4cbf7c77be3b370985842b590f05802b89f74dd05465bde76b880171edbcd02",
+        "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+        "nativePathsVerifiedInSdk": {
+          "episode": "/content[openEHR-EHR-EVALUATION.bridge_draft_2adc41fd9a70f1b1.v0]/data[at0001]/items[at0002]",
+          "rest": "/content[openEHR-EHR-EVALUATION.bridge_draft_2adc41fd9a70f1b1.v0]/data[at0001]/items[at0002]/items[at0003]/value",
+          "pauses": "/content[openEHR-EHR-EVALUATION.bridge_draft_2adc41fd9a70f1b1.v0]/data[at0001]/items[at0002]/items[at0004]/value",
+          "activity": "/content[openEHR-EHR-EVALUATION.bridge_draft_2adc41fd9a70f1b1.v0]/data[at0001]/items[at0002]/items[at0005]/value"
+        }
+      },
+      "paired-measurements": {
+        "optSha256": "75cff2151e7b7d653082a79feeb892a7f5bc6de2d901fac29988d3c6b7bab588",
+        "xsd": "valid",
+        "xmlbeansValidation": "valid",
+        "sdkProjection": "2.3",
+        "webTemplateSha256": "c3a565973dc06be13da1e22fdd88516dec5dd5c7922229479487fdde8f39b0ab",
+        "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+        "nativePathsVerifiedInSdk": {
+          "reading": "/content[openEHR-EHR-EVALUATION.bridge_draft_c3baf148fc8f7d48.v0]/data[at0001]/items[at0002]",
+          "mass": "/content[openEHR-EHR-EVALUATION.bridge_draft_c3baf148fc8f7d48.v0]/data[at0001]/items[at0002]/items[at0003]/value"
+        }
+      },
+      "activity-window": {
+        "optSha256": "40a56a21c4d8b629add2e4601998068ec644c3e33001ff7c2a7ee1897b8d9b7c",
+        "xsd": "valid",
+        "xmlbeansValidation": "valid",
+        "sdkProjection": "2.3",
+        "webTemplateSha256": "689e42a659cb80cb568f5998d74eae18a45ae526d18429b40180d697a9a12412",
+        "missingTemplateId": "xsd-invalid+xmlbeans-invalid",
+        "nativePathsVerifiedInSdk": {
+          "window": "/content[openEHR-EHR-EVALUATION.bridge_draft_05e3fe7d074d0aea.v0]/data[at0001]/items[at0002]",
+          "outing": "/content[openEHR-EHR-EVALUATION.bridge_draft_05e3fe7d074d0aea.v0]/data[at0001]/items[at0002]/items[at0003]",
+          "outside": "/content[openEHR-EHR-EVALUATION.bridge_draft_05e3fe7d074d0aea.v0]/data[at0001]/items[at0002]/items[at0003]/items[at0004]/value"
+        }
+      },
+      "from-sdc": {
+        "optSha256": "4bbec2d9ec6ca277085349285a71909f199d9e82428fd57448db4d594ad018c2",
+        "xsd": "valid",
+        "xmlbeansValidation": "valid",
+        "sdkProjection": "2.3",
+        "webTemplateSha256": "085d41149e597ed555c8a0df29c37f4babef290e5a303b8d4466f9e5bdf14f37",
+        "missingTemplateId": "xsd-invalid+xmlbeans-invalid"
+      },
+      "independent": {
+        "optSha256": "940fc7f8d23c54f086ab07ec8a0e6abc009bc351b2ddaf3cbc59ec6ce32beec4",
+        "xsd": "valid",
+        "xmlbeansValidation": "valid",
+        "sdkProjection": "2.3",
+        "webTemplateSha256": "ba6b1dd00f128b16ae1c0fbc57b5b4f329cb4d838811d76c998ad2c66638a875",
+        "missingTemplateId": "xsd-invalid+xmlbeans-invalid"
+      }
+    },
+    "pairedMeasurementsControls": {
+      "occurrences": {
+        "xsd": "valid",
+        "xmlbeans": "valid",
+        "sameWebTemplate": false,
+        "rejectedByReadback": "occurrences"
+      },
+      "cardinality": {
+        "xsd": "valid",
+        "xmlbeans": "valid",
+        "sameWebTemplate": true,
+        "rejectedByReadback": "cardinality"
+      },
+      "existence": {
+        "xsd": "valid",
+        "xmlbeans": "valid",
+        "sameWebTemplate": true,
+        "rejectedByReadback": "existence"
+      }
+    }
+  },
+  "hl7": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "fhir": "4.0.1",
+    "profile": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0",
+    "http": false,
+    "terminologyServer": false,
+    "allowExampleUrls": true,
+    "selectedResources": {
+      "sdc": {
+        "version": "4.0.0",
+        "sha256": "d785be8474c7ec7988e32e326430d9ca4aeb2cac4a1f195022e4d6f7dc5c5291",
+        "definitions": {
+          "StructureDefinition-sdc-questionnaire.json": "c25914975670cd6cf4a53219460dfc0e6d44784113e2aa34a7f42a0070917b62",
+          "StructureDefinition-sdc-questionnairecommon.json": "ae2a3a0fd5c6e6ca6af06207c0ea24c16b32c1f854f31e3abc10a37a5f348ae6",
+          "StructureDefinition-sdc-questionnaire-performerType.json": "75d0b7c92ce57157cecfde138edea1faf5e7ad4fed9fecdaf63e30ad0f7be122",
+          "StructureDefinition-sdc-questionnaire-optionalDisplay.json": "0d65cabac80ed1add8e8559de5c3fbdcb339d11fff0a73e57221f60ee57255bf",
+          "StructureDefinition-sdc-questionnaire-assemble-expectation.json": "d37898556b0a1caec6598329f2edaebac45065cf8763ea39d22547fd6fe4b6f1",
+          "StructureDefinition-sdc-valueset.json": "418c8f49c8d06f488a04b6ce2a39e09ac3c89a5936ff318ef8362840517504dc",
+          "StructureDefinition-sdc-questionnaire-answerExpression.json": "b0c24ecd6c7afc12cdb8075cf1643420afc08e1e166cfc9a26c538cf4b0ea39d",
+          "CodeSystem-assemble-expectation.json": "47d0ca3512266aa6e5fdb4ed4aaaa206d6cb74eae635c0b4fa0903f0730d91c2",
+          "ValueSet-assemble-expectation.json": "7d603731db3b7486c69c0da55fcdee3ee0faa8a142d032734752db23c13bd6a1",
+          "ValueSet-performerType.json": "ee561d8b56cb65b091f795003bc94ad28998500bcba72227cf56d2433af6e4dc"
+        }
+      },
+      "extensionsR4": {
+        "version": "5.3.0-ballot-tc1",
+        "sha256": "5f5d1e88052d615453e6b7a1eb4f885df36590f14b52974e5860485d16819bd9",
+        "definitions": {
+          "StructureDefinition-artifact-versionAlgorithm.json": "e1ed03c654bbc9512ca82188505c069e5a1c237269299f1990aa4c9c89883657",
+          "StructureDefinition-artifact-copyrightLabel.json": "ea91da18fcfe774cee24288f4effbb07f6fad8422292a51afc5036d9c9e1effb",
+          "StructureDefinition-designNote.json": "e85df3bac3fd171e555cea69f1cd48e4e687290ec764f8b40f63797c087b19f2",
+          "StructureDefinition-preferredTerminologyServer.json": "5bda7b3df0b0a2a2bfb60334a867926b340d3ef374fc46a2ea058db9e8b8f58a",
+          "StructureDefinition-questionnaire-hidden.json": "19de5d40050bc6e3655b4dfe149864364ef18676b5085a0409c517be746ae11b"
+        },
+        "terms": {
+          "CodeSystem-version-algorithm.json": "bff85b1967aeaf1f4be608a479f2ba2529b8616d7c05ea499bd48be140998f45",
+          "ValueSet-version-algorithm.json": "db2201a05810fc5439c16edabe405ecb10a35b15598892e4616d420e06ab0e35"
+        }
+      }
+    },
+    "questionnaireSha256": {
+      "episode-review": "80119aea910109f5c7b4e10c55cd40fcd8d1525017f444e8a5b7a23e0a166f6b",
+      "paired-measurements": "514fecbe0c4b84a2302526c581cc195bc10d969b406e6814c5aed9d6196bab4a",
+      "activity-window": "f7e04d19fdf18c8d51da0edbea104715ee6c4da9008dc589ffc4308e21cb1dff",
+      "from-opt": "1c58ebcbced69c052520a80e338ff57f3d0b8defe146c1ea4df910c1178c0918",
+      "independent": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696"
+    },
+    "nativeLinkIdPaths": {
+      "episode-review": {
+        "episode-card": [
+          "episode-card"
+        ],
+        "resting": [
+          "episode-card",
+          "resting"
+        ],
+        "activity-detail": [
+          "episode-card",
+          "activity-detail"
+        ],
+        "number-of-breaks": [
+          "episode-card",
+          "number-of-breaks"
+        ]
+      },
+      "paired-measurements": {
+        "occasion": [
+          "occasion"
+        ],
+        "weight": [
+          "occasion",
+          "weight"
+        ]
+      },
+      "activity-window": {
+        "window": [
+          "window"
+        ],
+        "outing": [
+          "window",
+          "outing"
+        ],
+        "outside": [
+          "window",
+          "outing",
+          "outside"
+        ]
+      }
+    },
+    "baseR4Issues": {
+      "episode-review": [],
+      "paired-measurements": [
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+        },
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding)"
+        }
+      ],
+      "activity-window": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "Questionnaire.language"
+        }
+      ],
+      "from-opt": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "Questionnaire.language"
+        }
+      ],
+      "independent": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "Questionnaire.language"
+        },
+        {
+          "severity": "warning",
+          "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "expression": "Questionnaire"
+        }
+      ],
+      "duplicate-link": [
+        {
+          "severity": "error",
+          "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+          "expression": "Questionnaire"
+        }
+      ],
+      "no-url": [],
+      "no-algorithm": [],
+      "wrong-extension-type": [
+        {
+          "severity": "error",
+          "id": "Extension_EXT_Type",
+          "expression": "Questionnaire.item[0].item[2].extension[1]"
+        },
+        {
+          "severity": "error",
+          "id": "Validation_VAL_Profile_NoType",
+          "expression": "Questionnaire.item[0].item[2].extension[1]"
+        }
+      ],
+      "different-range": [],
+      "contradictory-range": [],
+      "inverted-condition": [],
+      "unit-version": [
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+        },
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding)"
+        }
+      ]
+    },
+    "sdcProfileIssues": {
+      "episode-review": [],
+      "paired-measurements": [
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[0]"
+        },
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[1]"
+        },
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+        },
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding)"
+        }
+      ],
+      "activity-window": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "Questionnaire.language"
+        }
+      ],
+      "from-opt": [
+        {
+          "severity": "warning",
+          "id": "TERMINOLOGY_TX_WARNING",
+          "expression": "Questionnaire.language"
+        }
+      ],
+      "duplicate-link": [
+        {
+          "severity": "error",
+          "id": "http://hl7.org/fhir/StructureDefinition/Questionnaire#que-2",
+          "expression": "Questionnaire"
+        }
+      ],
+      "no-url": [
+        {
+          "severity": "error",
+          "id": "Validation_VAL_Profile_Minimum",
+          "expression": "Questionnaire"
+        }
+      ],
+      "no-algorithm": [
+        {
+          "severity": "error",
+          "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+          "expression": "Questionnaire"
+        }
+      ],
+      "wrong-extension-type": [
+        {
+          "severity": "error",
+          "id": "Extension_EXT_Type",
+          "expression": "Questionnaire.item[0].item[2].extension[1]"
+        },
+        {
+          "severity": "error",
+          "id": "Validation_VAL_Profile_NoType",
+          "expression": "Questionnaire.item[0].item[2].extension[1]"
+        }
+      ],
+      "different-range": [],
+      "contradictory-range": [],
+      "inverted-condition": [],
+      "unit-version": [
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[0]"
+        },
+        {
+          "severity": "information",
+          "id": "Details_for__matching_against_Profile_",
+          "expression": "Questionnaire.item[0].extension[1]"
+        },
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+        },
+        {
+          "severity": "warning",
+          "id": "Error_validating_code_running_without_terminology_services",
+          "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding)"
+        }
+      ]
+    },
+    "rejectedByReadback": {
+      "different-range": "form-extension",
+      "contradictory-range": "conflicting-range",
+      "inverted-condition": "condition",
+      "unit-version": "form-extension"
+    }
+  }
+}

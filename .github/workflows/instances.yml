@@ -50,7 +50,10 @@ jobs:
           python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --fetch-only
           python3 -IB validation/readiness/rights/validator/check.py --jar "$POC_CACHE/validator_cli.jar"
           python3 -B deployment/test_runtime.py -v
-          python3 -B deployment/runtime.py --docker
+          python3 -IB deployment/noble.py --fetch
+          set -o pipefail
+          python3 -IB deployment/runtime.py --reproduce | tee "$RUNNER_TEMP/bridge-demo.log"
+          python3 -IB validation/readiness/rights/image/build_probe.py --runtime-log "$RUNNER_TEMP/bridge-demo.log"
 
   responses:
     runs-on: ubuntu-24.04

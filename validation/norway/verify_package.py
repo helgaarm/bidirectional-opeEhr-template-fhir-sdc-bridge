@@ -167,8 +167,8 @@ def run(cache, work):
     return pretty(report), files
 
 
-def export(output, payload, files):
-    manifest = 'package-evidence.json'
+def export(output, payload, files, *, manifest='package-evidence.json'):
+    require(manifest in ('package-evidence.json', 'context-evidence.json'), 'Unverified package type')
     require(payload == (HERE / manifest).read_bytes(), 'Reassess changed review evidence')
     if output is None:
         return

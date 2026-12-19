@@ -8,3 +8,4 @@ for family in helsenorge image java models npm nuget validator wheels; do
     python3 -IB -m unittest discover -s "$directory" -v
 done
 python3 -IB validation/readiness/rights/image/notices.py
+python3 -IB validation/readiness/rights/image/gaps.py

@@ -17,11 +17,19 @@ public final class RoundTrip {
         // Required max:null means unbounded. Optional omitted properties stay absent.
         mapper.addMixIn(Bounds.class, ExplicitUpperBound.class);
         mapper.addMixIn(Cardinality.class, ExplicitUpperBound.class);
+        mapper.addMixIn(AuthorOccurrences.class, ExplicitUpperBound.class);
         for (String arg : args) {
             Class<?> type = switch (Path.of(arg).getParent().getFileName().toString()) {
                 case "canonical" -> ModelPackage.class;
                 case "registry" -> MappingRegistry.class;
                 case "reports" -> ConversionReport.class;
+                case "authoring" -> AuthoringModel.class;
+                case "clinical-models" -> ClinicalModel.class;
+                case "clinical-samples" -> ClinicalSample.class;
+                case "scoped-manifests" -> ScopedManifest.class;
+                case "absence-manifests" -> AbsenceManifest.class;
+                case "absence-contexts" -> AbsenceContext.class;
+                case "absence-execution" -> AbsenceExecution.class;
                 default -> throw new IllegalArgumentException("Unknown fixture family");
             };
             JsonNode input = mapper.readTree(Path.of(arg).toFile());

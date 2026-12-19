@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import lzma
 import os
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 JARS = runpy.run_path(str(ROOT / "scripts/locked_jars.py"))
+NOBLE = runpy.run_path(str(HERE / "noble.py"))
 CASE = Path("examples/data/measurements")
 FIXTURES = {
     Path("mappings/openehr/r4-generic-storage.json"): "f28dfac6e9fdeeb844951b2a1ea7779a327e71f709812b4ccfbddc5b6ff5e9fa",
@@ -108,7 +110,7 @@ def stage(work):
         os.utime(path, (0, 0))
 
 
-def docker(context, reproduce):
+def docker(context, reproduce, export=None):
     # Keep both the context and the run on a local engine, even when a remote builder is selected.
     endpoint = os.environ.get("DOCKER_HOST") or subprocess.check_output(
         ["docker", "context", "inspect", "--format", "{{.Endpoints.docker.Host}}"],
@@ -116,6 +118,7 @@ def docker(context, reproduce):
     if not endpoint.startswith("unix:///"):
         raise SystemExit("The synthetic exercise requires Docker on a local Unix socket.")
     cli = ["docker", "--host", endpoint]
+    NOBLE["stage"](context / "updates")
     copy(HERE / "Dockerfile", context / "Dockerfile")
 
     def build():
@@ -126,12 +129,10 @@ def docker(context, reproduce):
         image = subprocess.check_output([*command, "."], cwd=context, text=True, timeout=600).strip()
         if not re.fullmatch(r"sha256:[a-f0-9]{64}", image):
             raise ValueError("Unexpected image identifier")
-        print("Local image", image, flush=True)
         return image
 
-    image = build()
-    if reproduce and build() != image:
-        raise SystemExit("Uncached local builds produced different image IDs.")
+    pack = runpy.run_path(str(HERE / "reproducible.py"))
+    image = pack["produce"](cli, build, reproduce, export)
     subprocess.run([
         *cli, "run", "--rm", "--pull=never", "--network=none", "--read-only",
         "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=1g,mode=1777",
@@ -148,13 +149,17 @@ class Parser(argparse.ArgumentParser):
 def main():
     parser = Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--docker", action="store_true", help="Build and run the isolated Linux amd64 image")
-    parser.add_argument("--reproduce", action="store_true", help="Compare two uncached local Docker builds")
+    parser.add_argument("--reproduce", action="store_true", help="Require two identical uncached Docker archives")
+    parser.add_argument("--image-archive", type=Path, help="Write the verified untagged tar outside the checkout")
     args = parser.parse_args()
+    if args.image_archive and not (args.docker or args.reproduce):
+        parser.error("An image archive requires a Docker build")
+    os.umask(0o077)
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder) / "app"
         stage(work)
         if args.docker or args.reproduce:
-            docker(Path(folder), args.reproduce)
+            docker(Path(folder), args.reproduce, args.image_archive)
         else:
             subprocess.run(["sh", "compile.sh"], cwd=work, check=True, timeout=120)
             subprocess.run(["node", "--disable-warning=ExperimentalWarning", "runtime.mjs"],
@@ -164,5 +169,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, LookupError, subprocess.SubprocessError):
+    except (OSError, ValueError, LookupError, lzma.LZMAError, subprocess.SubprocessError):
         raise SystemExit("Exercise failed. Check locked caches, local tools and the last completed step.") from None

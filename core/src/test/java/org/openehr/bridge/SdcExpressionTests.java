@@ -279,6 +279,8 @@ public final class SdcExpressionTests {
         var expected = fixture("resource");
         example(request, expected);
         example(fixture("request-stu3"), expected);
+        reject(request, "SDC_EXPRESSION_QUESTIONNAIRE", q -> at(q, ITEMS + "/0").put("linkId", "bridge-empty"));
+        reject(request, "SDC_EXPRESSION_QUESTIONNAIRE", q -> at(q, ITEMS + "/1").put("text", "[Bridge] marker"));
         equivalent(request);
         boundaries(request);
         unsupported(request);

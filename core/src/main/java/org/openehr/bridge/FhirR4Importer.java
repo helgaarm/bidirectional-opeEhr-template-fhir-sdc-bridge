@@ -94,6 +94,8 @@ public final class FhirR4Importer {
 
     private Result read() {
         var root = new Scope(source, model, "");
+        if (AbsenceBranch.reservedQuestionnaire(source))
+            root.block("constructs","Q_ABSENCE_POLICY_REQUIRED","/item");
         if (release == FhirRelease.R5) r5Metadata(root);
         translations(root, "_title", (ArrayNode) model.at("/metadata/title"));
         var status = text(source.path("status"), 16);

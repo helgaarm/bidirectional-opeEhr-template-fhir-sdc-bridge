@@ -1,6 +1,6 @@
 # Prioritized backlog and milestone gates
 
-Work through the Milestone 10 assessment is authorized. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
+The [Milestone 11 review](../research/milestone11-review.md) records the engineering outcomes for IR-4 through IR-7, including retained refusals and open external decisions. See [current status](../../PROJECT_STATUS.md) and [verified limits](../specifications/support-matrix.md). The [optional Helsenorge profile](../tutorials/milestone9-helsenorge.md) covers local synthetic review. Production NHN contracts, terminology rights, bilingual review and authorized testing remain open. A release or live integration requires separate approval.
 
 | Priority / ID | Milestone | Deliverable and acceptance criteria | Dependencies |
 |---|---|---|---|
@@ -35,6 +35,17 @@ Work through the Milestone 10 assessment is authorized. See [current status](../
 | P0 PROD-1 | 10 | [Security](../security/engineering-assessment.md), [performance](../research/performance-assessment.md), [inventory](../security/dependency-assessment.md), [advisories](../security/advisory-scan.md) and local rebuilds measured. Remediation and independent review pending. | Supported feature matrix |
 | P0 PROD-2 | 10 | [Synthetic Docker prefill](../tutorials/runtime-assessment.md) uses SQLite, EHRbase SDK, HL7 and preview checks. [Clinical review packet](../clinical/review.md) prepared. Live CDR testing and qualified review pending. | DATA/SDC/WEB |
 | P0 PROD-3 | 10 | [Operational guide](../tutorials/operations.md) and [scoped assessment](../research/milestone10-readiness.md) available. Deployment and release blocked. | PROD-1/2 and owner approval |
+| P0 IR-4 | 11 | [Neutral authoring](../specifications/authoring-model.md) with explicit role, timing, units, constraints, separate view and typed condition, additive language contracts and independent editing | IR-1 |
+| P0 IR-5 | 11 | [Generate and re-read both review drafts](../research/authoring-validation.md). Confirm target identity, report every scoped loss and withhold unsafe pairs. | IR-4 |
+| P0 IR-6 | 11 | [Check scoped clinical definitions and samples](../specifications/clinical-model.md) with explicit absence, time, per-unit bounds and finite counts. [Three synthetic controls](../../validation/authoring/constraints.json) remain blocked by the original paired writers. | IR-5 |
+| P0 IR-6a | 11 | [Review bidirectional 0.3.0 mappings](../mappings/scoped-review.md) through independently supplied declarations. [Reproduce eight drafts](../research/scoped-validation.md), both independent transfers and refusal of absent relative details. | IR-6 |
+| P0 IR-6b | 11 | [Map an optional collection and Boolean child](../mappings/explicit-absence.md). [Reproduce the two family-history transfers](../research/absence-validation.md), explicit reason and collection markers, unchanged false values and original refusals. | IR-6a |
+| P0 IR-6c | 11 | [Transfer the full family-history COMPOSITION](../mappings/family-composition.md) and [validate the record and repeat limit](../research/composition-validation.md) against the OPT and linked response. | IR-6b |
+| P0 IR-6d | 11 | [Reproduce the SDK exception and FHIR warnings](../research/validation-diagnostics.md). Check the optional English narrative against the neutral sample in both directions, including a clinically misleading summary. | IR-6c |
+| P0 IR-6e | 11 | [Review family identity, absence alternatives and visible prose](../research/independent-family-review.md). Test an R4 narrative copy with two outstanding SDC requirements. | IR-6d |
+| P0 IR-6f | 11 | [Isolate two SDC 4.0.0 errors](../mappings/sdc-publication.md) and verify a supplied revision without changing identity or version. Both publisher declarations remain outstanding for the activity draft. | IR-6e |
+| P0 IR-6g | 11 | [Render exclusive family choices](../mappings/family-interview.md) and assess [independent records](../research/independent-records.md) and [repeated details and precision](../research/repeated-details.md). Engineering checks cover synthetic use. Clinical sign-off remains external. | IR-6f |
+| P1 IR-7 | 11 | [Define a reviewed migration procedure](../specifications/import-migration-review.md) from 0.1.0 evidence. Compare revision-specific references, constraints, behaviour and losses on international formats, synthetic Norwegian revisions and redacted national receipts. No automatic migration. | IR-6 |
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
 

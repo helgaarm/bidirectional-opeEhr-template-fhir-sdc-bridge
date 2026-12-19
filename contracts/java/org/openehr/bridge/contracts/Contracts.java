@@ -379,4 +379,312 @@ public final class Contracts {
         String presentation,
         String reconstruction
     ) {}
+
+    public record AuthorOccurrences(
+        int min,
+        Integer max
+    ) {}
+
+    public record AuthorLimit(
+        String value,
+        boolean inclusive
+    ) {}
+
+    public record AuthorUnit(
+        String symbol,
+        Integer precision,
+        AuthorLimit lower,
+        AuthorLimit upper
+    ) {}
+
+    public record AuthorTerm(
+        String system,
+        String version,
+        String code,
+        String status
+    ) {}
+
+    public record AuthorNode(
+        String id,
+        String parentId,
+        String kind,
+        String label,
+        String definition,
+        String subject,
+        String timing,
+        AuthorOccurrences occurs,
+        String valueType,
+        List<AuthorUnit> units,
+        List<AuthorTerm> terms
+    ) {}
+
+    public record AuthorItem(
+        String id,
+        String parentId,
+        String kind,
+        String label
+    ) {}
+
+    public record AuthorBinding(
+        String clinicalId,
+        String presentationId
+    ) {}
+
+    public record AuthorCondition(
+        String kind,
+        String sourceId,
+        String targetId,
+        boolean expected
+    ) {}
+
+    public record AuthoringModel(
+        String schemaVersion,
+        String id,
+        String version,
+        String status,
+        String language,
+        String title,
+        List<String> context,
+        List<AuthorNode> clinical,
+        List<AuthorItem> presentation,
+        List<AuthorBinding> bindings,
+        List<AuthorCondition> rules
+    ) {}
+
+    public record CareCode(
+        String system,
+        String version,
+        String code
+    ) {}
+
+    public record CareTimeRule(
+        String kind,
+        String precision,
+        String zone,
+        Boolean startInclusive,
+        Boolean endInclusive
+    ) {}
+
+    public record CareScope(
+        List<String> requires,
+        CareTimeRule effective,
+        CareTimeRule recorded,
+        Boolean withinParent
+    ) {}
+
+    public record CareAbsence(
+        boolean allowEmpty,
+        List<CareCode> reasons
+    ) {}
+
+    public record CareCollection(
+        boolean required,
+        AuthorOccurrences count
+    ) {}
+
+    public record CareCount(
+        int min,
+        int max
+    ) {}
+
+    public record CareUnit(
+        String system,
+        String version,
+        String code,
+        String symbol,
+        Integer precision,
+        AuthorLimit lower,
+        AuthorLimit upper,
+        String precisionMode
+    ) {}
+
+    public record CareNode(
+        String id,
+        String parentId,
+        String kind,
+        String label,
+        String definition,
+        String subject,
+        String timing,
+        AuthorOccurrences occurs,
+        String valueType,
+        List<CareUnit> units,
+        List<AuthorTerm> terms,
+        String scopeId,
+        CareScope scope,
+        CareCollection collection,
+        CareAbsence absence,
+        CareCount countRange
+    ) {}
+
+    public record ClinicalModel(
+        String schemaVersion,
+        String id,
+        String version,
+        String status,
+        String language,
+        String title,
+        List<String> context,
+        List<CareNode> clinical,
+        List<AuthorItem> presentation,
+        List<AuthorBinding> bindings,
+        List<AuthorCondition> rules
+    ) {}
+
+    public record CareTime(
+        String at,
+        String start,
+        String end
+    ) {}
+
+    public record CareContext(
+        String eventId,
+        String subjectId,
+        String subjectRole,
+        CareTime effective,
+        CareTime recorded,
+        String respondent,
+        String performer,
+        String encounter,
+        String protocol,
+        String state,
+        String provenance
+    ) {}
+
+    public record CareQuantity(
+        String system,
+        String version,
+        String code,
+        String magnitude
+    ) {}
+
+    public record CareOccurrence(
+        String id,
+        String clinicalId,
+        String parentId,
+        CareContext context,
+        Boolean collectionPresent,
+        Boolean booleanValue,
+        Integer countValue,
+        String textValue,
+        CareQuantity quantity,
+        CareCode absentReason,
+        Boolean empty
+    ) {}
+
+    public record ClinicalSample(
+        String schemaVersion,
+        String modelId,
+        String modelVersion,
+        String clinicalSha256,
+        List<CareOccurrence> occurrences
+    ) {}
+
+    public record ScopedUnitLimit(
+        String code,
+        Integer precision,
+        String precisionMode,
+        AuthorLimit lower,
+        AuthorLimit upper
+    ) {}
+
+    public record ScopedLink(
+        String key,
+        String id,
+        String definition,
+        String subject,
+        String timing,
+        String scopeId,
+        CareScope scope,
+        List<AuthorTerm> terms,
+        CareAbsence absence,
+        String label,
+        CareCollection collection,
+        List<CareUnit> units,
+        CareCount countRange,
+        Integer presentMin,
+        List<ScopedUnitLimit> unitLimits
+    ) {}
+
+    public record ScopedManifest(
+        String schemaVersion,
+        String policy,
+        String origin,
+        String format,
+        String layout,
+        String modelId,
+        String nativeSha256,
+        String clinicalSha256,
+        String definitionSha256,
+        List<String> context,
+        List<ScopedLink> links,
+        String version,
+        List<AuthorItem> presentation,
+        List<AuthorBinding> bindings,
+        List<AuthorCondition> rules,
+        List<String> itemOrder,
+        List<String> bindingOrder,
+        List<String> ruleOrder
+    ) {}
+
+    public record AbsenceMarker(
+        String id,
+        String key,
+        String state,
+        Integer reasonIndex
+    ) {}
+
+    public record AbsenceBranch(
+        String groupId,
+        String fieldId,
+        CareCollection collection,
+        AuthorOccurrences occurs,
+        CareAbsence absence,
+        List<AbsenceMarker> markers
+    ) {}
+
+    public record AbsenceManifest(
+        String schemaVersion,
+        String policy,
+        String modelId,
+        String clinicalSha256,
+        String definitionSha256,
+        List<String> context,
+        ScopedManifest structure,
+        AbsenceBranch branch
+    ) {}
+
+    public record AbsenceRow(
+        String id,
+        CareContext context
+    ) {}
+
+    public record AbsenceContext(
+        String schemaVersion,
+        String policy,
+        String format,
+        String manifestSha256,
+        String nativeSha256,
+        String sampleSha256,
+        List<AbsenceRow> rows
+    ) {}
+
+    public record AbsenceExecution(
+        String schemaVersion,
+        String policy,
+        String definitionSha256,
+        String sampleSha256,
+        String indexSubjectId,
+        String composerName,
+        String startTime,
+        String language,
+        String territory,
+        String categoryCode,
+        String category,
+        String settingCode,
+        String setting,
+        String rmVersion,
+        String subjectRole,
+        String encoding
+    ) {}
 }

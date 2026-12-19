@@ -65,7 +65,8 @@ public final class SdcExpressions {
 
         var q = request.path("questionnaire");
         fields(q, "resourceType", "id", "url", "version", "status", "extension", "item");
-        require(text(q, "resourceType").equals("Questionnaire") && text(q, "status").equals("draft")
+        require(!AbsenceBranch.reservedQuestionnaire(q)
+            && text(q, "resourceType").equals("Questionnaire") && text(q, "status").equals("draft")
             && text(q, "id").matches("[A-Za-z0-9.-]{1,64}")
             && text(q, "url").equals("https://example.org/fhir/Questionnaire/" + text(q, "id"))
             && text(q, "version").matches("(0|[1-9][0-9]{0,8})(\\.(0|[1-9][0-9]{0,8})){2}"),

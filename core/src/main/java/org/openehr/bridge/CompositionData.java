@@ -37,6 +37,15 @@ final class CompositionData {
 
     /** Shared with the FLAT adapter. Only a populated tree represents a completed instance. */
     static ObjectNode header(DataPlan plan, ObjectNode context) {
+        return header(new Header(plan.title(), plan.compositionId(), plan.templateId(),
+                plan.entryLabel(), plan.entryId(), plan.treeLabel(), plan.treeId()), context);
+    }
+
+    /** Names and identifiers supplied by the validated definition for either JSON profile. */
+    record Header(String title, String compositionId, String templateId, String entryLabel,
+                  String entryId, String treeLabel, String treeId) {}
+
+    static ObjectNode header(Header plan, ObjectNode context) {
         String version = text(context, "rmVersion");
         String language = text(context, "language");
         var composition = named("COMPOSITION", plan.title(), plan.compositionId());
@@ -66,7 +75,7 @@ final class CompositionData {
         return JsonIO.MAPPER.createObjectNode().put("_type", type);
     }
 
-    private static ObjectNode named(String type, String label, String nodeId) {
+    static ObjectNode named(String type, String label, String nodeId) {
         var node = typed(type);
         node.set("name", typed("DV_TEXT").put("value", label));
         return node.put("archetype_node_id", nodeId);

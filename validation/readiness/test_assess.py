@@ -22,8 +22,18 @@ class AssessmentTests(unittest.TestCase):
 
     def test_scope(self):
         record = assess.assessment()
+        self.assertEqual(record["asOf"], "2026-12-19")
         for flag in ("productionReady", "clinicalApproval", "releaseAuthorized", "distributionAuthorized"):
             self.assertIs(record[flag], False)
+        self.assertEqual(set(record["openRequirements"]), {
+            "qualified-independent-clinical-review", "secure-operating-environment",
+            "content-and-redistribution-rights", "ubuntu-image-security-recheck-before-distribution",
+            "ubuntu-unresolved-package-review",
+            "supported-deployment-and-capacity", "per-mapping-conformance-and-owner-approval",
+        })
+        for path in ("deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh",
+                     "validation/readiness/rights/image/thresholds.json"):
+            self.assertEqual(record["evidenceSha256"][path], assess.digest(assess.ROOT / path))
         self.assertEqual(set(record["baseAndSelectedProfiles"]), {"instances", "semantic", "workbench", "sdc"})
         service = record["optionalHelsenorge"]
         self.assertEqual(service["nhnAcceptance"], "unverified")
@@ -44,9 +54,41 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(review["status"], "redistribution-blocked")
         self.assertEqual(review["registryArchiveChecks"], {"maven": 87, "nuget": 9, "npm": 177, "pypi": 7})
         self.assertEqual(len(review["priorityFindings"]), 6)
-        self.assertEqual(review["syntheticImage"]["noticeSeverity"], {"High": 1, "Medium": 3})
+        image = review["syntheticImage"]
+        self.assertEqual(image["coverage"], "incomplete")
+        self.assertEqual(image["componentCount"], 245)
+        self.assertEqual(image["ubuntuPackages"], 145)
+        self.assertEqual(image["usnScope"], "binary-version-candidates-only")
+        self.assertEqual(image["usnFeedTimestamp"], "2026-12-18T09:42:21")
+        self.assertEqual(image["usnComparisons"], 344)
+        self.assertEqual(image["usnThresholdCoverage"], 83)
+        self.assertEqual(image["usnWithoutThreshold"], 62)
+        gaps = image["unresolvedUbuntuCoverage"]
+        self.assertEqual(gaps["cveUnlisted"] + gaps["cveExistenceOnly"], image["usnWithoutThreshold"])
+        self.assertEqual(gaps["nobleDecisions"], {"deferred": 4, "ignored": 2})
+        self.assertEqual(image["usnPackageCandidates"], 0)
+        self.assertEqual(image["usnCandidateComparisons"], 0)
+        self.assertEqual(image["noticeSeverity"], {})
         self.assertEqual(review["workbenchInputs"]["base"]["packages"], 13)
         self.assertEqual(review["workbenchInputs"]["formats"]["packages"], 96)
+
+    def test_regressed_versions_require_updates_and_cannot_be_hidden(self):
+        image = load("readiness/rights/image/evidence.json")
+        lock = json.loads((assess.ROOT / "deployment/noble.lock.json").read_bytes())["packages"]
+        for binary in image["installed"]:
+            if binary["package"] in lock:
+                binary["version"] = lock[binary["package"]]["from"]
+        raw = json.dumps(image).encode()
+        findings = assess.RIGHTS["NOTICES"]["review"](raw)
+        review = assess.RIGHTS["ubuntu_review"](raw, findings)
+        self.assertEqual(review["usnPackageCandidates"], 7)
+        self.assertEqual(review["usnCandidateComparisons"], 8)
+        self.assertEqual(review["noticeSeverity"], {"High": 1, "Medium": 5})
+        requirements = assess.open_requirements(review)
+        self.assertIn("ubuntu-image-security-recheck-before-distribution", requirements)
+        self.assertIn("ubuntu-image-security-updates", requirements)
+        with self.assertRaises(ValueError):
+            assess.RIGHTS["ubuntu_review"](raw, {**findings, "candidates": [], "noticeSeverity": {}})
 
     def test_runtime_inputs_cannot_disappear_or_change_scope(self):
         bom = load("readiness/supply/bridge.cdx.json")

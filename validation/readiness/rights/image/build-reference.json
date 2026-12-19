@@ -1,0 +1,87 @@
+{
+  "configFields": {
+    "config": "3a40471af18ea292bfefad1bd109521d30cdd0484e985813bfcc3964fff941f4",
+    "created": "61214762a3e95da788cd2ed94a7449993dd6f3f74c184115639e0697fd4b58dd",
+    "history": "f69d1bd114f2f18261d955caae540317903ec16f2c7a40d2a7c15c82e52e10db"
+  },
+  "configId": "d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a",
+  "diffIds": [
+    "855889d32447ce372fa8c98ee62f260af318983a1580b4470812cfb1e5a75124",
+    "912909b93e13f63b822a9d01e84266df6166f374d5abdad4fabb35b7e9c5c5a2",
+    "2e36c9beb4490ae9c5454c71f2e9a281387ed8063bde91d64ed5c4bfbf4dbde6",
+    "bdbe47404274dcabd3049dffc4b04bb29bfbfaeef3f1a89d1a9d26242e5cdf50",
+    "9c230e59676a18b7a536c7fb9d18aecc1aba1c1e99f2a2c70728296c1c940235",
+    "b5ea0b6dfd8392bab56d7f234a5c41407eda19261fd1921003cb1eea1b2935fc",
+    "79fb3479aae12c4f8c41ef1762b6b6ec1f58f3f47374faf847fbe7fbe795a5f1",
+    "57aa5f84856c9f40b90202baac30d62510a2708a983e8acb72da44df8d651d40"
+  ],
+  "exportManifests": [
+    "b91fb30e51070f89ede0eb7164bcdc7fd3f2ebaee1b5b5039553290f26d2d3f0"
+  ],
+  "filesystem": {
+    "count": 6737,
+    "dirTimes": "f2563a4d839ca0389ee60dce2a8bbcb21bcc7028bf1d3c09eea2f8cc5fce7cde",
+    "directories": "00ce3f6883d742afb67ff2d822019412fd9ac5ee88f6fae0151e2d51d3324ebf",
+    "extendedHeaders": "23e1901113918733236eac29cafbaadb5124ed4128e8b40d7413e325383160bb",
+    "fileTimes": "04f98e304c3324244eb37501a0c3f63036ef16222186202fd608505f13063e81",
+    "mtimeCounts": {
+      "beforeSnapshot": 5553,
+      "epoch": 1184
+    },
+    "nonDirectories": 5830,
+    "payload": "c858891b369bea73807c1c96863d49cc82a036b66e2248ee500863a46d7aa907",
+    "permissions": "b71dc611322b06f32ffd7469012afd3fc298e2d04a1b8093b7694dcb634f13d1"
+  },
+  "stages": {
+    "application": {
+      "count": 315,
+      "dirTimes": "69c2c69edb4ce71e51a79faaa693fc67cc83e772c3b9928e000603ac481082fe",
+      "directories": "97e872175c5bc4cb10d6016770978ce1f8c07c9f5a5773c26f09a5ef2f84f64c",
+      "extendedHeaders": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fileTimes": "d0b5e3d06252aef65f49e8ec8629dc8af7b7a9640e1d441de36e05dba6d0782c",
+      "mtimeCounts": {
+        "epoch": 315
+      },
+      "nonDirectories": 300,
+      "order": "3555ad574b0a7b4c3f2de970d5b0ca5d5e8ea67b8ad70a6be2edaec8194fbae4",
+      "payload": "6059b84deba004ccf2c8770c24e616eb4960f25984377edfdd60e041bcef8268",
+      "permissions": "429a48a409c52e673481ed2d3f89b51fc6b0df89f30fb6eb996a72fffc1df99e"
+    },
+    "updates": {
+      "count": 894,
+      "dirTimes": "265094b061de7722db3dd31a50a0a880794c6cb96b21971db9df4d1bd3d4581a",
+      "directories": "ce7a5ba9af1dd843a0a3e896f8db0b01fbeed359068606d06a0af7cac494836a",
+      "extendedHeaders": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fileTimes": "7c235ed717e2bc2c946584cdf2ec98c0ca03a57e8aa8b37a3854236e9edd9ab9",
+      "mtimeCounts": {
+        "beforeSnapshot": 24,
+        "epoch": 870
+      },
+      "nonDirectories": 745,
+      "order": "3e48dc366baa2bdbcf835c89fdf197619c23d1e1104d52a92aa15a88a97a4907",
+      "payload": "af92ebdc7a33879aa5ac5099d168795d2aa3587a77c6010d418840b7acec640f",
+      "permissions": "97f26d31c369647c3cf3e75c4937e5ed09cc0053d00ec9cf2828f8ddc3c1a3b4"
+    },
+    "workdir": {
+      "count": 1,
+      "dirTimes": "b0e3c917ad5c5bf82a18df6cf3433e96d14cc0865c715f5a15f3eaa3e2ce521b",
+      "directories": "1759f711afec7faed9bd906f0cccf261b55a655b2f0d6ce4efd9730be9a40444",
+      "extendedHeaders": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fileTimes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "mtimeCounts": {
+        "epoch": 1
+      },
+      "nonDirectories": 0,
+      "order": "e4ec08bbc0b73c79ef568f57e9d1026483099a298455b34a7ef0b0971e322a7a",
+      "payload": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "permissions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "updateGroups": {
+    "libraries": "95fafa64b93c0442e73398a8cacc25086e126fb0f3767c25816c4a0f800f681a",
+    "node": "a904387ddfc5fd36964c679617b81c61826273d691a6141b8c93ee739a063fee",
+    "other": "b789e16304f6083d54be5d8ec8b67af0ba2ba26cfa4563e77757beb6c895b429",
+    "packages": "8b65609f2ad7fac1ab508b2b36e33e6ca58e1660ab4024729c747ba2f66df8fb",
+    "system": "48ff0c9ec660a3b65a05fb46a77ab72b3f3660389c820bcc4d9f33feb76c550d"
+  }
+}

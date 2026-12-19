@@ -36,6 +36,14 @@ public final class WorkbenchTests {
         refuse(choices.put("release", "4.0.1"), "INVALID_QUESTIONNAIRE");
         semantic();
         expressions();
+        var family = command("family", "examples/family-interview/choices.json");
+        var review = success(family);
+        check(review.target.isEmpty() && review.explanation.isEmpty(), "no standalone target");
+        check(review.result.at("/report/bidirectionalReplay").asBoolean()
+                && review.result.at("/response/status").asText().equals("in-progress"), "verified synthetic pair");
+        refuse(family.deepCopy().put("model", "replacement"), INVALID);
+        refuse(family.deepCopy().put("source", "x".repeat(FamilyInterview.MAX_BYTES + 1)), "INPUT_LIMIT");
+        refuse(family.put("source", "{\"personal\":\"synthetic-secret\"}"), "INTERVIEW_REQUEST");
         refusals();
         System.out.println("Workbench worker checks passed: " + checks);
     }

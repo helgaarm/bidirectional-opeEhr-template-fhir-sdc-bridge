@@ -2,6 +2,42 @@
 
 This Milestone 0 proposal describes the long-term target. See [current status](../../PROJECT_STATUS.md), [forward projection](../adr/0006-guarded-web-template-r4-projection.md), [reverse architecture](../adr/0007-reverse-draft-boundary.md), [versioned readers](../adr/0008-expanded-formats.md), [clinical instance conversion](../adr/0009-clinical-data.md), [local SDC workflows](../adr/0010-sdc-runtime.md), [semantic review](../adr/0011-semantic-review.md), [the loopback workbench](../adr/0012-local-workbench.md) and [the optional Helsenorge profile](../adr/0013-helsenorge-review.md) for the experimental implementation through Milestone 9.
 
+The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts independently authored clinical definitions, an optional view and explicit bindings. The [implementation guide](../specifications/authoring-model.md) distinguishes this entry point from existing source adapters and lists the paired projection limits.
+
+[Scoped clinical definitions](../adr/0019-scoped-clinical-model.md) add a second, target-independent validation path. The [0.3.0 checker](../specifications/clinical-model.md) follows explicit clinical parent occurrences and event scopes. The 0.2.0 draft adapters refuse these contracts.
+
+[ADR 0020](../adr/0020-scoped-mappings.md) adds opt-in [bidirectional review](../mappings/scoped-review.md). Native readers consume a draft independently. A pinned manifest supplies the extra clinical declarations. Transfers traverse the validated 0.3.0 definition and re-read the output before returning it. [Independent validation](../research/scoped-validation.md) runs outside the conversion engine.
+
+[ADR 0021](../adr/0021-explicit-absence.md) adds an opt-in [explicit absence mapping](../mappings/explicit-absence.md) for one optional details collection and a Boolean child. Technical alternatives carry absence decisions inside each repeat. A separate occurrence context retains identity, time and provenance. Native data and both kinds of evidence must agree before either direction returns a result.
+
+[ADR 0022](../adr/0022-family-history-composition.md) extends review to [complete historical evaluations](../mappings/family-composition.md) in a synthetic COMPOSITION. The execution adapter checks the supplied header against the neutral model, sample and owning subject. Independent SDK, direct OPT and linked response checks stay outside the conversion library.
+
+[ADR 0023](../adr/0023-family-validation-diagnostics.md) adds an opt-in response summary after clinical sample validation. The reverse path compares a fresh summary with the incoming text. Terminology fragments and the SDK exception probe stay in the [offline validation harness](../research/validation-diagnostics.md).
+
+[ADR 0024](../adr/0024-independent-family-review.md) checks the same native bytes with different subject and event assignments. A separate R4 adapter offers one draft narrative on a copy. Independent checks compare both versions through the neutral model and verify visible paragraphs in a browser.
+
+[ADR 0025](../adr/0025-sdc-publication-evidence.md) separates publication metadata from the neutral clinical model. The independent item check creates no publication identity. A [read-only review](../mappings/sdc-publication.md) checks two regular SDC profile requirements on the original or a separately pinned revision. Publication still requires independent evidence.
+
+[ADR 0026](../adr/0026-family-interview.md) adds a synthetic interview around the existing neutral model. A reader cannot infer the exclusive alternatives from repeated native Boolean items alone. The [editor](../mappings/family-interview.md) preserves the submitted order and verifies the returned evidence before enabling download.
+
+```mermaid
+flowchart LR
+  Editor[Exclusive choices] -->|Closed request| Review[Family interview]
+  CLI[Local CLI] -->|Same request| Review
+  Pins[Fixed model and execution header] --> Review
+  Review --> Pair[ClinicalModel and ClinicalSample 0.3.0]
+  Pair <--> R4[Questionnaire and in-progress response]
+  Pair <--> RM[OPT and full COMPOSITION]
+  R4 --> Check{Both transfers reproduce evidence?}
+  RM --> Check
+  Check -->|Yes| ReviewFile[Local review bundle]
+  Check -->|No| Stop[Refuse without data]
+  ReviewFile --> Compare[Independent expectations and validators]
+  Upload[Imported marked Questionnaire] --> Inspect[Inspection only]
+```
+
+The [import review procedure](../specifications/import-migration-review.md) separates 0.1.0 reader evidence, independently reviewed 0.3.0 declarations and future migration decisions.
+
 ## Design boundary
 
 openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.

@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 from urllib.parse import unquote
 
@@ -162,6 +163,17 @@ def dependency_counts(osv, severity, bom):
             "advisoriesByScope": {k: len(active.get(k, ())) for k in sorted(osv["entries"]) if k != "baseline"}}
 
 
+def open_requirements(image):
+    requirements = ["qualified-independent-clinical-review", "secure-operating-environment",
+                    "content-and-redistribution-rights", "ubuntu-image-security-recheck-before-distribution",
+                    "supported-deployment-and-capacity", "per-mapping-conformance-and-owner-approval"]
+    if image["usnPackageCandidates"]:
+        requirements.append("ubuntu-image-security-updates")
+    if image.get("unresolvedUbuntuCoverage", {}).get("packages"):
+        requirements.append("ubuntu-unresolved-package-review")
+    return requirements
+
+
 def assessment():
     hashes = {}
 
@@ -188,12 +200,63 @@ def assessment():
                  "validation/instances/openehr/runtime.tsv", "validation/readiness/advisories/baseline.json",
                  "validation/readiness/advisories/scan.py", "web/server/test_server.py",
                  "scripts/formats.py", "web/server/serve.py", "web/server/examples.json",
+                 "validation/authoring/verify.py", "validation/authoring/validate.py",
+                 "validation/authoring/readback.py", "validation/authoring/evidence.json",
+                 "validation/authoring/standards.json", "examples/authoring/clinical-only.json",
+                 "examples/authoring/symptom-history.json", "examples/authoring/episode-review.json",
+                 "examples/authoring/paired-measurements.json",
+                 "scripts/clinical-schemas.py", "validation/authoring/test_constraints.py",
+                 "validation/authoring/constraints.json",
+                 "scripts/scoped-schema.py", "validation/authoring/verify_scoped.py",
+                 "validation/authoring/validate_scoped.py", "validation/authoring/test_validate_scoped.py",
+                 "validation/authoring/scoped-evidence.json", "validation/authoring/scoped-standards.json",
+                 "validation/authoring/UcumProbe.java", "validation/authoring/validate_scoped_terms.py",
+                 "validation/authoring/test_validate_scoped_terms.py", "validation/authoring/scoped-terms.json",
+                 "examples/scoped-inputs/independent.opt", "examples/scoped-inputs/independent.json",
+                 "examples/scoped-manifests/independent-opt.json", "examples/scoped-manifests/independent-sdc.json",
+                 "examples/clinical-models/activity-window.json", "examples/clinical-samples/activity-window.json",
+                 "examples/clinical-models/paired-measurements.json", "examples/clinical-samples/paired-measurements.json",
+                 "examples/clinical-models/episode-review.json", "examples/clinical-samples/episode-review.json",
+                 "examples/clinical-models/family-history.json", "examples/clinical-samples/family-history.json",
+                 "scripts/absence-schemas.py", "validation/authoring/verify_absence.py",
+                 "validation/authoring/validate_absence.py", "validation/authoring/test_validate_absence.py",
+                 "validation/authoring/absence-evidence.json", "validation/authoring/absence-standards.json",
+                 "examples/absence-manifests/sdc.json", "examples/absence-manifests/opt.json",
+                 "examples/absence-contexts/sdc.json", "examples/absence-contexts/opt.json",
+                 "examples/absence-execution/family-history.json", "examples/absence-contexts/composition.json",
+                 "schemas/absence-execution.schema.json", "validation/authoring/verify_composition.py",
+                 "validation/authoring/validate_composition.py", "validation/authoring/test_validate_composition.py",
+                 "validation/authoring/composition-evidence.json", "validation/authoring/composition-standards.json",
+                 "validation/authoring/validate_family_repeats.py", "validation/authoring/family-repeats.json",
+                 "validation/authoring/DvTextProbe.java", "validation/authoring/validate_dv_text.py",
+                 "validation/authoring/test_validate_dv_text.py", "validation/authoring/dv-text-evidence.json",
+                 "validation/authoring/verify_narrative.py", "validation/authoring/validate_narrative.py",
+                 "validation/authoring/test_validate_narrative.py", "validation/authoring/narrative-standards.json",
+                 "validation/authoring/family_fixtures.py", "validation/authoring/review_family.py",
+                 "validation/authoring/family-review.json", "validation/authoring/test_independent_review.py",
+                 "validation/authoring/validate_activity.py", "validation/authoring/activity-narrative.json",
+                 "validation/authoring/validate_publication.py", "validation/authoring/publication-standards.json",
+                 "validation/authoring/test_validate_publication.py", "validation/authoring/verify_publisher.py",
+                 "validation/authoring/publisher-evidence.json",
+                 "examples/family-interview/choices.json", "validation/authoring/verify_interview.py",
+                 "validation/authoring/test_interview.py", "validation/authoring/interview-evidence.json",
+                 "validation/authoring/InterviewMatrix.java", "validation/authoring/interview_matrix.mjs",
+                 "validation/authoring/verify_independent_records.py", "validation/authoring/test_independent_records.py",
+                 "validation/authoring/independent-records.json", "validation/authoring/verify_repeated_details.py",
+                 "validation/authoring/repeated-details.json", "validation/authoring/verify_migration.py",
+                 "validation/authoring/migration-review.json", "validation/authoring/test_migration.py",
+                 "validation/authoring/review_rendered.mjs", "validation/authoring/rendered-review.json",
                  "validation/norway/sources.json", "validation/norway/validation.json",
                  "validation/norway/review.json", "validation/norway/review_items.py",
                  "validation/norway/verify_review.py", "validation/norway/verify_templates.py",
                  "validation/norway/package-evidence.json", "validation/norway/verify_package.py",
                  "validation/norway/chemistry.py", "validation/norway/chemistry_oet.py",
                  "validation/norway/owner_context.py", "validation/norway/r4_review.py",
+                 "validation/norway/context-evidence.json", "validation/norway/verify_context.py",
+                 "validation/norway/context_action.py", "validation/norway/context_authoring.py",
+                 "validation/norway/context_bindings.py", "validation/norway/context_inventory.py",
+                 "validation/norway/context_display.py", "validation/norway/context_rights.py",
+                 "validation/norway/context_page.py", "validation/norway/check_pages.mjs",
                  "validation/norway/package_validator.py", "scripts/validate-questionnaires.py",
                  "validation/norway/acquire.py", "validation/norway/ckm.py", "validation/norway/terms.py",
                  "validation/norway/verify_archie.py", "validation/norway/ArchieAudit.java",
@@ -206,7 +269,9 @@ def assessment():
                  "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
                  "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
                  "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",
-                 "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py"):
+                 "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py",
+                 "deployment/noble.py", "deployment/noble.lock.json", "deployment/install-noble.sh",
+                 "deployment/reproducible.py"):
         hashes[path] = digest(ROOT / path)
     per_case = len(measure["collectionsByJvm"]) * measure["samplesPerCasePerJvm"]
     require(per_case > 0 and len(measure["cases"]) == 7 and
@@ -233,19 +298,17 @@ def assessment():
                for name in ("instances", "workbench", "sdc", "semantic")}
     hn = {"sdf": fhir(read("helsenorge/fhir/evidence.json")),
           "editor": fhir(read("helsenorge/fhir/authoring-evidence.json"))}
+    distribution = RIGHTS["reconcile"](evidence)
     return {
-        "schemaVersion": 1, "asOf": "2026-12-18", "scope": "synthetic-offline-engineering",
+        "schemaVersion": 1, "asOf": "2026-12-19", "scope": "synthetic-offline-engineering",
         "selectedSourceSha256": source_digest(),
         "productionReady": False, "clinicalApproval": False, "releaseAuthorized": False,
-        "distributionAuthorized": False, "distributionReview": RIGHTS["reconcile"](evidence),
+        "distributionAuthorized": False, "distributionReview": distribution,
         "clinicalReview": {"status": "independent-review-required", "inputScenarios": len(packet["scenarios"]),
                            "counterexamples": [
             "event-after-authorship", "historical-time-in-separate-provenance",
             "current-use-and-retained-names", "conflicting-history-context"]},
-        "openRequirements": ["qualified-independent-clinical-review", "secure-operating-environment",
-                             "content-and-redistribution-rights", "ubuntu-image-security-updates",
-                             "supported-deployment-and-capacity",
-                             "per-mapping-conformance-and-owner-approval"],
+        "openRequirements": open_requirements(distribution["syntheticImage"]),
         "modelTrips": [{k: m[k] for k in ("case", "direction", "sourceNodes", "aligned", "added", "dropped",
                                           "byteEqual", "semanticEquivalence")} for m in models],
         "instanceTrips": instances(read("instances/roundtrip.json"), sdk),
@@ -274,7 +337,7 @@ def main():
             return 0 if args.check else 2
         sys.stdout.buffer.write(data)
         return 0
-    except (OSError, KeyError, TypeError, ValueError, IndexError):
+    except (OSError, KeyError, TypeError, ValueError, IndexError, subprocess.SubprocessError):
         sys.exit("Evidence missing, changed or inconsistent. Review it before refreshing the record.")
 
 

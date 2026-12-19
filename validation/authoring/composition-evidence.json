@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-18",
+  "scope": "synthetic-family-history",
+  "policy": "absence-record/1.0.0",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "sourceSha256": "180c7ca905421852733193033d193c9e58ed023f42f72be31e8601750e2f33d4",
+  "sampleSha256": "1c00e5932bd3ca43355d736b4757b39982b62140e577b6b8584cb3b3bd3e82f0",
+  "executionSha256": "bc98367f6d128f9b66b2216f800a67227bcf5cb57357be6877d38ea5c040736f",
+  "absenceEvidenceSha256": "c566d09725fb4d6052bd0dbd723421314b382d2a461533e64983a88d42e07022",
+  "compositionSha256": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+  "contextSha256": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+  "occurrences": 5,
+  "sameItemTree": true,
+  "transfers": {
+    "sdc": {
+      "target": "opt",
+      "sameDefinition": true,
+      "sameSample": true,
+      "sameTargetBytes": [
+        "definition",
+        "manifest",
+        "data",
+        "context"
+      ],
+      "transferSha256": "d0eb778b4c4b2ce95169efa01426d2d2f5ff8bdc1dfe07ed7e4ac0cc6f03d06b"
+    },
+    "opt": {
+      "target": "sdc",
+      "sameDefinition": true,
+      "sameSample": true,
+      "sameTargetBytes": [
+        "definition",
+        "manifest",
+        "data",
+        "context"
+      ],
+      "transferSha256": "f948bfe32c1124dff40e7e8288e6921e8f280b57abca4d497c4cd7441be83d11"
+    }
+  },
+  "refusals": {
+    "sdcStrict": "STRICT_REQUIRES_NATIVE",
+    "optStrict": "STRICT_REQUIRES_NATIVE",
+    "missingExecution": "EXECUTION_LOCK",
+    "missingComposer": "EXECUTION_SCHEMA",
+    "invalidTime": "EXECUTION_SCHEMA",
+    "wrongSubject": "RECORD_SUBJECT",
+    "wrongSample": "EXECUTION_BINDING",
+    "wrongExecutionPin": "EXECUTION_LOCK",
+    "wrongReasonVersion": "UNKNOWN_ABSENCE_REASON",
+    "wrongQuestionnaireVersion": "QR_HEADER",
+    "changedComposer": "ABSENCE_COMPOSITION_HEADER",
+    "changedStartTime": "ABSENCE_COMPOSITION_HEADER",
+    "wrongTemplate": "ABSENCE_COMPOSITION_HEADER",
+    "falseMarker": "MARKER_MUST_BE_TRUE",
+    "extraMarker": "ALTERNATIVE_COUNT",
+    "swappedRelatives": "EXPECTED_SCOPE_CONTEXT",
+    "swappedWithRows": "SAMPLE_LOCK"
+  },
+  "sdkControlRefusals": {
+    "wrong-template-id": "ABSENCE_COMPOSITION_HEADER",
+    "wrong-entry-archetype": "ABSENCE_COMPOSITION_HEADER",
+    "wrong-rm-version": "ABSENCE_COMPOSITION_HEADER",
+    "wrong-subject": "ABSENCE_COMPOSITION_HEADER",
+    "wrong-time": "ABSENCE_COMPOSITION_HEADER",
+    "missing-composer": "ABSENCE_COMPOSITION_HEADER",
+    "duplicate-entry": "ABSENCE_COMPOSITION_HEADER",
+    "wrong-value-type": "ABSENCE_COMPOSITION_BOOLEAN",
+    "string-boolean": "ABSENCE_COMPOSITION_BOOLEAN",
+    "changed-personal": "SAMPLE_LOCK",
+    "missing-personal": "OCCURRENCE_LOCK",
+    "duplicate-personal": "OCCURRENCE_LOCK",
+    "swapped": "EXPECTED_SCOPE_CONTEXT",
+    "two-markers": "ALTERNATIVE_COUNT",
+    "missing-marker": "ABSENCE_COMPOSITION_ITEM",
+    "missing-marker-value": "ABSENCE_COMPOSITION_ITEM",
+    "false-marker": "MARKER_MUST_BE_TRUE",
+    "unknown-child": "ABSENCE_COMPOSITION_NODE"
+  }
+}

@@ -101,6 +101,28 @@ test("upload an independent form, select R4 explicitly, inspect and export its e
   if (!formats) await expect(button(page, "Run round trip")).toBeDisabled()
 })
 
+test("edited absence markers block the generic preview even after the canonical changes", async ({ page }) => {
+  const source = { resourceType: "Questionnaire", status: "draft", language: "en", title: "Edited interview",
+    url: "https://example.org/edited", item: [
+      { type: "boolean", linkId: "own", text: "Prior symptom" },
+      { type: "group", linkId: "relative", text: "Relative", repeats: true, item: [
+        { type: "boolean", linkId: "bridge-absent", text: "Changed label" }] }] }
+  await button(page, "Import").click()
+  await page.getByLabel("Model file").setInputFiles({ name: "edited.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(source)) })
+  await page.getByLabel("Source FHIR release").selectOption("4.0.1")
+  await button(page, "Convert").click()
+  await expect(page.getByRole("dialog")).toHaveCount(0, ready)
+  await button(page, "Form preview").click()
+  const preview = page.getByRole("region", { name: "Questionnaire preview" })
+  await expect(preview).toContainText("Absence choices require a verified mapping")
+  await expect(preview.getByRole("radio")).toHaveCount(0)
+  await expect(button(page, "Download response")).toBeDisabled()
+  await button(page, "Family history").click()
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0)
+  await expect(button(page, "Download review")).toBeDisabled()
+})
+
 test("duplicate JSON, oversized files and local refusal cannot replace the previous workspace", async ({ page }) => {
   const requests: string[] = []
   page.on("request", r => requests.push(r.url()))

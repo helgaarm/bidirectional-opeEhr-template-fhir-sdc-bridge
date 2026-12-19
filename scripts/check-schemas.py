@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Draft 2020-12 checks on the fixed synthetic Milestone 1 examples."""
+"""Offline Draft 2020-12 checks on synthetic canonical definitions and review records."""
 
 from copy import deepcopy
 import hashlib
@@ -16,7 +16,9 @@ REGISTRY = EXAMPLES / "registry/draft.json"
 MODELS = ("boolean", "temperature", "questionnaire")
 REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
-CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report")
+CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model",
+             "clinical-model", "clinical-sample", "scoped-manifest", "absence-manifest", "absence-context",
+             "absence-execution")
 
 
 def load(path):
@@ -62,6 +64,84 @@ class SchemaTests(unittest.TestCase):
             Draft202012Validator.check_schema(schema)
             # An empty registry has no external retrieval callback.
             cls.validators[name] = Draft202012Validator(schema, registry=Registry())
+
+    def test_absence_evidence(self):
+        shape = self.validators["absence-manifest"]
+        context = self.validators["absence-context"]
+        for fmt in ("opt", "sdc"):
+            with self.subTest(format=fmt):
+                path = EXAMPLES / f"absence-manifests/{fmt}.json"
+                manifest = load(path)
+                side = load(EXAMPLES / f"absence-contexts/{fmt}.json")
+                shape.validate(manifest)
+                context.validate(side)
+                self.validators["scoped-manifest"].validate(manifest["structure"])
+                self.assertEqual(side["manifestSha256"], digest(path))
+                self.assertEqual(side["format"], manifest["structure"]["format"])
+                for key in ("booleanValue", "absentReason", "collectionPresent", "empty", "parentId", "clinicalId"):
+                    altered = deepcopy(side)
+                    altered["rows"][0][key] = True
+                    self.assertFalse(context.is_valid(altered))
+                for index, change in ((0, 0), (1, -1), (1, 16)):
+                    altered = deepcopy(manifest)
+                    altered["branch"]["markers"][index]["reasonIndex"] = change
+                    self.assertFalse(shape.is_valid(altered))
+                del manifest["branch"]["markers"][1]["reasonIndex"]
+                self.assertFalse(shape.is_valid(manifest))
+
+    def test_absence_execution_evidence(self):
+        execution = load(EXAMPLES / "absence-execution/family-history.json")
+        self.validators["absence-execution"].validate(execution)
+        for fmt in ("opt", "sdc"):
+            with self.subTest(format=fmt):
+                manifest = load(EXAMPLES / f"absence-manifests/{fmt}.json")
+                context = load(EXAMPLES / f"absence-contexts/{fmt}.json")
+                self.assertEqual(execution["definitionSha256"], manifest["definitionSha256"])
+                self.assertEqual(execution["sampleSha256"], context["sampleSha256"])
+                patients = [row["context"]["subjectId"] for row in context["rows"]
+                            if row.get("context", {}).get("subjectRole") == "patient"]
+                self.assertEqual(patients, [execution["indexSubjectId"]])
+                self.assertFalse(self.validators["absence-context"].is_valid(execution))
+                self.assertFalse(self.validators["absence-execution"].is_valid(context))
+
+    def test_absence_execution_boundaries(self):
+        execution = load(EXAMPLES / "absence-execution/family-history.json")
+        contract = self.validators["absence-execution"]
+        for key in execution:
+            with self.subTest(missing=key):
+                self.assertFalse(contract.is_valid({k: v for k, v in execution.items() if k != key}))
+        self.rejects("absence-execution", execution, [
+            ("/schemaVersion", "0.1.0"), ("/policy", "absence-sample/1.0.0"),
+            ("/definitionSha256", "A" * 64), ("/sampleSha256", "0" * 63),
+            ("/indexSubjectId", "Patient/index"), ("/indexSubjectId", "i" * 49),
+            ("/composerName", "Recorder"), ("/composerName", "Synthetic "),
+            ("/composerName", "Synthetic " + "x" * 81), ("/composerName", "Synthetic recorder\n"),
+            ("/language", "nb"), ("/territory", "GB"), ("/rmVersion", "1.0.4"),
+            ("/encoding", "UTF-16"), ("/subjectRole", "PARTY_RELATED"),
+            ("/category", "persistent"), ("/categoryCode", "431"),
+            ("/setting", "primary care"), ("/settingCode", "228"),
+            ("/subject", "Patient/synthetic-1"), ("/authored", execution["startTime"]),
+            ("/status", "completed"), ("/booleanValue", False), ("/rows", []),
+            ("/startTime", "2026-02-29T12:00:00Z"), ("/startTime", "2026-04-31T12:00:00Z"),
+            ("/startTime", "2026-01-01T12:00:00"), ("/startTime", "2026-01-01T12:00:00.1Z"),
+            ("/startTime", "2026-01-01T12:00:00-00:00"), ("/startTime", "2026-01-01T12:00:00+14:01"),
+        ])
+        for offset in ("Z", "+14:00", "-14:00"):
+            contract.validate({**execution, "indexSubjectId": "i" * 48, "composerName": "Synthetic " + "x" * 80,
+                               "startTime": "2000-02-29T23:59:59" + offset})
+
+    def test_scoped_mapping_contracts(self):
+        contract = self.validators["scoped-manifest"]
+        for fmt, suffix in (("opt", "opt"), ("sdc", "json")):
+            with self.subTest(fmt=fmt):
+                record = load(EXAMPLES / "scoped-manifests" / f"independent-{fmt}.json")
+                contract.validate(record)
+                self.assertEqual(record["nativeSha256"], digest(EXAMPLES / "scoped-inputs" / f"independent.{suffix}"))
+                for extra in ({"origin": "projection"}, {"model": {}}, {"nativeSha256": "0" * 65},
+                              {"policy": "scoped-review/2.0.0"}, {"links": []}, {"format": "r5"}):
+                    self.assertFalse(contract.is_valid({**record, **extra}))
+                record["links"][0]["valueType"] = "boolean"
+                self.assertFalse(contract.is_valid(record))
 
     def test_examples_and_local_evidence(self):
         registry = load(REGISTRY)
@@ -129,6 +209,52 @@ class SchemaTests(unittest.TestCase):
             ("/clinical/nodes/4/semantics/terms/0/scope", "system"),
             ("/clinical/nodes/4/semantics/terms/0/status", "verified"),
             ("/form/items/0/answerType", "quantity"),
+        ])
+
+    def test_authoring_shapes(self):
+        validator = self.validators["authoring-model"]
+        for name in ("symptom-history", "episode-review", "paired-measurements", "clinical-only"):
+            model = load(EXAMPLES / f"authoring/{name}.json")
+            validator.validate(model)
+            self.assertFalse(self.validators["canonical-model"].is_valid(model))
+        self.rejects("authoring-model", load(EXAMPLES / "authoring/episode-review.json"), [
+            ("/schemaVersion", "0.1.0"), ("/clinical/1/rmClass", "ELEMENT"),
+            ("/clinical/1/occurs/min", -1), ("/clinical/1/occurs/max", False),
+            ("/clinical/1/valueType", "quantity"), ("/presentation/1/linkId", "rest"),
+            ("/rules/0/expected", "false"), ("/rules/0/kind", "execute"),
+            ("/bindings/0/approved", True), ("/status", "active"),
+        ])
+
+    def test_scoped_definitions_and_synthetic_samples(self):
+        definition = self.validators["clinical-model"]
+        sample = self.validators["clinical-sample"]
+        for name in ("family-history", "episode-review", "paired-measurements"):
+            with self.subTest(name=name):
+                m = load(EXAMPLES / f"clinical-models/{name}.json")
+                s = load(EXAMPLES / f"clinical-samples/{name}.json")
+                definition.validate(m)
+                sample.validate(s)
+                self.assertEqual((m["id"], m["version"]), (s["modelId"], s["modelVersion"]))
+                self.assertFalse(self.validators["authoring-model"].is_valid(m))
+                self.assertFalse(definition.is_valid(s))
+                self.assertFalse(sample.is_valid(m))
+        self.assertFalse(definition.is_valid(load(EXAMPLES / "authoring/paired-measurements.json")))
+        self.rejects("clinical-model", load(EXAMPLES / "clinical-models/paired-measurements.json"), [
+            ("/schemaVersion", "0.2.0"), ("/clinical/0/scope/effective/zone", "guess"),
+            ("/clinical/0/scope/requires", ["state", "state"]), ("/clinical/1/scopeId", "x\n"),
+            ("/clinical/1/absence/reasons", []), ("/clinical/1/absence/allowEmpty", 0),
+            ("/clinical/1/units/0/precisionMode", "round"), ("/clinical/1/subject", "unspecified"),
+            ("/clinical/1/units/0/upper/value", "1,75"), ("/clinical/1/units/0/version", ""),
+        ])
+        self.rejects("clinical-sample", load(EXAMPLES / "clinical-samples/paired-measurements.json"), [
+            ("/clinicalSha256", "a"*63), ("/occurrences/0/context/effective/authored", "2024"),
+            ("/occurrences/1/quantity/magnitude", 1), ("/occurrences/1/quantity/magnitude", "1e3"),
+            ("/occurrences/3/quantity/magnitude", "72,5"), ("/occurrences/5/empty", False),
+            ("/occurrences/5/absentReason/code", None), ("/occurrences/5/default", False),
+        ])
+        self.rejects("clinical-sample", load(EXAMPLES / "clinical-samples/episode-review.json"), [
+            ("/occurrences/1/booleanValue", None), ("/occurrences/2/countValue", 2**31),
+            ("/occurrences/1/booleanValue", "false"), ("/occurrences/3/empty", 1),
         ])
 
     def test_invalid_registry_shapes(self):

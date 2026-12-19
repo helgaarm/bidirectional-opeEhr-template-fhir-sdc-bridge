@@ -1,6 +1,30 @@
 # Changelog
 
+## Unreleased — Milestone 11
+
+Updated seven Ubuntu packages in the [synthetic container](docs/security/image-inventory.md) using a signed, dated snapshot. Added offline verification of the full installed package list and all 344 reviewed Ubuntu version comparisons. The earlier vulnerable versions still trigger all six notices in regression tests.
+
+Added [exclusive family-history choices](docs/mappings/family-interview.md) to the local workbench, Java library and CLI. Review and download require explicit selections and a successful replay in both directions. The generic preview, expression engine and reverse projection reject marked forms. Added [independent record checks](docs/research/independent-records.md), [repeated measurement controls](docs/research/repeated-details.md) and a [review procedure for legacy imports](docs/specifications/import-migration-review.md). Clinical authority and publisher evidence remain outstanding.
+
+Added [read-only SDC declaration checks](docs/mappings/sdc-publication.md). `scoped check-sdc` identifies the missing URL and version algorithm separately. `scoped compare-sdc` checks independently pinned files and refuses other changes. The activity interview remains blocked. Independent import now compares items without generating a temporary canonical or comparison rule.
+
+Added [independent family-history checks](docs/research/independent-family-review.md) for repeated identities, events and explicit absence. Corrected the respondent in the review guide. Added `scoped narrate` and `scoped extract-narrative` for a separate review copy of one English activity draft. Verified its text and three response summaries in Chromium. The original draft keeps its warning and both versions still fail two SDC requirements.
+
+Added a [ten-case SDK investigation and paired FHIR warning controls](docs/research/validation-diagnostics.md). The [opt-in family-history narrative](docs/mappings/family-composition.md#check-a-narrated-response) is checked in both directions. The original transfers, warnings and 18 altered records remain reproducible. A [separate scoped check](docs/research/validation-diagnostics.md#check-the-earlier-scoped-forms-separately) covers the exact UCUM 2.2 pair and four refusals.
+
+Added [full COMPOSITION review](docs/mappings/family-composition.md) for the historical family interview. The new execution contract binds explicit header values to the reviewed patient, model and sample. The [offline checks](docs/research/composition-validation.md) validate three complete records and their linked responses. All 18 adverse changes were refused, including 11 that passed the SDK. The template remains a draft and clinical use is blocked.
+
+Added [explicit absence review](docs/mappings/explicit-absence.md) for one optional details collection and a Boolean child. Transfer a pinned Questionnaire and in-progress response to an OPT draft and ITEM_TREE fragment, or return through the neutral model. The [original example and seven-state controls](docs/research/absence-validation.md) keep false, absence, explicit empty and versioned reasons separate. Strict mode and the original writer refusals remain in effect.
+
+Added [bidirectional definition review](docs/mappings/scoped-review.md) between ClinicalModel 0.3.0, a constrained openEHR OPT XML v1 subset and FHIR R4 Questionnaires checked against SDC STU4. Inspect, import, project, transfer and replay exact pairs offline. [The results](docs/research/scoped-validation.md) cover four Questionnaires, four generated OPTs, two independent inputs and refusal of a family-history constraint in both formats. Extended mode requires a pinned companion for return. Strict mode refuses external dependencies.
+
+Added [ClinicalModel and ClinicalSample 0.3.0](docs/specifications/clinical-model.md). Use `inspect-clinical` for the revision and structural row budget and `check-clinical` for typed synthetic occurrences. Three examples exercise event ownership, point and interval time, collection and value absence, count ranges and per-unit precision. Both original paired writers refuse this version and report the affected paths. Earlier versions retain their own checks.
+
+Added [independent clinical authoring](docs/specifications/authoring-model.md) in Java with generated Java, TypeScript and .NET contracts. A clinical definition can supply a custom form or request a proposed layout. The review path generates paired R4 and OPT drafts, exposes losses and compares revisions directly. Three synthetic pairs passed structural checks with one offline language warning. The fourth case preserves its unsupported measurement constraints in the source and withholds both targets.
+
 ## Unreleased — Milestone 10
+
+Added [private context notes](docs/research/norwegian-question-context.md) for self-registration and SYSVAK with two offline Bokmål pages. The notes account for all 31 omitted elements. All 29 questions and their options remain unchanged. The bridge detects a misplaced note that passes base R4 validation. Clinical use and redistribution remain blocked.
 
 Traced [chemistry defaults 2 and 6](docs/research/norwegian-chemistry-defaults.md) across two CKM drafts and six archetype versions. Added offline XML and number-parsing checks for the possible tenfold discrepancy. The intended values remain unconfirmed. Conversion behaviour is unchanged.
 
@@ -10,7 +34,7 @@ Added [opt-review 0.1.0](docs/adr/0015-opt-review.md) for source-specific R4 dra
 
 Indexed [Norwegian CKM variants](docs/research/norwegian-ckm.md) with offline source review, independent Archie comparisons, seven operational template checks and a partial Bokmål R4 draft rehearsal. No change to conversion rules.
 
-Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. Four Ubuntu security notices remain open in the pinned base.
+Added [licence and archive evidence](docs/security/licensing-follow-up.md), an [image inventory](docs/security/image-inventory.md), Node and project notices in the synthetic image and a separate distribution refusal. The expanded OSV check covers 421 current versions. The initial inspection found four Ubuntu security notices in the pinned base.
 
 Corrected the runtime classification of six Python dependencies and generated separate [workbench inventories](docs/security/dependency-assessment.md#workbench-configurations) for the base and reader-enabled configurations.
 

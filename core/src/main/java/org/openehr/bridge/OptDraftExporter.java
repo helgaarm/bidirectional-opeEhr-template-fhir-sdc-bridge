@@ -17,11 +17,11 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 final class OptDraftExporter {
     public record Result(String xml, String templateId, List<ConversionIssue> issues) {}
 
-    private static final String NS = "http://schemas.openehr.org/v1";
+    static final String NS = "http://schemas.openehr.org/v1";
     private static final String XSI = XMLConstants.W3C_XML_SCHEMA_INSTANCE_NS_URI;
-    private static final int XML_LIMIT = 65_536;
+    static final int XML_LIMIT = 65_536;
     private static final int MAX_DEPTH = 20; // 16 source levels plus COMPOSITION, EVALUATION, ITEM_TREE and value.
-    private static final Map<String, String> PURPOSE = Map.of(
+    static final Map<String, String> PURPOSE = Map.of(
             "en", "Generated draft for review only. No clinical approval.",
             "nb", "Generert utkast kun for vurdering. Ingen klinisk godkjenning.",
             "nn", "Generert utkast berre for vurdering. Inga klinisk godkjenning.");
@@ -38,12 +38,14 @@ final class OptDraftExporter {
 
     private final String digest;
     private final String language;
+    private final boolean scoped;
     private final Map<String,List<Node>> children = new HashMap<>();
     private final StringWriter buffer = new StringWriter();
     private final XMLStreamWriter xml;
     private final List<ConversionIssue> issues = new ArrayList<>();
 
-    private OptDraftExporter(JsonNode model) throws XMLStreamException {
+    private OptDraftExporter(JsonNode model, boolean scoped) throws XMLStreamException {
+        this.scoped = scoped;
         digest = model.at("/sources/0/sha256").asText();
         language = model.at("/metadata/language").asText().toLowerCase(Locale.ROOT);
         xml = XMLOutputFactory.newDefaultFactory().createXMLStreamWriter(buffer);
@@ -65,9 +67,21 @@ final class OptDraftExporter {
 
     /** An invalid package is rejected. An unsupported clinical graph yields no partial XML. */
     static Result export(JsonNode model) {
+        return export(model, false);
+    }
+
+    /** Only the validated scoped authoring adapter can opt into wider structural constraints. */
+    static Result exportScopedDraft(JsonNode model) {
+        if (!"authoring-clinical".equals(model.at("/sources/0/format").textValue())
+                || !ClinicalRules.VERSION.equals(model.at("/sources/0/version").textValue()))
+            throw new IllegalArgumentException("invalid-scoped-source");
+        return export(model, true);
+    }
+
+    private static Result export(JsonNode model, boolean scoped) {
         if (!Bridge.validate("model", model).isEmpty()) throw new IllegalArgumentException("invalid-model");
         try {
-            return new OptDraftExporter(model).write(model);
+            return new OptDraftExporter(model, scoped).write(model);
         } catch (XMLStreamException ex) {
             throw new IllegalStateException("opt-writer-failed");
         }
@@ -132,10 +146,18 @@ final class OptDraftExporter {
                 (c < 32 && c != '\t' && c != '\n' && c != '\r') || c == 0xfffe || c == 0xffff);
     }
 
-    private static boolean validOccurrences(Node node) {
+    private boolean validOccurrences(Node node) {
         boolean item = node.rm().equals("CLUSTER") || node.rm().equals("ELEMENT");
-        var max = node.data().at("/occurrences/max");
+        var bounds = node.data().path("occurrences");
+        if (scoped && item) return scopedBounds(bounds, 0);
+        var max = bounds.path("max");
         return node.min() >= (item ? 0 : 1) && node.min() <= 1 && (max.asInt(-1) == 1 || item && max.isNull());
+    }
+
+    private static boolean scopedBounds(JsonNode bounds, int minimum) {
+        int min = bounds.path("min").asInt(-1);
+        var max = bounds.path("max");
+        return min >= minimum && min <= 999 && (max.isNull() || max.asInt() >= Math.max(min, 1) && max.asInt() <= 999);
     }
 
     private boolean object(Node node, String path, int depth, List<Node> terms) throws XMLStreamException {
@@ -182,20 +204,20 @@ final class OptDraftExporter {
         return buffer.getBuffer().length() <= XML_LIMIT || reject(node, "structure", "OPT_SIZE_LIMIT", "");
     }
 
-    private static boolean validChild(String attribute, Node child, int min) {
+    private static boolean validChild(String attribute, Node child, int min, boolean scopedCluster) {
         var data = child.data();
         if (!attribute.equals(data.path("attribute").asText()) ||
                 data.at("/existence/min").asInt(-1) != min || data.at("/existence/max").asInt(-1) != 1)
             return false;
         var card = data.path("cardinality");
-        boolean collection = card.path("min").asInt() == 1 &&
+        boolean collection = (scopedCluster ? scopedBounds(card, 1) : card.path("min").asInt() == 1) &&
                 card.path("ordered").asBoolean() && !card.path("unique").asBoolean();
         return switch (attribute) {
             case "content" -> child.rm().equals("EVALUATION") && collection && card.path("max").asInt() == 1;
             case "data" -> child.rm().equals("ITEM_TREE") && card.isMissingNode();
             case "value" -> VALUES.contains(child.rm()) && card.isMissingNode();
             case "items" -> (child.rm().equals("ELEMENT") || child.rm().equals("CLUSTER"))
-                    && collection && card.path("max").isNull();
+                    && collection && (scopedCluster || card.path("max").isNull());
             default -> false;
         };
     }
@@ -215,13 +237,16 @@ final class OptDraftExporter {
             return reject(parent, "structure", "OPT_DRAFT_STRUCTURE", "");
         int min = parent.rm().equals("ITEM_TREE") && siblings.stream().allMatch(s -> s.min() == 0) ? 0 : 1;
         var first = siblings.getFirst().data();
+        boolean scopedCluster = scoped && parent.rm().equals("CLUSTER");
+        if (scoped && name.equals("value") && first.at("/existence/min").asInt(-1) == 0) min = 0;
         start("attributes");
         type(multiple ? "C_MULTIPLE_ATTRIBUTE" : "C_SINGLE_ATTRIBUTE");
         text("rm_attribute_name", name);
         int previous = -1;
         for (var node : siblings) {
             var n = node.data();
-            if (node.order() <= previous || !validChild(name, node, min))
+            if (node.order() <= previous || !validChild(name, node, min, scopedCluster)
+                    || scopedCluster && !n.path("cardinality").equals(first.path("cardinality")))
                 return reject(node, "structure", "OPT_DRAFT_STRUCTURE", "");
             if (previous < 0) interval("existence", first.get("existence"));
             previous = node.order();

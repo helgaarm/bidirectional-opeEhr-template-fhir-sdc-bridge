@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-18",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "cases": [
+    {
+      "id": "clinical-only",
+      "sourceSha256": "ab04add49a9f562012808533704b68c2eb7b4f0e8ad29426f87c2c1269a3645c",
+      "clinicalSha256": "a87b1d50e1183ac6ff0dddcb6b69082c966c70381d7b76638f99c684c490b137",
+      "resultSha256": "94c52f0e8365162d268a6bc5d6fdc67cd9f2643cc403afc73e9fb29a9fa26432",
+      "status": "review",
+      "coverage": {
+        "clinicalNodes": 3,
+        "presentationItems": 3,
+        "bindings": 3,
+        "exportedBindings": 3,
+        "verifiedClinicalBindings": 0
+      },
+      "issues": [
+        "PROPOSED_LAYOUT",
+        "STORAGE_ROLE_ASSUMED",
+        "CLINICAL_CONTEXT_UNRESOLVED",
+        "DEFINITIONS_RETAINED_IN_SOURCE",
+        "FORM_LAYOUT_SEPARATE",
+        "CLINICAL_HIERARCHY_SEPARATE",
+        "PRESENT_FIELD_REQUIRES_VALUE",
+        "TEXT_DOMAIN"
+      ],
+      "questionnaireSha256": "0d5bbfd0bc0ca7f748dc8f614d753a4404e770ce2e684579d36b75601f6990e3",
+      "optSha256": "bb35303dd495edf3a94030756621b0a9d4e414051acccdf3e2639d4dcfe61ea7",
+      "readback": {
+        "clinicalNodes": 3,
+        "formItems": 3,
+        "bindings": 3,
+        "enableWhen": 0,
+        "checks": [
+          "clinical-sha256",
+          "identity",
+          "parent",
+          "sibling-order",
+          "type",
+          "text",
+          "occurrences",
+          "existence",
+          "cardinality",
+          "repeat-scope",
+          "local-boolean-condition"
+        ],
+        "unverified": [
+          "clinical-semantics",
+          "terminology",
+          "context",
+          "value-domains",
+          "units",
+          "precision",
+          "occurrence-identity",
+          "behavioural-equivalence",
+          "rendering",
+          "source-reconstruction"
+        ]
+      },
+      "controlsRejected": [
+        "flipped-required",
+        "swapped-paths",
+        "wrong-order",
+        "false-approval",
+        "wrong-author",
+        "injected-binding",
+        "injected-default",
+        "changed-value-type",
+        "draft-status",
+        "doctype"
+      ]
+    },
+    {
+      "id": "symptom-history",
+      "sourceSha256": "2551c2c2e0463e90602f153aa2cc27f2a897b4b7b2088ac45e1a72976d79e8d6",
+      "clinicalSha256": "23a78ed6f978d8d09bff627bf226eba1e5f1dd84e9034f0ad9e46cf980aa5ff7",
+      "resultSha256": "7254486c6e4fcf4d7adbe56c96d3c8e321443b19e53340ab6f06b4f9e61d926b",
+      "status": "review",
+      "coverage": {
+        "clinicalNodes": 4,
+        "presentationItems": 6,
+        "bindings": 3,
+        "exportedBindings": 3,
+        "verifiedClinicalBindings": 0
+      },
+      "issues": [
+        "STORAGE_ROLE_ASSUMED",
+        "CLINICAL_CONTEXT_UNRESOLVED",
+        "DEFINITIONS_RETAINED_IN_SOURCE",
+        "FORM_LAYOUT_SEPARATE",
+        "CLINICAL_HIERARCHY_SEPARATE",
+        "PRESENT_FIELD_REQUIRES_VALUE",
+        "FORM_ONLY_CONDITION",
+        "TERMS_UNVERIFIED",
+        "TEXT_DOMAIN"
+      ],
+      "questionnaireSha256": "0f5040aad6d1524133f9cbde5682a4a59cd1ed06c97ff51e8bede8f7f1b2f259",
+      "optSha256": "e00c05bd0bd093e607394b97684ab9d6494ba4f85a170a82d97eb088cec6b971",
+      "readback": {
+        "clinicalNodes": 4,
+        "formItems": 6,
+        "bindings": 3,
+        "enableWhen": 1,
+        "checks": [
+          "clinical-sha256",
+          "identity",
+          "parent",
+          "sibling-order",
+          "type",
+          "text",
+          "occurrences",
+          "existence",
+          "cardinality",
+          "repeat-scope",
+          "local-boolean-condition"
+        ],
+        "unverified": [
+          "clinical-semantics",
+          "terminology",
+          "context",
+          "value-domains",
+          "units",
+          "precision",
+          "occurrence-identity",
+          "behavioural-equivalence",
+          "rendering",
+          "source-reconstruction"
+        ]
+      },
+      "controlsRejected": [
+        "flipped-condition",
+        "swapped-paths",
+        "wrong-order",
+        "false-approval",
+        "wrong-author",
+        "injected-binding",
+        "injected-default",
+        "changed-value-type",
+        "draft-status",
+        "doctype"
+      ]
+    },
+    {
+      "id": "episode-review",
+      "sourceSha256": "207cc6b9680e79059bf9fcb12ee0db19056e546f430a9321feea5bf02412c732",
+      "clinicalSha256": "d87103eb50ba50c04eb326403cdc2e49104f9f7785271eaed757dce303cf5666",
+      "resultSha256": "efb73af20671d16cc8540082fb6b9215db842fdccb89c372e3f6a3ad81c46729",
+      "status": "review",
+      "coverage": {
+        "clinicalNodes": 4,
+        "presentationItems": 4,
+        "bindings": 4,
+        "exportedBindings": 4,
+        "verifiedClinicalBindings": 0
+      },
+      "issues": [
+        "STORAGE_ROLE_ASSUMED",
+        "CLINICAL_CONTEXT_UNRESOLVED",
+        "DEFINITIONS_RETAINED_IN_SOURCE",
+        "FORM_LAYOUT_SEPARATE",
+        "CLINICAL_HIERARCHY_SEPARATE",
+        "PRESENT_FIELD_REQUIRES_VALUE",
+        "FORM_ONLY_CONDITION",
+        "REPETITION_IDENTITY",
+        "COUNT_DOMAIN",
+        "TEXT_DOMAIN"
+      ],
+      "questionnaireSha256": "494e40869b44d4d2f89ad86e61f764f145fc74be80fad760438216a774752743",
+      "optSha256": "fd9e8cb57938a58789c491ddd812136fb05203fcf91d8dd940d1fb89c51a9b5c",
+      "readback": {
+        "clinicalNodes": 4,
+        "formItems": 4,
+        "bindings": 4,
+        "enableWhen": 1,
+        "checks": [
+          "clinical-sha256",
+          "identity",
+          "parent",
+          "sibling-order",
+          "type",
+          "text",
+          "occurrences",
+          "existence",
+          "cardinality",
+          "repeat-scope",
+          "local-boolean-condition"
+        ],
+        "unverified": [
+          "clinical-semantics",
+          "terminology",
+          "context",
+          "value-domains",
+          "units",
+          "precision",
+          "occurrence-identity",
+          "behavioural-equivalence",
+          "rendering",
+          "source-reconstruction"
+        ]
+      },
+      "controlsRejected": [
+        "flipped-condition",
+        "swapped-paths",
+        "wrong-order",
+        "false-approval",
+        "wrong-author",
+        "injected-binding",
+        "injected-default",
+        "changed-value-type",
+        "draft-status",
+        "doctype"
+      ]
+    },
+    {
+      "id": "paired-measurements",
+      "sourceSha256": "044bfcce7bc8fb450886c21783390e78ffab50db384dbaa0c2c05a4a8e1a610e",
+      "clinicalSha256": "c23e8a97ca89d965f4a6cb680b711b2447e0d4a33cb891f1a0c7e4db0115dbbf",
+      "resultSha256": "b82cd34ba79ba9ecd4571ca1bc722a5e54b804876127b809e173c65633c8f8a5",
+      "status": "blocked",
+      "coverage": {
+        "clinicalNodes": 2,
+        "presentationItems": 2,
+        "bindings": 2,
+        "exportedBindings": 0,
+        "verifiedClinicalBindings": 0
+      },
+      "issues": [
+        "STORAGE_ROLE_ASSUMED",
+        "CLINICAL_CONTEXT_UNRESOLVED",
+        "DEFINITIONS_RETAINED_IN_SOURCE",
+        "FORM_LAYOUT_SEPARATE",
+        "CLINICAL_HIERARCHY_SEPARATE",
+        "PRESENT_FIELD_REQUIRES_VALUE",
+        "FINITE_MULTIPLICITY",
+        "UNSUPPORTED_UNIT_CONSTRAINTS"
+      ]
+    }
+  ],
+  "singleEdits": {
+    "context": {
+      "sameQuestionnaire": true,
+      "sameOpt": false
+    },
+    "presentation": {
+      "sameQuestionnaire": false,
+      "sameOpt": true
+    },
+    "behaviour": {
+      "sameQuestionnaire": false,
+      "sameOpt": true
+    },
+    "clinical-definition": {
+      "sameQuestionnaire": true,
+      "sameOpt": false
+    }
+  }
+}

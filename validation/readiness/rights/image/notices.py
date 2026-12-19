@@ -2,17 +2,21 @@
 import argparse
 import bz2
 from collections import defaultdict
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 RECORD = HERE / "usn.json"
+THRESHOLDS = HERE / "thresholds.json"
 SOURCE = "https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2"
-PIN = "20e1337c5f4478ec65b32a82375cf95e9fa30813519611ad45fdc9bb6727a341"
+PIN = "1a8a1918468f4ff09e8b423d4c3f96840c825353d6cb70c480e1dab6e0492ee8"
+THRESHOLDS_SHA256 = "bcd877fd876aa69c6c04fd032f73b5e4eb845aa70c23998fad301ad00b87dade"
 
 
 def require(ok):
@@ -20,6 +24,7 @@ def require(ok):
         raise ValueError("USN evidence requires review")
 
 
+@lru_cache(maxsize=512)
 def older(version, fixed):
     require(all(re.fullmatch(r"[0-9][0-9.+:~a-zA-Z-]{0,120}", v) for v in (version, fixed)))
     status = subprocess.run(["dpkg", "--compare-versions", version, "lt", fixed],
@@ -32,13 +37,15 @@ def feed(path):
     require(path.is_file() and not path.is_symlink() and path.stat().st_size < 4 << 20)
     archive = path.read_bytes()
     require(sha256(archive).hexdigest() == PIN)
-    xml = bz2.BZ2Decompressor().decompress(archive, max_length=64 << 20)
+    reader = bz2.BZ2Decompressor()
+    xml = reader.decompress(archive, max_length=64 << 20)
+    require(reader.eof and not reader.unused_data)
     require(len(xml) < 64 << 20 and b"<!DOCTYPE" not in xml and b"<!ENTITY" not in xml)
     return ET.fromstring(xml)
 
 
 def collect(root, installed):
-    """Compute candidate notices only. Applicability logic outside dpkg remains unassessed."""
+    """Keep the limits for every installed name, independent of its installed version."""
     generator, definitions, tests, objects, states, variables = root
     refs = defaultdict(set)
     severity = {}
@@ -54,7 +61,7 @@ def collect(root, installed):
     limits = {s.get("id"): s[0].text for s in states if s.tag.endswith("}dpkginfo_state")
               and len(s) == 1 and s[0].get("operation") == "less than"
               and s[0].get("datatype") == "debian_evr_string"}
-    comparisons = defaultdict(set)
+    thresholds = {name: {} for name in installed}
     dpkg = supported = 0
     for test in tests:
         if test.tag.endswith("}dpkginfo_test"):
@@ -63,15 +70,52 @@ def collect(root, installed):
             if state in limits and refs[test.get("id")]:
                 supported += 1
                 for name in group[test[0].get("object_ref")] & installed.keys():
-                    comparisons[name, limits[state]].update(refs[test.get("id")])
-    require(dpkg == 1785 and supported and comparisons)
+                    for notice in refs[test.get("id")]:
+                        # This feed declares one fixed version per binary and notice.
+                        require(thresholds[name].setdefault(notice, limits[state]) == limits[state])
+    require(dpkg == supported == 1796)
+    timestamp = generator.find("{*}timestamp").text
+    require(timestamp == "2026-12-18T09:42:21")
+    affected = {n for limits in thresholds.values() for n in limits}
+    require(len(affected) == 154)
+    return {"feed": SOURCE, "sha256": PIN, "feedTimestamp": timestamp,
+            "dpkgTests": dpkg, "testsWithThresholdAndNotice": supported,
+            "noticeSeverity": {n: severity[n] for n in affected}, "thresholds": thresholds}
+
+
+def encode(data):
+    return (json.dumps(data, sort_keys=True, indent=2) + "\n").encode()
+
+
+def packages(raw):
+    rows = json.loads(raw)["installed"]
+    installed = {p["package"]: p["version"] for p in rows}
+    require(len(installed) == len(rows) == 145)
+    return installed
+
+
+def review(raw, root=None):
+    """Recompute candidates even without the full feed. No full OVAL applicability claim."""
+    installed = packages(raw)
+    projection = THRESHOLDS.read_bytes()
+    require(sha256(projection).hexdigest() == THRESHOLDS_SHA256)
+    if root is not None:
+        require(encode(collect(root, installed)) == projection)
+    metadata = json.loads(projection)
+    thresholds = metadata.pop("thresholds")
+    severity = metadata.pop("noticeSeverity")
+    require(metadata["sha256"] == PIN and metadata["feed"] == SOURCE and thresholds.keys() == installed.keys())
+    comparisons = defaultdict(set)
+    for name, limits in thresholds.items():
+        for notice, fixed in limits.items():
+            comparisons[name, fixed].add(notice)
+    covered = {key[0] for key in comparisons}
+    require(len(comparisons) == 344 and len(covered) == 83)
     candidates = [{"package": name, "installed": installed[name], "fixed": limit, "notices": sorted(notices)}
                   for (name, limit), notices in sorted(comparisons.items()) if older(installed[name], limit)]
-    covered = {key[0] for key in comparisons}
-    return {"feed": SOURCE, "sha256": PIN, "feedTimestamp": generator.find("{*}timestamp").text,
+    return {**metadata, "thresholdsSha256": THRESHOLDS_SHA256, "imageEvidenceSha256": sha256(raw).hexdigest(),
             "scope": "binary-version-candidates-only", "installed": len(installed),
             "coverage": len(covered), "withoutThreshold": sorted(installed.keys() - covered),
-            "dpkgTests": dpkg, "testsWithThresholdAndNotice": supported,
             "comparisons": len(comparisons), "candidates": candidates,
             "noticeSeverity": {n: severity[n] for c in candidates for n in c["notices"]}}
 
@@ -79,27 +123,22 @@ def collect(root, installed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--oval", type=Path, help="Path to the exact reviewed compressed feed")
-    parser.add_argument("--emit", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--emit", action="store_true", help="Print a proposed image report from the reviewed feed")
+    mode.add_argument("--emit-thresholds", action="store_true", help="Print the installed-name projection of the feed")
     args = parser.parse_args()
     raw = (HERE / "evidence.json").read_bytes()
-    installed = {p["package"]: p["version"] for p in json.loads(raw)["installed"]}
-    if args.oval:
-        result = collect(feed(args.oval), installed)
-        result["imageEvidenceSha256"] = sha256(raw).hexdigest()
-    else:
-        require(not args.emit)
-        result = json.loads(RECORD.read_bytes())
-    require(result["imageEvidenceSha256"] == sha256(raw).hexdigest() and result["sha256"] == PIN
-            and result["feed"] == SOURCE and result["scope"] == "binary-version-candidates-only"
-            and result["installed"] == len(installed) == result["coverage"] + len(result["withoutThreshold"]))
-    for c in result["candidates"]:
-        require(installed[c["package"]] == c["installed"] and c["notices"] and older(c["installed"], c["fixed"]))
-    require(set(result["noticeSeverity"]) == {n for c in result["candidates"] for n in c["notices"]})
-    rendered = json.dumps(result, sort_keys=True, indent=2) + "\n"
+    if (args.emit or args.emit_thresholds) and not args.oval:
+        parser.error("Supply --oval to regenerate evidence")
+    root = feed(args.oval) if args.oval else None
+    if args.emit_thresholds:
+        sys.stdout.buffer.write(encode(collect(root, packages(raw))))
+        return
+    result = review(raw, root)
     if args.emit:
-        print(rendered, end="")
+        sys.stdout.buffer.write(encode(result))
     else:
-        require(rendered.encode() == RECORD.read_bytes())
+        require(encode(result) == RECORD.read_bytes() and not result["candidates"])
         print(len(result["candidates"]), "Ubuntu package/threshold candidates. No release authority.")
 
 

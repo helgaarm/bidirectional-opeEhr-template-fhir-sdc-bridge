@@ -20,12 +20,15 @@ import java.util.Map;
 /** Checks document shape only. The schema directory is trusted deployment configuration. */
 public final class SchemaChecks {
     private static final int MAX_SCHEMA_BYTES = 256 * 1024;
-    private static final Map<String, String> SCHEMAS = Map.of(
-            "model", "canonical-model", "registry", "mapping-registry", "report", "conversion-report",
-            "conversion", "conversion-result", "reverse", "reverse-result",
-            "versioned-reverse", "versioned-reverse-result",
-            "semantic-catalog", "semantic-catalog", "semantic-review", "semantic-review",
-            "semantic-discovery", "semantic-discovery");
+    private static final Map<String, String> SCHEMAS = Map.ofEntries(
+            Map.entry("model", "canonical-model"), Map.entry("registry", "mapping-registry"),
+            Map.entry("report", "conversion-report"), Map.entry("conversion", "conversion-result"),
+            Map.entry("reverse", "reverse-result"), Map.entry("versioned-reverse", "versioned-reverse-result"),
+            Map.entry("semantic-catalog", "semantic-catalog"), Map.entry("semantic-review", "semantic-review"),
+            Map.entry("semantic-discovery", "semantic-discovery"), Map.entry("authoring", "authoring-model"),
+            Map.entry("clinical-sample", "clinical-sample"), Map.entry("scoped-manifest", "scoped-manifest"),
+            Map.entry("absence-manifest", "absence-manifest"), Map.entry("absence-context", "absence-context"),
+            Map.entry("absence-execution", "absence-execution"));
     private static final ObjectMapper READER = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
             .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(64).build())
@@ -38,6 +41,7 @@ public final class SchemaChecks {
         String name = kind == null ? null : SCHEMAS.get(kind);
         if (name == null) return List.of("schema:unknown-kind");
         if (input == null) return List.of("schema:" + kind + ":missing-input");
+        if ("authoring".equals(kind) && ClinicalRules.applies(input)) name = "clinical-model";
         try {
             JsonNode document = readSchema(name);
             var registry = SchemaRegistry.withDialect(Dialects.getDraft202012(), builder -> builder
@@ -64,7 +68,13 @@ public final class SchemaChecks {
             byte[] bytes = in.readNBytes(MAX_SCHEMA_BYTES + 1);
             if (bytes.length > MAX_SCHEMA_BYTES) throw new IOException();
             var document = READER.readTree(bytes);
-            String id = "urn:openehr-fhir-bridge:" + name + ":0.1.0";
+            String version = switch (name) {
+                case "authoring-model" -> "0.2.0";
+                case "clinical-model", "clinical-sample" -> ClinicalRules.VERSION;
+                case "scoped-manifest", "absence-manifest", "absence-context", "absence-execution" -> "1.0.0";
+                default -> "0.1.0";
+            };
+            String id = "urn:openehr-fhir-bridge:" + name + ":" + version;
             if (!id.equals(document.path("$id").textValue())
                     || !Dialects.getDraft202012().getId().equals(document.path("$schema").textValue())
                     || !"object".equals(document.path("type").textValue())
