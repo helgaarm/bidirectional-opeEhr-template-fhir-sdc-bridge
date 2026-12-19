@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 11
 
+Added [independent family-history checks](docs/research/independent-family-review.md) for repeated identities, events and explicit absence. Corrected the respondent in the review guide. Added `scoped narrate` and `scoped extract-narrative` for a separate review copy of one English activity draft. Verified its text and three response summaries in Chromium. The original draft keeps its warning and both versions still fail two SDC requirements.
+
 Added a [ten-case SDK investigation and paired FHIR warning controls](docs/research/validation-diagnostics.md). The [opt-in family-history narrative](docs/mappings/family-composition.md#check-a-narrated-response) is checked in both directions. The original transfers, warnings and 18 altered records remain reproducible. A [separate scoped check](docs/research/validation-diagnostics.md#check-the-earlier-scoped-forms-separately) covers the exact UCUM 2.2 pair and four refusals.
 
 Added [full COMPOSITION review](docs/mappings/family-composition.md) for the historical family interview. The new execution contract binds explicit header values to the reviewed patient, model and sample. The [offline checks](docs/research/composition-validation.md) validate three complete records and their linked responses. All 18 adverse changes were refused, including 11 that passed the SDK. The template remains a draft and clinical use is blocked.

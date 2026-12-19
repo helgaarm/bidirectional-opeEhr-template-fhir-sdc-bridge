@@ -91,6 +91,10 @@ public final class Main {
             System.out.write(ScopedMappings.extractTransfer(input(args[2]), input(args[3]), args[4], input(args[5]), args[6]));
             return 0;
         }
+        if (args.length == 7 && args[1].equals("extract-narrative")) {
+            System.out.write(ScopedMappings.extractNarrative(input(args[2]), input(args[3]), args[4], input(args[5]), args[6]));
+            return 0;
+        }
         if (args.length == 9 && args[1].equals("transfer") && !args[8].equals("clinical-order"))
             throw new IllegalArgumentException("arguments");
         var result = switch (args.length) {
@@ -98,6 +102,7 @@ public final class Main {
             case 6 -> switch (args[1]) {
                 case "project" -> ScopedMappings.project(input(args[5]), args[2], args[3], args[4]);
                 case "import" -> ScopedMappings.importModel(input(args[5]), null, null, args[2], args[3], args[4]);
+                case "narrate" -> ScopedMappings.narrate(input(args[5]), null, null, args[2], args[3], args[4]);
                 default -> null;
             };
             case 7 -> args[1].equals("project")
@@ -105,6 +110,8 @@ public final class Main {
             case 8, 9 -> {
                 if (args.length == 8 && args[1].equals("import"))
                     yield ScopedMappings.importModel(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4]);
+                if (args.length == 8 && args[1].equals("narrate"))
+                    yield ScopedMappings.narrate(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4]);
                 if (!args[1].equals("transfer")) yield null;
                 var layout = args.length == 9 ? args[8] : args[2].equals("opt") ? "authored" : "clinical";
                 yield ScopedMappings.transfer(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4], layout);

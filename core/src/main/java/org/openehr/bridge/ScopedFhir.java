@@ -30,16 +30,51 @@ final class ScopedFhir {
         return extensions;
     }
 
+    private static String escape(String value) {
+        return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
     private static ObjectNode narrative(String language, String title) {
         String warning = switch (language) {
             case "nb" -> "Utkast til vurdering. Ikke til klinisk bruk.";
             case "nn" -> "Utkast til vurdering. Ikkje til klinisk bruk.";
             default -> "Draft for review. No clinical use.";
         };
-        String escaped = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
         return JsonIO.MAPPER.createObjectNode().put("status", "additional").put("div",
                 "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"" + language + "\" xml:lang=\"" + language
-                        + "\"><p>" + escaped + "</p><p>" + warning + "</p></div>");
+                        + "\"><p>" + escape(title) + "</p><p>" + warning + "</p></div>");
+    }
+
+    private static boolean activityItem(JsonNode row, String key, String type, String label, int min) {
+        return key.equals(row.path("key").textValue()) && label.equals(row.path("label").textValue())
+                && type.equals(row.path("valueType").asText(row.path("kind").textValue()))
+                && row.at("/occurs/min").asInt(-1) == min && row.at("/occurs/max").asInt(-1) == 1;
+    }
+
+    /** Only the independent English interview. The reader has already checked draft status and Boolean equality. */
+    static Optional<ObjectNode> activityNarrative(JsonNode facts) {
+        var nodes = facts.path("nodes");
+        // Language, title, version and nodes only. Exclude a URL, experimental flag or version algorithm.
+        if (facts.size() != 4 || !"en".equals(facts.path("language").textValue())
+                || !"Synthetic activity interview".equals(facts.path("title").textValue())
+                || !"1.2.0".equals(facts.path("version").textValue()) || nodes.size() != 3
+                || !activityItem(nodes.get(0), "visit", "group", "Interview", 1)
+                || !activityItem(nodes.get(1), "walking", "boolean", "Did you walk outdoors?", 1)
+                || !activityItem(nodes.get(2), "where", "text", "Where did you walk?", 0)
+                || !"visit".equals(nodes.at("/1/parentKey").textValue())
+                || !"visit".equals(nodes.at("/2/parentKey").textValue())
+                || !"walking".equals(nodes.at("/2/condition/sourceKey").textValue())
+                || !nodes.at("/2/condition/expected").booleanValue())
+            return Optional.empty();
+        String html = "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\">"
+                + "<p>" + escape(facts.get("title").textValue()) + ". Draft version "
+                + escape(facts.get("version").textValue()) + ".</p>"
+                + "<p>" + escape(nodes.at("/0/label").textValue()) + " (required group)</p>"
+                + "<p>" + escape(nodes.at("/1/label").textValue()) + " Required. Answer yes or no.</p>"
+                + "<p>" + escape(nodes.at("/2/label").textValue()) + " Optional text. "
+                + "Enabled only when the answer to the first question is yes.</p>"
+                + "<p>For review only. No clinical use.</p></div>";
+        return Optional.of(JsonIO.MAPPER.createObjectNode().put("status", "additional").put("div", html));
     }
 
     /** Requires a complete authored view or an explicitly selected proposal. */
@@ -133,10 +168,16 @@ final class ScopedFhir {
             throw new IllegalArgumentException("FHIR_UNIT");
     }
 
-    static ObjectNode read(byte[] bytes) {
-        JsonNode form;
-        try { form = JsonIO.parse(bytes); }
+    static JsonNode parse(byte[] bytes) {
+        try { return JsonIO.parse(bytes); }
         catch (IllegalArgumentException ex) { throw new IllegalArgumentException("FHIR_JSON"); }
+    }
+
+    static ObjectNode read(byte[] bytes) {
+        return facts(parse(bytes));
+    }
+
+    static ObjectNode facts(JsonNode form) {
         closed(form, "resourceType", "status", "experimental", "language", "title", "version", "url",
                 "extension", "text", "item");
         if (!"Questionnaire".equals(form.path("resourceType").textValue())
@@ -148,8 +189,6 @@ final class ScopedFhir {
         String version = text(form, "version", 32);
         if (!Set.of("en", "nb", "nn").contains(language) || !version.matches("[A-Za-z0-9][A-Za-z0-9._-]*"))
             throw new IllegalArgumentException("FHIR_METADATA");
-        if (form.has("text") && !narrative(language, title).equals(form.get("text")))
-            throw new IllegalArgumentException("FHIR_NARRATIVE");
         var result = JsonIO.MAPPER.createObjectNode().put("language", language).put("title", title)
                 .put("version", version);
         if (form.has("experimental")) result.put("experimental", true);
@@ -167,6 +206,10 @@ final class ScopedFhir {
             if (node.has("condition")) rules++;
         }
         if (bindings > 64 || rules > 32) throw new IllegalArgumentException("FHIR_LIMIT");
+        if (form.has("text")) {
+            var expected = activityNarrative(result).orElseGet(() -> narrative(language, title));
+            if (!expected.equals(form.get("text"))) throw new IllegalArgumentException("FHIR_NARRATIVE");
+        }
         return result;
     }
 

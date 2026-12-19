@@ -2,6 +2,8 @@
 
 **Synthetic review only.** The opt-in `absence-record/1.0.0` policy pairs a generated OPT XML v1 with a complete RM 1.1.0 canonical JSON COMPOSITION. The other side is a generated R4 Questionnaire checked against SDC 4.0.0 and a linked **in-progress** R4 QuestionnaireResponse. The bridge transfers both ways through [ClinicalModel and ClinicalSample 0.3.0](../specifications/clinical-model.md). The existing [fragment policy](explicit-absence.md) is separate.
 
+The [independent review](../research/independent-family-review.md#review-the-family-history) demonstrates why the verified identity context is essential even when all native checks pass. The patient answers every question, including those about relatives.
+
 ## Inspect the original history
 
 All three states occur in the [original interview](../../examples/clinical-samples/family-history.json). Names and dates below are synthetic. The two fields share the wording “Prior symptom”. The parent and occurrence identify whose history the answer describes.

@@ -2,6 +2,8 @@
 
 **Milestone 11 · 18 December 2026 · synthetic family history.** Four text substitutions violate the reviewed OPT. Each reached the same SDK exception. On the FHIR side, the original responses lack narrative and the offline terminology package lacks language concepts. A generated English summary and an isolated one-code fragment address these independently. **HL7 Validator also accepted a summary that changed “Answer withheld” to “No”.** The bridge stopped that return transfer.
 
+The [19 December independent review](independent-family-review.md) traces the other `dom-6` to a separately authored activity draft. It compares the untouched source with an opt-in review copy and tests the visible wording of all four narratives.
+
 ## Locate the DV_TEXT failure
 
 The [original 18 controls](composition-validation.md#negative-controls) remain unchanged. The [ten-case investigation](../../validation/authoring/dv-text-evidence.json) starts with the exact record, tests object ordering separately, and runs the original again at the end. It uses EHRbase SDK 2.37.0, Archie 3.13.0, Web Template 2.3, XMLBeans 3.1.0 and ITS-XML 1.0.2. The tests update the native and context pins on each altered record. An old digest cannot explain the type refusals.

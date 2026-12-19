@@ -42,7 +42,8 @@ The owner approved the Milestone 11 independent authoring experiment. See [curre
 | P0 IR-6b | 11 | [Map an optional collection and Boolean child](../mappings/explicit-absence.md). [Reproduce the two family-history transfers](../research/absence-validation.md), explicit reason and collection markers, unchanged false values and original refusals. | IR-6a |
 | P0 IR-6c | 11 | [Transfer the full family-history COMPOSITION](../mappings/family-composition.md) and [validate the record and repeat limit](../research/composition-validation.md) against the OPT and linked response. | IR-6b |
 | P0 IR-6d | 11 | [Reproduce the SDK exception and FHIR warnings](../research/validation-diagnostics.md). Check the optional English narrative against the neutral sample in both directions, including a clinically misleading summary. | IR-6c |
-| P0 IR-6e | Follow-up | Assess safe rendering of exclusive choices, independently authored records, repeating multi-field details and measurement precision. Obtain clinical review before applying the policy to care. | IR-6d |
+| P0 IR-6e | 11 | [Review family identity, absence alternatives and visible prose](../research/independent-family-review.md). Test an R4 narrative copy with two outstanding SDC requirements. | IR-6d |
+| P0 IR-6f | Follow-up | Assess safe rendering of exclusive choices, independently authored records, repeating multi-field details and measurement precision. Obtain clinical review before applying the policy to care. | IR-6e |
 | P1 IR-7 | Follow-up | Define an explicit reviewed migration from 0.1.0 import evidence, with revision-specific source references, constraints, behaviour and loss checks on international and national models. | IR-6 |
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.

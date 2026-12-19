@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-19",
+  "scope": "synthetic-independent-activity",
+  "policy": "scoped-narrative/1.0.0",
+  "clinicalApproval": false,
+  "semanticEquivalence": "not-assessed",
+  "behaviouralEquivalence": "not-assessed",
+  "sourceSha256": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696",
+  "manifestSha256": "8a153610495de0f0532b90c34921807186a44c5319deed177f2e2428b1b40935",
+  "copySha256": "ff3f5db94482065a270b0bc21632a6efa0348bf5f6a162c15913e5d753a94eae",
+  "sha256": {
+    "questionnaire.json": "ff3f5db94482065a270b0bc21632a6efa0348bf5f6a162c15913e5d753a94eae",
+    "manifest.json": "bf3ce47f867834fb70d03c3993518ff97d9a986db261d222ba384ea00a331511",
+    "receipt.json": "b95c005b8a164177623e3b4dea05247da672187956c4ca2bc958107ef047b908",
+    "model.json": "a4e7aaf3519f31fe730b76f43c2234f798bb93a880966ed47e277774640cc341"
+  },
+  "definitionSha256": "e6e0ab28f3eb93dd6e353718ca948c4bdf4695550bbed1e467b907a2e01820b4",
+  "sameOptSha256": "4bbec2d9ec6ca277085349285a71909f199d9e82428fd57448db4d594ad018c2",
+  "sameOptManifestSha256": "196fd47c6f51482b8fd5ac10c37157787f6e4197a08c9a80385f9f0204d4d61d",
+  "changed": [
+    "Questionnaire.text",
+    "manifest.nativeSha256"
+  ],
+  "blocked": {
+    "strict": "STRICT_REQUIRES_NATIVE",
+    "existing": "FHIR_NARRATIVE_EXISTS",
+    "manifest": "MANIFEST_LOCK",
+    "stale-text": "FHIR_NARRATIVE",
+    "stale-condition": "FHIR_NARRATIVE",
+    "empty-text": "FHIR_NARRATIVE"
+  },
+  "tools": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "fhir": "4.0.1",
+    "profile": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0",
+    "englishFragmentSha256": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+    "http": false,
+    "terminologyServer": false,
+    "allowExampleUrls": true
+  },
+  "baselineR4": {
+    "original": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "Questionnaire.language"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "Questionnaire"
+      }
+    ],
+    "narrated": [
+      {
+        "severity": "warning",
+        "id": "TERMINOLOGY_TX_WARNING",
+        "expression": "Questionnaire.language"
+      }
+    ]
+  },
+  "englishR4": {
+    "original": [
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "Questionnaire"
+      }
+    ],
+    "narrated": [
+      "All OK"
+    ],
+    "stale-text": [
+      "All OK"
+    ],
+    "stale-condition": [
+      "All OK"
+    ],
+    "empty-text": [
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/StructureDefinition/Narrative#txt-2",
+        "expression": "Questionnaire.text.div"
+      }
+    ]
+  },
+  "englishSdcQuestionnaire": {
+    "original": [
+      {
+        "severity": "error",
+        "id": "Validation_VAL_Profile_Minimum",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "Questionnaire"
+      }
+    ],
+    "narrated": [
+      {
+        "severity": "error",
+        "id": "Validation_VAL_Profile_Minimum",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      }
+    ]
+  }
+}

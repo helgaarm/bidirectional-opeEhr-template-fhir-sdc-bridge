@@ -7,8 +7,8 @@
 | Original or variation | Occurrences | What returned | Independent results |
 |---|---:|---|---|
 | [Original interview](../../examples/clinical-samples/family-history.json) | 5 | Patient answered false. Relative A has an answer withheld with its original reason. Relative B has no details collection. | [Full COMPOSITION](../../validation/authoring/composition-standards.json), [linked R4 response](../../validation/authoring/absence-standards.json) |
-| [Third relative, false](../../validation/authoring/family-repeats.json) | 7 | The first two relatives stayed unchanged. Relative C retained a typed false. | RM and Web Template 0/0, direct OPT comparison, SDK readback, XML projection and linked R4 response passed. |
-| Third relative, true | 7 | The third person's answer changed independently. The other occurrences and scopes stayed intact. | Same checks passed with a distinct native record and response digest. |
+| [Third relative, false](../../validation/authoring/family-repeats.json) | 7 | The first two relatives stayed unchanged. The patient reported false about relative C. | RM and Web Template 0/0, direct OPT comparison, SDK readback, XML projection and linked R4 response passed. |
+| Third relative, true | 7 | Only the patient's report about relative C changed to true. The other occurrences and scopes stayed intact. | Same checks passed with a distinct native record and response digest. |
 
 The [original replay](../../validation/authoring/composition-evidence.json) compared all four files in both target sets byte for byte. These are the definition, mapping manifest, instance and occurrence context. The execution file is a separate input to both directions. The original ITEM_TREE still matches the COMPOSITION’s typed data. The [three-relative checks](../../validation/authoring/validate_family_repeats.py) introduce a synthetic relative with a distinct ID and event at 2025-06-12. They supply a manually constructed R4 answer, independently build the expected RM node `at0005`, validate the returned response and compare all seven neutral occurrences. A fourth relative exceeded the reviewed maximum and was refused with `COLLECTION_COUNT`.
 

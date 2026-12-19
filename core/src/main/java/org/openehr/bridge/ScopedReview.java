@@ -70,6 +70,9 @@ final class ScopedReview {
             case "STRICT_REQUIRES_NATIVE" -> "This model requires event scope and absence declarations outside the native format.";
             case "OPT_COLLECTION" -> "A CLUSTER needs a present nonempty items collection. No stronger requirement was substituted.";
             case "FHIR_BINDINGS" -> "Supply one explicit binding per group and field. Only display items can be unbound.";
+            case "FHIR_NARRATIVE_EXISTS" -> "This draft already contains text. The bridge cannot replace it.";
+            case "FHIR_NARRATIVE_SCOPE" -> "Only the independent English activity interview draft is supported.";
+            case "FHIR_NARRATIVE" -> "The supplied text must match the narrative regenerated from the draft.";
             case "FHIR_OPTIONAL_MAX_OCCURS" -> "An optional repeat with a finite upper limit cannot use this extension policy.";
             case "FHIR_OPTIONAL_COLLECTION" -> "A required answer could force an optional collection to exist.";
             case "FHIR_UNIT" -> "Unit identity must be unambiguous under the supported UCUM coding policy.";

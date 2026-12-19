@@ -10,6 +10,8 @@ import static org.openehr.bridge.ScopedManifest.require;
 
 /** Opt-in, local engineering review of definition mappings. Never emits a clinical record. */
 public final class ScopedMappings {
+    private static final String NARRATIVE_POLICY = "scoped-narrative/1.0.0";
+
     private ScopedMappings() {}
 
     static void options(String format, String mode, String date, byte[] input) {
@@ -127,6 +129,13 @@ public final class ScopedMappings {
         }
     }
 
+    private static ObjectNode join(String format, byte[] artifact, JsonNode facts, JsonNode manifest) {
+        require(!AbsenceBranch.reserved(facts), "ABSENCE_POLICY_REQUIRED");
+        var model = ScopedManifest.join(format, artifact, facts, manifest);
+        require(!AbsenceBranch.reserved(model), "ABSENCE_POLICY_REQUIRED");
+        return model;
+    }
+
     /** Pin the exact mapping bytes from a separately reviewed record. A checksum grants no approval. */
     public static ObjectNode importModel(byte[] artifact, byte[] companion, String expectedManifestSha256,
                                          String format, String mode, String date) {
@@ -141,9 +150,7 @@ public final class ScopedMappings {
             require(digest.equals(expectedManifestSha256), "MANIFEST_LOCK");
             var manifest = JsonIO.parse(companion);
             var facts = read(format, artifact);
-            require(!AbsenceBranch.reserved(facts), "ABSENCE_POLICY_REQUIRED");
-            var model = ScopedManifest.join(format, artifact, facts, manifest);
-            require(!AbsenceBranch.reserved(model), "ABSENCE_POLICY_REQUIRED");
+            var model = join(format, artifact, facts, manifest);
             review.identity(model);
             if (mode.equals("strict")) return review.blocked("STRICT_REQUIRES_NATIVE", "/context");
             review.nativeFacts(facts, Bridge.sha256(artifact));
@@ -156,6 +163,64 @@ public final class ScopedMappings {
         } catch (IllegalArgumentException failure) {
             return review.blocked(reason(failure), "");
         }
+    }
+
+    /** Add review text to a copy of one independent draft. Preserve and recheck the complete definition. */
+    public static ObjectNode narrate(byte[] artifact, byte[] companion, String pin, String format,
+                                     String mode, String date) {
+        options(format, mode, date, artifact);
+        require(companion == null || companion.length <= JsonIO.MAX_BYTES, "INVALID_INPUT");
+        var digest = companion == null ? "" : Bridge.sha256(companion);
+        var review = new ScopedReview("narrate", format, mode, date, "native", artifact, digest, NARRATIVE_POLICY, "");
+        try {
+            if (companion == null) return review.blocked("MAPPING_REQUIRED", "/context");
+            require(digest.equals(pin), "MANIFEST_LOCK");
+            require(format.equals("sdc"), "FHIR_NARRATIVE_SCOPE");
+            var manifest = JsonIO.parse(companion);
+            var form = ScopedFhir.parse(artifact);
+            if (form.has("text")) return review.blocked("FHIR_NARRATIVE_EXISTS", "/text");
+            var facts = ScopedFhir.facts(form);
+            var model = join(format, artifact, facts, manifest);
+            if (mode.equals("strict")) return review.blocked("STRICT_REQUIRES_NATIVE", "/context");
+            require("independent".equals(manifest.get("origin").textValue()), "FHIR_NARRATIVE_SCOPE");
+            var narrative = ScopedFhir.activityNarrative(facts)
+                    .orElseThrow(() -> new IllegalArgumentException("FHIR_NARRATIVE_SCOPE"));
+            var copy = JsonIO.MAPPER.createObjectNode();
+            for (var entry : form.properties()) {
+                if (entry.getKey().equals("item")) copy.set("text", narrative);
+                copy.set(entry.getKey(), entry.getValue());
+            }
+            var encoded = Conversions.compact(copy);
+            var targetHash = Bridge.sha256(encoded);
+            var revised = ((ObjectNode) manifest).deepCopy().put("nativeSha256", targetHash);
+            var declarations = Conversions.compact(revised);
+            var reread = ScopedFhir.read(encoded);
+            var rebuilt = join(format, encoded, reread, JsonIO.parse(declarations));
+            require(facts.equals(reread) && model.equals(rebuilt), "DEFINITION_CHANGED");
+
+            review.identity(model);
+            review.nativeFacts(facts, Bridge.sha256(artifact));
+            review.account(model, manifest);
+            review.issue("QUESTIONNAIRE_NARRATIVE", "/text",
+                    "The copy describes the draft questions and condition only. Keep the original pair. No answers were supplied.");
+            review.report.put("targetFormat", format).put("targetNativeSha256", targetHash)
+                    .put("targetManifestSha256", Bridge.sha256(declarations)).put("declaredPropertiesEqual", true);
+            var result = review.finish("review");
+            result.set("model", model);
+            result.set("native", copy);
+            result.set("manifest", revised);
+            return bounded(result);
+        } catch (IllegalArgumentException failure) {
+            return review.blocked(reason(failure), "");
+        }
+    }
+
+    public static byte[] extractNarrative(byte[] artifact, byte[] companion, String pin, byte[] receipt, String part) {
+        var r = JsonIO.parse(receipt).path("report");
+        var result = narrate(artifact, companion, pin, r.path("format").asText(), r.path("mode").asText(),
+                r.path("date").asText());
+        require(Arrays.equals(receipt, Conversions.compact(result)), "CHANGED_RESULT");
+        return part(result, part);
     }
 
     /** Compose the two audited legs. Source wrapper identities stay in the incoming evidence. */
