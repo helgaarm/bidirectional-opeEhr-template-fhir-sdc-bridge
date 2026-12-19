@@ -42,6 +42,14 @@ final class ScopedReview {
         String outcome = report.get("id").asText() + "|" + code + "|" + path;
         report.put("id", "scoped-" + Bridge.sha256(outcome.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         issue(code, path, switch (code) {
+            case "SDC_SOURCE_LOCK" -> "The original file does not match its independent pin.";
+            case "SDC_CANDIDATE_LOCK" -> "The supplied revision does not match its independent pin.";
+            case "SDC_QUESTIONNAIRE_REQUIRED" -> "Supply a standalone R4 Questionnaire for review.";
+            case "SDC_HEADER_UNSUPPORTED" -> "This R4 check excludes primitive metadata on url or version, root modifier extensions, inline release markers and R5 headers.";
+            case "SDC_VERSION_INVALID" -> "A supplied version must be a nonblank string.";
+            case "SDC_EXTENSIONS_INVALID" -> "Use a nonempty list of extensions with explicit URL strings.";
+            case "SDC_ALGORITHM_DUPLICATE" -> "SDC permits at most one root version algorithm.";
+            case "SDC_CONTENT_CHANGED" -> "Only missing publication declarations may be added. Preserve the version and all other content.";
             case "ABSENCE_POLICY_REQUIRED" -> "These structural alternatives need the full absence manifest.";
             case "RESERVED_MARKER" -> "A clinical name or ID conflicts with a technical marker. Review the original declaration.";
             case "OPTIONAL_COLLECTION_REQUIRED", "MULTIPLE_OPTIONAL_COLLECTIONS", "SINGLE_INHERITED_CHILD",

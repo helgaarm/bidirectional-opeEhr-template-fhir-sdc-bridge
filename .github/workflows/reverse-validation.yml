@@ -58,6 +58,11 @@ jobs:
           python3 -IB validation/authoring/validate_scoped_terms.py --check "$RUNNER_TEMP/scoped-targets"
           python3 -IB validation/authoring/validate_activity.py --stage "$RUNNER_TEMP/activity" "$RUNNER_TEMP/scoped-targets"
 
+      - name: Check the two SDC publication requirements with independent omission controls
+        run: |
+          python3 -IB validation/authoring/validate_publication.py --check "$RUNNER_TEMP/scoped-targets" "$RUNNER_TEMP/activity"
+          python3 -IB validation/authoring/verify_publisher.py --check
+
       - name: Validate family-history drafts, response and ITEM_TREE with explicit absence
         run: |
           python3 -IB validation/authoring/verify_absence.py --stage "$RUNNER_TEMP/absence-targets"

@@ -16,6 +16,8 @@ The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts
 
 [ADR 0024](../adr/0024-independent-family-review.md) checks the same native bytes with different subject and event assignments. A separate R4 adapter offers one draft narrative on a copy. Independent checks compare both versions through the neutral model and verify visible paragraphs in a browser.
 
+[ADR 0025](../adr/0025-sdc-publication-evidence.md) separates publication metadata from the neutral clinical model. The independent item check creates no publication identity. A [read-only review](../mappings/sdc-publication.md) checks two regular SDC profile requirements on the original or a separately pinned revision. Publication still requires independent evidence.
+
 ## Design boundary
 
 openEHR clinical storage models and FHIR Questionnaire form definitions are not equivalent. A Questionnaire often lacks event semantics, clinical entry classification, subject relationships, protocol, state and contextual requirements needed by an openEHR template. An openEHR template often lacks intentional screen navigation and interaction design. Conversion must expose these gaps rather than infer meaning from labels.

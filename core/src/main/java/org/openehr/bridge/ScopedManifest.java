@@ -166,12 +166,13 @@ final class ScopedManifest {
         if (facts.has("sourceSha256"))
             require(clinicalHash(model).equals(facts.get("sourceSha256").textValue()), "CLINICAL_LOCK");
         require(manifest.equals(split(model, facts, nativeHash, format, layout, origin)), "MANIFEST_CONFLICT");
-        if (sdc) {
-            // A review-generated URL or narrative is distinct from the native items in an independent input.
+        if (sdc && !projected) {
+            ScopedFhir.checkItems(model, facts.get("nodes"));
+        } else if (sdc) {
             var draft = ScopedFhir.write(proposed ? Authoring.proposeView(model) : model);
             byte[] encoded = Conversions.compact(draft);
             require(ScopedFhir.read(encoded).get("nodes").equals(facts.get("nodes")), "NATIVE_CONTENT_CONFLICT");
-            if (projected) require(Arrays.equals(artifact, encoded), "NATIVE_REPLAY");
+            require(Arrays.equals(artifact, encoded), "NATIVE_REPLAY");
         } else if (projected) {
             var xml = ScopedOpt.write(model, clinicalHash(model));
             require(Arrays.equals(artifact, xml.getBytes(java.nio.charset.StandardCharsets.UTF_8)), "NATIVE_REPLAY");

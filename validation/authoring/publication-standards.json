@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-19",
+  "scope": "synthetic-activity-publication-diagnostics",
+  "clinicalApproval": false,
+  "activityEvidenceSha256": "849830b475958ef71b586269441005f76ff17d207a2a1928233352b5e5eb4250",
+  "questionnaireSha256": {
+    "original": "93e425ef51f973bdc9b29ea278feacf81a43e9c050a1b11862a0ee3258056696",
+    "narrated": "ff3f5db94482065a270b0bc21632a6efa0348bf5f6a162c15913e5d753a94eae",
+    "activity-window": "f7e04d19fdf18c8d51da0edbea104715ee6c4da9008dc589ffc4308e21cb1dff",
+    "no-url": "6e4d069422f3c87796ff1f6913489c44c5f25399abae260ca1d621c2fec279ca",
+    "no-algorithm": "9eea0102ce8b5456d4a91e9633e50d5c78c081859821311989ffc31ea399b25d",
+    "neither": "291e0dd8c6ff77e9dcfed72be52a56d64ab6dec667af51084b82ff10b24409e1"
+  },
+  "controlSource": "activity-window",
+  "removedRootProperties": {
+    "no-url": [
+      "url"
+    ],
+    "no-algorithm": [
+      "extension"
+    ],
+    "neither": [
+      "url",
+      "extension"
+    ]
+  },
+  "tools": {
+    "validator": {
+      "version": "7.0.10",
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    },
+    "lockSha256": "9219b1bb7160c57081287492d2f5adf41f057ede6e3a1b5d22d339663eef3c7d",
+    "fhir": "4.0.1",
+    "profile": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0",
+    "http": false,
+    "terminologyServer": false,
+    "allowExampleUrls": true,
+    "englishFragmentSha256": "ca774958d4131330d51c4ff93fc95c58a80ab733c143da47ea23f451f51abebe",
+    "packagesAndBaselineSha256": "d49efccfa9f69194857bf5692e8356421c85922c8b93530995f04b24d7d9099d"
+  },
+  "definitions": {
+    "sha256": {
+      "http://hl7.org/fhir/StructureDefinition/Questionnaire": "c76647aec0c2714b3edc3acc1d32c1c801c8691c930382cfe87414f287fe42ea",
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire": "c25914975670cd6cf4a53219460dfc0e6d44784113e2aa34a7f42a0070917b62",
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon": "ae2a3a0fd5c6e6ca6af06207c0ea24c16b32c1f854f31e3abc10a37a5f348ae6"
+    },
+    "Questionnaire.url": {
+      "baseR4": "0..1",
+      "sdcQuestionnaire": "1..1"
+    },
+    "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2": "version.exists() implies extension.where(url='http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm').exists()"
+  },
+  "errorDetails": {
+    "Validation_VAL_Profile_Minimum": {
+      "code": "structure",
+      "text": "Questionnaire.url: minimum required = 1, but only found 0 (from http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire|4.0.0)"
+    },
+    "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2": {
+      "code": "invariant",
+      "text": "Constraint failed: sdc-2: 'If version is present, versionAlgorithm must be present.' (defined in http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon)"
+    }
+  },
+  "englishR4": {
+    "original": [
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "Questionnaire"
+      }
+    ],
+    "narrated": [
+      "All OK"
+    ],
+    "activity-window": [
+      "All OK"
+    ],
+    "no-url": [
+      "All OK"
+    ],
+    "no-algorithm": [
+      "All OK"
+    ],
+    "neither": [
+      "All OK"
+    ]
+  },
+  "englishSdcQuestionnaire": {
+    "original": [
+      {
+        "severity": "error",
+        "id": "Validation_VAL_Profile_Minimum",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "warning",
+        "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "expression": "Questionnaire"
+      }
+    ],
+    "narrated": [
+      {
+        "severity": "error",
+        "id": "Validation_VAL_Profile_Minimum",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      }
+    ],
+    "activity-window": [
+      "All OK"
+    ],
+    "no-url": [
+      {
+        "severity": "error",
+        "id": "Validation_VAL_Profile_Minimum",
+        "expression": "Questionnaire"
+      }
+    ],
+    "no-algorithm": [
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      }
+    ],
+    "neither": [
+      {
+        "severity": "error",
+        "id": "Validation_VAL_Profile_Minimum",
+        "expression": "Questionnaire"
+      },
+      {
+        "severity": "error",
+        "id": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnairecommon#sdc-2",
+        "expression": "Questionnaire"
+      }
+    ]
+  },
+  "bridgeChecks": {
+    "original": {
+      "status": "blocked",
+      "missing": [
+        "SDC_URL_REQUIRED",
+        "SDC_VERSION_ALGORITHM_REQUIRED"
+      ]
+    },
+    "narrated": {
+      "status": "blocked",
+      "missing": [
+        "SDC_URL_REQUIRED",
+        "SDC_VERSION_ALGORITHM_REQUIRED"
+      ]
+    },
+    "activity-window": {
+      "status": "review",
+      "missing": []
+    },
+    "no-url": {
+      "status": "blocked",
+      "missing": [
+        "SDC_URL_REQUIRED"
+      ]
+    },
+    "no-algorithm": {
+      "status": "blocked",
+      "missing": [
+        "SDC_VERSION_ALGORITHM_REQUIRED"
+      ]
+    },
+    "neither": {
+      "status": "blocked",
+      "missing": [
+        "SDC_URL_REQUIRED",
+        "SDC_VERSION_ALGORITHM_REQUIRED"
+      ]
+    }
+  }
+}

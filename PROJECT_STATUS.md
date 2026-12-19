@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — 11, independent review of family history and narrative.** The [review](docs/research/independent-family-review.md) verifies repeated assignments, absence states and the readable copy of one independent activity draft. The [ten-case comparison and FHIR controls](docs/research/validation-diagnostics.md) distinguish SDK failures, offline terminology gaps and narrative consistency. The [record policy](docs/mappings/family-composition.md) transfers a synthetic family interview through [ClinicalModel and ClinicalSample 0.3.0](docs/specifications/clinical-model.md) in both directions. Separate pinned execution evidence supplies the record header. The [ITEM_TREE route](docs/mappings/explicit-absence.md) and the [earlier paired drafts](docs/research/authoring-validation.md) remain separate. Earlier [Norwegian CKM context work](docs/research/norwegian-question-context.md) remains private where required. Production, distribution, clinical use and live service integration remain blocked.
+**Current milestone — 11, SDC publication evidence.** The [independent activity draft](examples/scoped-inputs/independent.json) and its readable copy still lack a publisher-assigned canonical and version algorithm. [Read-only checks](docs/mappings/sdc-publication.md) identify both omissions and compare a separately supplied revision. Existing base R4 and intermediate-model review remains available. Production, distribution, clinical use and live service integration remain blocked.
 
 ## Completed work
 
@@ -17,9 +17,15 @@
 | 8 | [React workbench](docs/tutorials/milestone8-workbench.md), [local server](web/server/README.md), [form preview](docs/mappings/workbench-renderer.md), [mapping decisions](docs/mappings/workbench-review.md), [model comparison](docs/mappings/workbench-comparison.md), downloads and [validation](docs/research/milestone8-validation.md) |
 | 9 | [Helsenorge R4 drafts](docs/tutorials/milestone9-helsenorge.md), [authoring comparisons](docs/mappings/helsenorge-authoring.md), [Norwegian terminology and translations](docs/research/norwegian-modelling.md), [workbench](docs/mappings/helsenorge-panel.md), [QR checks](docs/mappings/helsenorge-response.md), [Task inspection](docs/mappings/helsenorge-tasks.md), [three clients](examples/helsenorge-clients/) and [validation](docs/research/milestone9-validation.md) |
 | 10 | [Readiness record](validation/readiness/assessment.json), [counterexamples](docs/clinical/review.md), [security](docs/security/engineering-assessment.md), [performance](docs/research/performance-assessment.md), [dependencies](docs/security/dependency-assessment.md), [advisories](docs/security/advisory-scan.md), [runtime](docs/tutorials/runtime-assessment.md) and [operations](docs/tutorials/operations.md) |
-| 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md) and [independent family and R4 copy review](docs/adr/0024-independent-family-review.md) |
+| 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md), [independent family and R4 copy review](docs/adr/0024-independent-family-review.md) and [SDC publication evidence](docs/adr/0025-sdc-publication-evidence.md) |
 
 ## Test results
+
+### SDC publication checks on 2026-12-19
+
+[HL7 Validator 7.0.10](validation/authoring/publication-standards.json) checked six inputs under base R4 and the regular SDC 4.0.0 profile. The original and narrated activity draft kept both errors. On a separate control, removing either declaration isolated its error. The bridge agreed on all six. The [HL7 contact example](validation/authoring/publisher-evidence.json) exercised four checks and twelve comparisons, including eight refusals. No declaration was copied to another form.
+
+All 36 Java suites passed, including 545 publication checks. The 52 authoring tests, 11 schema checks, 27 contract examples across Java, TypeScript with Node.js and .NET, private CKM replay and 102 Norwegian controls passed. Two clean local builds matched on 135 Java class files, six web files and the golden conversion. Security, inventory and readiness checks reproduced. Both release gates refused use as expected.
 
 ### Independent mapping and narrative review on 2026-12-19
 
@@ -158,6 +164,8 @@ Local checks on 2026-12-18 used Java 21, Python 3.12, Node 24 and .NET SDK 10.0.
 
 ## Decisions, risks and open questions
 
+[ADR 0025](docs/adr/0025-sdc-publication-evidence.md) keeps publication identity out of clinical item comparison. The [regular profile](docs/research/sdc-publication-rules.md) requires the URL. Business version `1.2.0` triggers `sdc-2` but supplies no comparison rule. No publisher evidence was located for this draft. The checker never resolves a URL, executes a comparator, rewrites a form or grants approval.
+
 [ADR 0024](docs/adr/0024-independent-family-review.md) keeps the ordered evidence mandatory. Identical native bytes can be attributed to different people. A missing trusted assignment cannot be reconstructed. The [standards comparison](docs/research/family-absence-standards.md) leaves both explicit markers in place. No clinical authority has verified the local meaning of `withheld`. The optional R4 copy has no publication metadata added.
 
 [ADR 0023](docs/adr/0023-family-validation-diagnostics.md) keeps optional English summaries, narrowly scoped terminology inputs and explicit SDK exceptions separate from the original checks. A conforming XHTML summary can still be wrong. The bridge compares it against structured answers and pinned occurrence context. Clinical review of the language and the independent input remains open.
@@ -198,7 +206,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
 
-Next, Bjartur coordinates independent clinical reading of the [corrected assignments and absence distinctions](docs/research/independent-family-review.md). Keep the source draft unchanged pending authoritative publication metadata. Check safe rendering of exclusive choices before expanding to repeated multi-field details. Recheck the SDK exception before changing SDK versions. Escalate any change to the clinical meaning of a role or marker, or to permitted record use.
+Bjartur can track the two publisher declarations and review a separately supplied revision with [the comparison procedure](docs/mappings/sdc-publication.md#when-a-revision-is-available). Until then, preserve both errors and keep publication blocked. Continue independent clinical review of the [corrected assignments and absence distinctions](docs/research/independent-family-review.md). Check safe rendering of exclusive choices before expanding to repeated multi-field details.
 
 Keep the [Norwegian CKM follow-up](docs/research/norwegian-ckm.md#clinical-chemistry-safety-review) independent of Helsenorge. Use the [steward checklist](docs/research/norwegian-chemistry-defaults.md#evidence-needed-from-the-model-steward) to obtain versioned evidence on magnitudes 2 and 6, default intent and the changed ancestor. Recheck inherited constraints, permitted units, proportion subtypes and event identity before reconsidering chemistry.
 

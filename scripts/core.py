@@ -92,7 +92,7 @@ run_bounded(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-proc:none'
 if args.command != 'build':
     options = [] if args.command == 'test' else [args.command, *args.arguments]
     suites = ['ContractTests', 'AuthoringTests', 'ClinicalTimeTests', 'ClinicalMeasureTests', 'ClinicalModelTests',
-              'ScopedFhirTests', 'ScopedOptTests', 'ScopedMappingTests', 'ScopedNarrativeTests',
+              'ScopedFhirTests', 'ScopedOptTests', 'ScopedMappingTests', 'ScopedNarrativeTests', 'SdcPublicationTests',
               'AbsenceResponseTests', 'AbsenceTreeTests', 'AbsenceTests',
               'AbsenceCompositionTests', 'AbsenceRecordTests',
               'FamilyNarrativeTests', 'NarrativeTransferTests', 'FamilyPermutationTests',

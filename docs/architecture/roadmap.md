@@ -43,7 +43,8 @@ The owner approved the Milestone 11 independent authoring experiment. See [curre
 | P0 IR-6c | 11 | [Transfer the full family-history COMPOSITION](../mappings/family-composition.md) and [validate the record and repeat limit](../research/composition-validation.md) against the OPT and linked response. | IR-6b |
 | P0 IR-6d | 11 | [Reproduce the SDK exception and FHIR warnings](../research/validation-diagnostics.md). Check the optional English narrative against the neutral sample in both directions, including a clinically misleading summary. | IR-6c |
 | P0 IR-6e | 11 | [Review family identity, absence alternatives and visible prose](../research/independent-family-review.md). Test an R4 narrative copy with two outstanding SDC requirements. | IR-6d |
-| P0 IR-6f | Follow-up | Assess safe rendering of exclusive choices, independently authored records, repeating multi-field details and measurement precision. Obtain clinical review before applying the policy to care. | IR-6e |
+| P0 IR-6f | 11 | [Isolate two SDC 4.0.0 errors](../mappings/sdc-publication.md) and verify a supplied revision without changing identity or version. Both publisher declarations remain outstanding for the activity draft. | IR-6e |
+| P0 IR-6g | Follow-up | Assess safe rendering of exclusive choices, independently authored records, repeating multi-field details and measurement precision. Obtain clinical review before applying the policy to care. | IR-6f |
 | P1 IR-7 | Follow-up | Define an explicit reviewed migration from 0.1.0 import evidence, with revision-specific source references, constraints, behaviour and loss checks on international and national models. | IR-6 |
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.

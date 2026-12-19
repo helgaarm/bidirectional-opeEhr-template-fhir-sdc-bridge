@@ -2,6 +2,8 @@
 
 ## Unreleased — Milestone 11
 
+Added [read-only SDC declaration checks](docs/mappings/sdc-publication.md). `scoped check-sdc` identifies the missing URL and version algorithm separately. `scoped compare-sdc` checks independently pinned files and refuses other changes. The activity interview remains blocked. Independent import now compares items without generating a temporary canonical or comparison rule.
+
 Added [independent family-history checks](docs/research/independent-family-review.md) for repeated identities, events and explicit absence. Corrected the respondent in the review guide. Added `scoped narrate` and `scoped extract-narrative` for a separate review copy of one English activity draft. Verified its text and three response summaries in Chromium. The original draft keeps its warning and both versions still fail two SDC requirements.
 
 Added a [ten-case SDK investigation and paired FHIR warning controls](docs/research/validation-diagnostics.md). The [opt-in family-history narrative](docs/mappings/family-composition.md#check-a-narrated-response) is checked in both directions. The original transfers, warnings and 18 altered records remain reproducible. A [separate scoped check](docs/research/validation-diagnostics.md#check-the-earlier-scoped-forms-separately) covers the exact UCUM 2.2 pair and four refusals.

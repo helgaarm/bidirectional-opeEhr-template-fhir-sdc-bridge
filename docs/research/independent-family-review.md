@@ -36,6 +36,8 @@ All 16 plain response inputs retained `dom-6`. The [standards review](family-abs
 
 ## Trace the narrative warning
 
+The [publication follow-up](../mappings/sdc-publication.md) confirms the two outstanding profile errors independently and describes how to check an author-supplied revision.
+
 The [independent input](../../examples/scoped-inputs/independent.json) is an English R4 draft, version 1.2.0. The new `scoped-narrative/1.0.0` operation accepts that narrowly defined interview with its verified independent [manifest](../../examples/scoped-manifests/independent-sdc.json) in extended mode. It adds `text.status = additional` and a readable XHTML `div`. The summary states the group and walking answer are required and location is optional and enabled only after yes. It supplies no patient answers.
 
 The [driver](../../validation/authoring/validate_activity.py) removes the added text for a typed comparison, checks the manifest changed only at `nativeSha256` and independently reads both forms. Each produced the same 0.3.0 model, identical OPT bytes and the same OPT manifest. Compact JSON serialization can change whitespace. Preserve the original pair for exact source recovery. Existing narratives, strict mode, missing mappings, changed pins and departures from the supported interview are refused.

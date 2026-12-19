@@ -2,7 +2,9 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**Milestone 11 · [Check who answered and whose history was recorded](docs/research/independent-family-review.md).** Five synthetic histories transferred in both directions. The same record bytes can assign answers to different relatives if the identity context changes. The bridge blocked the swap. A [separate R4 activity draft](docs/research/independent-family-review.md#trace-the-narrative-warning) now has an optional readable review copy. Two SDC profile errors remain.
+**Milestone 11 · [Check SDC publication declarations](docs/mappings/sdc-publication.md).** The independent activity interview lacks a publisher-assigned canonical URL and version algorithm. The bridge reports both omissions, preserves the source and can compare a separately supplied revision. Both the original and its readable R4 copy remain blocked for the regular SDC 4.0.0 profile.
+
+**[Check who answered and whose history was recorded](docs/research/independent-family-review.md).** Five synthetic histories transferred in both directions. The same record bytes can assign answers to different relatives if the identity context changes. The bridge blocked the swap.
 
 **[Validate full family-history records in both directions](docs/mappings/family-composition.md).** The opt-in review path transfers a linked in-progress R4 response to a full canonical openEHR COMPOSITION and back through ClinicalModel and ClinicalSample 0.3.0. The [independent checks](docs/research/composition-validation.md) cover three synthetic records and 18 deliberate alterations. Keep the pinned execution file, mapping and ordered occurrence context. The conversion command alone cannot establish clinical validity.
 

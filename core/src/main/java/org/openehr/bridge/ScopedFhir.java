@@ -19,7 +19,8 @@ final class ScopedFhir {
     private static final String HIGH = BASE + "maxValue";
     private static final String UNIT = BASE + "questionnaire-unitOption";
     private static final String UCUM = "http://unitsofmeasure.org";
-    private static final String SEMVER = "(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}";
+    // A version shape restriction for the 0.3.0 mapping. It does not declare a comparison algorithm.
+    private static final String RELEASE = "(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}";
 
     private ScopedFhir() {}
 
@@ -84,13 +85,25 @@ final class ScopedFhir {
         String language = model.get("language").textValue();
         String title = model.get("title").textValue();
         String version = model.get("version").textValue();
-        if (!version.matches(SEMVER)) throw new IllegalArgumentException("FHIR_VERSION");
+        if (!version.matches(RELEASE)) throw new IllegalArgumentException("FHIR_VERSION");
         var form = FhirR4Exporter.draft(language, title)
                 .put("url", "https://example.org/fhir/Questionnaire/" + model.get("id").textValue())
                 .put("version", version);
         form.set("extension", algorithm());
         form.set("text", narrative(language, title));
+        writeItems(model, form);
+        return form;
+    }
 
+    /** Validate the independently supplied item tree without constructing a new publication identity. */
+    static void checkItems(JsonNode model, JsonNode expected) {
+        if (!model.get("version").textValue().matches(RELEASE)) throw new IllegalArgumentException("FHIR_VERSION");
+        var container = JsonIO.MAPPER.createObjectNode();
+        writeItems(model, container);
+        if (!nodes(container).equals(expected)) throw new IllegalArgumentException("NATIVE_CONTENT_CONFLICT");
+    }
+
+    private static void writeItems(JsonNode model, ObjectNode form) {
         Map<String,JsonNode> clinical = new HashMap<>(), bound = new HashMap<>();
         for (var node : model.get("clinical")) clinical.put(node.get("id").textValue(), node);
         for (var link : model.get("bindings"))
@@ -118,7 +131,6 @@ final class ScopedFhir {
             items.get(rule.get("targetId").textValue()).putArray("enableWhen").addObject()
                     .put("question", rule.get("sourceId").textValue()).put("operator", "=")
                     .put("answerBoolean", rule.get("expected").booleanValue());
-        return form;
     }
 
     private static ObjectNode boundItem(String key, String label, JsonNode node, JsonNode clinicalParent) {
@@ -194,11 +206,20 @@ final class ScopedFhir {
         if (form.has("experimental")) result.put("experimental", true);
         if (form.has("url")) result.put("url", canonical(text(form, "url", 512)));
         if (form.has("extension")) {
-            if (!algorithm().equals(form.get("extension")) || !version.matches(SEMVER))
+            if (!algorithm().equals(form.get("extension")) || !version.matches(RELEASE))
                 throw new IllegalArgumentException("FHIR_VERSION");
             result.put("versionAlgorithm", "semver");
         }
-        var nodes = result.putArray("nodes");
+        result.set("nodes", nodes(form));
+        if (form.has("text")) {
+            var expected = activityNarrative(result).orElseGet(() -> narrative(language, title));
+            if (!expected.equals(form.get("text"))) throw new IllegalArgumentException("FHIR_NARRATIVE");
+        }
+        return result;
+    }
+
+    private static ArrayNode nodes(JsonNode form) {
+        var nodes = JsonIO.MAPPER.createArrayNode();
         items(form.path("item"), null, 1, new HashSet<>(), nodes);
         int bindings = 0, rules = 0;
         for (var node : nodes) {
@@ -206,11 +227,7 @@ final class ScopedFhir {
             if (node.has("condition")) rules++;
         }
         if (bindings > 64 || rules > 32) throw new IllegalArgumentException("FHIR_LIMIT");
-        if (form.has("text")) {
-            var expected = activityNarrative(result).orElseGet(() -> narrative(language, title));
-            if (!expected.equals(form.get("text"))) throw new IllegalArgumentException("FHIR_NARRATIVE");
-        }
-        return result;
+        return nodes;
     }
 
     // Treat a simple HTTPS identifier as opaque data. Never resolve it or accept credentials.

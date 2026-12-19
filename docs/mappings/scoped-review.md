@@ -2,6 +2,8 @@
 
 **Use this policy for local definition review with synthetic inputs.** A successful transfer produces a draft, a mandatory companion and a report. The draft alone cannot enforce all the [clinical constraints](../specifications/clinical-model.md). Strict mode refuses both directions. The original `author` command still withholds both outputs for 0.3.0.
 
+For the independent activity Questionnaire, [check the two SDC publication declarations](sdc-publication.md) separately. A complete clinical mapping cannot provide a publisher-assigned canonical or version algorithm.
+
 ## Try a complete transfer
 
 Run these commands in one Bash shell in a [prepared checkout](../tutorials/developer-onboarding.md) with Java 21. Use `python3 -IB scripts/core.py --fetch build` once if the locked dependencies are missing. Each subsequent command can run offline. Use an empty private directory. Keep exact bytes, including the absence of a final newline in extracted files.

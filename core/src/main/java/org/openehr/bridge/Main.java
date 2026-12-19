@@ -98,6 +98,7 @@ public final class Main {
         if (args.length == 9 && args[1].equals("transfer") && !args[8].equals("clinical-order"))
             throw new IllegalArgumentException("arguments");
         var result = switch (args.length) {
+            case 4 -> args[1].equals("check-sdc") ? SdcPublication.check(input(args[3]), args[2]) : null;
             case 5 -> args[1].equals("inspect") ? ScopedMappings.inspect(input(args[4]), args[2], args[3]) : null;
             case 6 -> switch (args[1]) {
                 case "project" -> ScopedMappings.project(input(args[5]), args[2], args[3], args[4]);
@@ -105,8 +106,11 @@ public final class Main {
                 case "narrate" -> ScopedMappings.narrate(input(args[5]), null, null, args[2], args[3], args[4]);
                 default -> null;
             };
-            case 7 -> args[1].equals("project")
-                    ? ScopedMappings.project(input(args[5]), args[2], args[3], args[4], args[6]) : null;
+            case 7 -> switch (args[1]) {
+                case "project" -> ScopedMappings.project(input(args[5]), args[2], args[3], args[4], args[6]);
+                case "compare-sdc" -> SdcPublication.compare(input(args[3]), args[4], input(args[5]), args[6], args[2]);
+                default -> null;
+            };
             case 8, 9 -> {
                 if (args.length == 8 && args[1].equals("import"))
                     yield ScopedMappings.importModel(input(args[5]), input(args[6]), args[7], args[2], args[3], args[4]);

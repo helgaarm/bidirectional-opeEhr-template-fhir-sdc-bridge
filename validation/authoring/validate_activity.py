@@ -57,8 +57,11 @@ def generate(source, original, opt, pins, folder):
     raw = run("scoped", "narrate", "sdc", "extended", DAY, *args)
     copy = checked(raw)
     report = copy["report"]
+    form = decode(source)
+    header = {key: form[key] for key in ("language", "title", "version")}
     require(report["policy"] == "scoped-narrative/1.0.0" and report["sourceSha256"] == digest(source)
-            and report["manifestSha256"] == digest(original) and report["declaredPropertiesEqual"] is True)
+            and report["manifestSha256"] == digest(original) and report["declaredPropertiesEqual"] is True
+            and report["nativeMetadata"] == header)
     receipt = write("receipt", raw)
     native, links = [run("scoped", "extract-narrative", *args, receipt, name) for name in ("native", "manifest")]
     require(native == compact(copy["native"]) and links == compact(copy["manifest"])
@@ -69,11 +72,14 @@ def generate(source, original, opt, pins, folder):
     require(digest(canonical(model)) == pins["definitionSha256"])
     for pair in (args, new_args):
         readback = checked(run("scoped", "import", "sdc", "extended", DAY, *pair))
-        require(canonical(readback["model"]) == canonical(model))
-        facts = checked(run("scoped", "inspect", "sdc", DAY, pair[0]))["facts"]
+        require(canonical(readback["model"]) == canonical(model) and readback["report"]["nativeMetadata"] == header)
+        inspected = checked(run("scoped", "inspect", "sdc", DAY, pair[0]))
+        facts = inspected["facts"]
+        require(inspected["report"]["nativeMetadata"] == header and {k: v for k, v in facts.items() if k != "nodes"} == header)
         independent_readback("sdc", facts, model)
         transfer = checked(run("scoped", "transfer", "sdc", "extended", DAY, *pair))
-        require(canonical(transfer["model"]) == canonical(model) and transfer["native"].encode() == opt
+        require(transfer["report"]["incoming"]["nativeMetadata"] == header
+                and canonical(transfer["model"]) == canonical(model) and transfer["native"].encode() == opt
                 and digest(compact(transfer["manifest"])) == pins["opt"]["manifestSha256"])
     denials = {}
     for name, mode, pair, reason in (
