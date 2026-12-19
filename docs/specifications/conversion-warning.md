@@ -71,6 +71,8 @@ This contract follows `v0.1.0-preview.1`. The six closed result schemas now requ
 
 ## Verification
 
+**[Optional membership and narrative checks](../../profiles/conversion-warning/review.md)** keep the original receipt intact. A pinned one-code ValueSet and profile verify the system, code and version with one remaining warning for the absent narrative. For a readable FHIR view, copy the trusted generated narrative onto a separately verified copy. The original issue stays byte-identical. The host helpers reject the view as a receipt. [ADR 0031](../adr/0031-warning-membership.md) documents the offline terminology boundary.
+
 To check the bridge-specific code, version and wording with HL7 Validator 7.0.10, [select the matching warning profile](../../profiles/conversion-warning/README.md). The [profile checks](../../validation/notice/profile-evidence.json) are separate from the base FHIR results below. Each release rejected all 30 altered notices. The original terminology and narrative warnings remain visible. See [ADR 0030](../adr/0030-warning-profiles.md).
 
 The references are the published [R4](https://hl7.org/fhir/R4/operationoutcome.html), [R4B](https://hl7.org/fhir/R4B/operationoutcome.html) and [R5](https://hl7.org/fhir/R5/operationoutcome.html) specifications, recorded with versions and dates in the [source index](../research/evidence/fhir-sources.csv). See [ADR 0029](../adr/0029-conversion-warning.md) for the scope decision.
@@ -82,6 +84,8 @@ python3 -IB validation/notice/test_warning.py -v
 python3 -IB validation/notice/test_profile.py -v
 python3 -IB validation/notice/validate.py
 python3 -IB validation/notice/validate_profile.py
+python3 -IB validation/notice/validate_review.py
+python3 -IB validation/notice/test_review.py -v
 python3 -IB scripts/core.py test
 python3 -IB validation/notice/check_clients.py
 python3 -IB scripts/helsenorge.py test

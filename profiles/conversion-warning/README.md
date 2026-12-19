@@ -1,5 +1,7 @@
 # Verify a conversion warning with the HL7 FHIR Validator
 
+**[Verify project terminology or prepare a separate readable copy](review.md).** The optional bound profiles leave only `dom-6` on the original warning. The view profiles verify a separate XHTML copy. The checks below retain the original unbound baseline.
+
 Select the profile for the FHIR release in use. These draft `StructureDefinition` resources check the bridge’s [standalone OperationOutcome](../../contracts/conversion-warning.json). A host can run the HL7 validator without running the conversion engine or any bridge client. The [decision record](../../docs/adr/0030-warning-profiles.md) explains the trade-offs.
 
 | FHIR release | Profile file | Profile ID | Warnings on each original notice |

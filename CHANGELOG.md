@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added [optional warning verification with a local ValueSet](profiles/conversion-warning/review.md). The bound profile checks the original receipt without terminology warnings. A separate readable copy passes the view profile without narrative warnings. The original notice, host contract and generated clinical artifacts are unchanged.
+
 - Added an [illustrated guide](docs/tutorials/using-the-bridge.md) for both model directions and a separate completed-response example.
 - Added [draft R4, R4B and R5 warning profiles](profiles/conversion-warning/README.md) and offline HL7 checks. Each release rejected 30 altered notices. Conversion output and the local system URI are unchanged.
 

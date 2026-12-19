@@ -1,0 +1,405 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "http": false,
+  "terminologyServer": false,
+  "reviewExampleSha256": "9a59393a988cc5eea3dcf7af4e242dad86fef0a3b803d6da17dc056d9a6dadcd",
+  "checks": {
+    "4.0.1": {
+      "definitions": {
+        "StructureDefinition-source.json": "f7ea598cffa73930d087c66f7fb2b09d046f70f86c3bc370239bf052f365eed1",
+        "ValueSet-bridge-conversion-notices.json": "02c8d81e748a15da71995a7f52f0112d86bb60793b1b88f104da6a0b2cdbad8e",
+        "StructureDefinition-bound.json": "4e127e22624b2646f8bc5f9956c151181a5fb81e5a9b42f75690a11dc3a5c750",
+        "StructureDefinition-view.json": "827902679177222fca597542f7b8d08c7bbb8289f06adb76a79ae996f5ad9b7b",
+        "StructureDefinition-control.json": "3927bffa6bc9672827402a8d1a9a5c75c135c92b913f27116bc8f23a87283bd1"
+      },
+      "definitionValidation": "All OK",
+      "noticeSha256": {
+        "contract": {
+          "original": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+          "issue": "445fc449b278c300b32de795718120618f77ea697610dce52a76248c60bf5c37",
+          "review": "a0a56f823cee9b6fe8871df7fb506195aabec62085f81966c3ffaf1937c18407"
+        },
+        "conversion/generated-measurements": {
+          "original": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+          "issue": "3a28cf26c84103b201f08a6658cc1ee96732ffa38f9262e64a4a34c6a7c5f486",
+          "review": "c7026fb666018472afc87b0d2811c16278a22c6dc3bfc58ffcd2f38e5ad20cd8"
+        },
+        "conversion/generated-strict": {
+          "original": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+          "issue": "3a28cf26c84103b201f08a6658cc1ee96732ffa38f9262e64a4a34c6a7c5f486",
+          "review": "c7026fb666018472afc87b0d2811c16278a22c6dc3bfc58ffcd2f38e5ad20cd8"
+        },
+        "reverse/generated-intake": {
+          "original": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+          "issue": "3a28cf26c84103b201f08a6658cc1ee96732ffa38f9262e64a4a34c6a7c5f486",
+          "review": "c7026fb666018472afc87b0d2811c16278a22c6dc3bfc58ffcd2f38e5ad20cd8"
+        },
+        "reverse/generated-strict": {
+          "original": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+          "issue": "3a28cf26c84103b201f08a6658cc1ee96732ffa38f9262e64a4a34c6a7c5f486",
+          "review": "c7026fb666018472afc87b0d2811c16278a22c6dc3bfc58ffcd2f38e5ad20cd8"
+        },
+        "data/measurements/result": {
+          "original": "a9761d4d8dcff8dc6768ce580c1d36e3a40a09ce6e7bf4a8d4ed8fd6dbb23f48",
+          "issue": "a2a01b266b7917f6bd99d527e970eabc14748ecf887f636e1a45575b49f12f8f",
+          "review": "34576b339e60e27c5c12c619705c8f6b1f085265f4cfeea445ecce6df72be4c1"
+        }
+      },
+      "bound": {
+        "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-bound-r4|1.0.0",
+        "positiveErrors": 0,
+        "positiveWarnings": [
+          "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+        ],
+        "rejected": [
+          "changed-severity",
+          "missing-severity",
+          "changed-issue-code",
+          "missing-issue-code",
+          "changed-system",
+          "missing-system",
+          "changed-version",
+          "missing-version",
+          "changed-code",
+          "missing-code",
+          "changed-text",
+          "missing-text",
+          "missing-issue",
+          "missing-details",
+          "missing-coding",
+          "two-issues",
+          "two-codings",
+          "changed-fragment",
+          "changed-case",
+          "invisible-suffix",
+          "extra-id",
+          "extra-diagnostics",
+          "extra-details-id",
+          "extra-display",
+          "severity-metadata",
+          "issue-code-metadata",
+          "text-metadata",
+          "system-metadata",
+          "version-metadata",
+          "code-metadata",
+          "stripped-fragment",
+          "view-in-receipt"
+        ]
+      },
+      "view": {
+        "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-view-r4|1.0.0",
+        "positiveErrors": 0,
+        "positiveWarnings": [],
+        "rejected": [
+          "changed-severity",
+          "missing-severity",
+          "changed-issue-code",
+          "missing-issue-code",
+          "changed-system",
+          "missing-system",
+          "changed-version",
+          "missing-version",
+          "changed-code",
+          "missing-code",
+          "changed-text",
+          "missing-text",
+          "missing-issue",
+          "missing-details",
+          "missing-coding",
+          "two-issues",
+          "two-codings",
+          "changed-fragment",
+          "changed-case",
+          "invisible-suffix",
+          "extra-id",
+          "extra-diagnostics",
+          "extra-details-id",
+          "extra-display",
+          "severity-metadata",
+          "issue-code-metadata",
+          "text-metadata",
+          "system-metadata",
+          "version-metadata",
+          "code-metadata",
+          "stripped-fragment",
+          "missing-narrative",
+          "different-message",
+          "extra-markup",
+          "narrative-id",
+          "status-id",
+          "different-status"
+        ]
+      },
+      "bindingOnlyControlErrors": {
+        "original.json": [],
+        "changed-version.json": [],
+        "changed-code.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ],
+        "changed-fragment.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ],
+        "stripped-fragment.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ]
+      }
+    },
+    "4.3.0": {
+      "definitions": {
+        "StructureDefinition-source.json": "296b269ed40ed20402beba7e0b9e6228f6ff8b957d7b716b8f1be747dfc2c243",
+        "ValueSet-bridge-conversion-notices.json": "02c8d81e748a15da71995a7f52f0112d86bb60793b1b88f104da6a0b2cdbad8e",
+        "StructureDefinition-bound.json": "bfb5d37e330b86dd2527619365bf381f17a3293636c890d9ef5e41c60b2f0165",
+        "StructureDefinition-view.json": "89274fbc2caeef960bc2963c2ded79965aa88e7bb9ef1add84c4bb4d7cc6b30f",
+        "StructureDefinition-control.json": "cc00c1853b8e34d7713ea2bbab4f18a08e3ff60a2973c3b1440e9f800f969feb"
+      },
+      "definitionValidation": "All OK",
+      "noticeSha256": {
+        "contract": {
+          "original": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+          "issue": "445fc449b278c300b32de795718120618f77ea697610dce52a76248c60bf5c37",
+          "review": "a0a56f823cee9b6fe8871df7fb506195aabec62085f81966c3ffaf1937c18407"
+        },
+        "formats/fhir/generated-intake-r4b": {
+          "original": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+          "issue": "3a28cf26c84103b201f08a6658cc1ee96732ffa38f9262e64a4a34c6a7c5f486",
+          "review": "c7026fb666018472afc87b0d2811c16278a22c6dc3bfc58ffcd2f38e5ad20cd8"
+        }
+      },
+      "exampleBindingSearch": {
+        "canonical": "http://hl7.org/fhir/ValueSet/operation-outcome",
+        "matches": 0,
+        "valueSetsExamined": {
+          "hl7.fhir.xver-extensions#0.1.0": 0,
+          "hl7.terminology.r4#6.2.0": 2458,
+          "hl7.fhir.uv.extensions.r4#5.2.0": 66,
+          "hl7.terminology#6.2.0": 2458,
+          "hl7.fhir.uv.extensions#5.2.0": 66,
+          "hl7.fhir.uv.extensions.r5#5.1.0": 63,
+          "hl7.terminology.r5#6.2.0": 2458,
+          "hl7.fhir.r4b.core#4.3.0": 721
+        }
+      },
+      "bound": {
+        "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-bound-r4b|1.0.0",
+        "positiveErrors": 0,
+        "positiveWarnings": [
+          "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+        ],
+        "rejected": [
+          "changed-severity",
+          "missing-severity",
+          "changed-issue-code",
+          "missing-issue-code",
+          "changed-system",
+          "missing-system",
+          "changed-version",
+          "missing-version",
+          "changed-code",
+          "missing-code",
+          "changed-text",
+          "missing-text",
+          "missing-issue",
+          "missing-details",
+          "missing-coding",
+          "two-issues",
+          "two-codings",
+          "changed-fragment",
+          "changed-case",
+          "invisible-suffix",
+          "extra-id",
+          "extra-diagnostics",
+          "extra-details-id",
+          "extra-display",
+          "severity-metadata",
+          "issue-code-metadata",
+          "text-metadata",
+          "system-metadata",
+          "version-metadata",
+          "code-metadata",
+          "stripped-fragment",
+          "view-in-receipt"
+        ]
+      },
+      "view": {
+        "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-view-r4b|1.0.0",
+        "positiveErrors": 0,
+        "positiveWarnings": [],
+        "rejected": [
+          "changed-severity",
+          "missing-severity",
+          "changed-issue-code",
+          "missing-issue-code",
+          "changed-system",
+          "missing-system",
+          "changed-version",
+          "missing-version",
+          "changed-code",
+          "missing-code",
+          "changed-text",
+          "missing-text",
+          "missing-issue",
+          "missing-details",
+          "missing-coding",
+          "two-issues",
+          "two-codings",
+          "changed-fragment",
+          "changed-case",
+          "invisible-suffix",
+          "extra-id",
+          "extra-diagnostics",
+          "extra-details-id",
+          "extra-display",
+          "severity-metadata",
+          "issue-code-metadata",
+          "text-metadata",
+          "system-metadata",
+          "version-metadata",
+          "code-metadata",
+          "stripped-fragment",
+          "missing-narrative",
+          "different-message",
+          "extra-markup",
+          "narrative-id",
+          "status-id",
+          "different-status"
+        ]
+      },
+      "bindingOnlyControlErrors": {
+        "original.json": [],
+        "changed-version.json": [],
+        "changed-code.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ],
+        "changed-fragment.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ],
+        "stripped-fragment.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ]
+      }
+    },
+    "5.0.0": {
+      "definitions": {
+        "StructureDefinition-source.json": "fa9fe105bebcf5162b65380441a1dc7bc3c826bb49c7fcd7d897730aa6146f51",
+        "ValueSet-bridge-conversion-notices.json": "02c8d81e748a15da71995a7f52f0112d86bb60793b1b88f104da6a0b2cdbad8e",
+        "StructureDefinition-bound.json": "38a251d8ccb8128f50c7ad4250bf1f00d08138a61af34470d1de8ad34382021a",
+        "StructureDefinition-view.json": "68ed8a7075bfcde57282524d5be49cee5f639fd1484c3fcb4faa737086ce77a9",
+        "StructureDefinition-control.json": "14a97c4c2e50085c1ea6a5c9ec7cfc268e1ecdb01f808b03d4cf9e2c8384c4a3"
+      },
+      "definitionValidation": "All OK",
+      "noticeSha256": {
+        "contract": {
+          "original": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+          "issue": "445fc449b278c300b32de795718120618f77ea697610dce52a76248c60bf5c37",
+          "review": "a0a56f823cee9b6fe8871df7fb506195aabec62085f81966c3ffaf1937c18407"
+        },
+        "formats/fhir/generated-intake-r5": {
+          "original": "39d983e93686e2256deabb5584267aa8f6cd3741cb4185276b7addd7258f76b8",
+          "issue": "3a28cf26c84103b201f08a6658cc1ee96732ffa38f9262e64a4a34c6a7c5f486",
+          "review": "c7026fb666018472afc87b0d2811c16278a22c6dc3bfc58ffcd2f38e5ad20cd8"
+        }
+      },
+      "bound": {
+        "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-bound-r5|1.0.0",
+        "positiveErrors": 0,
+        "positiveWarnings": [
+          "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+        ],
+        "rejected": [
+          "changed-severity",
+          "missing-severity",
+          "changed-issue-code",
+          "missing-issue-code",
+          "changed-system",
+          "missing-system",
+          "changed-version",
+          "missing-version",
+          "changed-code",
+          "missing-code",
+          "changed-text",
+          "missing-text",
+          "missing-issue",
+          "missing-details",
+          "missing-coding",
+          "two-issues",
+          "two-codings",
+          "changed-fragment",
+          "changed-case",
+          "invisible-suffix",
+          "extra-id",
+          "extra-diagnostics",
+          "extra-details-id",
+          "extra-display",
+          "severity-metadata",
+          "issue-code-metadata",
+          "text-metadata",
+          "system-metadata",
+          "version-metadata",
+          "code-metadata",
+          "stripped-fragment",
+          "view-in-receipt"
+        ]
+      },
+      "view": {
+        "profile": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-view-r5|1.0.0",
+        "positiveErrors": 0,
+        "positiveWarnings": [],
+        "rejected": [
+          "changed-severity",
+          "missing-severity",
+          "changed-issue-code",
+          "missing-issue-code",
+          "changed-system",
+          "missing-system",
+          "changed-version",
+          "missing-version",
+          "changed-code",
+          "missing-code",
+          "changed-text",
+          "missing-text",
+          "missing-issue",
+          "missing-details",
+          "missing-coding",
+          "two-issues",
+          "two-codings",
+          "changed-fragment",
+          "changed-case",
+          "invisible-suffix",
+          "extra-id",
+          "extra-diagnostics",
+          "extra-details-id",
+          "extra-display",
+          "severity-metadata",
+          "issue-code-metadata",
+          "text-metadata",
+          "system-metadata",
+          "version-metadata",
+          "code-metadata",
+          "stripped-fragment",
+          "missing-narrative",
+          "different-message",
+          "extra-markup",
+          "narrative-id",
+          "status-id",
+          "different-status"
+        ]
+      },
+      "bindingOnlyControlErrors": {
+        "original.json": [],
+        "changed-version.json": [],
+        "changed-code.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ],
+        "changed-fragment.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ],
+        "stripped-fragment.json": [
+          "Terminology_TX_NoValid_1_CC"
+        ]
+      }
+    }
+  }
+}

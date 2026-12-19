@@ -1,0 +1,41 @@
+{
+  "resourceType": "ValueSet",
+  "id": "bridge-conversion-notices",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Bridge conversion notices. Experimental version 1.0.0.</p><p>https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices | 1.0.0 | BRIDGE_CONVERSION_REVIEW</p></div>"
+  },
+  "url": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/ValueSet/bridge-conversion-notices",
+  "version": "1.0.0",
+  "name": "BridgeConversionNotices",
+  "title": "Bridge conversion notices",
+  "status": "draft",
+  "experimental": true,
+  "description": "The single permitted coding in the conversion review warning. Use the matching profile to enforce its version.",
+  "expansion": {
+    "identifier": "urn:uuid:b29a2592-0658-4c3e-8632-6b973d78b994",
+    "timestamp": "2026-12-19T16:19:42Z",
+    "total": 1,
+    "parameter": [
+      {
+        "name": "version",
+        "valueString": "1.0.0"
+      },
+      {
+        "name": "excludeNested",
+        "valueBoolean": true
+      },
+      {
+        "name": "includeDesignations",
+        "valueBoolean": false
+      }
+    ],
+    "contains": [
+      {
+        "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+        "version": "1.0.0",
+        "code": "BRIDGE_CONVERSION_REVIEW"
+      }
+    ]
+  }
+}

@@ -23,6 +23,12 @@
 
 ## Test results
 
+### Local warning vocabulary and narrative on 19 December 2026
+
+[ADR 0031](docs/adr/0031-warning-membership.md) keeps the 1.0.0 issue and all emitted receipts intact. With [the optional binding](profiles/conversion-warning/review.md), only `dom-6` remains on original notices in R4, R4B and R5. A separate generated review copy passed all three view profiles with no errors or warnings. [The evidence](validation/notice/review-evidence.json) covers ten original checks and corresponding copies, 32 receipt refusals and 37 view refusals per release. The binding-only control still accepts an altered version. Every full profile rejects it. Each of the three host languages passed 30 checks, including refusal of a substituted view.
+
+All eight pinned R4B packages lacked the referenced example ValueSet. No replacement HL7 definition was created. The required project binding verifies membership locally. General terminology server resolution of the original URI remains unverified. The baseline and original profile evidence files reproduced unchanged.
+
 ### Illustration and independent notice profiles on 19 December 2026
 
 The [illustrated guide](docs/tutorials/using-the-bridge.md) covers both model directions and the separate data workflow. The completed measurements example reproduced the expected review and the returned response XML, including the distinction between a zero and an absent count.
@@ -274,7 +280,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Use the [integration checks](examples/notice/) when adopting a new bridge revision. Keep translations outside the replayed result and have the intended audience review them. Do not assume the issuer or the absence of clinical risk from a matching notice.
 
-For independent verification, [select the profile for the host's release](profiles/conversion-warning/README.md). A dictionary alone missed the coding version change. Retain the unresolved system, narrative and R4B example value set warnings. Recheck the controls and profile context on any validator upgrade.
+For independent verification, [select the release and representation](profiles/conversion-warning/review.md). Keep the original base results and their warnings for comparison. Recheck the negative controls, profile context, stored expansion and XHTML behavior on any validator upgrade. The original code system has a fragment. Do not treat the base URL as an alias.
 
 Bjartur coordinates routine revisions and evidence follow-up. Resolve the [G4, G5 and G8 cases](docs/clinical/disposition.md) with the responsible clinical reviewers before using those outputs. The [independent packet](docs/clinical/review.md) stays separate from these engineering decisions. This repository grants no account or task access. Material changes to intended use, clinical authority, security, licensing or architecture remain with the owner.
 

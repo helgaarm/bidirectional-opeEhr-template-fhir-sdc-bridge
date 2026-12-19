@@ -67,6 +67,8 @@ The [Java, Node.js and .NET clients](examples/notice/) check the exact notice, i
 
 To check the warning independently, [run the HL7 FHIR Validator with the matching R4, R4B or R5 profile](profiles/conversion-warning/README.md). The optional profile checks the exact coding, version and review text. Verify the converted artifact separately.
 
+For hosts that need terminology verification or a readable FHIR copy, [use the optional ValueSet and profiles](profiles/conversion-warning/review.md). The original receipt retains one narrative warning. The separate review copy preserves its entire issue and passed the selected profiles with zero findings beyond `All OK`.
+
 See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
 
 ## Start here

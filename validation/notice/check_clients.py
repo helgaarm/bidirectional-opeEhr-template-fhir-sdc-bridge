@@ -41,6 +41,8 @@ def encoded(outcome):
 def cases():
     raw = encoded(NOTICE)
     yield "exact", raw, OK
+    view = json.loads((ROOT / "examples/notice/narrative.json").read_bytes())
+    yield "standalone narrative substituted for receipt", encoded(view), REFUSED
     yield "member order and escaped text", json.dumps(
         {"operationOutcome": NOTICE}, sort_keys=True, ensure_ascii=True, indent=2).encode(), OK
     yield "byte limit", raw.ljust(8192), OK

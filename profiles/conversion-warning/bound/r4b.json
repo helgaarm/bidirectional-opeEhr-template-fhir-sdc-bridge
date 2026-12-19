@@ -1,0 +1,37 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "bridge-warning-bound-r4b",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Bridge warning with required terminology binding for FHIR R4B · Experimental 1.0.0</p><p>Check the exact bridge review warning on an unmodified receipt.</p><p>Required notice coding. https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices | 1.0.0 | BRIDGE_CONVERSION_REVIEW</p><p>The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.</p></div>"
+  },
+  "url": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-warning-bound-r4b",
+  "version": "1.0.0",
+  "name": "BridgeWarningBoundR4B",
+  "title": "Bridge warning with required terminology binding for FHIR R4B",
+  "status": "draft",
+  "experimental": true,
+  "description": "Check the exact bridge review warning on an unmodified receipt.",
+  "fhirVersion": "4.3.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "OperationOutcome",
+  "baseDefinition": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/StructureDefinition/bridge-conversion-warning-r4b|1.0.0",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "OperationOutcome",
+        "path": "OperationOutcome"
+      },
+      {
+        "id": "OperationOutcome.issue.details",
+        "path": "OperationOutcome.issue.details",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/ValueSet/bridge-conversion-notices|1.0.0"
+        }
+      }
+    ]
+  }
+}

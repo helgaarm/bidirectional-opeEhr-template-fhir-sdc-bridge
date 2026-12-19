@@ -10,6 +10,8 @@ Use these local helpers when a conversion between openEHR and FHIR is expected. 
 
 All three compare fields and values, including the code system, version, severity, text and number of issues and codings. They accept different JSON member order and equivalent escapes. A mismatch throws. Handle it as an invalid result. Never display unverified text or infer approval from a missing warning.
 
+All three reject the [standalone narrative example](narrative.json) in place of a receipt. When a host needs a readable FHIR copy, verify the original first and follow the [separate view instructions](../../profiles/conversion-warning/review.md). The host decides whether to display the message.
+
 ## Try both directions
 
 After [building the Java core](../../README.md#run-the-reference-library), use the [model clients](../integration/), [clinical data clients](../data-clients/) and [SDC clients](../sdc-clients/). This shorter Node example uses only the repository's synthetic reports. Run it from the repository root.

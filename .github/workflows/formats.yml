@@ -97,6 +97,10 @@ jobs:
         run: |
           python3 -IB validation/notice/validate_profile.py > "$RUNNER_TEMP/notice-profiles.json"
           cmp validation/notice/profile-evidence.json "$RUNNER_TEMP/notice-profiles.json"
+      - name: Check the exact ValueSet binding and separate narrative copy on all three releases
+        run: |
+          python3 -IB validation/notice/validate_review.py > "$RUNNER_TEMP/notice-review.json"
+          cmp validation/notice/review-evidence.json "$RUNNER_TEMP/notice-review.json"
       - name: Rebuild SDC inventory and run inspection and validator controls
         run: |
           python3 formats/validation/test_runner.py -v
