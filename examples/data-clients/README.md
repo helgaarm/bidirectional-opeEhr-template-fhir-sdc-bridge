@@ -16,7 +16,7 @@ For initial acquisition only, use `python3 scripts/core.py --fetch build` in pla
 
 The script emits four summary lines, one per successful case below. It checks the clients' complete output streams against expected counts and independently computed hashes. Each client requires `review`, `synthetic-only`, a matched answer readback and no clinical approval. The clients suppress resource content, trace entries, source paths and child diagnostics.
 
-In both directions the summary includes `conversionWarningCode` with value `BRIDGE_CONVERSION_REVIEW`. The clients read the [conversion notice](../../contracts/conversion-warning.json) from `report.operationOutcome.issue[0].details.coding[0].code`. Show the corresponding `details.text` to the reviewer. The warning leaves the review status, existing findings and exported bytes unchanged.
+In both directions the summary includes `conversionWarningCode` with value `BRIDGE_CONVERSION_REVIEW`. The [client helpers](../notice/) compare `report.operationOutcome` with the [conversion notice](../../contracts/conversion-warning.json) before returning that code. Hosts can choose to display the text in the reviewer's language. The warning leaves the review status, existing findings and exported bytes unchanged.
 
 | Source | Expected resource | Answers | Groups | Missing optional items |
 |---|---|---:|---:|---:|
@@ -33,6 +33,9 @@ Each client takes six arguments in order, `response` or `composition`, the mappi
 
 ```bash
 export BRIDGE_CLASSPATH="$PWD/.cache/core/classes:$(python3 scripts/core.py classpath)"
+java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -cp "$BRIDGE_CLASSPATH" \
+  -d .cache/notice-java examples/notice/BridgeNotice.java
+export BRIDGE_CLASSPATH="$PWD/.cache/notice-java:$BRIDGE_CLASSPATH"
 clients=examples/data-clients
 dotnet build "$clients/dotnet/DataClient.csproj" --artifacts-path "$PWD/.cache/data-clients" \
   -p:RestoreSources="$PWD/.cache" -p:NuGetAudit=false

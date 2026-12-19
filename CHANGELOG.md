@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The three host examples now reject incomplete and altered conversion warnings. The workbench uses an explicit language selection for Helsenorge projection messages. English, Bokmål and Nynorsk display strings are available to other hosts. The notice in the saved result is unchanged.
+
 - Added a [machine-readable review warning](docs/specifications/conversion-warning.md) to cross-standard model and data reports in both directions. The workbench displays it and the Java, Node.js and .NET examples expose its code.
 - The new field is mandatory on these reports. Keep historical receipts and replay them using their original code revision. Regenerate reports from source for the updated bridge. The native artifacts and existing review gates are unchanged.
 

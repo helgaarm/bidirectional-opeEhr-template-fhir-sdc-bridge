@@ -23,6 +23,12 @@
 
 ## Test results
 
+### Host verification and display languages on 19 December 2026
+
+The [Java, Node.js and .NET examples](examples/notice/) now check the full local notice before reporting its code. All three passed the same 29 cases, including changed coding identities, unexpected text, extra issues and missing fields. All model, data and SDC client comparison scripts passed. [Independent checks](validation/notice/evidence.json) confirmed that HL7 Validator 7.0.10 did not distinguish an altered local code or version in any of the three tested releases. The example value set is absent from the R4B core. Keep those findings visible.
+
+The [workbench](docs/specifications/conversion-warning.md#choose-a-display-language) can show a verified projection notice in English, Bokmål or Nynorsk. The Helsenorge panel uses the explicit language tag and checks any nested projection. The generic view stays English. The translations are project examples, subject to language review before adoption. The result, clinical payload and status stay unchanged. Two clean builds reproduced the same workbench, with the previous Java classes and golden output. All 174 readiness tests, five notice contract tests and 35 workbench unit tests passed. All 15 loopback server tests passed with the optional offline readers enabled. The 36-case browser run passed before the final nested-report guard. All 11 Helsenorge browser cases passed after that change, including the additional tampering case.
+
 ### Conversion warning on 19 December 2026
 
 The [notice contract](contracts/conversion-warning.json) and six result schemas cover cross-standard model and data conversions, prepopulation and composition extraction. The workbench presents the notice once, including blocked results. The local Java, Node.js and .NET clients demonstrate code-based handling. Keep older receipts with their source revision. Adapt strict readers before using the new result shape.
@@ -260,7 +266,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 ## Current tasks and next steps
 
-Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Protect the complete result, including losses and verification evidence. Check older integrations for closed schemas and implement any local translation outside the replayed result.
+Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Use the [integration checks](examples/notice/) when adopting a new bridge revision. Keep translations outside the replayed result and have the intended audience review them. Do not assume the issuer or the absence of clinical risk from a matching notice.
 
 Bjartur coordinates routine revisions and evidence follow-up. Resolve the [G4, G5 and G8 cases](docs/clinical/disposition.md) with the responsible clinical reviewers before using those outputs. The [independent packet](docs/clinical/review.md) stays separate from these engineering decisions. This repository grants no account or task access. Material changes to intended use, clinical authority, security, licensing or architecture remain with the owner.
 

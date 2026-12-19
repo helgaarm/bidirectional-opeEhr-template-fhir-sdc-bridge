@@ -3,7 +3,6 @@ import java.nio.file.Path;
 import java.util.Set;
 import org.openehr.bridge.Bridge;
 import org.openehr.bridge.Conversions;
-import org.openehr.bridge.ConversionWarning;
 import org.openehr.bridge.JsonIO;
 import org.openehr.bridge.SdcBridge;
 
@@ -38,9 +37,7 @@ public final class SdcClient {
                     .put("traceEntries", result.required("trace").size())
                     .put("sourceSha256", sourceSha256).put("targetSha256", targetSha256);
             if (operation.equals("populate")) {
-                String code = report.requiredAt("/operationOutcome/issue/0/details/coding/0/code").textValue();
-                if (!ConversionWarning.CODE.equals(code)) throw new IllegalStateException();
-                summary.put("conversionWarningCode", code);
+                summary.put("conversionWarningCode", BridgeNotice.requireCode(report.get("operationOutcome")));
             }
             System.out.println(JsonIO.MAPPER.writeValueAsString(summary));
         } catch (Exception ex) {

@@ -57,7 +57,8 @@ def compact(value):
 with TemporaryDirectory() as directory:
     work = Path(directory)
     subprocess.run(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-proc:none', '-source', '21',
-                    '-target', '21', '-encoding', 'UTF-8', '-cp', cp, '-d', work, examples / 'SdcClient.java'],
+                    '-target', '21', '-encoding', 'UTF-8', '-cp', cp, '-d', work,
+                    'examples/notice/BridgeNotice.java', examples / 'SdcClient.java'],
                    check=True)
     subprocess.run(['dotnet', 'build', examples / 'dotnet/SdcClient.csproj', '--artifacts-path', work / 'dotnet',
                     f'-p:RestoreSources={work}', '-p:NuGetAudit=false', '--nologo'], check=True, stdout=sys.stderr)

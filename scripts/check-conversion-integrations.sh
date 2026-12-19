@@ -16,7 +16,8 @@ forward=examples/conversion/measurements.json
 reverse=examples/reverse/inputs/medication-intake.json
 forms=examples/formats/fhir
 java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -source 21 -target 21 \
-  -encoding UTF-8 -classpath "$BRIDGE_CLASSPATH" -d "$temp/classes" examples/integration/JavaBridge.java
+  -encoding UTF-8 -classpath "$BRIDGE_CLASSPATH" -d "$temp/classes" \
+  examples/notice/BridgeNotice.java examples/integration/JavaBridge.java
 
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1
 dotnet build examples/integration/dotnet/BridgeExample.csproj --artifacts-path "$temp/dotnet" \

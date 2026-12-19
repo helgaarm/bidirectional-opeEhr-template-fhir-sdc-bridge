@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { expect, test, type Page } from "@playwright/test"
-import { checkNotice, notice } from "./notice"
+import { checkDisplay, checkNotice, notice } from "./notice"
 
 const ready = { timeout: 30_000 }
 const fixture = (name: string) => fileURLToPath(new URL("../../examples/helsenorge/" + name + ".json", import.meta.url))
@@ -25,12 +25,15 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("project exact language drafts, preserve evidence and remove exports in strict mode", async ({ page }) => {
-  for (const [key, name] of [["nb", "Bokmål"], ["nn", "Nynorsk"], ["en", "English"]]) {
+  for (const [key, name] of [["en", "English"], ["nb", "Bokmål"], ["nn", "Nynorsk"]] as const) {
+    const pending = page.waitForResponse("**/api/v1/run")
     await button(page, name).click()
     const draft = await saved(page, "Download draft")
     expect(draft).toEqual(await raw(key + "/questionnaire"))
-    const report = JSON.parse(await saved(page, "Result JSON"))
-    await checkNotice(page, report)
+    const result = await saved(page, "Result JSON")
+    expect(result).toEqual((await (await pending).json()).result)
+    const report = JSON.parse(result)
+    await checkNotice(page, report, key)
     expect(report).toMatchObject({
       status: "review", action: "project", release: "4.0.1", sourceSha256: hash(await raw("follow-up")),
       mappingSha256: hash(await raw("translations")), targetSha256: hash(draft),
@@ -47,7 +50,7 @@ test("project exact language drafts, preserve evidence and remove exports in str
   await expect(page.getByText("Blocked", { exact: true })).toBeVisible(ready)
   await expect(button(page, "Preview")).toHaveCount(0)
   const blocked = JSON.parse(await saved(page, "Result JSON"))
-  await checkNotice(page, blocked)
+  await checkNotice(page, blocked, "nn")
   expect(blocked.status).toBe("blocked")
   expect(blocked).not.toHaveProperty("questionnaire")
 
@@ -57,6 +60,64 @@ test("project exact language drafts, preserve evidence and remove exports in str
   await page.getByLabel("Language tag").fill("en")
   await button(page, "Create draft").click()
   expect(await saved(page, "Download draft")).toEqual(await raw("en/questionnaire"))
+})
+
+test.describe("notice language", () => {
+  test.use({ locale: "nn-NO" })
+
+  test("only the explicit project language selects a message, including blocked uploads", async ({ page }) => {
+    await checkDisplay(page, "nb")
+    await button(page, "Workbench").click()
+    await checkDisplay(page, "en")
+    await button(page, "Helsenorge").click()
+    await page.getByLabel("Form source").selectOption("upload")
+    await page.getByLabel("Projection mode").selectOption("strict")
+    await page.getByLabel("openEHR Web Template file").setInputFiles(fixture("follow-up"))
+    await page.getByLabel("Translation manifest", { exact: true }).setInputFiles(fixture("translations"))
+    for (const [tag, lang] of [["NB-no", "nb"], ["nN-NO", "nn"], ["de", "en"]] as const) {
+      await page.getByLabel("Language tag").fill(tag)
+      await expect(notice(page)).toHaveCount(0)
+      await button(page, "Create draft").click()
+      await expect(page.getByText("Blocked", { exact: true })).toBeVisible(ready)
+      const report = JSON.parse(await saved(page, "Result JSON"))
+      expect(report.requestedLanguage).toBe(tag)
+      await checkNotice(page, report, lang)
+    }
+    // The source reader may fail before it can produce a nested projection.
+    await page.getByLabel("openEHR Web Template file").setInputFiles(content("{"))
+    await page.getByLabel("Language tag").fill("nn")
+    await button(page, "Create draft").click()
+    await expect(page.getByText("Blocked", { exact: true })).toBeVisible(ready)
+    const early = JSON.parse(await saved(page, "Result JSON"))
+    expect(early).not.toHaveProperty("projection")
+    await checkNotice(page, early, "nn")
+  })
+})
+
+test("withhold results for an altered inner warning, missing projection or misplaced notice", async ({ page }) => {
+  const api = "**/api/v1/run"
+  const { operationOutcome } = JSON.parse(await saved(page, "Result JSON"))
+  await page.route(api, async route => {
+    const response = await route.fetch()
+    const reply = await response.json()
+    const data = JSON.parse(reply.result)
+    if (data.action === "authoring") data.operationOutcome = operationOutcome
+    else if (data.requestedLanguage === "en") {
+      delete data.projection
+      delete data.openEhrManifest
+    } else data.projection.operationOutcome.issue[0].details.text = "Untrusted notice"
+    await route.fulfill({ response, json: { ...reply, result: JSON.stringify(data) } })
+  })
+  for (const action of ["Nynorsk", "English", "Authoring"]) {
+    const pending = page.waitForResponse(api)
+    await button(page, action).click()
+    await pending
+    await expect(page.getByRole("alert")).toContainText("INVALID_REPLY", ready)
+    await expect(notice(page)).toHaveCount(0)
+    await expect(button(page, "Result JSON")).toHaveCount(0)
+    await expect(button(page, "Download draft")).toHaveCount(0)
+    await expect(page.locator("body")).not.toContainText("Untrusted notice")
+  }
 })
 
 test("check the exact preview, invalidate edits and flag a different variant on mobile", async ({ page }) => {

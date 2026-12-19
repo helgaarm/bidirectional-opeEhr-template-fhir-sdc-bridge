@@ -24,6 +24,9 @@ def example(name):
     return (serve.ROOT / name).read_bytes().decode("utf-8")
 
 
+NOTICE = json.loads(example("contracts/conversion-warning.json"))
+
+
 def conversion(fmt="wt", path="examples/conversion/measurements.json", release="4.0.1"):
     return dict(op="convert", format=fmt, source=example(path), mode="extended",
                 date="2026-12-18", release=release)
@@ -92,6 +95,7 @@ class WorkbenchTests(unittest.TestCase):
             reply = self.post(dict(op="family", source=source))
             result = json.loads(reply["result"])
             self.assertEqual(result["request"], json.loads(source))
+            self.assertEqual(result["report"]["operationOutcome"], NOTICE)
             self.assertIs(result["clinicalApproval"], False)
             self.assertEqual(result["composition"]["_type"], "COMPOSITION")
             self.assertEqual(result["response"]["status"], "in-progress")
@@ -115,7 +119,10 @@ class WorkbenchTests(unittest.TestCase):
         out = self.post(request)
         self.assertEqual(out["target"], example("examples/helsenorge/nn/questionnaire.json"))
         self.assertIn("BILINGUAL_REVIEW_REQUIRED", out["explanation"])
-        self.assertEqual(json.loads(out["result"])["targetSha256"], sha256(out["target"].encode()).hexdigest())
+        report = json.loads(out["result"])
+        self.assertEqual(report["operationOutcome"], NOTICE)
+        self.assertEqual(report["projection"]["operationOutcome"], NOTICE)
+        self.assertEqual(report["targetSha256"], sha256(out["target"].encode()).hexdigest())
         for changes in ({"release": "5.0.0"}, {"language": " "}, {"response": "NO-ECHO"},
                         {"endpoint": "https://example.invalid"}, {"action": "submit"}):
             self.assertNotIn("NO-ECHO", self.post(request | changes, 422)["error"])
@@ -123,10 +130,12 @@ class WorkbenchTests(unittest.TestCase):
             blocked = self.post(request | changes)
             self.assertEqual(blocked["target"], "")
             self.assertEqual(json.loads(blocked["result"])["status"], "blocked")
+            self.assertEqual(json.loads(blocked["result"])["operationOutcome"], NOTICE)
         response = dict(op="helsenorge", release="4.0.1", mode="extended", date="2026-12-18",
                         action="response", source=out["target"], response=example("examples/helsenorge/nn/response.json"))
         result = self.post(response)
         self.assertEqual(json.loads(result["result"])["responseCheck"]["answerCount"], 1)
+        self.assertNotIn("operationOutcome", json.loads(result["result"]))
         self.assertEqual(result["target"], "")
         self.assertNotIn("valueBoolean", result["result"] + result["explanation"])
 
@@ -290,6 +299,7 @@ time.sleep(15)
         self.assertTrue(result["explanation"])
         blocked = self.post(dict(conversion(), mode="strict"))
         self.assertEqual(json.loads(blocked["result"])["report"]["status"], "blocked")
+        self.assertEqual(json.loads(blocked["result"])["report"]["operationOutcome"], NOTICE)
         self.assertEqual(blocked["target"], "")
 
     def test_format_guard(self):
@@ -342,6 +352,7 @@ time.sleep(15)
                     reply = self.post(dict(conversion(fmt), source=raw))
                     report = json.loads(reply["result"])["report"]
                     self.assertEqual(report["status"], "review")
+                    self.assertEqual(report["operationOutcome"], NOTICE)
                     self.assertEqual(report["source"]["sha256"], sha256(raw.encode()).hexdigest())
                     self.assertEqual(report["target"]["sha256"], sha256(reply["target"].encode()).hexdigest())
             req = conversion("oet", "formats/oet/inspection.oet", "4.3.0")
@@ -350,6 +361,7 @@ time.sleep(15)
             self.assertTrue(bound["target"] == example("examples/formats/generated/bound.json"))
             unbound = self.post(req)
             self.assertEqual(json.loads(unbound["result"])["report"]["status"], "blocked")
+            self.assertEqual(json.loads(unbound["result"])["report"]["operationOutcome"], NOTICE)
             self.assertEqual(unbound["target"], "")
             self.assertEqual(self.post(dict(req, source="<!DOCTYPE test><test/>"), 422),
                              {"error": "FORMAT_REFUSED"})

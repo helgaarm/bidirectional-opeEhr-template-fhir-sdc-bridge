@@ -16,6 +16,19 @@ export const conversionWarning = {
   }],
 } as const
 
+// Display only. The verified OperationOutcome stays in English, including in downloads.
+const messages = {
+  en: conversionWarning.issue[0].details.text,
+  nb: "openEHR–FHIR SDC Bridge er ikke beregnet for bruk som medisinsk utstyr. Ved konvertering kan informasjon bli endret eller gå tapt. Kontroller resultatet mot kilden før bruk.",
+  nn: "openEHR–FHIR SDC Bridge er ikkje meint for bruk som medisinsk utstyr. Ved konvertering kan informasjon bli endra eller gå tapt. Kontroller resultatet mot kjelda før bruk.",
+}
+
+export function conversionWarningDisplay(language?: unknown) {
+  const tag = typeof language === "string" ? language.toLowerCase() : ""
+  const lang = tag === "nb" || tag === "nb-no" ? "nb" : tag === "nn" || tag === "nn-no" ? "nn" : "en"
+  return { lang, text: messages[lang] }
+}
+
 // Compare parsed JSON without imposing an order on object members.
 export function same(left: unknown, right: unknown): boolean {
   if (left === right) return true

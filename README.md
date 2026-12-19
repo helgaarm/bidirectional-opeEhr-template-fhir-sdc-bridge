@@ -61,6 +61,8 @@ Conversion reports between openEHR and FHIR include a [FHIR OperationOutcome](co
 
 Read `report.operationOutcome` on the conversion result. Match `issue[].details.coding[]` by system `https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices`, version `1.0.0` and code `BRIDGE_CONVERSION_REVIEW`. This project code is carried in a standard FHIR issue with severity `warning` and issue type `informational`. It contains no patient data. Always check the result status, losses and validation findings separately.
 
+The [Java, Node.js and .NET clients](examples/notice/) check the exact notice, including the coding system, version and text. The [display catalogue](contracts/conversion-warning-display.json) provides English, Norwegian Bokmål and Norwegian Nynorsk. Only the host presentation changes. The downloadable result keeps its original English notice.
+
 See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
 
 ## Start here

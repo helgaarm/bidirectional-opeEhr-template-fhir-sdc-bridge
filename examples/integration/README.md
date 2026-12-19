@@ -2,7 +2,7 @@
 
 These examples use the same Java 21 converter in both directions, with a fixed review date of 2026-12-18. They print the status, structural counts and SHA-256 digests. The `reverse-fhir` examples also print the selected FHIR release. Keep full results private because they can contain source text, codes and expressions.
 
-Each successful summary includes `"conversionWarningCode":"BRIDGE_CONVERSION_REVIEW"`. All three clients read the code from `report.operationOutcome.issue[0].details.coding[0].code`. A receiving system can use the [warning](../../contracts/conversion-warning.json) to prompt a reviewer with `details.text`. The examples print only the code for this notice. The warning leaves the conversion status, losses, Questionnaire and OPT bytes unchanged.
+Each successful summary includes `"conversionWarningCode":"BRIDGE_CONVERSION_REVIEW"`. All three clients [verify the full notice](../notice/) before using the code in `report.operationOutcome.issue[0].details.coding[0].code`. A receiving system can use the [warning](../../contracts/conversion-warning.json) to prompt a reviewer with `details.text`. The examples print only the code for this notice. The warning leaves the conversion status, losses, Questionnaire and OPT bytes unchanged.
 
 | Source and requested mode | Expected result | Meaning of `targetSha256` |
 | --- | --- | --- |
@@ -32,6 +32,9 @@ After building the core, configure the trusted classpath. These examples use the
 
 ```sh
 export BRIDGE_CLASSPATH="$PWD/.cache/core/classes:$(python3 scripts/core.py --m2 "$BRIDGE_M2" classpath)"
+java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -cp "$BRIDGE_CLASSPATH" \
+  -d .cache/notice-java examples/notice/BridgeNotice.java
+export BRIDGE_CLASSPATH="$PWD/.cache/notice-java:$BRIDGE_CLASSPATH"
 dotnet build examples/integration/dotnet/BridgeExample.csproj \
   --artifacts-path "$PWD/.cache/integration-dotnet" -p:RestoreSources="$PWD/.cache" -p:NuGetAudit=false
 client=.cache/integration-dotnet/bin/BridgeExample/debug/BridgeExample.dll

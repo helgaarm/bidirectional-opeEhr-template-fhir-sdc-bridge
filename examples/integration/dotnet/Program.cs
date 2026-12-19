@@ -33,12 +33,11 @@ try
     }
     await errors;
     if (process.ExitCode != 0) throw new InvalidOperationException();
-    using var result = JsonDocument.Parse(await output);
+    using var result = JsonDocument.Parse(await output, BridgeNotice.JsonOptions);
     var report = result.RootElement.GetProperty("report");
     var status = report.GetProperty("status").GetString();
-    var conversionWarningCode = report.GetProperty("operationOutcome").GetProperty("issue")[0]
-        .GetProperty("details").GetProperty("coding")[0].GetProperty("code").GetString();
-    if (mode != "extended" || status != "review" || conversionWarningCode != "BRIDGE_CONVERSION_REVIEW")
+    var conversionWarningCode = BridgeNotice.RequireCode(report.GetProperty("operationOutcome"));
+    if (mode != "extended" || status != "review")
         throw new InvalidOperationException();
     var source = report.GetProperty("source");
     if (versioned && (source.GetProperty("version").GetString() != args[1] ||

@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
+import { requireCode } from '../notice/bridge-notice.mjs';
 
 async function convert(args) {
   const [from, mapping, questionnaire, model, context, source] = args;
@@ -16,10 +17,9 @@ async function convert(args) {
     typeof value === 'number' && token.source.includes('.') ? JSON.rawJSON(token.source) : value);
   const targetSha256 = createHash('sha256').update(JSON.stringify(resource), 'utf8').digest('hex');
   const sourceSha256 = report.source.sha256;
-  const conversionWarningCode = report.operationOutcome.issue[0].details.coding[0].code;
+  const conversionWarningCode = requireCode(report.operationOutcome);
   const { answers, groups, missingOptional } = report.coverage;
   if (report.status !== 'review' || report.mode !== 'synthetic-only' || report.clinicalApproval !== false ||
-      conversionWarningCode !== 'BRIDGE_CONVERSION_REVIEW' ||
       report.validation.answerReadback !== 'matched' || report.source.format !== from ||
       typeof sourceSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sourceSha256) ||
       targetSha256 !== report.target.sha256 ||

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the exact conversion warning and two omissions against offline FHIR R4, R4B and R5."""
+"""Check the notice and distinguish base FHIR validation from the local coding contract."""
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -19,6 +19,28 @@ HL7 = FHIR["BASE"]
 require = HL7["require"]
 ISSUE = "OperationOutcome.issue[0]"
 MINIMUM = ("error", "Validation_VAL_Profile_Minimum", ISSUE)
+VALUE_SET = "http://hl7.org/fhir/ValueSet/operation-outcome"
+
+
+def details_binding(folder, version):
+    """Read the verified release package before invoking the validator."""
+    package = folder / ".fhir/packages" / (FHIR["CORE"][version] + "#" + version) / "package"
+    definition = json.loads((package / "StructureDefinition-OperationOutcome.json").read_bytes())
+    element, = (e for e in definition["snapshot"]["element"] if e["path"] == "OperationOutcome.issue.details")
+    binding = element["binding"]
+    require(definition["version"] == version and binding["strength"] == "example"
+            and binding["valueSet"] == VALUE_SET, "Unexpected issue details binding")
+    source = package / "ValueSet-operation-outcome.json"
+    if version == "4.3.0":
+        require(not source.exists(), "Review R4B issue details support")
+        return None
+    value_set = json.loads(source.read_bytes())
+    include, = value_set["compose"]["include"]
+    require(value_set["url"] == VALUE_SET and include["system"] == {
+        "4.0.1": "http://terminology.hl7.org/CodeSystem/operation-outcome",
+        "5.0.0": "http://hl7.org/fhir/operation-outcome",
+    }[version], "Unexpected example CodeSystem")
+    return include["system"]
 
 
 def diagnostics(outcome):
@@ -33,6 +55,7 @@ def diagnostics(outcome):
 
 def validate(cache, folder, version, raw):
     FHIR["prepare"](cache, folder, FHIR["packages"](version), None)
+    system = details_binding(folder, version)
     notice = json.loads(raw, object_pairs_hook=HL7["unique_object"])
     issue, = notice["issue"]
     require(notice["resourceType"] == "OperationOutcome" and issue["severity"] == "warning"
@@ -53,6 +76,14 @@ def validate(cache, folder, version, raw):
         (folder / name).write_text(json.dumps(control), encoding="utf-8")
         expected[name] = Counter([*warnings, MINIMUM])
 
+    # Both controls are legal base FHIR but unacceptable to all three bridge clients.
+    for field, value in (("version", "1.0.1"), ("code", "OTHER")):
+        control = deepcopy(notice)
+        control["issue"][0]["details"]["coding"][0][field] = value
+        name = "changed-local-" + field + ".json"
+        (folder / name).write_text(json.dumps(control), encoding="utf-8")
+        expected[name] = Counter(warnings)
+
     subprocess.run(["java", "-Xmx2g", f"-Duser.home={folder}", f"-Djava.io.tmpdir={folder}",
                     "-jar", HL7["JAR"], "-version", version, "-tx", "n/a", "-no-http-access",
                     "-output", "results.json", *expected], cwd=folder, timeout=180, check=True,
@@ -67,7 +98,9 @@ def validate(cache, folder, version, raw):
                 f"Unexpected {version} conversion warning validation results")
     require(not expected, "Missing validator outcome")
     return {"errors": 0, "warnings": [message for _, message, _ in warnings],
-            "missingSeverity": MINIMUM[1], "missingCode": MINIMUM[1]}
+            "missingSeverity": MINIMUM[1], "missingCode": MINIMUM[1],
+            "exampleValueSet": VALUE_SET, "exampleSystemInCore": system,
+            "changedLocalCodeOrVersionDetectedByHL7": False}
 
 
 def main():

@@ -1,4 +1,5 @@
 """Check the report boundary offline, without dereferencing the notice system URI."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import unittest
@@ -33,6 +34,21 @@ class ConversionWarning(unittest.TestCase):
         }])
         self.assertIn("not intended for use as a medical device", details["text"])
         self.assertIn("Check the result against the source", details["text"])
+
+    def test_localization_and_independent_evidence(self):
+        messages = json.loads((ROOT / "contracts/conversion-warning-display.json").read_bytes())
+        self.assertEqual(set(messages), {"en", "nb", "nn"})
+        self.assertEqual(messages["en"], NOTICE["issue"][0]["details"]["text"])
+        self.assertEqual(len(set(messages.values())), 3)
+        for message in messages.values():
+            self.assertTrue(message and message.isprintable() and len(message) <= 256)
+            self.assertNotRegex(message, r"[<>]")
+        evidence = json.loads((ROOT / "validation/notice/evidence.json").read_bytes())
+        self.assertEqual(evidence["warningSha256"], sha256((ROOT / "contracts/conversion-warning.json").read_bytes()).hexdigest())
+        self.assertEqual(set(evidence["checks"]), {"4.0.1", "4.3.0", "5.0.0"})
+        for result in evidence["checks"].values():
+            self.assertEqual(result["errors"], 0)
+            self.assertIs(result["changedLocalCodeOrVersionDetectedByHL7"], False)
 
     def test_closed_schemas_and_exports(self):
         canonical = json.loads((ROOT / "schemas/canonical-model.schema.json").read_bytes())

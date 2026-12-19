@@ -12,7 +12,7 @@ fi
 dependencies="$(python3 scripts/core.py classpath)"
 export BRIDGE_CLASSPATH="$PWD/.cache/core/classes:$dependencies"
 java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -source 21 -target 21 -encoding UTF-8 \
-  -cp "$BRIDGE_CLASSPATH" -d "$work/classes" examples/data-clients/DataClient.java
+  -cp "$BRIDGE_CLASSPATH" -d "$work/classes" examples/notice/BridgeNotice.java examples/data-clients/DataClient.java
 
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1
 dotnet build examples/data-clients/dotnet/DataClient.csproj --artifacts-path "$work/dotnet" \

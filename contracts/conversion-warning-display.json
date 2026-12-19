@@ -1,0 +1,5 @@
+{
+  "en": "The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.",
+  "nb": "openEHR–FHIR SDC Bridge er ikke beregnet for bruk som medisinsk utstyr. Ved konvertering kan informasjon bli endret eller gå tapt. Kontroller resultatet mot kilden før bruk.",
+  "nn": "openEHR–FHIR SDC Bridge er ikkje meint for bruk som medisinsk utstyr. Ved konvertering kan informasjon bli endra eller gå tapt. Kontroller resultatet mot kjelda før bruk."
+}

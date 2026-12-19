@@ -29,6 +29,7 @@ for folder in ("mappings", "examples", "docs/research/evidence", "validation", "
     json_files.extend(path for path in (root / folder).rglob("*.json")
                       if not {"node_modules", ".cache", "test-results", "obj", "bin"}.intersection(path.relative_to(root).parts))
 json_files.extend((root / "schemas").glob("*.json"))
+json_files.extend((root / "contracts").glob("*.json"))
 json_files.extend((root / "comparison/results").glob("*.json"))
 json_files.extend((root / "comparison/fixtures").glob("*.json"))
 for path in json_files:

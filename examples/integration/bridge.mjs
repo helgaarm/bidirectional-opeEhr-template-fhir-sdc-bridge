@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
+import { requireCode } from '../notice/bridge-notice.mjs';
 
 const run = promisify(execFile);
 
@@ -21,9 +22,8 @@ async function convert(argv) {
     shell: false, encoding: 'utf8', timeout: 30_000, maxBuffer: 1_048_576,
   });
   const { report, opt, canonical } = JSON.parse(stdout);
-  const conversionWarningCode = report.operationOutcome.issue[0].details.coding[0].code;
-  if (mode !== 'extended' || report.status !== 'review' ||
-      conversionWarningCode !== 'BRIDGE_CONVERSION_REVIEW') throw new Error();
+  const conversionWarningCode = requireCode(report.operationOutcome);
+  if (mode !== 'extended' || report.status !== 'review') throw new Error();
   if (versioned && (report.source.version !== argv[1] || canonical.sources[0].version !== argv[1])) throw new Error();
   if (reverse && (opt.status !== 'draft' ||
       createHash('sha256').update(opt.xml, 'utf8').digest('hex') !== opt.sha256)) throw new Error();

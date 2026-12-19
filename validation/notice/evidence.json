@@ -1,0 +1,48 @@
+{
+  "validator": {
+    "version": "7.0.10",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+  },
+  "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+  "http": false,
+  "terminologyServer": false,
+  "checks": {
+    "4.0.1": {
+      "errors": 0,
+      "warnings": [
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "UNKNOWN_CODESYSTEM_VERSION_NONE"
+      ],
+      "missingSeverity": "Validation_VAL_Profile_Minimum",
+      "missingCode": "Validation_VAL_Profile_Minimum",
+      "exampleValueSet": "http://hl7.org/fhir/ValueSet/operation-outcome",
+      "exampleSystemInCore": "http://terminology.hl7.org/CodeSystem/operation-outcome",
+      "changedLocalCodeOrVersionDetectedByHL7": false
+    },
+    "4.3.0": {
+      "errors": 0,
+      "warnings": [
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "UNKNOWN_CODESYSTEM_VERSION_NONE",
+        "Terminology_TX_ValueSet_NotFound"
+      ],
+      "missingSeverity": "Validation_VAL_Profile_Minimum",
+      "missingCode": "Validation_VAL_Profile_Minimum",
+      "exampleValueSet": "http://hl7.org/fhir/ValueSet/operation-outcome",
+      "exampleSystemInCore": null,
+      "changedLocalCodeOrVersionDetectedByHL7": false
+    },
+    "5.0.0": {
+      "errors": 0,
+      "warnings": [
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+        "UNKNOWN_CODESYSTEM_VERSION_NONE"
+      ],
+      "missingSeverity": "Validation_VAL_Profile_Minimum",
+      "missingCode": "Validation_VAL_Profile_Minimum",
+      "exampleValueSet": "http://hl7.org/fhir/ValueSet/operation-outcome",
+      "exampleSystemInCore": "http://hl7.org/fhir/operation-outcome",
+      "changedLocalCodeOrVersionDetectedByHL7": false
+    }
+  }
+}

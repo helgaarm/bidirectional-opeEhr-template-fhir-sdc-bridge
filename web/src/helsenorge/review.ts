@@ -18,6 +18,7 @@ export type Finding = { code: string; document: string; pointer: string; severit
 export type Variant = { language?: string; pointer: string }
 type Result = Settings & {
   operationOutcome?: unknown
+  projection?: { operationOutcome?: unknown }
   status: "review" | "blocked"
   action: Request["action"]
   release: string
@@ -64,7 +65,13 @@ export async function review(request: Request, current: () => boolean): Promise<
   const input = { action, source, date, mode, ...extras }
   const reply = await run({ op: "helsenorge", release, ...input })
   const data: Result = JSON.parse(reply.result)
-  if (action === "project") requireConversionWarning(data.operationOutcome)
+  if (action === "project") {
+    requireConversionWarning(data.operationOutcome)
+    // An early source refusal can precede projection. Verify both reports
+    // whenever the projection ran, then display only the outer notice.
+    if (data.status === "review" || "projection" in data || "openEhrManifest" in data)
+      requireConversionWarning(data.projection?.operationOutcome)
+  } else if ("operationOutcome" in data || "projection" in data) throw new Error("INVALID_REPLY")
   const draft = data.status === "review" && (action === "project" || action === "localize")
   if (data.action !== action || data.release !== release || data.date !== date || data.mode !== mode
       || !["review", "blocked"].includes(data.status) || !Array.isArray(data.issues)

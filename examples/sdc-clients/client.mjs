@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
+import { requireCode } from '../notice/bridge-notice.mjs';
 
 try {
   const [operation, path, ...extra] = process.argv.slice(2);
@@ -22,11 +23,7 @@ try {
       typeof sourceSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sourceSha256) ||
       targetSha256 !== report.targetSha256) throw Error();
   const summary = { status, operation, sdcVersion, target, traceEntries: trace.length, sourceSha256, targetSha256 };
-  if (operation === 'populate') {
-    const code = report.operationOutcome.issue[0].details.coding[0].code;
-    if (code !== 'BRIDGE_CONVERSION_REVIEW') throw Error();
-    summary.conversionWarningCode = code;
-  }
+  if (operation === 'populate') summary.conversionWarningCode = requireCode(report.operationOutcome);
   console.log(JSON.stringify(summary));
 } catch {
   // Child errors may contain the full command, request path or result.

@@ -25,7 +25,7 @@ static async Task<JsonDocument> RunBridge(string operation, string path)
         if (length == bytes.Length) throw new InvalidDataException();
         await Task.WhenAll(drain, child.WaitForExitAsync(timeout.Token));
         if (child.ExitCode != 0) throw new InvalidDataException();
-        return JsonDocument.Parse(bytes.AsMemory(0, length));
+        return JsonDocument.Parse(bytes.AsMemory(0, length), BridgeNotice.JsonOptions);
     }
     finally
     {
@@ -53,13 +53,8 @@ try
         || sourceSha256 is not { Length: 64 } || !sourceSha256.All(char.IsAsciiHexDigitLower)
         || report.GetProperty("targetSha256").GetString() != targetSha256)
         throw new InvalidDataException();
-    string? conversionWarningCode = null;
-    if (operation == "populate")
-    {
-        conversionWarningCode = report.GetProperty("operationOutcome").GetProperty("issue")[0]
-            .GetProperty("details").GetProperty("coding")[0].GetProperty("code").GetString();
-        if (conversionWarningCode != "BRIDGE_CONVERSION_REVIEW") throw new InvalidDataException();
-    }
+    string? conversionWarningCode = operation == "populate"
+        ? BridgeNotice.RequireCode(report.GetProperty("operationOutcome")) : null;
     Console.WriteLine(JsonSerializer.Serialize(new
     {
         status = "review", operation, sdcVersion, target, traceEntries, sourceSha256, targetSha256, conversionWarningCode

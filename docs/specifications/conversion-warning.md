@@ -34,26 +34,34 @@ FHIR defines `OperationOutcome.issue.severity` (`warning`) and `issue.code` (`in
 
 The system URI names the [project notice vocabulary](../../README.md#conversion-notices). Compare it locally without fetching it. This is a single administrative code. It expresses no clinical assertion, questionnaire answer, equivalence or absence reason.
 
-For a parsed and verified conversion result, a Node.js or browser caller can select the warning and choose its own display policy. Here `report` is the report object from the table.
+The same short code can exist in different systems. The [host examples](../../examples/notice/) check the entire parsed notice, including issue count, text and coding identity. On a mismatch they refuse the result before exposing the short code. A successful check gives no assurance about the rest of the report. Verify the original result separately by replay.
 
-```js
-function conversionNotice(report) {
-  const outcome = report.operationOutcome
-  const issue = outcome?.issue?.find(i =>
-    i.severity === "warning" && i.code === "informational" &&
-    i.details?.coding?.some(c =>
-      c.system === "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices" &&
-      c.version === "1.0.0" && c.code === "BRIDGE_CONVERSION_REVIEW"))
-  if (outcome?.resourceType !== "OperationOutcome" || !issue)
-    throw new Error("Unexpected bridge report")
-  return issue.details.text
+## Choose a display language
+
+Use a trusted [message catalogue](../../contracts/conversion-warning-display.json) and render plain text. The [workbench](../../web/src/results.ts) uses the selected project language for Helsenorge projections. Ordinary conversions use English. A host can make an independent language choice without enabling a national or service profile.
+
+| Requested tag, ignoring case | Display |
+|---|---|
+| `nb` or `nb-NO` | Norwegian Bokmål |
+| `nn` or `nn-NO` | Norwegian Nynorsk |
+| `en`, absent or unrecognized | English |
+
+The Norwegian strings are project translations for this synthetic demonstration. They have no publisher or regulatory approval. The standard notice in the result stays in English. Localizing the original JSON would break replay. On a project report with a nested projection, the workbench verifies both notices and renders one. An early blocked source can have no nested projection.
+
+A browser host using the [TypeScript helper](../../web/src/results.ts) can keep display optional. Here `report` is the verified report object from the table.
+
+```ts
+import { requireConversionWarning, conversionWarningDisplay } from "./results"
+
+requireConversionWarning(report.operationOutcome)
+if (showReviewNotice) {
+  const message = conversionWarningDisplay(requestedLanguage)
+  messageElement.lang = message.lang
+  messageElement.textContent = message.text
 }
-
-const text = conversionNotice(report)
-if (showReviewNotice) messageElement.textContent = text
 ```
 
-Use the returned text as plain text. For localization map the identifier to a reviewed translation in the host. Preserve the original field for replay. Avoid sending the rest of the report to logging or notification services. The warning contains only these fixed fields.
+Clear the old notice and downloads when inputs change or a reply fails verification. Preserve the original result for replay. Avoid sending the full report to logging or notification services.
 
 The [Java](../../examples/integration/JavaBridge.java), [Node](../../examples/integration/bridge.mjs) and [.NET](../../examples/integration/dotnet/Program.cs) quickstarts read a fresh local bridge reply. They expose `conversionWarningCode` on their successful summaries. See the [data clients](../../examples/data-clients/) and [SDC clients](../../examples/sdc-clients/) for instance conversion.
 
@@ -71,6 +79,7 @@ With the [locked Java and schema dependencies](../../README.md#run-the-reference
 python3 -IB validation/notice/test_warning.py -v
 python3 -IB validation/notice/validate.py
 python3 -IB scripts/core.py test
+python3 -IB validation/notice/check_clients.py
 python3 -IB scripts/helsenorge.py test
 bash scripts/check-conversion-integrations.sh
 bash scripts/check-data-clients.sh
@@ -78,3 +87,7 @@ bash scripts/check-sdc-clients.sh
 ```
 
 HL7 Validator 7.0.10 checked the standalone notice offline. Every release reported zero errors. R4 and R5 each reported two warnings, `dom-6` for the absent narrative and an unrecognized project code system. R4B also could not resolve the example value set for issue details. The fixed plain text is in `details.text`. Removing either severity or issue code produced an error on each release. The validator establishes base FHIR shape within this scope. The bridge checks the exact local coding and text. No terminology service or clinical validation is implied.
+
+The [release checks](../../validation/notice/evidence.json) also compare the locked core definitions for `OperationOutcome.issue.details`. The binding is `example` in every release. Its example value set is `http://hl7.org/fhir/ValueSet/operation-outcome`. The R4 core includes the terminology.hl7.org system, the R4B core lacks that example value set and the R5 core includes the hl7.org/fhir system. These examples do not assign the bridge code to either HL7 vocabulary.
+
+The [offline test](../../validation/notice/validate.py) changes the project coding version to `1.0.1` and the project code to `OTHER` in separate controls. Neither change produced an additional HL7 finding. Both are refused by the [client tests](../../validation/notice/check_clients.py). Keep the existing URI, including its fragment, and report the unresolved system. A local R4 test with a draft CodeSystem loaded via `-ig` also left that warning in place. No substitution or terminology equivalence is assumed.

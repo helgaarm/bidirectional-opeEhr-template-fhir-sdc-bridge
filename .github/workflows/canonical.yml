@@ -76,6 +76,7 @@ jobs:
         run: |
           test "$(dotnet --version)" = '10.0.405'
           bash scripts/check-contracts.sh
+          python3 -IB validation/notice/check_clients.py
           bash scripts/check-conversion-integrations.sh
           bash scripts/check-data-clients.sh
           bash scripts/check-sdc-clients.sh

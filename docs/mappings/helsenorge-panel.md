@@ -11,6 +11,8 @@ Open **Helsenorge** in the [workbench](../../web/server/README.md). Use only syn
 
 The browser checks the SHA-256 digest of each supplied file against the report, even for blocked results. For a generated draft it also checks the exact Questionnaire bytes, requested language and unreviewed translation status. A mismatch prevents display and download of the result. These checks cannot establish that a translation conveys the intended clinical meaning.
 
+During a Web Template projection, the panel checks the [conversion notice](../specifications/conversion-warning.md) on the service report and on its embedded projection. It shows one message using the requested language, with English as fallback. The verified report stays in English. A source can fail before a projection exists. Localizing a FHIR Questionnaire alone does not trigger this notice. The [display strings](../../contracts/conversion-warning-display.json) belong to the bridge, independently of Helsenorge profiles or Norwegian terminology.
+
 ## Compare a Structor export
 
 Open **Authoring**. The panel compares saved files from the [offline Structor mapper exercise](../research/helsenorge-structor.md). It does not run Structor or connect to a service. These checks concern the Helsenorge authoring workflow. Other Norwegian form workflows may use different language, identity and access policies.

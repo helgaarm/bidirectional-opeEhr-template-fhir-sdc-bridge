@@ -268,6 +268,8 @@ def assessment():
                  "validation/norway/locale/probe.mjs",
                  "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
                  "contracts/conversion-warning.json", "validation/notice/validate.py", "validation/notice/test_warning.py",
+                 "contracts/conversion-warning-display.json", "validation/notice/check_clients.py", "validation/notice/evidence.json",
+                 "examples/notice/BridgeNotice.java", "examples/notice/BridgeNotice.cs", "examples/notice/bridge-notice.mjs",
                  "validation/readiness/clinical/decisions.json", "validation/readiness/clinical/test_coding.py",
                  "validation/authoring/test_model_safety.py", "validation/semantic/test_model_conversion.py",
                  "validation/norway/test_coding_scope.py",

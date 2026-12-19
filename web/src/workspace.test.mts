@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { readFile } from './api.ts'
 import { assets, display, section } from './files.ts'
-import { conversionWarning, requireConversionWarning } from './results.ts'
+import { conversionWarning, conversionWarningDisplay, requireConversionWarning } from './results.ts'
 import { cardinality, detect, diagnostic, workspace, type Format } from './workspace.ts'
 
 const text = (path: string) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8')
@@ -30,6 +30,20 @@ test('conversion warning matches the pinned contract, including a single issue a
     { ...expected, issue: [{ ...issue, details: { ...issue.details, text: '<b>Approved</b>' } }] },
     { ...expected, issue: [{ ...issue, details: { ...issue.details, coding: [{ ...coding[0], code: 'other' }] } }] },
   ]) assert.throws(() => requireConversionWarning(altered), /INVALID_REPLY/)
+})
+
+test('only an explicit supported notice language changes the displayed message', () => {
+  const expected = JSON.parse(text('contracts/conversion-warning-display.json'))
+  for (const [lang, tags] of Object.entries({
+    nb: ['nb', 'NB', 'nb-NO', 'Nb-no'],
+    nn: ['nn', 'NN', 'nn-NO', 'nN-No'],
+    en: ['en', 'EN', 'en-US', 'no', 'nb-SE', 'nn-NO-extra', 'nb_NO', ' nb', 'nn\n', 'constructor',
+      '', undefined, null, 42, ['nn'], { toString: () => 'nb' }],
+  })) {
+    for (const tag of tags) assert.deepEqual(conversionWarningDisplay(tag), { lang, text: expected[lang] })
+  }
+  assert.deepEqual(conversionWarningDisplay(), { lang: 'en', text: expected.en })
+  assert.deepEqual(conversionWarning, JSON.parse(text('contracts/conversion-warning.json')))
 })
 
 test('detect the model family without treating business version as a release', () => {

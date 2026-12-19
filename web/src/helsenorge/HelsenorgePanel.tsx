@@ -116,7 +116,7 @@ function Output({ result }: { result: Review }) {
   const identity = form && typeof form.url === "string" ? form.url +
     (typeof form.version === "string" ? "|" + form.version : "") : ""
   return <>
-    {action === "project" && <ConversionNotice />}
+    {action === "project" && <ConversionNotice language={data.requestedLanguage} />}
     <section className="hn-card" aria-label="Review result">
       <div className="hn-head bar">
         <div>

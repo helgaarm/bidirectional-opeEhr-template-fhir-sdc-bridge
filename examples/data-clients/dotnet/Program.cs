@@ -29,7 +29,7 @@ static async Task<JsonDocument> ConvertData(string[] args)
         await child.WaitForExitAsync(timeout.Token);
         await errors;
         if (child.ExitCode != 0) throw new InvalidDataException();
-        return JsonDocument.Parse(buffer.AsMemory(0, length));
+        return JsonDocument.Parse(buffer.AsMemory(0, length), BridgeNotice.JsonOptions);
     }
     finally
     {
@@ -41,15 +41,13 @@ try
 {
     using var result = await ConvertData(args);
     var report = result.RootElement.GetProperty("report");
-    var conversionWarningCode = report.GetProperty("operationOutcome").GetProperty("issue")[0]
-        .GetProperty("details").GetProperty("coding")[0].GetProperty("code").GetString();
+    var conversionWarningCode = BridgeNotice.RequireCode(report.GetProperty("operationOutcome"));
     var source = report.GetProperty("source");
     var sourceSha256 = source.GetProperty("sha256").GetString();
     // GetRawText preserves the original JSON decimal tokens and compact byte representation.
     var raw = result.RootElement.GetProperty("resource").GetRawText();
     var targetSha256 = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(raw)));
     if (report.GetProperty("status").GetString() != "review" ||
-        conversionWarningCode != "BRIDGE_CONVERSION_REVIEW" ||
         report.GetProperty("mode").GetString() != "synthetic-only" || report.GetProperty("clinicalApproval").GetBoolean() ||
         report.GetProperty("validation").GetProperty("answerReadback").GetString() != "matched" ||
         source.GetProperty("format").GetString() != args[0] ||

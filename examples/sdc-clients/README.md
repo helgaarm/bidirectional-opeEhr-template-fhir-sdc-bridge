@@ -2,7 +2,7 @@
 
 Use the synthetic fixtures only. [Java](SdcClient.java) calls `SdcBridge.run` in memory and replays the entire saved envelope with `SdcBridge.verified`. [Node.js](client.mjs) and [.NET](dotnet/Program.cs) call the local Java CLI with argument arrays, a 30-second timeout and a 1 MiB result limit. All three require a synthetic review result with no persistence or clinical approval. They print a comparison summary and suppress the response, trace, warning arrays and child process diagnostics.
 
-The `populate` summary includes `conversionWarningCode` with value `BRIDGE_CONVERSION_REVIEW` from `report.operationOutcome.issue[0].details.coding[0].code`. Show the corresponding `details.text` to the reviewer. The [notice](../../contracts/conversion-warning.json) also accompanies `compose` in the core. The Observation examples stay within FHIR and omit this field.
+The `populate` summary includes `conversionWarningCode` with value `BRIDGE_CONVERSION_REVIEW` from `report.operationOutcome.issue[0].details.coding[0].code`. The [client helpers](../notice/) verify the full notice before returning the code. A host can choose how to display it. The [notice](../../contracts/conversion-warning.json) also accompanies `compose` in the core. The Observation examples stay within FHIR and omit this field.
 
 ## Run the shared check
 
@@ -30,6 +30,9 @@ After building the core, choose the operation and request path with a two-elemen
 
 ```bash
 export BRIDGE_CLASSPATH="$PWD/.cache/core/classes:$(python3 scripts/core.py classpath)"
+java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -cp "$BRIDGE_CLASSPATH" \
+  -d .cache/notice-java examples/notice/BridgeNotice.java
+export BRIDGE_CLASSPATH="$PWD/.cache/notice-java:$BRIDGE_CLASSPATH"
 clients=examples/sdc-clients
 dotnet build "$clients/dotnet/SdcClient.csproj" --artifacts-path "$PWD/.cache/sdc-clients" \
   -p:RestoreSources="$PWD/.cache" -p:NuGetAudit=false
