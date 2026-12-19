@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — Milestone 11
+## 0.1.0-preview.1 · 19 December 2026
+
+First project-wide [source preview](docs/releases/v0.1.0-preview.1.md). The [clinical review](docs/clinical/disposition.md) records which coding and identity decisions apply to the synthetic examples and which workflows still require reconciliation.
+
+- Reject conflicting coded options, withhold ambiguous reuse, check scoped UCUM displays and enforce the patient respondent on the full family record.
+- Check event chronology, reject invisible answer text in the reviewed paths and correct the synthetic self-report participant. Keep the prior inconsistent sample as an executable control.
+- Show coding identity, unit limitations and omitted repeat positions in the workbench. Check expression returns, source versions and Helsenorge associations before export.
+- Recheck the private image, dependency inventory and Ubuntu findings. Runtime distribution, clinical deployment and independent clinical sign-off remain open.
+
+### Milestone 11
 
 Updated seven Ubuntu packages in the [synthetic container](docs/security/image-inventory.md) using a signed, dated snapshot. Added offline verification of the full installed package list and all 344 reviewed Ubuntu version comparisons. The earlier vulnerable versions still trigger all six notices in regression tests.
 

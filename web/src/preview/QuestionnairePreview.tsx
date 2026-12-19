@@ -26,12 +26,20 @@ function replace<T>(array: T[], index: number, value: T) {
   return array.map((v, i) => index === i ? value : v)
 }
 
+function codingScope({ system, version }: Item['options'][number]) {
+  return 'System ' + (system || 'unspecified') + ' · Version ' + (version || 'unspecified')
+}
+
 function Input({ item, row, error, update }: {
   item: Item, row: Row, error?: string, update: (row: Row) => void
 }) {
   const id = useId()
   const prompts = useContext(Prompts)
-  const help = error ? id + '-error' : undefined
+  const [first] = item.options
+  const mixed = item.options.some(option => option.system !== first.system || option.version !== first.version)
+  const selected = item.options.find((_, index) => String(index) === row.value)
+  const coding = selected ?? (mixed ? undefined : first)
+  const help = [error && id + '-error', (item.type === 'quantity' || coding) && id + '-hint'].filter(Boolean).join(' ') || undefined
   const edit = (value: string) => update({ ...row, value })
   const common = {
     id, 'aria-label': item.title, 'aria-required': item.required, 'aria-invalid': !!error,
@@ -53,6 +61,7 @@ function Input({ item, row, error, update }: {
           <option lang={prompts.lang} value="">{prompts.choose}</option>
           {item.options.map((option, i) => <option key={i} value={i}>
             {option.display ? `${option.display} (${option.code})` : option.code}
+            {mixed && ' · ' + codingScope(option)}
           </option>)}
         </select>
       : item.type === 'text' ?
@@ -65,8 +74,19 @@ function Input({ item, row, error, update }: {
             value={row.unit} aria-required={item.required || !!row.value} placeholder="Unit" aria-describedby={help} aria-invalid={!!error}
             onChange={e => update({ ...row, unit: e.currentTarget.value })} />}
         </div>}
-    {error && <p className="qp-error" id={help}>{error}</p>}
+    {coding && <p className="qp-hint" id={id + '-hint'}>
+      {selected && <>Code <bdi>{selected.code}</bdi> · </>}<bdi>{codingScope(coding)}</bdi>
+    </p>}
+    {item.type === 'quantity' && <p className="qp-hint" id={id + '-hint'}>
+      The unit is saved as typed. This preview does not convert units or check unit codes, ranges or precision.
+    </p>}
+    {error && <p className="qp-error" id={id + '-error'}>{error}</p>}
   </>
+}
+
+// The draft omits blank rows. Show where a later answer will actually appear.
+function hasInput({ row, children }: View['rows'][number]): boolean {
+  return !!row.value || !!row.unit || children.some(child => child.rows.some(hasInput))
 }
 
 function containsRequired(view: View): boolean {
@@ -112,9 +132,12 @@ function Fields({ views, update, remaining, busy, stale }: {
         {item.readOnly && (busy || stale) ? <p className="qp-hint">{busy ? 'Checking calculation…' : 'Waiting for valid input.'}</p> :
           rows.map(({ row, children, error }, j) => {
             const edit = (next: Row) => change(replace(item.rows, j, next))
+            const position = item.repeats ? rows.slice(0, j).filter(hasInput).length + 1 : 0
             return <div key={j} className={group ? 'qp-section' : 'qp-answer'}>
               {item.repeats && <div className="qp-order">
-                {group ? 'Entry' : 'Answer'} {j + 1}
+                <span>{group ? 'Entry' : 'Answer'} {j + 1}
+                  {!hasInput(rows[j]) ? ' · Omitted while blank' : position < j + 1 && ' · Draft position ' + position}
+                </span>
                 {rows.length > 1 && !item.readOnly &&
                   <button type="button" className="qp-action qp-remove" aria-label={`Remove ${title} ${j + 1}`}
                     onClick={() => change(item.rows.filter((_, index) => index !== j))}>
@@ -160,7 +183,7 @@ export function QuestionnairePreview({ questionnaire, release, expressionSource,
         const source = expressionRequest(expressionSource, form, phase === 'initialize')
         const reply = await run({ op: 'expressions', source, date })
         if (!current) return
-        const result = applyEvaluation(form, reply)
+        const result = await applyEvaluation(form, reply, source, date)
         accept({ form: result.form, started: true, evaluation: result })
       } catch (failure) {
         const code = failure instanceof Error ? failure.message : ''
@@ -245,6 +268,7 @@ export function QuestionnairePreview({ questionnaire, release, expressionSource,
           <summary>View response JSON</summary>
           <pre tabIndex={0} role="region" aria-label="Response JSON">{display(json)}</pre>
         </details>}
+        {json && <p className="qp-hint">Synthetic draft only. Keep the form and check for missing answers before review.</p>}
         <button type="button" className="btn primary" disabled={!json} onClick={() => json && download('questionnaire-response.json', json)}>
           <Download size={16} aria-hidden />Download response
         </button>

@@ -38,6 +38,7 @@ public final class SemanticBridgeTests {
         var base = new Inputs(read("mappings/openehr/reuse-demo-questionnaire.json"), read(EX + "catalog.json"),
                 read(EX + "concept-map.json"), List.of(read("examples/poc/template.json")));
         demo(base);
+        unaccountedContext(base);
         catalogLimits(base);
         dispositions(base);
         competing(base);
@@ -91,6 +92,32 @@ public final class SemanticBridgeTests {
                 "no relationship");
         check(noMap.at("/coverage/passingIndexChecks").asInt() == 2
                 && noMap.at("/coverage/withCodeAndStructureEvidence").asInt() == 0, "separate coverage");
+    }
+
+    private static void unaccountedContext(Inputs input) {
+        for (var path : List.of("/item/0/prefix", QUESTION + "/prefix", QUESTION + "/code/0/display")) {
+            boolean prefix = path.endsWith("prefix");
+            var changed = edit(input.form, f -> object(f, path.substring(0, path.lastIndexOf('/')))
+                    .put(prefix ? "prefix" : "display", prefix ? "Before cleaning" : "After cleaning"));
+            var d = input.form(changed).discover();
+            check(d.path("status").asText().equals("unresolved") && d.path("candidates").size() == 4,
+                    "retain the complete comparison");
+            check(d.at("/coverage/withCompatibleStructure").asInt() == 2
+                    && d.at("/coverage/passingIndexChecks").asInt() == 0, "context gate separate from shape");
+            check(d.get("candidates").valueStream().anyMatch(c -> c.get("lexicalScore").intValue() == 100
+                    && c.at("/terminology/kind").asText().equals("equivalent")
+                    && c.at("/blockers/0").asText().equals("UNSUPPORTED_SOURCE_CONTEXT")), "retain score and assertion");
+            check(d.get("losses").valueStream().anyMatch(l -> l.path("pointer").asText().equals(path)
+                    && l.path("document").asText().equals("questionnaire") && l.path("required").asBoolean()
+                    && l.path("code").asText().equals(prefix ? "UNACCOUNTED_ITEM_PREFIX" : "UNACCOUNTED_CODING_DISPLAY")),
+                    "identify the source without copying extra text");
+            check(SemanticReview.draft(d).get("decisions").isEmpty() && SemanticAdvice.prepare(d).candidates().isEmpty(),
+                    "no proposal or optional ranking");
+        }
+        var matching = edit(input.form, f ->
+                object(f, QUESTION + "/code/0").set("display", f.at(QUESTION + "/text")));
+        check(input.form(matching).discover().get("status").asText().equals("proposed"),
+                "a verbatim display adds no extra wording");
     }
 
     private static void catalogLimits(Inputs input) {

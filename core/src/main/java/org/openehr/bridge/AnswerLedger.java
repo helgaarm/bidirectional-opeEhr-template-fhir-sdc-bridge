@@ -61,15 +61,32 @@ final class AnswerLedger {
                 .put("path", item.path()).put("responsePointer", q).put("compositionPointer", rm);
     }
 
+    /** Local answer policy for the fixed synthetic agreements. Never strip or normalize clinical text. */
+    static boolean validAnswerText(String text, int limit, boolean singleLine) {
+        if (text == null || text.length() > limit || !FhirR4Exporter.validText(text)) return false;
+        boolean content = false;
+        for (int offset = 0; offset < text.length();) {
+            int c = text.codePointAt(offset);
+            offset += Character.charCount(c);
+            int type = Character.getType(c);
+            if (type == Character.FORMAT || c == '\r') return false;
+            if (singleLine && (Character.isISOControl(c) || type == Character.LINE_SEPARATOR
+                    || type == Character.PARAGRAPH_SEPARATOR)) return false;
+            // Combining marks can extend visible text. Neither they nor blank fillers supply an answer alone.
+            if (Character.isSpaceChar(c) || Character.isWhitespace(c)
+                    || type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
+                    || type == Character.ENCLOSING_MARK || c == 0x115f || c == 0x1160
+                    || c == 0x2800 || c == 0x3164 || c == 0xffa0) continue;
+            content = true;
+        }
+        return content;
+    }
+
     private static void checkValue(DataPlan.Item item, JsonNode value) {
         switch (item.type()) {
             case "boolean" -> require(value.isBoolean(), "BOOLEAN_SHAPE");
             case "integer" -> require(value.isInt() && value.intValue() >= 0, "COUNT_DOMAIN");
-            case "string", "text" -> {
-                String text = value.textValue();
-                require(text != null && text.length() <= 4096 && FhirR4Exporter.validText(text)
-                        && text.indexOf('\r') < 0, "TEXT_DOMAIN");
-            }
+            case "string", "text" -> require(validAnswerText(value.textValue(), 4096, false), "TEXT_DOMAIN");
             case "quantity" -> {
                 String digits = value.path("magnitude").textValue();
                 require(item.unit().equals(value.path("unit").textValue()) && digits != null

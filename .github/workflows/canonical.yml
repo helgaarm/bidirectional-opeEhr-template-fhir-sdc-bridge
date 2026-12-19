@@ -47,6 +47,7 @@ jobs:
         run: |
           python3 scripts/check-schemas.py -v
           python3 -IB validation/authoring/test_constraints.py -v
+          python3 -IB validation/authoring/test_model_safety.py -v
           python3 -IB validation/authoring/test_validate_scoped.py -v
           python3 -IB validation/authoring/test_validate_scoped_terms.py -v
           python3 -IB validation/authoring/verify_scoped.py

@@ -13,6 +13,8 @@ Open **Form preview** for the current model or open a different sample in **Mode
 | Intake constraints | Choose **No (missing)**, enter a synthetic note, then choose **Yes (all)**. | The notes group disables. Clear its earlier answers explicitly or restore the condition. Unsupported extension markers still block export of this form. |
 | Packet request | Inspect **Expression trace**. Choose **Yes** for the active record and change requested packets to 1. | The launch value can be edited. The read-only total changes from 2 to 1. Both follow-ups disable. An existing answer to a disabled question blocks the step until corrected. |
 
+Try filling only the second reading. The first says **Omitted while blank** and the second shows **Draft position 1**. Compare the JSON before and after filling the first reading. An ordinal can change each time a row is edited. The unit warning also applies when the label names a unit. The renderer saves the entered text without conversion. For coded choices, check the selected system and version alongside the code. A missing system or version is marked as unspecified.
+
 ## Renderer choice and evidence
 
 For this workbench, use the small React renderer with native controls, a [typed draft builder](../../web/src/preview/model.ts) and an [adapter](../../web/src/preview/expressions.ts) to the existing Java evaluator. The selection criteria were preservation of decimal tokens, empty answers, repetition boundaries, exact release and explicit refusal on unsupported behaviour. The SDC example also requires the Java engine's initial and recalculation phases, trace and protected answers. This choice keeps one implementation of expression semantics and avoids adding a second expression interpreter or terminology resolver.
@@ -35,7 +37,7 @@ The two external candidates were reviewed through published materials only. Neit
 
 ## SDC session
 
-Only the [bundled packet request](../../examples/sdc/expressions/request.json) enters the [R4 and SDC 4.0.0 expression workflow](sdc-expressions.md). Uploading a Questionnaire containing expressions does not enter that workflow. The first evaluation sends the original request to the local bridge. Edits use `recalculate`, the original launch and response metadata, and the previously calculated answer for stale-value detection. The report date never becomes an authored time. The Java engine owns calculations and enablement. The browser consumes the verified target and trace. The exported bytes are the engine's response. Pending, rejected and superseded steps cannot supply a new export. A failed step keeps editable values available for correction.
+Only the [bundled packet request](../../examples/sdc/expressions/request.json) enters the [R4 and SDC 4.0.0 expression workflow](sdc-expressions.md). Uploading a Questionnaire containing expressions does not enter that workflow. The first evaluation sends the original request to the local bridge. Edits use `recalculate`, the original launch and response metadata, and the previously calculated answer for stale-value detection. The report date never becomes an authored time. The Java engine owns calculations and enablement. The browser checks the request and response digests, metadata, enablement decisions and preservation of editable answers, including cleared values. The exported bytes are the engine's response. Pending, rejected and superseded steps cannot supply a new export. A failed step keeps editable values available for correction.
 
 ## Replay and sources
 

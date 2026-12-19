@@ -267,6 +267,9 @@ def assessment():
                  "validation/norway/locale/Probe.java", "validation/norway/locale/Probe.cs",
                  "validation/norway/locale/probe.mjs",
                  "validation/readiness/clinical/packet.py", "validation/readiness/clinical/packet.json",
+                 "validation/readiness/clinical/decisions.json", "validation/readiness/clinical/test_coding.py",
+                 "validation/authoring/test_model_safety.py", "validation/semantic/test_model_conversion.py",
+                 "validation/norway/test_coding_scope.py",
                  "validation/readiness/clinical/test_review.py", "validation/readiness/security/test_controls.py",
                  "validation/readiness/security/BoundaryChecks.java", "validation/readiness/performance/Benchmark.java",
                  "deployment/Dockerfile", "deployment/compile.sh", "deployment/runtime.mjs", "deployment/runtime.py",
@@ -333,7 +336,7 @@ def main():
         data = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
         if args.check or args.require_production or args.require_distribution:
             require(RECORD.read_bytes() == data)
-            print("Engineering record reproduced. Distribution, production use and release are blocked.")
+            print("Engineering record reproduced. Product release, bundled distribution and production use are blocked.")
             return 0 if args.check else 2
         sys.stdout.buffer.write(data)
         return 0

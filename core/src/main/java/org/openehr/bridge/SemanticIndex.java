@@ -57,7 +57,10 @@ public final class SemanticIndex {
         var blocked = JSON.arrayNode();
         if (!absolute(lock.path("url")) || !lock.has("version"))
             blocked.add("UNSCOPED_SOURCE");
-        if (!form.excluded().isEmpty() || raw.properties().stream().anyMatch(e -> !ROOT_FIELDS.contains(e.getKey())))
+        var context = unaccountedContext(form, raw);
+        imported("questionnaire", context);
+        if (!context.isEmpty() || !form.excluded().isEmpty()
+                || raw.properties().stream().anyMatch(e -> !ROOT_FIELDS.contains(e.getKey())))
             blocked.add("UNSUPPORTED_SOURCE_CONTEXT");
         for (var code : blocked) loss("questionnaire","",code.textValue());
 

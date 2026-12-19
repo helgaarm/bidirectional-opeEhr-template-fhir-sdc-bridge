@@ -150,8 +150,7 @@ public final class SdcStatements {
             case "Condition.code.text" -> {
                 exact(answer, "valueString");
                 String text = answer.path("valueString").textValue();
-                require(FhirR4Exporter.validText(text) && text.length() <= 256
-                        && text.codePoints().noneMatch(Character::isISOControl), "STATEMENT_TEXT");
+                require(AnswerLedger.validAnswerText(text, 256, true), "STATEMENT_TEXT");
                 resource.putObject("code").put("text", text);
                 yield "/code/text";
             }

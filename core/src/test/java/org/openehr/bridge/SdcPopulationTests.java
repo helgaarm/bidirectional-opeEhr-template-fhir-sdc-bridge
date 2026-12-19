@@ -115,6 +115,28 @@ public final class SdcPopulationTests {
         check(edited.at("/resource/content/0/data/items/0/items/2/items/1/value/value").isTextual());
     }
 
+    static void chronology(String name) throws Exception {
+        var source = read(name, "request");
+        // The historical event began at 09:00Z. A later launch cannot repair an
+        // impossible source chronology, even when the policy would exclude it.
+        obj(source, "/contexts/snapshot-1").put("authored", "2026-12-17T09:00:00Z");
+        check(run(source).at("/sources/0/decision").asText().equals("selected"));
+        for (int hours : List.of(48, 24)) {
+            obj(source, "/policy").put("maxAgeHours", hours);
+            refused(source, "EXECUTION_CONTEXT_REFUSED", n ->
+                    obj(n, "/contexts/snapshot-1").put("authored", "2026-12-17T10:59:59+02:00"));
+        }
+
+        var submission = read(name, "submit");
+        // 09:30Z is exactly the completed response's authored instant. Preserve its
+        // original spelling in the response and the supplied event offset in the draft.
+        obj(submission, "/context").put("startTime", "2026-12-18T11:30:00+02:00");
+        check(run(submission).at("/resource/context/start_time/value").equals(submission.at("/context/startTime")));
+        refused(submission, "EXECUTION_CONTEXT_REFUSED", n ->
+                obj(n, "/context").put("startTime", "2026-12-18T09:30:01Z"));
+        refused(submission, "EXECUTION_CONTEXT_REFUSED", n -> obj(n, "/context").remove("subject"));
+    }
+
     static void freshness() throws Exception {
         var req = read("measurements","request");
         refused(req,"POPULATION_SUBJECT",n->obj(n,"/launch").put("subject","Patient/other"));
@@ -175,6 +197,8 @@ public final class SdcPopulationTests {
         check(prefill.at("/aqlTrace/0/compositionSha256").equals(prefill.at("/sources/0/compositionSha256")));
         refused(req,"AQL_POPULATION_BINDING",n -> obj(n,"/source/aql").put("case","medicines"));
         refused(req,"AQL_POPULATION_BINDING",n -> n.put("sdcVersion","3.0.0"));
+        refused(req,"EXECUTION_CONTEXT_REFUSED",n ->
+                obj(n,"/contexts/snapshot-1").put("authored","2026-12-18T08:59:59Z"));
         refused(req,null,n -> obj(n,"/source/aql/query").put("q","SELECT e FROM EHR e"));
         refused(req,null,n -> obj(n,"/source/aql/resultSet/rows/0/1/content/0/data/items/0/items/0/value")
                 .put("units","kg"));
@@ -216,6 +240,8 @@ public final class SdcPopulationTests {
     public static void main(String[] args) throws Exception {
         roundtrip("medicines");
         roundtrip("measurements");
+        chronology("medicines");
+        chronology("measurements");
         policy();
         freshness();
         query();

@@ -153,8 +153,7 @@ public final class SdcObservations {
                 if ("exclude".equals(target)) {
                     exact(answer, "valueString");
                     String text = answer.get("valueString").textValue();
-                    require(text != null && text.length() <= 4096 && text.indexOf('\r') < 0
-                            && FhirR4Exporter.validText(text), "OBS_NOTE");
+                    require(AnswerLedger.validAnswerText(text, 4096, false), "OBS_NOTE");
                     trace(i, source + "valueString", "excluded-by-mapping");
                     excluded++;
                 } else {

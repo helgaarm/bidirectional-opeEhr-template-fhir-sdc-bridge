@@ -134,9 +134,12 @@ class GenericReview(unittest.TestCase):
         self.data(MEAS, "response", MEAS / "response.json", context, "QR_CONTEXT")
         context = read(MEAS / "context.json")
         context["startTime"] = "2026-12-19T10:00:00+01:00"
-        future = self.data(MEAS, "response", MEAS / "response.json", context)
-        self.assertTrue(future["resource"]["context"]["start_time"]["value"] == context["startTime"])
-        self.data(MEAS, "composition", MEAS / "composition.json", context, "COMPOSITION_MISMATCH")
+        self.data(MEAS, "response", MEAS / "response.json", context, "EXECUTION_CONTEXT_REFUSED")
+        self.data(MEAS, "composition", MEAS / "composition.json", context, "EXECUTION_CONTEXT_REFUSED")
+        del context["subject"]
+        self.data(MEAS, "response", MEAS / "response.json", context, "EXECUTION_CONTEXT_REFUSED")
+        # Also isolate the missing subject with otherwise valid event chronology.
+        context = read(MEAS / "context.json")
         del context["subject"]
         self.data(MEAS, "response", MEAS / "response.json", context, "EXECUTION_CONTEXT_REFUSED")
 

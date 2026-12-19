@@ -1,6 +1,6 @@
 # Project status
 
-**Milestone 11 · [Local synthetic engineering review](docs/research/milestone11-review.md).** The [family-history editor](docs/mappings/family-interview.md) now keeps unanswered, explicit No, withheld answers and absent details distinct. Repeated measurements and independently authored records have [documented boundaries](docs/specifications/support-matrix.md). Qualified clinical review and the publisher’s canonical URL and version algorithm for the separate [activity interview](docs/mappings/sdc-publication.md) remain outstanding. Clinical use, publication and distribution stay blocked.
+**Source preview 0.1.0-preview.1 · 19 December 2026.** The owner approved synchronizing the whole reviewed project to main and publishing [the source preview with known issues](docs/releases/v0.1.0-preview.1.md). The [project-wide clinical review](docs/clinical/disposition.md) covers the [supported workflows](docs/specifications/support-matrix.md) through [Milestone 11](docs/research/milestone11-review.md). Only synthetic, offline evaluation is in scope. Independent clinical review, the activity publisher’s canonical URL and version algorithm, clinical writes, deployment and runtime redistribution remain open.
 
 ## Completed work
 
@@ -20,6 +20,16 @@
 | 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md), [independent family and R4 copy review](docs/adr/0024-independent-family-review.md), [SDC publication evidence](docs/adr/0025-sdc-publication-evidence.md), [exclusive choice review](docs/adr/0026-family-interview.md) and [migration review protocol](docs/specifications/import-migration-review.md) |
 
 ## Test results
+
+### Project-wide clinical and coding review on 19 December 2026
+
+The [decisions](docs/clinical/disposition.md) and [ADR 0028](docs/adr/0028-clinical-review-boundaries.md) cover both directions of model and data exchange, SDC behaviours and workbench presentation. The reviewed synthetic fixtures contain 45 distinct coded identities plus three identifier namespaces. The registry cross-check covers all twelve mapping files. No new terminology equivalences or clinical approvals were inferred.
+
+The Java suites passed, including 714 full-record checks, 168 scoped FHIR checks, 204 population checks and 377 Observation checks. Five model safety tests, six definition controls and five coding controls passed. The [29 CLI calls](docs/clinical/review.md) produced 13 review outputs, three discovery reports and 13 refusals. The [29 SDC fixture checks](docs/clinical/sdc-coding-review.md) independently reproduced zero errors and 68 warnings. The host runtime passed RM, Web Template, replay and isolation checks. Its separate R4 example retained five warnings and zero errors. The two SDC publication errors belong to a different form.
+
+All 174 offline readiness tests passed. Both product refusal gates returned exit 2. Two clean builds matched on 138 Java classes, six web files and the golden example. The [revised image](docs/security/image-inventory.md) has a new application layer and the same seven earlier layers. The package and Ubuntu assessments retain the same risk decisions. Historical Docker IDs below refer to prior builds. The [new tar and config](docs/tutorials/runtime-assessment.md#verify-the-image) are the current comparison points.
+
+The 33 Node tests, 33 local Chromium scenarios and the web build passed. See the [browser review](docs/clinical/workbench-safety-review.md) for the tested behaviours and their limits. Use the GitHub workflow run on the exact source revision for hosted results.
 
 ### Draft PR #18 reproducible image and mitigation review on 2026-12-19
 
@@ -238,7 +248,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 ## Current tasks and next steps
 
-Bjartur coordinates routine revisions and evidence follow-up. This repository grants no account or task access. Material clinical, security, licensing and architecture decisions remain with the owner.
+Bjartur coordinates routine revisions and evidence follow-up. Resolve the [G4, G5 and G8 cases](docs/clinical/disposition.md) with the responsible clinical reviewers before using those outputs. The [independent packet](docs/clinical/review.md) stays separate from these engineering decisions. This repository grants no account or task access. Material changes to intended use, clinical authority, security, licensing or architecture remain with the owner.
 
 Bjartur can track the two publisher declarations and review a separately supplied revision with [the comparison procedure](docs/mappings/sdc-publication.md#when-a-revision-is-available). Until then, preserve both errors and keep publication blocked. Continue independent clinical review of the [corrected assignments and absence distinctions](docs/research/independent-family-review.md). Review the [new interview evidence](validation/authoring/interview-evidence.json), including intact reordering, withheld answers and the absent collection. Retain the existing restrictions on unpinned records, precision and optional groups. No model migration or clinical deployment is authorized.
 

@@ -20,12 +20,17 @@ function object(x: unknown): x is ObjectValue {
 function text(x: unknown): x is string {
   return typeof x === 'string' && !!x.trim()
 }
+// The draft has no script-specific shaping or direction policy. Refuse ambiguous
+// content without trimming or normalizing the accepted answer.
+function visible(x: string): boolean {
+  return !/[\p{Cf}\u007f-\u009f]/u.test(x) && /[^\s\p{M}\u115f\u1160\u2800\u3164\uffa0]/u.test(x)
+}
 function integer(x: unknown): x is number {
   return typeof x === 'number' && Number.isInteger(x) && Math.abs(x) <= 2147483647
 }
 function coding(x: unknown): x is Coding {
   return object(x) && text(x.code) && Object.entries(x).every(([k, v]) =>
-    ['system', 'version', 'code', 'display'].includes(k) && text(v))
+    ['system', 'version', 'code', 'display'].includes(k) && text(v) && visible(v))
 }
 function sameCode(a: Coding, b: Coding) {
   return a.system === b.system && a.code === b.code && a.version === b.version
@@ -201,8 +206,8 @@ function serialize(value: unknown, indent = ''): string {
 
 function answer(item: Item, { value, unit }: Row): ObjectValue | string | undefined {
   if (!value && !unit) return
-  if (!text(value) || value.length > 4096 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff]/u.test(value)) {
-    return 'Enter a nonblank value up to 4,096 characters.'
+  if (!text(value) || value.length > 4096 || !visible(value) || /[\u0000-\u0008\u000b-\u001f\ud800-\udfff]/u.test(value)) {
+    return 'Enter visible text without formatting controls, up to 4,096 characters.'
   }
   switch (item.type) {
     case 'boolean':
@@ -215,8 +220,9 @@ function answer(item: Item, { value, unit }: Row): ObjectValue | string | undefi
     case 'decimal':
       if (value.length > 64 || !/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(value)) return 'Use up to 64 characters, e.g. 12.30.'
       if (item.type === 'decimal') return { valueDecimal: new Decimal(value) }
-      if (!text(unit) || unit.trim() !== unit || unit.length > 64 || /[\u0000-\u001f\ud800-\udfff]/u.test(unit)) {
-        return 'Enter a unit as written, up to 64 characters.'
+      if (!text(unit) || unit.trim() !== unit || unit.length > 64 || !visible(unit)
+          || /[\u0000-\u001f\u2028\u2029\ud800-\udfff]/u.test(unit)) {
+        return 'Enter a visible unit without formatting controls, up to 64 characters.'
       }
       return { valueQuantity: { value: new Decimal(value), unit } }
     case 'date':

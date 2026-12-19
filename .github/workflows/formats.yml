@@ -48,6 +48,7 @@ jobs:
         run: |
           python3 scripts/core.py build
           python3 validation/semantic/test_temperature.py -v
+          python3 -IB validation/semantic/test_model_conversion.py -v
       - name: Check typed OPT, ADL with second parser and OET dependency guards
         run: |
           python3 formats/opt/test_reader.py -v

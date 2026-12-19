@@ -23,8 +23,8 @@ REFERENCE = json.loads(build_probe.REFERENCE.read_bytes())
 IDS = REFERENCE["diffIds"]
 CONFIG = REFERENCE["configId"]
 MANIFEST, = REFERENCE["exportManifests"]
-INDEX = "4a2e11b7c39a9862f5643704dd2ca81e658ac9eb66c56f910508cae2702f053e"
-ARCHIVE = "6ee047f6899c92a911294262d43a7f024ceeb8319e6421170a9c8f02d88792aa"
+INDEX = "3ca7bf94b8643baa5675784d6cba512e38f1ce65f3ae5a8b3fb98099405df2cc"
+ARCHIVE = "6ab1cf191e6fd48187ac48168e46d15afb85bd337bbdccae6a979d176d9c3f97"
 # Parent mtimes inherited from the five pinned Temurin layers by the reviewed VFS build.
 # The overlay writer emits zero for these. Never use a host clock or alter file times.
 PARENTS = {

@@ -50,6 +50,7 @@
   clip-path: inset(50%);
 }
 .qp-question .qp-hint { margin-bottom: 8px; }
+.qp-answer > .qp-hint { margin: 6px 0 0; }
 .qp-star { color: #a93f29; }
 .qp-lock { display: inline-flex; margin-left: 10px; font-weight: 500; gap: 4px; }
 .qp-order { justify-content: space-between; padding-bottom: 6px; font-size: 12px; font-weight: 600; }

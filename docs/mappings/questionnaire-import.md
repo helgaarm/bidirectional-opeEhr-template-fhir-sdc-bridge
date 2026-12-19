@@ -38,6 +38,8 @@ Select this adapter only when the source release is known to be R4 4.0.1. A Ques
 
 ## Exclusions and refusals
 
+Within each `item.code` list and separately within coded answer options, a repeated system, version and code triggers `Q_DUPLICATE_CODING` even when the displays differ. Two omitted versions compare alike. The affected list stays in the source construct and the branch is excluded. R4 options remain evidence only in all cases. The [coding controls](../clinical/model-conversion-review.md) distinguish this collision check from terminology validation.
+
 A supplied `effectivePeriod` withholds the whole storage draft. The caller's report date cannot verify applicability. Subject types, contexts of use, root codes and jurisdictions remain in source evidence with separate review diagnostics. The generic storage exporter needs an explicit title and supported source language. An import placeholder cannot become an openEHR clinical name.
 
 **All consumers must honour `excluded()`.** Exclusions propagate through every descendant. For an exclusion at the root, every form ID is excluded. A retained item may still be ineligible for a particular target. The downstream policy must prune empty groups and review storage assumptions separately.

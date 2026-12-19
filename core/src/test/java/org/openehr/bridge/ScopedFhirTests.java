@@ -217,10 +217,14 @@ public final class ScopedFhirTests {
         invalid(form, d -> at(d, CODING).put("system", "https://example.invalid/units"));
         invalid(form, d -> at(d, CODING).put("code", "kg").put("version", "1.0"));
         invalid(form, d -> at(d, CODING).put("code", "g "));
+        invalid(form, d -> at(d, CODING).put("display", "kg"));
+        invalid(form, d -> at(d, CODING).put("display", "G"));
         invalid(form, d -> at(d, CODING).put("userSelected", true));
         for (var key : List.of("system", "version", "code", "display"))
             invalid(form, d -> at(d, CODING).remove(key));
         blocked(source, m -> at(m, "/clinical/1/units/0").put("system", "urn:synthetic"), "FHIR_UNIT");
+        blocked(source, m -> at(m, "/clinical/1/units/1").put("symbol", "g"), "FHIR_UNIT");
+        blocked(source, m -> at(m, "/clinical/1/units/1").put("symbol", "Kg"), "FHIR_UNIT");
         blocked(source, m -> at(m, "/clinical/1/units/0").put("code", "kg").put("version", "1"), "FHIR_UNIT");
         blocked(source, m -> at(m, "/clinical/1/occurs").put("max", 2), "FHIR_OPTIONAL_MAX_OCCURS");
         var noReason = source.deepCopy();

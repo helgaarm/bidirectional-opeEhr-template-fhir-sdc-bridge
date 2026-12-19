@@ -7,7 +7,7 @@
     "episode-review": {
       "sourceSha256": "2f8c26e2757d19827acdb50c9ec03178aeaa377c0c4bc64b0f4eb6b0e3a81ea2",
       "clinicalSha256": "2adc41fd9a70f1b191b6a27f745a7c68feb17ee2b41bb54533a19886fa43a910",
-      "sampleSha256": "8ef19b3e0d29fb2f6f6523b3f8d4f3d97a6f731a669e957fdaced7102722bc4d",
+      "sampleSha256": "7b0fbf60f68eb9d9d7a541d1e3bf0082ee4293fada92d42e83ad447950b66e5b",
       "validSample": true,
       "minimumStructuralRows": "0",
       "sampleRows": 4,

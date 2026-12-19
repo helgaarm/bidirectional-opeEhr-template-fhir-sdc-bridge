@@ -204,7 +204,8 @@ public final class SdcStatementTests {
         for (String reference : List.of("https://example.org/Medication/synthetic-a", "Medication/../synthetic-a",
                 "Medication/real", "Medication/synthetic-a/_history/1", "#med", "Patient/synthetic-a"))
             reject(MED + "0" + ANSWER + "/valueReference", node -> node.put("reference", reference));
-        for (String text : List.of("", " ", "x".repeat(257), "line\nbreak", "\ufffe"))
+        for (String text : List.of("", " ", "x".repeat(257), "line\nbreak", "\ufffe", "\u00a0", "\u202f",
+                "\u200b", "\u2800", "\u0301", "\u202e", "a\u2028b", "a\u2029b", "a\u202eb", "a\tb"))
             reject(PROBLEM + "0" + ANSWER, node -> node.put("valueString", text));
         for (String time : List.of("2026", "2026-12-03T09:00:00", "2026-02-29T09:00:00Z", "0000-01-01T00:00:00Z",
                 "2026-12-03T09:00:00-00:00", "2026-12-03T09:00:00+14:01", "2026-12-04T14:30:00.000000001Z",

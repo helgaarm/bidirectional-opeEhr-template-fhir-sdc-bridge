@@ -9,6 +9,8 @@ Open **Helsenorge** in the [workbench](../../web/server/README.md). Use only syn
 3. Open **Findings** for the local policy version, date, severity, code and document location. Inspect **Readable report** for the digest trail. **Result JSON** preserves the full report. **Download draft** saves the generated Questionnaire when available. **Files** includes the exact input and translation manifest. Keep them together for replay.
 4. Switch **Projection mode** to **Strict**. This policy withholds the draft while compatibility is unverified. The blocked report remains downloadable. Return to **Extended** to try the preview.
 
+The browser checks the SHA-256 digest of each supplied file against the report, even for blocked results. For a generated draft it also checks the exact Questionnaire bytes, requested language and unreviewed translation status. A mismatch prevents display and download of the result. These checks cannot establish that a translation conveys the intended clinical meaning.
+
 ## Compare a Structor export
 
 Open **Authoring**. The panel compares saved files from the [offline Structor mapper exercise](../research/helsenorge-structor.md). It does not run Structor or connect to a service. These checks concern the Helsenorge authoring workflow. Other Norwegian form workflows may use different language, identity and access policies.

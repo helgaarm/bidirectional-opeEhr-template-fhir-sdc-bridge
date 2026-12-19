@@ -115,7 +115,13 @@ public final class ArchetypeReuseTests {
         changedSource(q,wt,rules,r -> object(r,FLAG).remove("code"),"AMBIGUOUS_OR_INCOMPLETE_CODE");
         changedSource(q,wt,rules,r -> object(r,FLAG + "/code/0").remove("version"),"AMBIGUOUS_OR_INCOMPLETE_CODE");
         changedSource(q,wt,rules,r -> ((ArrayNode)r.at(FLAG + "/code")).add(r.at(FLAG + "/code/0")),
-                "AMBIGUOUS_OR_INCOMPLETE_CODE");
+                "Q_DUPLICATE_CODING");
+        changedSource(q,wt,rules,r -> ((ArrayNode)r.at(FLAG + "/code")).add(
+                object(r, FLAG + "/code/0").deepCopy().put("code", "other")), "AMBIGUOUS_OR_INCOMPLETE_CODE");
+        changedSource(q,wt,rules,r -> object(r,FLAG).put("prefix","Before cleaning"),"UNACCOUNTED_ITEM_PREFIX");
+        changedSource(q,wt,rules,r -> object(r,"/item/0").put("prefix","1"),"UNACCOUNTED_ITEM_PREFIX");
+        changedSource(q,wt,rules,r -> object(r,FLAG + "/code/0").put("display","After cleaning"),
+                "UNACCOUNTED_CODING_DISPLAY");
         changedSource(q,wt,rules,r -> object(r,FLAG).put("type","integer"),"DATATYPE_MISMATCH");
         changedSource(q,wt,rules,r -> object(r,FLAG).put("required",false),"OCCURRENCE_MISMATCH");
         changedSource(q,wt,rules,r -> object(r,"/item/0").put("repeats",true),"OCCURRENCE_MISMATCH");

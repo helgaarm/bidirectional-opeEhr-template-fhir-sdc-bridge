@@ -161,7 +161,7 @@ final class ScopedFhir {
         }
         var codes = new HashSet<String>();
         for (var unit : node.path("units")) {
-            checkUnit(unit, codes);
+            checkUnit(unit, "symbol", codes);
             item.withArray("extension").addObject().put("url", UNIT).putObject("valueCoding")
                     .put("system", unit.get("system").textValue()).put("version", unit.get("version").textValue())
                     .put("code", unit.get("code").textValue()).put("display", unit.get("symbol").textValue());
@@ -174,9 +174,12 @@ final class ScopedFhir {
     }
 
     // A Quantity answer lacks Coding.version, so two versions of the same code are ambiguous.
-    private static void checkUnit(JsonNode unit, Set<String> codes) {
+    // This interchange subset has no reviewed alias table. Do not present a code such as
+    // kg under the symbol g, or replace the authored display with a guessed correction.
+    private static void checkUnit(JsonNode unit, String label, Set<String> codes) {
         String code = text(unit, "code", 96);
-        if (!UCUM.equals(unit.path("system").textValue()) || !code.matches("[!-~]+") || !codes.add(code))
+        if (!UCUM.equals(unit.path("system").textValue()) || !code.matches("[!-~]+")
+                || !code.equals(unit.path(label).textValue()) || !codes.add(code))
             throw new IllegalArgumentException("FHIR_UNIT");
     }
 
@@ -302,7 +305,7 @@ final class ScopedFhir {
                 closed(ext, "url", "valueCoding");
                 var coding = ext.path("valueCoding");
                 closed(coding, "system", "version", "code", "display");
-                checkUnit(coding, codes);
+                checkUnit(coding, "display", codes);
                 if (codes.size() > 8) throw new IllegalArgumentException("FHIR_LIMIT");
                 node.withArray("unitCodes").addObject().put("system", UCUM)
                         .put("version", text(coding, "version", 64)).put("code", coding.get("code").textValue())

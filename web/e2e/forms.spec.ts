@@ -44,6 +44,7 @@ test('projected R4 draft keeps units and false without inventing a canonical', a
 test('narrow linked R4 draft preserves decimal scale, missing answers and zero', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await open(page, 'Measurement notes')
+  await expect(input(page, 'Unit for Height in centimetres')).toHaveAccessibleDescription(/unit is saved as typed/)
   await input(page, 'Height in centimetres').fill('171.20')
   await expect(output(page).getByRole('button', { name: 'Download response' })).toBeDisabled()
   await input(page, 'Unit for Height in centimetres').fill('cm')
@@ -55,6 +56,41 @@ test('narrow linked R4 draft preserves decimal scale, missing answers and zero',
   await expect(output(page).getByLabel('Response JSON')).toContainText('171.20')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   await expectDownload(page, 'measurements')
+})
+
+test('blank repeats disclose the actual draft positions, including zero', async ({ page }) => {
+  await open(page, 'Measurement notes')
+  await button(page, 'Add One reading').click()
+  await input(page, 'Step count').nth(1).fill('0')
+  await expect(form(page).getByText('Entry 1 · Omitted while blank')).toBeVisible()
+  await expect(form(page).getByText('Entry 2 · Draft position 1')).toBeVisible()
+  await form(page).getByRole('button', { name: 'Add answer' }).nth(1).click()
+  await input(page, 'Notes on the reading').last().fill('Synthetic note')
+  await expect(form(page).getByText('Answer 2 · Draft position 1')).toBeVisible()
+  await output(page).getByText('View response JSON').click()
+  const { item } = JSON.parse(await output(page).getByLabel('Response JSON').innerText())
+  expect(item).toHaveLength(1)
+  expect(item[0].item.map((entry: { answer: unknown }) => entry.answer)).toEqual([
+    [{ valueInteger: 0 }], [{ valueString: 'Synthetic note' }],
+  ])
+  await input(page, 'Step count').first().fill('1')
+  await expect(form(page).getByText(/Entry 2 · Draft position/)).toHaveCount(0)
+})
+
+test('the completed R4 fixture stays separate from the draft and disappears after a release change', async ({ page }) => {
+  await open(page, 'Measurement notes')
+  await input(page, 'Step count').fill('0')
+  await button(page, 'Export').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('in-progress synthetic draft for FHIR 4.0.1')
+  await expect(dialog).toContainText('Completed R4 fixture with its own subject')
+  await button(page, 'Close').click()
+  await button(page, 'Configure').click()
+  await page.getByLabel('Source FHIR release').selectOption('4.3.0')
+  await button(page, 'Convert').click()
+  await expect(dialog).toHaveCount(0, ready)
+  await button(page, 'Export').click()
+  await expect(dialog.getByRole('button', { name: /Synthetic example response|Draft QuestionnaireResponse/ })).toHaveCount(0)
 })
 
 test('SDC initializes once, refuses disabled answers and recalculates after correction', async ({ page }) => {
@@ -88,10 +124,38 @@ test('imported choices gate siblings while unsupported rules keep export blocked
   await expect(form(page).getByText(/Unsupported · Extensions/)).toHaveCount(2)
   await expect(notes).toHaveCount(0)
   await answer.selectOption({ label: 'No (missing)' })
+  await expect(answer).toHaveAccessibleDescription('Code missing · System https://example.org/fhir/CodeSystem/completeness · Version 1.0.0')
   await notes.fill('Synthetic note')
   await answer.selectOption({ label: 'Yes (all)' })
   await button(page, 'Clear disabled answers').click()
   await expect(notes).toHaveCount(0)
   await expect(output(page).getByText(/Unsupported items/)).toBeVisible()
   await expect(output(page).getByRole('button', { name: 'Download response' })).toBeDisabled()
+})
+
+test('a Norwegian form keeps the system and version of each choice in the generic preview', async ({ page }) => {
+  await open(page)
+  const options = [
+    { system: 'https://example.org/first', version: '1', code: 'A', display: 'Første' },
+    { system: 'https://example.org/second', version: '2', code: 'A', display: 'Andre' },
+  ]
+  const source = { resourceType: 'Questionnaire', status: 'draft', language: 'nb', title: 'Syntetisk valg',
+    item: [{ linkId: 'test', text: 'Velg svar', type: 'choice', answerOption: options.map(valueCoding => ({ valueCoding })) }] }
+  await button(page, 'Import').click()
+  await page.getByLabel('Model file').setInputFiles({
+    name: 'synthetic.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(source)),
+  })
+  await page.getByLabel('Source FHIR release').selectOption('4.0.1')
+  await button(page, 'Convert').click()
+  await button(page, 'Form preview').click(ready)
+  const choice = form(page).getByRole('combobox', { name: 'Velg svar' })
+  await expect(choice.getByRole('option')).toHaveText([
+    'Select an option', 'Første (A) · System https://example.org/first · Version 1',
+    'Andre (A) · System https://example.org/second · Version 2',
+  ])
+  await choice.selectOption('1')
+  await expect(choice).toHaveAccessibleDescription('Code A · System https://example.org/second · Version 2')
+  await output(page).getByText('View response JSON').click()
+  const response = JSON.parse(await output(page).getByLabel('Response JSON').innerText())
+  expect(response.item[0].answer).toEqual([{ valueCoding: options[1] }])
 })

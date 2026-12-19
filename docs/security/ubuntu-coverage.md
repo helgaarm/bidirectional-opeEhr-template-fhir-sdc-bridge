@@ -80,9 +80,9 @@ python3 -B deployment/runtime.py --docker | tee "$work/runtime.log"
 python3 -IB validation/readiness/rights/image/build_probe.py --runtime-log "$work/runtime.log"
 ```
 
-To reproduce the reference from the original [saved image](image-inventory.md#reproduce), use `--local-archive "$work/demo.tar.gz"` instead of `--runtime-log` and compare stdout with `build-reference.json`. This mode requires the exact local config and layers. Keep the archives private.
+To reproduce the current reference, use the exported [verified tar](../tutorials/runtime-assessment.md#verify-the-image) with `--local-archive`. Compare stdout with `build-reference.json`. A fresh Engine save can add another manifest. This mode requires the current config and layers. Keep the archives private.
 
-To check the six logged IDs against a full saved image, run the following in that same shell.
+The six historical comparisons below require the original private image (`d5b369260afb`) at [the earlier revision](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/tree/1c124f2571db2b680e2dfb3afc5ea599f5161b0a). Use that checkout and its archived inputs. The [clinical revision](../clinical/disposition.md) changes application bytes. All six historical checks on the newer build are expected to differ. Inspect the current config, application layer and tar hashes separately.
 
 ```bash
 python3 -IB validation/readiness/rights/image/build_probe.py --replay-archive "$work/demo.tar.gz"

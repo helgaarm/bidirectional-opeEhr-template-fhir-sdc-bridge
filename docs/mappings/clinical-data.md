@@ -24,7 +24,7 @@ These conditions apply to both readers and writers. Exact preservation below con
 | Repeating answers on one question | Consecutive ELEMENTs with the same ID | Conditional. Preserve answer order within each occurrence, up to 100 values per question. |
 | `valueBoolean` | DV_BOOLEAN | Exact Boolean. False is present. |
 | `valueInteger` | DV_COUNT | Conditional. Accept integer tokens from zero through 2,147,483,647. |
-| `valueString` for string or text | DV_TEXT | Conditional. Preserve nonblank text up to 4,096 UTF-16 code units without carriage returns. The form supplies the original question type. |
+| `valueString` for string or text | DV_TEXT | Conditional. Preserve up to 4,096 UTF-16 code units without normalization. The [answer guard](../../core/src/main/java/org/openehr/bridge/AnswerLedger.java) rejects carriage returns, Unicode format controls and answers made only of whitespace, combining marks or the listed blank fillers. The form supplies the original question type. |
 | `valueQuantity` | DV_QUANTITY | Conditional. Positive plain decimal, up to 12 significant digits and four decimal places. Require exact UCUM system, unit and code `cm`. Keep precision equal to the fractional digit count. Never convert units. |
 | Optional absence | Absent node | Exact for omission. Omission gives no reason. Neither nulls, empty placeholders nor RM null flavours are admitted. |
 | Matching question label | Form metadata | Normalized with a warning. Conflicting text, extensions, extra metadata, coded answers and unknown structures block the entire conversion. |
@@ -34,6 +34,8 @@ The two agreements store form content under a draft EVALUATION. A recorded heigh
 ## Execution context and trace
 
 The [context contract](../../schemas/instance-context.schema.json) requires every field, including `Patient/synthetic-1`, `completed`, authored time, a synthetic composer, separate event start, language, territory, encoding, RM release, category, setting and subject role. Date-times include seconds and an explicit offset. Where the source carries a value it must agree with the context. The bridge never copies answer time into event time.
+
+Both synthetic agreements concern events that have begun by the time of the completed response. In both directions [ClinicalData](../../core/src/main/java/org/openehr/bridge/ClinicalData.java) compares `startTime` and `authored` as instants. A later event start blocks conversion with `EXECUTION_CONTEXT_REFUSED`. Equal instants with different offsets are allowed. Each field keeps its spelling. This local rule also applies to SDC historical sources and submissions. It does not constrain unrelated forms or establish when any particular reading was taken.
 
 - On conversion to openEHR, the composer and event come from the context. PARTY_SELF does not encode the patient reference, completion status or authored time. Keep this context for the return trip.
 - On conversion to FHIR, the context supplies those response fields. The response omits the composer and event details. A different context can change a new conversion where the source lacks those facts. Replay of an existing result binds the original context bytes.

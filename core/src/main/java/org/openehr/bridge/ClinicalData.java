@@ -47,15 +47,20 @@ public final class ClinicalData {
             throw new IllegalArgumentException();
         if (!c.required("composerName").textValue().matches("Synthetic [A-Za-z0-9 -]{1,80}"))
             throw new IllegalArgumentException();
-        for (String key : List.of("authored", "startTime")) {
-            String time = c.required(key).textValue();
-            if (!time.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})")
-                    || time.endsWith("-00:00")) throw new IllegalArgumentException();
-            var instant = OffsetDateTime.parse(time);
-            if (instant.getYear() < 1 || Math.abs(instant.getOffset().getTotalSeconds()) > 14 * 3600)
-                throw new IllegalArgumentException();
-        }
+        // These two completed synthetic reports concern an event that has already begun.
+        // Compare instants and keep both original timestamps for the respective targets.
+        if (timestamp(c, "startTime").isAfter(timestamp(c, "authored"))) throw new IllegalArgumentException();
         return c;
+    }
+
+    private static OffsetDateTime timestamp(JsonNode context, String field) {
+        String time = context.required(field).textValue();
+        if (!time.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})")
+                || time.endsWith("-00:00")) throw new IllegalArgumentException();
+        var instant = OffsetDateTime.parse(time);
+        if (instant.getYear() < 1 || Math.abs(instant.getOffset().getTotalSeconds()) > 14 * 3600)
+            throw new IllegalArgumentException();
+        return instant;
     }
 
     // Check lexical tokens before Jackson can normalize exponent notation and negative zero.

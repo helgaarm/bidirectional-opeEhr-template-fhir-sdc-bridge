@@ -184,13 +184,14 @@ export function Files({ w, response, enabled }: { w: Workspace; response: string
   }
   return <div className="exports">
     <p>{w.target ? "Draft output for review only. Keep the complete result with the original source."
-      : "Conversion blocked. Only the input and supporting evidence are available."}</p>
+      : "Conversion blocked. No converted target is available."}</p>
+    {response && <p>The preview response is an in-progress synthetic draft for FHIR {w.release}. It may omit required answers.</p>}
     {assets(w, response).map(file => <button key={file.filename} onClick={() => download(file.filename, file.raw)}>
       {file.filename.endsWith(".json") ? <FileJson /> : <FileCode2 />}
       <span>{file.title}<small>{file.filename}</small></span><Download size={16} />
     </button>)}
-    {w.key === "measures" && <button disabled={!!busy} onClick={() => create("example")}>
-      <FileJson /><span>Synthetic example response<small>Separate fixture for Measurement notes</small></span><Download size={16} />
+    {w.key === "measures" && w.release === "4.0.1" && <button disabled={!!busy} onClick={() => create("example")}>
+      <FileJson /><span>Synthetic example response<small>Completed R4 fixture with its own subject, date and answers</small></span><Download size={16} />
     </button>}
     {w.format === "fhir" && w.release === "4.0.1" && w.target &&
       (draft ? <button onClick={() => download("candidate.adls", draft)}>

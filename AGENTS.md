@@ -1,6 +1,8 @@
 # Development instructions
 
-The owner approved continuing through Milestone 11 independent authoring. Use Astra ultra and parallel agents for independent work. Subsequent milestones, merges, package publication and releases require explicit owner approval.
+The owner approved continuing through Milestone 11 independent authoring, synchronizing the full reviewed source to main and publishing [v0.1.0-preview.1](docs/releases/v0.1.0-preview.1.md) with known issues. Use Astra ultra and parallel agents for independent work. This source authorization does not grant clinical approval or runtime redistribution rights. Future releases, merges and package publication require explicit approval.
+
+Apply the [clinical decisions](docs/clinical/disposition.md) and [ADR 0028](docs/adr/0028-clinical-review-boundaries.md). Run `python3 -IB validation/readiness/clinical/test_coding.py -v` when mapping files, examples or profiles change. Keep the inventory separate from executable mappings. Check newly introduced codes, uses, versions and risks individually. Never turn a synthetic review into human clinical authority.
 
 For the [synthetic family interview](docs/adr/0026-family-interview.md), keep the reviewed request closed. Never turn an imported form into this example. The initial state is unanswered. Use a single choice per relative and preserve the subject, event, date and exact child identity across edits. Clear stale downloads and disregard late replies. Reject the reserved namespace in generic capture, reverse projection and expression sessions. Run the [interview checks](docs/mappings/family-interview.md#repeat-the-checks), including both native validators, the complete Java and TypeScript matrix and browser tests. Keep downloaded bundles local. Review [legacy evidence](docs/specifications/import-migration-review.md) separately before any migration.
 

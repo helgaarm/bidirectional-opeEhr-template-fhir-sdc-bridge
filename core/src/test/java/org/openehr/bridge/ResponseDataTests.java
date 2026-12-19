@@ -82,10 +82,11 @@ public final class ResponseDataTests {
         check(fixture.response.equals(ResponseData.write(fixture.plan, fixture.context, normalized)),
                 "matching labels omitted");
         var withLines = fixture.response.deepCopy();
-        String note = "One\nTwo å";
+        String note = "One\nTwo å\tA\u030a";
         object(withLines, "/item/0/item/1/item/1/answer/0").put("valueString", note);
         var multiline = new Fixture(fixture.plan, fixture.context, withLines).roundTrip();
         check(note.equals(multiline.at("/0/items/1/items/1/values/0").textValue()), "multiline Unicode text");
+        new AnswerLedger(fixture.plan, multiline);
 
         for (String key : List.of("resourceType", "questionnaire", "status", "subject", "authored", "item")) {
             fixture.reject("", row -> row.remove(key));
@@ -118,6 +119,26 @@ public final class ResponseDataTests {
         for (String path : List.of("", "/subject", "/item/0", QUESTION, ANSWER)) {
             fixture.reject(path, row -> row.putArray("extension").addObject());
             fixture.reject(path, row -> row.putArray("modifierExtension").addObject());
+        }
+    }
+
+    private static void medicineName(Fixture fixture) throws Exception {
+        var response = fixture.response.deepCopy();
+        var composition = (ObjectNode) JsonIO.parseDefinition(
+                JsonIO.read(Path.of("examples/data/medicines/composition.json")));
+        for (String bad : List.of("\u00a0", "\u202f", "\u200b", "\u0301", "\u2800", "\u3164", "\uffa0",
+                " \u115f\u1160\u20dd\u0903 ", "\u202e", "Product \u202eAB")) {
+            object(response, "/item/0/item/1/item/0/answer/0").put("valueString", bad);
+            object(composition, "/content/0/data/items/0/items/1/items/0/value").put("value", bad);
+            for (var answers : List.of(ResponseData.read(fixture.plan, fixture.context, response),
+                    CompositionData.read(fixture.plan, fixture.context, composition))) {
+                try {
+                    new AnswerLedger(fixture.plan, answers);
+                    throw new AssertionError("invisible or direction-altering name accepted");
+                } catch (IllegalArgumentException e) {
+                    check("TEXT_DOMAIN".equals(e.getMessage()), "fixed answer refusal");
+                }
+            }
         }
     }
 
@@ -169,7 +190,9 @@ public final class ResponseDataTests {
     }
 
     public static void main(String[] args) throws Exception {
-        medicines(Fixture.load("medicines"));
+        var fixture = Fixture.load("medicines");
+        medicines(fixture);
+        medicineName(fixture);
         measurements(Fixture.load("measurements"));
         System.out.println("Java R4 response checks passed: " + checks);
     }

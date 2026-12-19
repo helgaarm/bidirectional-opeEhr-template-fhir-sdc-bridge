@@ -61,6 +61,12 @@ final class AbsenceExecution {
         var index = sample.at("/occurrences/0/context");
         require("patient".equals(index.path("subjectRole").textValue())
                 && header.get("indexSubjectId").equals(index.get("subjectId")), "RECORD_SUBJECT");
+        // The full-record policy is a patient interview. A new sample digest alone
+        // cannot authorize attributing answers to another reporter.
+        for (var row : sample.path("occurrences")) {
+            if (row.has("context"))
+                require(header.get("indexSubjectId").equals(row.at("/context/respondent")), "RECORD_RESPONDENT");
+        }
     }
 
     void describe(ScopedReview review) {

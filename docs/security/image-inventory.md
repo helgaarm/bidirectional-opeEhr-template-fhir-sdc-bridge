@@ -4,7 +4,9 @@
 
 ## Scope on 19 December 2026
 
-The [image CycloneDX 1.6 inventory](../../validation/readiness/rights/image/image.cdx.json) has 245 components. It passed the [pinned official schema check](dependency-assessment.md#repeat-the-checks). The [observations](../../validation/readiness/rights/image/evidence.json) identify a single local image by its configuration SHA-256, `d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a`. Two uncached builds and a third local build produced this ID. This evidence is specific to that image and toolchain. A different builder can produce a different ID.
+The [image CycloneDX 1.6 inventory](../../validation/readiness/rights/image/image.cdx.json) has 245 components. The [current inventory](../../validation/readiness/rights/image/evidence.json) binds the clinical revision to configuration SHA-256 `c7ad0e0e25f2adaf1b768a1e9feb98c450757242dcaf580f999c6fafd7d5e7d5`. Use [the verification procedure](../tutorials/runtime-assessment.md#verify-the-image) to check two uncached builds. Keep these archives private. The refreshed SBOM passed the [pinned CycloneDX schema check](dependency-assessment.md#repeat-the-checks).
+
+For the source preview we reproduced the earlier application layer exactly from the baseline checkout and locked dependencies. We recompiled the updated application and compared all staged entries. Ten Java sources, the TypeScript preview model and thirteen class files changed, including one new local class. The new [reference](../../validation/readiness/rights/image/build-reference.json) counts 316 application entries. The first seven layers, installed package database, licences, system libraries and dependency archives matched. We checked the reconstructed archive with the private Node base, reran both Ubuntu comparisons and refreshed the SBOM. This offline comparison is separate from the Docker workflow builds. Only the application layer changed.
 
 | Included | Evidence | Limits |
 |---|---|---|
@@ -57,7 +59,7 @@ For an actual byte replay first follow the [runtime rehearsal](../tutorials/runt
 set -euo pipefail
 umask 077
 work=$(mktemp -d)
-docker image save sha256:d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a | gzip -1 > "$work/demo.tar.gz"
+docker image save sha256:c7ad0e0e25f2adaf1b768a1e9feb98c450757242dcaf580f999c6fafd7d5e7d5 | gzip -1 > "$work/demo.tar.gz"
 docker image save sha256:171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670 | gzip -1 > "$work/node.tar.gz"
 python3 -IB "$dir/check.py" --archive "$work/demo.tar.gz" --node "$work/node.tar.gz"
 ```

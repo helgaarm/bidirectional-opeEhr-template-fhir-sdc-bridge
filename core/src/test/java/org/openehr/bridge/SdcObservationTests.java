@@ -217,9 +217,34 @@ public final class SdcObservationTests {
         refused(base, "OBS_COUNT", r -> object(r, COUNT).put("valueInteger", -1));
         refused(base, "OBS_COUNT", r -> object(r, COUNT).put("valueInteger", 2147483648L));
         refused(base, "OBS_COUNT", r -> object(r, COUNT).put("valueInteger", new BigDecimal("1.0")));
-        refused(base, "OBS_NOTE", r -> object(r, NOTE).put("valueString", "  "));
-        refused(base, "OBS_NOTE", r -> object(r, NOTE).put("valueString", "x".repeat(4097)));
         refused(base, "OBS_SHAPE", r -> object(r, NOTE).putArray("item"));
+    }
+
+    private static void clinicalValues(ObjectNode base) {
+        // A valid UCUM length or even the same height in metres is outside this agreement.
+        refused(base, "OBS_UNIT", r -> object(r, QUANTITY).put("value", new BigDecimal("1.7120"))
+                .put("unit", "m").put("code", "m"));
+        refused(base, "OBS_UNIT", r -> object(r, QUANTITY).put("unit", "CM").put("code", "CM"));
+        // Exclusion from the preview still requires a valid supplied remark.
+        for (String value : List.of("  ", "\u00a0", "\u200b", "\u0301", "a\u202eb", "a\rb", "x".repeat(4097)))
+            refused(base, "OBS_NOTE", r -> object(r, NOTE).put("valueString", value));
+        var changed = base.deepCopy();
+        object(changed, NOTE).put("valueString", "Synthetic e\u0301\nLine two");
+        var original = SdcObservations.run(base);
+        var revised = SdcObservations.run(changed);
+        check(original.get("resource").equals(revised.get("resource")));
+        check(!original.at("/metadata/responseSha256").equals(revised.at("/metadata/responseSha256")));
+
+        // Distinct groups with the same measurements and instant are not proof of one event.
+        var repeated = base.deepCopy();
+        object(repeated, "/response/item/1").set("item", base.at(ITEMS).deepCopy());
+        object(repeated, "/context/readings/1").set("effectiveDateTime", base.at("/context/readings/0/effectiveDateTime"));
+        var entries = SdcObservations.run(repeated).at("/resource/entry");
+        check(entries.size() == 4);
+        for (int i = 0; i < 2; i++) {
+            check(entries.get(i).get("resource").equals(entries.get(i + 2).get("resource")));
+            check(!entries.get(i).get("fullUrl").equals(entries.get(i + 2).get("fullUrl")));
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -227,6 +252,8 @@ public final class SdcObservationTests {
         var stu4 = read("request");
         golden(stu3, read("resource-stu3"));
         golden(stu4, read("resource"));
+        clinicalValues(stu3);
+        clinicalValues(stu4);
         definitions(stu3, stu4);
         definitions(stu4, stu3);
         groups(stu4);

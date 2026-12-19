@@ -253,6 +253,51 @@ public final class VersionedFhirTests {
         check(!reverse(compact(q), release, "extended").has("opt"), "unresolved modifier blocks all");
     }
 
+    private static void codingIdentities() {
+        for (var release : FhirRelease.values()) {
+            boolean r4 = release == FhirRelease.R4;
+            for (boolean answers : List.of(false, true)) {
+                String field = answers ? "answerOption" : "code";
+                String property = answers ? "options" : "concepts";
+                var q = form(answers ? (release == FhirRelease.R5 ? "coding" : "choice") : "boolean");
+                var rows = item(q, 0).putArray(field);
+                var one = rows.addObject();
+                var two = rows.addObject();
+                if (answers) {
+                    one = one.putObject("valueCoding");
+                    two = two.putObject("valueCoding");
+                }
+                one.put("system", "https://example.org/visit").put("version", "1").put("code", "phone")
+                        .put("display", "In person");
+                two.setAll(one);
+                two.put("display", "By phone").put("userSelected", true);
+                for (boolean versioned : List.of(true, false)) {
+                    if (!versioned) { one.remove("version"); two.remove("version"); }
+                    byte[] source = compact(q);
+                    var imported = FhirR4Importer.importQuestionnaire(source, release);
+                    check(imported.excluded().size() == 1 && !imported.model().at("/form/items/0").has(property),
+                            "duplicate identity with different display withholds entire list");
+                    check(imported.issues().stream().anyMatch(i -> i.code().equals("Q_DUPLICATE_CODING")
+                            && i.pointer().equals("/item/0/" + field) && i.required()), "collision reported at source");
+                    var evidence = imported.model().at("/constructs/1/payload").asText().getBytes(UTF_8);
+                    check(JsonIO.parse(evidence).get(field).equals(rows), "keep both source displays");
+                    var proposal = ReverseConversions.convert(source, "extended", DATE, release);
+                    check(!proposal.has("opt") && proposal.at("/canonical/bindings").isEmpty()
+                            && proposal.at("/report/status").asText().equals("blocked"), "no reverse binding");
+                }
+                one.put("version", "1");
+                two.put("version", "2");
+                for (boolean sameSystem : List.of(true, false)) {
+                    if (!sameSystem) two.put("system", "https://example.org/other").put("version", "1");
+                    var distinct = FhirR4Importer.importQuestionnaire(compact(q), release);
+                    check(!issue(distinct, "Q_DUPLICATE_CODING"), "different system or version stays distinct");
+                    check(distinct.model().at("/form/items/0").path(property).size() == (answers && r4 ? 0 : 2),
+                            "only R4 answer options stay solely in evidence");
+                }
+            }
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         for (boolean choices : List.of(true, false)) {
             fixture(R4B, "r4b", choices);
@@ -262,6 +307,7 @@ public final class VersionedFhirTests {
         mixedBranches(R5, "r5");
         releaseSelection();
         releaseDifferences();
+        codingIdentities();
         System.out.println("Java versioned FHIR checks passed: " + checks);
     }
 }

@@ -126,6 +126,34 @@ class Runtime(unittest.TestCase):
         data["resource"]["entry"][0]["request"]["method"] = "PUT"
         self.assertFalse(self.contract.is_valid(data))
 
+    def test_statement_problem_text(self):
+        request = json.loads((EXAMPLES / "statements/request.json").read_bytes())
+        problem = request["response"]["item"][1]["item"][0]["answer"][0]
+        path = self.work / "synthetic-statement.json"
+        # A missing problem must withhold the medication preview as well.
+        for value in ("\u00a0", "\u200b", "\u202f", "\u0301", "a\u2028b", "a\u2029b", "a\u202eb"):
+            with self.subTest(value=ascii(value)):
+                problem["valueString"] = value
+                path.write_text(json.dumps(request), encoding="ascii")
+                blocked = self.invoke("sdc", "statements", path, code=3)
+                self.assertEqual(json.loads(blocked), {"status": "blocked", "code": "STATEMENT_TEXT"})
+        problem["valueString"] = "Synthetic e\u0301 and ø"
+        path.write_text(json.dumps(request), encoding="ascii")
+        result = json.loads(self.invoke("sdc", "statements", path))
+        self.assertIs(result["report"]["clinicalApproval"], False)
+        self.assertEqual(result["resource"]["entry"][1]["resource"]["code"], {"text": problem["valueString"]})
+
+    def test_condition_versions_cannot_follow_validator_defaults(self):
+        path = self.work / "synthetic-coding.json"
+        for item, version in ((1, "2.0.1"), (2, "3.0.0")):
+            with self.subTest(version=version):
+                request = json.loads((EXAMPLES / "statements/request.json").read_bytes())
+                coding = request["response"]["item"][1]["item"][item]["answer"][0]["valueCoding"]
+                coding["version"] = version  # Same code, different definition in hl7.terminology.r4#6.2.0.
+                path.write_text(json.dumps(request), encoding="ascii")
+                blocked = self.invoke("sdc", "statements", path, code=3)
+                self.assertEqual(json.loads(blocked), {"status": "blocked", "code": "STATEMENT_CODING"})
+
     def test_population_schema(self):
         context = json.loads((ROOT / "schemas/instance-context.schema.json").read_bytes())
         resources = Registry().with_resource(context["$id"], Resource.from_contents(context))

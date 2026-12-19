@@ -14,7 +14,9 @@ All six live Canonical JSON records returned HTTP 200 on 19 December. Each match
 
 ## What the exercise uses
 
-The review used the [saved Linux amd64 image](../../validation/readiness/rights/image/evidence.json) with configuration ID beginning `d5b369260afb`. The [layer reader](../../validation/readiness/rights/image/layers.py) verified the configuration and layers. The final dpkg status digest and the three package copyright digests matched the inventory. The review compared installed dependencies, file links, direct ELF library imports using `readelf --dynamic`, and the [build](../../deployment/Dockerfile) and [runtime](../../deployment/runtime.mjs) commands. It did not execute image code, trace indirect calls or test exploitability.
+The review used the [saved Linux amd64 image](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/blob/1c124f2571db2b680e2dfb3afc5ea599f5161b0a/validation/readiness/rights/image/evidence.json) with configuration ID beginning `d5b369260afb`. The [layer reader](../../validation/readiness/rights/image/layers.py) verified the configuration and layers. The final dpkg status digest and the three package copyright digests matched the inventory. The review compared installed dependencies, file links, direct ELF library imports using `readelf --dynamic`, and the [build](../../deployment/Dockerfile) and [runtime](../../deployment/runtime.mjs) commands. It did not execute image code, trace indirect calls or test exploitability.
+
+The [clinical revision](image-inventory.md) changed only the application layer. Both the updated package evidence and the replayed Ubuntu comparisons retain the same six findings. This preserves their open disposition. Repeat the source review if the runtime or operating system changes.
 
 | Component | Observed use | Mitigation and tradeoff |
 |---|---|---|

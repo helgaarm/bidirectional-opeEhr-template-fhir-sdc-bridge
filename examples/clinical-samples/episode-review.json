@@ -11,7 +11,7 @@
         "eventId": "event-a",
         "subjectId": "synthetic-one",
         "subjectRole": "patient",
-        "respondent": "synthetic-two",
+        "respondent": "synthetic-one",
         "provenance": "example-a",
         "effective": {
           "start": "2024-02-28",

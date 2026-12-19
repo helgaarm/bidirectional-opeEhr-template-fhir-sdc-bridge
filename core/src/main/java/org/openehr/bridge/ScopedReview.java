@@ -65,6 +65,7 @@ final class ScopedReview {
             case "EXECUTION_SCHEMA", "EXECUTION_TIME" -> "Review the synthetic RM header, composer, language, setting and complete event start with offset.";
             case "EXECUTION_BINDING" -> "The execution context must name this definition, language and complete sample.";
             case "RECORD_SUBJECT" -> "One explicitly identified patient owns the historical evaluation. Keep each relative distinct from that patient.";
+            case "RECORD_RESPONDENT" -> "This full-record interview requires the index patient as respondent for every history, including each relative's.";
             case "ABSENCE_COMPOSITION_HEADER" -> "The entire record header and EVALUATION must agree with the OPT and execution context.";
             case "ABSENCE_COMPOSITION_BOOLEAN" -> "Each selected ELEMENT requires a DV_BOOLEAN with one true or false JSON value. No coercion is permitted.";
             case "ABSENCE_COMPOSITION_ITEM", "ABSENCE_COMPOSITION_ITEMS", "ABSENCE_COMPOSITION_NODE", "ABSENCE_COMPOSITION_ORDER" ->
@@ -83,7 +84,7 @@ final class ScopedReview {
             case "FHIR_NARRATIVE" -> "The supplied text must match the narrative regenerated from the draft.";
             case "FHIR_OPTIONAL_MAX_OCCURS" -> "An optional repeat with a finite upper limit cannot use this extension policy.";
             case "FHIR_OPTIONAL_COLLECTION" -> "A required answer could force an optional collection to exist.";
-            case "FHIR_UNIT" -> "Unit identity must be unambiguous under the supported UCUM coding policy.";
+            case "FHIR_UNIT" -> "Use a distinct UCUM code for each option and exactly the same case-sensitive symbol for display in this exchange.";
             case "LAYOUT" -> "Supply an authored view or explicitly select clinical-order for a definition without one.";
             case "MANIFEST_LOCK", "NATIVE_HASH_MISMATCH" -> "The supplied bytes differ from the pinned revision. Review the original pair.";
             case "MAPPING_REQUIRED" -> "Native properties alone cannot establish clinical ownership, time or absence rules.";

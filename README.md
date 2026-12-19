@@ -2,6 +2,8 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
+**[Source preview 0.1.0-preview.1](docs/releases/v0.1.0-preview.1.md) · synthetic research only.** Read the [clinical and coding decisions](docs/clinical/disposition.md) before interpreting a conversion. Never submit drafts or transaction Bundles, use patient records or deploy this preview for care.
+
 **Milestone 11 · [Review a synthetic family history](docs/mappings/family-interview.md).** Open **Family history** in the [local workbench](web/server/README.md#build-and-start). Review one to three relatives without confusing a negative answer, a withheld answer and missing details. Both outputs pass through the same 0.3.0 clinical model. The download keeps the data, event assignments and evidence together.
 
 The [record comparison](docs/research/independent-records.md) shows why native validation alone cannot establish who answered. The [measurement experiment](docs/research/repeated-details.md) tests repeated groups, offsets and precision. The [migration procedure](docs/specifications/import-migration-review.md) keeps older imports under review. The [Milestone 11 review](docs/research/milestone11-review.md) traces the engineering results and outstanding decisions. Clinical use and publication remain blocked.
@@ -105,6 +107,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized work through Milestone 9 and delegated routine revisions and decisions to Bjartur. Subsequent milestones, merges, releases and package publication require authorization.
+The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized synchronization to main and this source prerelease with known issues. Bjartur coordinates routine work. Clinical use, bundled distribution and future releases require separate decisions.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.

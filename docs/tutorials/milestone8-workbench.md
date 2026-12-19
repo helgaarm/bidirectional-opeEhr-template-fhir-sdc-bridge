@@ -16,7 +16,7 @@ Try **Configure → Strict → Convert**. This model has unresolved constraints,
 
 ## Try the form and a return conversion
 
-Follow [four renderer examples](../mappings/workbench-renderer.md). In **Form preview**, enter synthetic values and save an in-progress QuestionnaireResponse. A missing answer differs from zero or false. The generated vital signs Questionnaire has no canonical URL. Keep the pair together because a validator cannot check an unlinked response against that form.
+Follow [four renderer examples](../mappings/workbench-renderer.md). In **Form preview**, enter synthetic values and save an in-progress QuestionnaireResponse. A missing answer differs from zero or false. Check the [unit and repetition warnings](../clinical/workbench-safety-review.md) before reading the draft. The generated vital signs Questionnaire has no canonical URL. Keep the pair together because a validator cannot check an unlinked response against that form.
 
 **Round trip** runs a second conversion. The demonstration yields 13 aligned model nodes out of 14, one source-only node and 11 additional nodes in the proposed OPT graph. Look for changed `answerOccurrences` on the pressure question. Save differences and both reports. [Read the exact limits](../mappings/workbench-comparison.md) before interpreting any counts.
 
@@ -25,7 +25,7 @@ Follow [four renderer examples](../mappings/workbench-renderer.md). In **Form pr
 - Choose **Import** and select [medication-intake.json](../../examples/reverse/inputs/medication-intake.json). Confirm R4 4.0.1, use **Check input** to run the local reader, then convert. The input has no release declaration. Its business version is independent. An explicit base Questionnaire profile with a version can preset the release. The reader still checks compatibility.
 - The target is a **draft OPT XML v1** for generic answer storage. Review the assumed entry role. In **Export**, save the template, manifest, reports, canonical model or full result. When optional readers are enabled, **Generate candidate archetype** replays an eligible R4 result and checks the ADL 2 EVALUATION with Archie. Download the candidate separately. It covers the entry only. The [draft constraints](../../validation/archetype/README.md) still apply.
 - For a returned Questionnaire, enable `--formats` so **Round trip** can read the emitted OPT. In the medicines example six source items align, but group structure and identifiers change.
-- The **Model library** is an allowlisted local repository. **Measurement notes** includes a separate synthetic example response in Export. **Packet request** runs a synthetic SDC initialization and recalculation. The source Questionnaire can be previewed even if reverse storage conversion is blocked.
+- The **Model library** is an allowlisted local repository. For **Measurement notes** on FHIR R4 4.0.1, **Export** offers a separate completed example with its own subject, date and answers. Changing the release removes that option. **Packet request** runs a synthetic SDC initialization and recalculation. The source Questionnaire can be previewed even if reverse storage conversion is blocked.
 
 ## Choose the right input
 

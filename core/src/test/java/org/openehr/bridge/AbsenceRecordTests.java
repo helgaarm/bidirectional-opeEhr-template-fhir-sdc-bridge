@@ -262,6 +262,14 @@ public final class AbsenceRecordTests {
     }
 
     private static void invalidSamples(Pair pair, ObjectNode original, byte[] execution) {
+        for (int i : new int[] {0, 2, 4}) {
+            var other = original.deepCopy();
+            at(other, "/occurrences/" + i + "/context").put("respondent", "relative-a");
+            var changed = bind(execution, pair.model, other);
+            blocked(pair.opt.encode(other, changed), "RECORD_RESPONDENT");
+            // The general fragment can record another reporter. A transfer to this policy cannot.
+            blocked(pair.sdc.transfer(pair.sdc.inputs(other, changed), changed), "RECORD_RESPONDENT");
+        }
         var sample = original.deepCopy();
         at(sample, "/occurrences/3/absentReason").put("version", "2");
         blocked(pair.opt.encode(sample, bind(execution, pair.model, sample)), "UNKNOWN_ABSENCE_REASON");

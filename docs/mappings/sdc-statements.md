@@ -37,6 +37,8 @@ Each of the two required groups has one `definitionExtract` naming the base Stru
 
 Each child requires exactly one answer. Missing or repeated groups, extra answers, wrong choice types, unknown fields, primitive metadata, unreviewed extensions and modifier extensions block the entire extraction. The only extensions accepted are those in the locked Questionnaire. No external mapping, arbitrary FHIRPath, launch context, template, sliced profile or update instruction is processed.
 
+For this local agreement, the [answer text check](../../core/src/main/java/org/openehr/bridge/AnswerLedger.java) refuses a problem description made only of spaces, combining marks or blank fillers such as U+2800. Unicode format characters, including directional overrides and joiners, also block extraction. The single-line rule excludes tabs, control characters and Unicode line and paragraph separators. A refusal returns `STATEMENT_TEXT` without a Bundle. Accepted text retains its exact characters, including combining marks. These restrictions suit the fixed synthetic example. They can exclude legitimate writing in other scripts and do not establish that a description makes clinical sense.
+
 ## Source, time and provenance
 
 Two `definitionExtractValue` extensions per group supply the references. Only the following exact `text/fhirpath` selectors are implemented, by direct lookup in the root response.

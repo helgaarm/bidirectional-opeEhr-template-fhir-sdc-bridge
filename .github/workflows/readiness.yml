@@ -60,6 +60,7 @@ jobs:
           python3 -IB validation/readiness/clinical/packet.py --check
           python3 -IB validation/readiness/clinical/test_packet.py -v
           python3 -IB validation/readiness/clinical/test_review.py -v
+          python3 -IB validation/readiness/clinical/test_coding.py -v
       - name: Check benchmark boundaries, deterministic outputs and two clean builds
         run: |
           python3 -B validation/readiness/performance/test_run.py -v

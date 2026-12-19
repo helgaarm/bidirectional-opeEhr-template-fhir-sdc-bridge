@@ -295,13 +295,31 @@ public final class FhirR4Importer {
                 supported ? "Q_TRANSLATION_NOT_IN_OPT" : "Q_TRANSLATION_EVIDENCE_ONLY", "/" + field);
     }
 
+    // A second display cannot turn the same code into a different choice. Compare within one list only.
+    private static boolean duplicateCoding(JsonNode rows, boolean options) {
+        record Identity(String system, String version, String code) {}
+        var seen = new HashSet<Identity>();
+        for (var row : rows) {
+            var coding = options ? row.path("valueCoding") : row;
+            String system = coding.path("system").textValue(), code = coding.path("code").textValue();
+            if (system != null && code != null && !seen.add(new Identity(system, coding.path("version").textValue(), code)))
+                return true;
+        }
+        return false;
+    }
+
     /** Keep answer codes separate from item concepts. Never promote just a subset of the list. */
     private void codings(Scope scope, boolean options) {
-        var terms = JSON.arrayNode();
-        boolean complete = true;
         String field = options ? "answerOption" : "code";
         String property = options ? "options" : "concepts";
-        for (var row : array(scope.raw, field)) {
+        var rows = array(scope.raw, field);
+        boolean duplicate = duplicateCoding(rows, options);
+        if (duplicate) scope.block(property, "Q_DUPLICATE_CODING", "/" + field);
+        // R4 answer options remain source evidence only, even when no collision was found.
+        if (options && release == FhirRelease.R4) return;
+        var terms = JSON.arrayNode();
+        boolean complete = true;
+        for (var row : rows) {
             var coding = options ? row.path("valueCoding") : row;
             if (coding.isMissingNode()) {
                 complete = false;
@@ -324,8 +342,8 @@ public final class FhirR4Importer {
             if (version != null) term.put("version",version);
             if (display != null) term.put("display",display);
         }
-        if (complete && (!options || terms.valueStream().distinct().count() == terms.size())) scope.target.set(property,terms);
-        else scope.block(property,"Q_CODING_INCOMPLETE","/" + field);
+        if (!complete) scope.block(property,"Q_CODING_INCOMPLETE","/" + field);
+        else if (!duplicate) scope.target.set(property,terms);
     }
 
     /** Keep constraints as source evidence. A constraint cannot become an unconstrained answer. */
@@ -377,7 +395,7 @@ public final class FhirR4Importer {
                     }
                 }
                 require(repeats || selected <= 1);
-                if (release != FhirRelease.R4 && release.coded(type)) codings(scope, true);
+                if (release.coded(type)) codings(scope, true);
                 scope.block("options","Q_ANSWER_OPTIONS","/answerOption");
             }
         }

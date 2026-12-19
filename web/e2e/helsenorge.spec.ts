@@ -268,6 +268,32 @@ test("refuse an authoring report linked to different re-export bytes", async ({ 
   await expect(button(page, "Files")).toHaveCount(0)
 })
 
+test("withhold a stale translation or a report for different answers", async ({ page }) => {
+  const api = "**/api/v1/run"
+  const original = JSON.parse(await saved(page, "Result JSON"))
+  original.requestedLanguage = "nn"
+  await page.route(api, async route => route.fulfill({ json: {
+    result: JSON.stringify(original), target: await raw("nb/questionnaire"), explanation: "",
+  } }), { times: 1 })
+  await button(page, "Nynorsk").click()
+  await expect(page.getByRole("alert")).toContainText("INVALID_REPLY", ready)
+  await expect(button(page, "Download draft")).toHaveCount(0)
+  await expect(button(page, "Preview")).toHaveCount(0)
+  await button(page, "English").click()
+  await button(page, "Response").click(ready)
+  await page.getByLabel("Response source").selectOption("en")
+  await page.route(api, async route => {
+    const response = await route.fetch()
+    const reply = await response.json()
+    const report = JSON.parse(reply.result)
+    report.responseSha256 = hash(await raw("nn/response"))
+    await route.fulfill({ response, json: { ...reply, result: JSON.stringify(report) } })
+  }, { times: 1 })
+  await button(page, "Check response").click()
+  await expect(page.getByRole("alert")).toContainText("INVALID_REPLY", ready)
+  await expect(button(page, "Response result")).toHaveCount(0)
+})
+
 test("show the referenced attached variant and withhold a Bundle with a remote link", async ({ page }) => {
   await button(page, "Task / Bundle").click()
   const focus = page.getByRole("listitem").filter({ hasText: "Task focus" })

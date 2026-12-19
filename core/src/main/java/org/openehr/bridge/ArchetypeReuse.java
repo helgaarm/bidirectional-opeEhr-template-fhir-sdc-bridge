@@ -96,7 +96,9 @@ public final class ArchetypeReuse {
                     && mapping.path("version").asText().matches("[0-9]{1,9}\\.[0-9]{1,9}\\.[0-9]{1,9}"),
                     "INVALID_MAPPING");
             provenance.put("id",mapping.get("id").textValue()).put("version",mapping.get("version").textValue());
-            require(raw.properties().stream().allMatch(e -> ROOT_FIELDS.contains(e.getKey()))
+            var context = unaccountedContext(source, raw);
+            importedLosses("questionnaire", context);
+            require(context.isEmpty() && raw.properties().stream().allMatch(e -> ROOT_FIELDS.contains(e.getKey()))
                     && source.excluded().isEmpty(), "UNSUPPORTED_SOURCE_CONTEXT");
             var origin = source.model().at("/sources/0");
             require(absolute(origin.path("canonical")) && origin.has("artifactVersion"), "UNSCOPED_SOURCE");
@@ -197,6 +199,25 @@ public final class ArchetypeReuse {
             String container = child.substring(0, child.indexOf('/', parent.length() + 1));
             require(container.equals(dataParents.computeIfAbsent(parent, k -> container)), "DATA_PARENT_CONFLICT");
         }
+    }
+
+    /** The selector omits prefixes and coding displays. Never infer that extra wording is immaterial. */
+    static List<ConversionIssue> unaccountedContext(FhirR4Importer.Result source, JsonNode raw) {
+        var issues = new ArrayList<ConversionIssue>();
+        for (var item : source.model().at("/form/items")) {
+            String path = pointer(item);
+            var original = raw.at(path);
+            if (original.has("prefix"))
+                issues.add(new ConversionIssue(id(item), "prefix", "UNACCOUNTED_ITEM_PREFIX", path + "/prefix", true));
+            var codes = original.path("code");
+            for (int i = 0; i < codes.size(); i++) {
+                var coding = codes.get(i);
+                if (coding.has("display") && !coding.get("display").equals(original.get("text")))
+                    issues.add(new ConversionIssue(id(item), "concepts", "UNACCOUNTED_CODING_DISPLAY",
+                            path + "/code/" + i + "/display", true));
+            }
+        }
+        return issues;
     }
 
     /** Discovery uses the same per-path grammar as the final whole-template check. */

@@ -1,5 +1,10 @@
 export type Reply = { result: string; target: string; explanation: string }
 
+export async function sha256(raw: string) {
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw))
+  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("")
+}
+
 async function local(path: string, init: RequestInit = {}) {
   const response = await fetch("/api/v1/" + path, {
     ...init, cache: "no-store", credentials: "omit", mode: "same-origin", redirect: "error",

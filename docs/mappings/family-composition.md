@@ -4,6 +4,8 @@
 
 The [independent review](../research/independent-family-review.md#review-the-family-history) demonstrates why the verified identity context is essential even when all native checks pass. The patient answers every question, including those about relatives.
 
+The full record requires the respondent key on the patient and every relative's context to match the execution file's index patient. `RECORD_RESPONDENT` stops a proxy or mixed-reporter interview even if a new digest matches the altered sample. Keep the original, identify the actual reporter and use a separately reviewed agreement for proxy histories. Never relabel the reporter to pass this check. The general fragment and the neutral model can still describe other reporters.
+
 ## Inspect the original history
 
 All three states occur in the [original interview](../../examples/clinical-samples/family-history.json). Names and dates below are synthetic. The two fields share the wording “Prior symptom”. The parent and occurrence identify whose history the answer describes.

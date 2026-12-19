@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { applyEvaluation, expressionRequest } from './expressions.ts'
 import { blank, buildForm, newRowSize, preview } from './model.ts'
 
@@ -85,6 +86,27 @@ test('numeric tokens stay exact and cannot be injected through text or units', (
   }
 })
 
+test('invisible answer, unit or option cannot produce a draft', () => {
+  const f = form({ linkId: 'n', type: 'text', required: true }, { linkId: 's', type: 'string' },
+    { linkId: 'q', type: 'quantity' })
+  const [note, name, quantity] = f.items.map(i => i.rows[0])
+  quantity.value = '0'
+  for (const value of ['\u00a0', '\u0301', '\u200b', '\u2800', '\u3164', 'a\u202eb']) {
+    name.value = note.value = quantity.unit = value
+    const result = preview(f)
+    assert.deepEqual([result.answered, result.invalid, result.gaps.length, result.json], [0, 3, 1, null])
+    const coded = form({ linkId: 'c', type: 'choice', answerOption: [{ valueCoding: { code: value } }] })
+    assert.equal(preview(coded).unsupported, 1)
+  }
+  name.value = 'A\u030A'
+  note.value = 'Første\nAndre'
+  quantity.unit = 'µg'
+  const values = JSON.parse(preview(f).json!).item
+  assert.equal(values[0].answer[0].valueString, note.value)
+  assert.equal(values[1].answer[0].valueString, name.value)
+  assert.equal(values[2].answer[0].valueQuantity.unit, 'µg')
+})
+
 test('validates calendar dates, integer bounds and declared text limits', () => {
   const f = form({ linkId: 'a', type: 'date' }, { linkId: 'b', type: 'integer' },
     { linkId: 'c', type: 'text', maxLength: 2 })
@@ -165,7 +187,7 @@ test('read-only groups inherit protection and malformed structures are refused',
   assert.ok(form(nested).issue)
 })
 
-test('the dedicated M6 session reuses the supplied launch, trace and response metadata', () => {
+test('the dedicated M6 session binds the launch, editable answers, trace and response metadata', async () => {
   const source = file('examples/sdc/expressions/request.json')
   const request = JSON.parse(source)
   const q = request.questionnaire
@@ -180,8 +202,33 @@ test('the dedicated M6 session reuses the supplied launch, trace and response me
   const resource = JSON.parse(target)
   const trace = [{ role: 'enableWhenExpression', pointer: '/questionnaire/item/4/extension/0/valueExpression', status: 'ENABLED' },
     { role: 'enableWhen', pointer: '/questionnaire/item/5/enableWhen/0', status: 'ENABLED' }]
-  assert.throws(() => applyEvaluation(f, { result: JSON.stringify({ resource, trace: [] }), target }))
-  const state = applyEvaluation(f, { result: JSON.stringify({ resource, trace, warnings: [] }), target })
+  const date = '2026-12-19'
+  const digest = (value: string) => createHash('sha256').update(value).digest('hex')
+  function reply(output = target, input = source, steps = trace) {
+    const report = { operation: 'expressions', mode: 'synthetic-only', status: 'review', date,
+      clinicalApproval: false, persisted: false, fhirVersion: '4.0.1', sdcVersion: '4.0.0',
+      clinicalEquivalence: 'not-assessed', independentValidation: 'not-run',
+      questionnaire: resource.questionnaire, sourceSha256: digest(input), targetSha256: digest(output),
+      traceEntries: steps.length }
+    return { result: JSON.stringify({ resource: JSON.parse(output), trace: steps, warnings: [], report }), target: output }
+  }
+  await assert.rejects(applyEvaluation(f, reply(target, source, []), source, date))
+  await assert.rejects(applyEvaluation(f, reply(target, source, [...trace, trace[0]]), source, date))
+  await assert.rejects(applyEvaluation(f, reply(target, source,
+    [{ ...trace[0], pointer: '/questionnaire/item/4/extension/1/valueExpression' }, trace[1]]), source, date))
+  for (const edit of [{ item: [{ linkId: 'hidden' }] }, { answer: undefined }]) {
+    const altered = JSON.parse(target)
+    Object.assign(altered.item[3], edit)
+    await assert.rejects(applyEvaluation(f, reply(JSON.stringify(altered)), source, date))
+  }
+  await assert.rejects(applyEvaluation(f, reply(), source + ' ', date))
+  for (const changed of [
+    target.replace('Patient/synthetic-demo', 'Patient/synthetic-other'),
+    target.replace('"valueInteger": 0', '"valueInteger": 1'),
+    target.replace('"valueBoolean": false', '"valueInteger": 0'),
+    JSON.stringify({ ...resource, item: [...resource.item, resource.item[0]] }),
+  ]) await assert.rejects(applyEvaluation(f, reply(changed), source, date))
+  const state = await applyEvaluation(f, reply(), source, date)
   assert.equal(state.json, target)
   assert.equal(state.form.items[0].rows[0].value, 'false')
   assert.ok(state.form.items[3].readOnly)
@@ -191,6 +238,8 @@ test('the dedicated M6 session reuses the supplied launch, trace and response me
   assert.equal(edit.phase, 'recalculate')
   assert.deepEqual(edit.launch, request.launch)
   assert.deepEqual(edit.response, { ...resource, item: resource.item.slice(1) })
+  const recalculate = JSON.stringify(edit)
+  await assert.rejects(applyEvaluation(state.form, reply(target, recalculate), recalculate, date))
 })
 
 test('unsupported profiles, security labels and partial forms do not create a draft', () => {

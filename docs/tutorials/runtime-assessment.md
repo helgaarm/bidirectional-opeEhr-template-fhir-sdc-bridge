@@ -52,18 +52,20 @@ set -eu
 umask 077
 out=$(mktemp -d)
 python3 -IB deployment/runtime.py --reproduce --image-archive "$out/bridge.tar"
-printf '%s  %s\n' '6ee047f6899c92a911294262d43a7f024ceeb8319e6421170a9c8f02d88792aa' "$out/bridge.tar" | sha256sum --check --strict -
+printf '%s  %s\n' '6ab1cf191e6fd48187ac48168e46d15afb85bd337bbdccae6a979d176d9c3f97' "$out/bridge.tar" | sha256sum --check --strict -
 ```
 
 | Measurement | Pinned SHA-256 |
 |---|---|
-| Uncompressed Docker and OCI tar | `6ee047f6899c92a911294262d43a7f024ceeb8319e6421170a9c8f02d88792aa` |
-| OCI image manifest | `b91fb30e51070f89ede0eb7164bcdc7fd3f2ebaee1b5b5039553290f26d2d3f0` |
-| Loaded Docker config | `d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a` |
+| Uncompressed Docker and OCI tar | `6ab1cf191e6fd48187ac48168e46d15afb85bd337bbdccae6a979d176d9c3f97` |
+| OCI image manifest | `86c8f7f5e274327835d0ccea8f5e4b14d06ec2d33460dafab959ae7b97e3daf0` |
+| Loaded Docker config | `c7ad0e0e25f2adaf1b768a1e9feb98c450757242dcaf580f999c6fafd7d5e7d5` |
 
 Each `Builder image` is the raw Engine result. Its ID can vary. Each `Verified archive` must match the first row and the final `Local image` must match the last. Compare the exported tar directly. Docker can add auxiliary records when saving a loaded image again. Work only with trusted, isolated synthetic builds. Never publish the archive.
 
 ## What passed locally
+
+The table covers the [clinical safety revision](../clinical/disposition.md). The older results below describe the earlier application layer. Recheck the two archive hashes and the final loaded image for each revision. The six older raw image IDs in the build probe are historical controls specific to the former sources.
 
 The host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3. On 19 December 2026, the updated Linux amd64 container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. The updated wrapper passed 14 offline controls. The two reconstructed historical layouts produced identical archive bytes in an independent file comparison.
 

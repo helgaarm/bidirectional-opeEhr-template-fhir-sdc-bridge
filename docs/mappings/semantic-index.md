@@ -24,6 +24,8 @@ Use fresh rows from the same build with `SemanticIndex.blockers(question, elemen
 
 A WT count cannot settle whether an ELEMENT value must exist, how a missing observation should be represented, or which event a repeated answer concerns. R4 integer covers a narrower domain than DV_COUNT. A quantity still needs explicit unit, precision and range review. See the [paired temperature example](web-template-r4.md#why-a-question-can-be-optional-even-when-the-wt-says-11).
 
+For the whole source, any item prefix or any `item.code[].display` that differs from the exact item text triggers `UNSUPPORTED_SOURCE_CONTEXT`. Look for `UNACCOUNTED_ITEM_PREFIX` and `UNACCOUNTED_CODING_DISPLAY` with their Questionnaire pointers. Candidates retain their scores and terminology evidence but cannot enter review decisions or optional ranking. This deliberately withholds ordinary numbering and legitimate alternative wording too. See the [qualifier example](../clinical/model-conversion-review.md).
+
 ## How lexical ranking works
 
 `SemanticIndex.lexicalScore(question, element, synonyms)` compares each available question caption with each target caption, localized description and explicitly supplied target alias. Aliases are optional, with at most 16 nonblank strings of up to 256 Unicode code points each. They apply only to that call. The scorer uses Java 21 Unicode NFC normalization and simple lowercase per code point. Each token starts with a Unicode letter or number and can continue with letters, numbers or combining marks. Repeated tokens count once per phrase.
