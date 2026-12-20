@@ -52,22 +52,24 @@ set -eu
 umask 077
 out=$(mktemp -d)
 python3 -IB deployment/runtime.py --reproduce --image-archive "$out/bridge.tar"
-printf '%s  %s\n' 'c3d5be17a99d0f8616c82b9cb35c77aa137cb18b375d17a24b75e40c1105fc6f' "$out/bridge.tar" | sha256sum --check --strict -
+printf '%s  %s\n' '9d18963583ad7fdca056925c08d28220b89138ff04dbe3c15a193a00275f61c2' "$out/bridge.tar" | sha256sum --check --strict -
 ```
 
 | Measurement | Pinned SHA-256 |
 |---|---|
-| Uncompressed Docker and OCI tar | `c3d5be17a99d0f8616c82b9cb35c77aa137cb18b375d17a24b75e40c1105fc6f` |
-| OCI image manifest | `8d0dc5807f55017664a4eb3b6001aab5270df0d770900f8b01ac10affdda5697` |
-| Loaded Docker config | `72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020` |
+| Uncompressed Docker and OCI tar | `9d18963583ad7fdca056925c08d28220b89138ff04dbe3c15a193a00275f61c2` |
+| OCI image manifest | `98df651619160588c0783fdf4a9ccf275f06664c91b32e1238498fca3bc33216` |
+| Loaded Docker config | `9813528810b2e8e55b3f8f9ffd614b886cfc8b60a631c96cad3e3d6f5baa62f9` |
 
 Each `Builder image` is the raw Engine result. Its ID can vary. Each `Verified archive` must match the first row and the final `Local image` must match the last. Compare the exported tar directly. Docker can add auxiliary records when saving a loaded image again. Work only with trusted, isolated synthetic builds. Never publish the archive.
 
 ## What passed locally
 
-The table covers the [conversion warning](../specifications/conversion-warning.md) revision. The older results below describe the earlier application layer. Recheck the two archive hashes and the final loaded image for each revision. The six older raw image IDs in the build probe are historical controls specific to the former sources.
+The table covers the [workbench mapping](../specifications/workbench-mapping.md) revision. The [image inventory](../security/image-inventory.md) records the exact changes to the application layer. Recheck the two archive hashes and the final loaded image for each revision. The six older raw image IDs in the build probe are historical controls specific to the former sources.
 
-The host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3. On 19 December 2026, the updated Linux amd64 container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. The updated wrapper passed 14 offline controls. The two reconstructed historical layouts produced identical archive bytes in an independent file comparison.
+On 20 December 2026, two uncached Linux amd64 builds on Docker 29.9.2 with VFS produced the archive hash above. Both raw builder IDs matched the loaded config ID on this machine. The exported archive matched the separately reviewed candidate byte for byte. Both historical layouts reproduced the current layer bytes in memory. The wrapper passed 14 offline controls.
+
+The container passed the [fixed exercise](../../deployment/runtime.mjs) with Temurin 21.0.13.1 and Node 24.24.0. The earlier host rehearsal used Debian OpenJDK 21.0.13 and Node 24.22.3.
 
 Before deterministic packaging, two builds with caching disabled and a separate single build produced `sha256:d5b369260afb256123342b4fa7f8e0bf0c66598d28751d86855346d8fbf3d16a` on rootless Docker 29.9.2 with VFS. The first two builds matched, then VFS ran out of space starting the container. After reclaiming trial caches, the third build ran the complete exercise. Allow ample free space for VFS copies and private archives. A timestamped deletion of the ldconfig auxiliary cache made an earlier pair differ. The [installer](../../deployment/install-noble.sh) now empties that disposable cache and keeps the system loader cache. The [six hosted builds](../security/ubuntu-coverage.md#why-the-docker-ids-need-separate-evidence) differed in directory timestamps. One also differed in archive order and directory headers. The new wrapper checks the final archive and loaded ID. Independent attestation remains open.
 
