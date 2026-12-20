@@ -1,5 +1,9 @@
 # Vis mapping i arbeidsbenken
 
+**[Se demoen med norsk tale og tekst (MP4, 6:22)](../media/workbench-demo-nb.mp4?raw=true)** · [Kapitler og undertekster](../media/README.md)
+
+Gå til 00:58 i videoen for å følge steg 1. Ved 02:21 ser du hvor det registrerte nulltallet står i skjemasvaret.
+
 **Kan mottakeren skille null skritt fra et manglende svar?** Følg to målinger fra en openEHR-rapport (`COMPOSITION`) til et utfylt FHIR-skjema (`QuestionnaireResponse`) og tilbake. Demoen bruker engelske knappenavn og innebygde, syntetiske data.
 
 [Start arbeidsbenken lokalt](../../web/server/README.md#build-and-start) og åpne adressen serveren viser. Grunnoppsettet er tilstrekkelig. Bruk bare syntetiske data. Ingen opplysninger sendes til et journalsystem.
