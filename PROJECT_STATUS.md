@@ -1,5 +1,7 @@
 # Project status
 
+**Norwegian guide · ClinicalModel 0.3.0.** The [Bokmål guide](docs/tutorials/mellommodellen.md) explains the model and sample with UML class and sequence diagrams. It follows two-way family-history transfers, measurement times and absence reasons, and two independent activity definitions. The examples were checked against the synthetic fixtures, both mapping replays and the connected 0.3.0 pilot. The guide documents the existing limits on clinical use and distinguishes the earlier Measurement notes agreement.
+
 **Independent model pilot · 20 December 2026.** The [0.3.0 exchange](docs/tutorials/independent-pilot.md) covers family history and repeated measurements. [ADR 0034](docs/adr/0034-connected-clinical-models.md) records the closed test agreement and its limits. The [redacted results](validation/pilot/independent-evidence.json) preserve the distinction between complete sample returns and two limited Observation previews.
 
 **Connected pilot · 20 December 2026.** The [one-pair pilot](docs/tutorials/connected-pilot.md) exercised real local Blaze R4, EHRbase and PostgreSQL with fixed synthetic data. [ADR 0033](docs/adr/0033-connected-measurements.md) limits all writes to ephemeral test services. The released preview, clinical review requirements and distribution limits remain unchanged.
