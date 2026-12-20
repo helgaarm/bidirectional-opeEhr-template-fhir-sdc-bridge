@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Connected one [synthetic Measurement notes pair](docs/tutorials/connected-pilot.md) across the bridge API, Blaze R4 and EHRbase with temporary PostgreSQL storage. Added an isolated restart, version and wrong-EHR checks, explicit precision recovery, prefill checks and an automated comparison of [redacted evidence](validation/pilot/evidence.json).
+
 - Recorded the [HAPI R4B trial](profiles/conversion-warning/terminology.md#hapi-r4b-trial). The server could not verify the unchanged vocabulary. Added offline checks for unknown dictionaries and processing failures.
 
 - Tested the [unchanged warning vocabulary with HL7’s public R4 and R5 service](profiles/conversion-warning/terminology.md#public-trial). Added offline checks for the exact request bytes and results. The bridge still runs without a public service.

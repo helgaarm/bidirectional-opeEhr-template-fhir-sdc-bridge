@@ -1,0 +1,124 @@
+{
+  "scope": "isolated-synthetic-measurements",
+  "clinicalApproval": false,
+  "productionReady": false,
+  "inputsSha256": {
+    "questionnaire": "8bfaf4238cd722a54966fe927afa9f58a13ca57c28c1b8291a447c8c825aa307",
+    "model": "321ad4d2c7662c6a01b4a33c6a8dbc0edabd6cea4470e34b2e2e1514faa41d11",
+    "mapping": "a85e8add528042e900ec4cd0ec730a5682db7f0f4d3d6f29ee9837d1be29d18c",
+    "context": "5bb0dafa9deaba598119641bbacbfa31b7fa1b2f26a59fcb58c3ffdc13d3f4b1",
+    "response": "cab43024fa22989ba9c202c1d0d86927d59780771bcf2d3141ab5c86d40e463a",
+    "composition": "fcf45cd72cb3241451c5f020e154ce0c3e2aa3eb93c778dce0ca6533c7aac637",
+    "returned": "8dff4691ef6bfa44137e4ca5c1c5fc68206511f3581429ae81be34210673029c"
+  },
+  "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+  "images": {
+    "client": "python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "postgres": "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+    "ehrbase": "ehrbase/ehrbase@sha256:d2c1452b3456a3f3c8bb99db5b6b2c203388246a9b6667376033b9ed365ca732",
+    "blaze": "samply/blaze@sha256:a63809007496d26664e875e20baa1cc2f438b1370feb66542e732babc92c747a"
+  },
+  "model": {
+    "bridgeApi": "POST /api/v1/run",
+    "result": "review",
+    "optSha256": "70823489ca71bf23d2f3edf38cd949a3cde9544f8e8c8834f239fb92150c1e3f",
+    "storedOptSha256": "22895988a0b4feaba47ceaaf673e44ed0ee53f72fac9c17b53a28888c440a9a1",
+    "canonicalXmlMatched": true
+  },
+  "fhir": {
+    "server": "Blaze 1.14.0",
+    "version": "4.0.1",
+    "historyMatchesLatest": true,
+    "referenceConflict": 409,
+    "staleUpdate": 412,
+    "serverFields": [
+      "id",
+      "meta.versionId",
+      "meta.lastUpdated"
+    ]
+  },
+  "openEhr": {
+    "imageRelease": "EHRbase 2.40.0",
+    "applicationRestart": true,
+    "anonymous": 401,
+    "missingComposer": 400,
+    "otherEhrLatest": 404,
+    "otherEhrVersion": 404,
+    "serverFields": [
+      "uid"
+    ],
+    "omittedTypeMarkers": 5,
+    "rawMagnitudeScale": 1,
+    "explicitPrecision": 2,
+    "scaleRestoredWithoutRounding": true,
+    "rawByteMatch": false,
+    "sdkStored": {
+      "rmViolations": 0,
+      "templateViolations": 0
+    },
+    "sdkBeforeAndAfterNormalization": {
+      "rmViolations": 0,
+      "templateViolations": 0,
+      "directOpt": "matched",
+      "numericPolicy": "matched",
+      "readback": "matched",
+      "decimalScaleChanges": 1
+    }
+  },
+  "transfer": {
+    "mapping": {
+      "id": "synthetic-measurements",
+      "version": "1.0.0",
+      "sha256": "a85e8add528042e900ec4cd0ec730a5682db7f0f4d3d6f29ee9837d1be29d18c"
+    },
+    "coverage": {
+      "answers": 6,
+      "groups": 2,
+      "missingOptional": 1,
+      "semantic": "not-assessed"
+    },
+    "formPreviewSha256": "9190a131da36161e5382e18183f16ab6822542f768a28290ee26178bc1e00eec",
+    "matchingTraceEntries": 8,
+    "traceSha256": "a03813e7a3debefa625ca0f7c9ec3e0cd0df251491bfb23b0810b6dd226bef50",
+    "responseSha256": "fe40cd76cbf6dd5528e8e2e9e515dea9ace32651a085465806f7663a9119b7c9",
+    "returnedSha256": "fe40cd76cbf6dd5528e8e2e9e515dea9ace32651a085465806f7663a9119b7c9",
+    "compositionSha256": "38df7f31fb8921c0dcc149bafb00b0b13cd51d3669aa44199ad0a3fc33b4d7c1",
+    "forward": "data-5688d67081660d8c8f22478cc8ebb105",
+    "reverse": "data-6aa5766a3fab758d39ba357c2d04791b"
+  },
+  "prepopulation": {
+    "sdc": "4.0.0",
+    "status": "in-progress",
+    "ageSeconds": 87300,
+    "fieldPolicies": {
+      "height": "read-only",
+      "remark": "editable",
+      "steps": "when-absent"
+    },
+    "previewModelChecked": true,
+    "protectedEditsBlocked": [
+      "height",
+      "steps"
+    ],
+    "sourceMatchesRetrieval": true,
+    "draftSha256": "06ee65348c1abd8cf96b2f338f2598612eb3de2b5a6340db857526ed3b599322"
+  },
+  "hl7R4Warnings": {
+    "form.json": {
+      "warning/dom-6": 1,
+      "warning/language-terminology-warning": 1
+    },
+    "completed.json": {
+      "warning/dom-6": 1,
+      "warning/offline-code-warning": 2
+    },
+    "returned.json": {
+      "warning/dom-6": 1,
+      "warning/offline-code-warning": 2
+    },
+    "draft.json": {
+      "warning/dom-6": 1,
+      "warning/offline-code-warning": 2
+    }
+  }
+}

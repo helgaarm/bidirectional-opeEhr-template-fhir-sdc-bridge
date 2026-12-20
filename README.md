@@ -2,6 +2,8 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
+**[Run the connected synthetic pilot](docs/tutorials/connected-pilot.md)** · Capture two readings, store a versioned Composition in EHRbase, restart the application and prefill a new R4 response in Blaze. Compare the [recorded results](validation/pilot/evidence.json) including all eleven validator warnings. The isolated test has no production write path.
+
 **[See how to use the bridge](docs/tutorials/using-the-bridge.md)** · Follow a blood pressure field into a FHIR Questionnaire, convert an independent form to a draft openEHR template and try a completed response.
 
 **[Source preview 0.1.0-preview.1](docs/releases/v0.1.0-preview.1.md) · synthetic research only.** Read the [clinical and coding decisions](docs/clinical/disposition.md) before interpreting a conversion. Never submit drafts or transaction Bundles, use patient records or deploy this preview for care.

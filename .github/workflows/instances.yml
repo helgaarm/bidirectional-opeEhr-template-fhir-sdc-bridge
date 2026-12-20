@@ -4,6 +4,46 @@ permissions:
   contents: read
 
 jobs:
+  connected-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Select isolated pilot caches
+        run: |
+          echo "COMPARISON_CACHE=$RUNNER_TEMP/pilot-sdk" >> "$GITHUB_ENV"
+          echo "BRIDGE_M2=$RUNNER_TEMP/pilot-m2" >> "$GITHUB_ENV"
+          echo "POC_CACHE=$RUNNER_TEMP/pilot-hl7" >> "$GITHUB_ENV"
+      - name: Prepare pinned tools and servers
+        run: |
+          python3 -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes -r scripts/schema-requirements.txt
+          python3 -IB scripts/prepare-xml-cache.py opt
+          python3 scripts/core.py --fetch build
+          python3 validation/instances/openehr/validate.py --fetch-only
+          python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --fetch-only
+          curl -qfsS --proto '=https' --retry 3 --max-time 45 \
+            https://raw.githubusercontent.com/ehrbase/ehrbase/v2.40.0/createdb.sql -o "$COMPARISON_CACHE/pilot-createdb.sql"
+          python3 -IB validation/pilot/sandbox.py --pull
+      - name: Verify synthetic exchange and redacted evidence
+        run: |
+          python3 -IB validation/pilot/test_pilot.py -v
+          python3 -IB validation/pilot/run.py > "$RUNNER_TEMP/pilot.json"
+          cmp validation/pilot/evidence.json "$RUNNER_TEMP/pilot.json"
+
   models:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

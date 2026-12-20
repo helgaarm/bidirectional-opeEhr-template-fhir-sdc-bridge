@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { expect, test, type Page } from '@playwright/test'
 
 const ready = { timeout: 30_000 }
@@ -56,6 +57,30 @@ test('narrow linked R4 draft preserves decimal scale, missing answers and zero',
   await expect(output(page).getByLabel('Response JSON')).toContainText('171.20')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   await expectDownload(page, 'measurements')
+})
+
+test('two readings yield the connected pilot preview before context and coding', async ({ page }) => {
+  await open(page, 'Measurement notes')
+  const height = input(page, 'Height in centimetres')
+  const unit = input(page, 'Unit for Height in centimetres')
+  const notes = input(page, 'Notes on the reading')
+  await height.fill('171.20')
+  await unit.fill('cm')
+  await input(page, 'Step count').fill('0')
+  await notes.fill('Indoor measurement')
+  await button(page, 'Add answer').click()
+  await notes.nth(1).fill('Synthetic record')
+  await button(page, 'Add One reading').click()
+  await height.nth(1).fill('172.5')
+  await unit.nth(1).fill('cm')
+  await notes.nth(2).fill('Second reading')
+  await expect(input(page, 'Step count').nth(1)).toHaveValue('')
+  const pending = page.waitForEvent('download')
+  await output(page).getByRole('button', { name: 'Download response' }).click()
+  const draft = await readFile(await (await pending).path())
+  const path = new URL('../../validation/pilot/evidence.json', import.meta.url)
+  const evidence = JSON.parse(await readFile(path, 'utf8'))
+  expect(createHash('sha256').update(draft).digest('hex')).toBe(evidence.transfer.formPreviewSha256)
 })
 
 test('blank repeats disclose the actual draft positions, including zero', async ({ page }) => {

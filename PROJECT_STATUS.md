@@ -1,5 +1,7 @@
 # Project status
 
+**Connected pilot · 20 December 2026.** The [one-pair pilot](docs/tutorials/connected-pilot.md) exercised real local Blaze R4, EHRbase and PostgreSQL with fixed synthetic data. [ADR 0033](docs/adr/0033-connected-measurements.md) limits all writes to ephemeral test services. The released preview, clinical review requirements and distribution limits remain unchanged.
+
 **After preview 1 · 19 December 2026.** [Conversion notice 1.0.0](docs/specifications/conversion-warning.md) is in the current source. Both directions emit a FHIR `OperationOutcome` for the host to use. [ADR 0029](docs/adr/0029-conversion-warning.md) keeps the notice separate from clinical content and from loss, validation and approval decisions. The published preview remains unchanged.
 
 **Source preview 0.1.0-preview.1 · 19 December 2026.** The owner approved synchronizing the whole reviewed project to main and publishing [the source preview with known issues](docs/releases/v0.1.0-preview.1.md). The [project-wide clinical review](docs/clinical/disposition.md) covers the [supported workflows](docs/specifications/support-matrix.md) through [Milestone 11](docs/research/milestone11-review.md). Only synthetic, offline evaluation is in scope. Independent clinical review, the activity publisher’s canonical URL and version algorithm, clinical writes, deployment and runtime redistribution remain open.
@@ -22,6 +24,12 @@
 | 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md), [independent family and R4 copy review](docs/adr/0024-independent-family-review.md), [SDC publication evidence](docs/adr/0025-sdc-publication-evidence.md), [exclusive choice review](docs/adr/0026-family-interview.md) and [migration review protocol](docs/specifications/import-migration-review.md) |
 
 ## Test results
+
+### Connected Measurement notes pilot on 20 December 2026
+
+The bridge API reproduced the draft template, and the headless workbench model collected two readings. After an EHRbase restart, both retrieval paths matched the stored version. The reverse transfer preserved all six answers, eight trace entries and one missing count. EHRbase omitted five type markers and serialized one magnitude at scale one while preserving precision two. The pilot checked those differences before restoring the scale without rounding. The following day's FHIR draft matched the selected source, and changes to a protected height and count were rejected.
+
+All seven [offline test groups](validation/pilot/test_pilot.py) passed. The [connected run](validation/pilot/evidence.json) recorded zero SDK RM or template violations and zero errors with eleven warnings across four R4 files. A [separate Chromium test](web/e2e/forms.spec.ts) produced the same draft digest before completion and coding. The trial uses a fixed synthetic Patient association. Clinical equivalence, live patient matching and operational access controls remain outside this result.
 
 ### HAPI R4B public terminology trial on 20 December 2026
 
@@ -293,6 +301,8 @@ The [two storage examples](examples/data/) store synthetic form answers in one d
 The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary templates, multiple clinical entries or events in the storage examples, STRUCTURED, CDR exchange, full SDC execution, live Helsenorge integration and a production API. [Security hardening](docs/security/security.md), system-wide dependency review, a complete software bill of materials and [redistribution clearance](docs/research/licensing-analysis.md) remain future gates.
 
 ## Current tasks and next steps
+
+Keep the [isolated exchange](docs/tutorials/connected-pilot.md) reproducible. Investigate the EHRbase HTTP modification date anomaly and the PostgreSQL dialect warning before expanding the target stack. Independent clinical review of timing and interpretation remains necessary. Bjartur coordinates follow-up.
 
 Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. Retain the R4B profile and host checks until an appropriate terminology deployment verifies the original dictionary. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
 
