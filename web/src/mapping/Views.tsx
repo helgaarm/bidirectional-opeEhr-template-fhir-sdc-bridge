@@ -29,11 +29,17 @@ export function MappingChoice({ conversion, current, busy, change, failure }: Ch
     <p>Register models and directions here. Use synthetic files only. Export your work before switching sets.</p>
     {current && <button className="btn" onClick={() => download("mapping-package.json", current.raw)}>
       <Download />Save current set</button>}
-    <h3>Try a locked test agreement</h3>
-    <div className="buttons ms-presets">
-      {[["measurements", "Measurement notes"], ["medicines", "Medicines"], ["batch", "Batch"]].map(([key, label]) =>
-        <button className="btn" key={key} disabled={busy} onClick={() =>
-          change(async () => inspect(await example("mapping-" + key)))}>{label}</button>)}
+    <h3>Choose a synthetic example</h3>
+    <div className="ms-examples">
+      {[
+        ["measurements", "Measurement notes", "Compare two readings. Check that 171.20 cm keeps its precision and zero steps stays distinct from a missing count."],
+        ["medicines", "Medicines", "Keep a note with the first of two medicines and preserve a false answer to the follow-up question."],
+        ["batch", "Batch", "Run both examples for one event. Inspect two separate outputs in one verified package."],
+      ].map(([key, label, description]) =>
+        <button className="btn" key={key} disabled={busy} aria-label={label} aria-describedby={"demo-" + key}
+          onClick={() => change(async () => inspect(await example("mapping-" + key)))}>
+          <span>{label}<small id={"demo-" + key}>{description}</small></span><ArrowRight />
+        </button>)}
     </div>
     <label className="upload"><FileUp />Open a saved package
       <input type="file" aria-label="Mapping package" accept=".json,application/json" disabled={busy}

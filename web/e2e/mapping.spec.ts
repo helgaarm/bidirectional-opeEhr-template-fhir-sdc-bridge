@@ -262,17 +262,34 @@ test("explicit context produces the exact response and reopening keeps only the 
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
 })
 
-test("failed package verification preserves the open registration and its unsaved form", async ({ page }) => {
-  await open(page)
+test("the Help demo chooser and a failed import preserve the current route and unsaved answers", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  async function chooseDemo() {
+    await button(page, "Help").press("Enter")
+    await button(page, "Start mapping demo").press("Enter")
+    await expect(page.getByRole("dialog", { name: "Mapping set" })).toBeVisible()
+  }
+  await chooseDemo()
+  await button(page, "Measurement notes").click()
+  await expect(page.getByRole("dialog")).toHaveCount(0, ready)
+  await active(page).selectOption("reverse")
   await button(page, "Form preview").click()
   const note = page.getByLabel("Notes on the reading", { exact: true })
   await note.fill("Unsaved synthetic comment")
+
+  await chooseDemo()
+  expect(await download(page, /^Save current set$/)).toBe(measurements)
+  await page.keyboard.press("Escape")
+  await expect(active(page)).toHaveValue("reverse")
+  await expect(note).toHaveValue("Unsaved synthetic comment")
+
   await button(page, "Mapping set").click()
   const altered = JSON.parse(measurements)
   altered.documents[0].content += "\n"
   await page.getByLabel("Mapping package").setInputFiles(file(JSON.stringify(altered)))
   await expect(page.getByRole("alert")).toContainText("MODEL_REVISION_MISMATCH")
   await button(page, "Close").click()
+  await expect(active(page)).toHaveValue("reverse")
   await expect(note).toHaveValue("Unsaved synthetic comment")
   expect(await save(page)).toBe(measurements)
 })

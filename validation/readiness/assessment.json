@@ -454,7 +454,7 @@
     "validation/readiness/clinical/test_review.py": "ea6f86af408dffdb616162580fb5a7fc9ef2f7168ff73d4fdc363af191b8dd83",
     "validation/readiness/performance/Benchmark.java": "7fcd8f1cd03b492b592fa06641043d1c03a58a9b23fd3c4e4bd7e353e1bc230f",
     "validation/readiness/performance/evidence.json": "bc259c192ffe7c408a1d044c39b7706d0a4592158cc03b67a2fac1b1220d40d8",
-    "validation/readiness/rebuild-evidence.json": "0a4b44e3fcdfafc40182fc83b1e9889e48332bfd4018fb375a5f201e84022061",
+    "validation/readiness/rebuild-evidence.json": "08c208e399cb972da3279d01d2a7e479ef90108c13d6e50d8117d3deaf8e3ca0",
     "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
     "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
     "validation/readiness/rights/image/build-reference.json": "0e7267461d3ff0d01f572ecfc79b21e57268d64f2f07fe1fc1bb86fca3ce008c",
@@ -671,5 +671,5 @@
   "releaseAuthorized": false,
   "schemaVersion": 1,
   "scope": "synthetic-offline-engineering",
-  "selectedSourceSha256": "9946bd1b99a36e1d6d4dff367fb65c3661830543384767d6cea6eae0aee67077"
+  "selectedSourceSha256": "d74454499a5824e6f6c7e03e42ad759a04ae6eb41c5528879f0a1a8d486b48f1"
 }

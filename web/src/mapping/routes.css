@@ -1,4 +1,10 @@
 .toolbar .actions, .ms-root .buttons, .ms-presets, .ms-root .bar { flex-wrap: wrap; }
+.guide ol { display: grid; gap: 8px; margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6; }
+.guide li::marker { color: var(--teal); font-weight: 650; }
+.ms-examples { display: grid; gap: 8px; }
+.ms-examples .btn { justify-content: space-between; padding: 11px 14px; white-space: normal; text-align: left; }
+.ms-examples small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: 12px; }
+.ms-examples svg { color: var(--teal); }
 .ms-root, .ms-root .ms-stack { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; overflow-wrap: anywhere; }
 .ms-root > .conversion-notice { margin-bottom: 0; }
 .ms-root summary { font-weight: 600; color: var(--teal); }

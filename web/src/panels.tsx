@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react"
 import {
   ArrowRight, Check, ChevronRight, CircleAlert, Copy, Download, FileCode2, FileJson,
-  FileUp, Info, LoaderCircle, Search, ShieldCheck, Upload,
+  FileUp, FlaskConical, Info, LoaderCircle, Search, ShieldCheck, Upload,
 } from "lucide-react"
 import { download, example, readFile, run } from "./api"
 import { advanced, detect, diagnostic, formats, releases, samples, today,
@@ -272,22 +272,33 @@ export function Report({ w, configure }: { w: Conversion; configure?: () => void
 }
 
 declare const __WORKBENCH_NOTICES__: string
-export function Help({ formats }: { formats: boolean }) {
+export function Help({ formats, startDemo }: { formats: boolean; startDemo: () => void }) {
   return <div className="guide">
     <p><Info size={16} /> Use synthetic inputs only. This local tool has no clinical write path.</p>
-    <h3>Inspect a conversion</h3>
+    <h3>Try a mapping with test data</h3>
+    <p>A mapping connects an openEHR template and a FHIR Questionnaire. A trial converts a COMPOSITION
+      to a QuestionnaireResponse (TP → QR) or runs the reverse route (QR → TP).</p>
+    <button className="btn primary" onClick={startDemo}><FlaskConical />Start mapping demo</button>
+    <ol>
+      <li>Choose <strong>Measurement notes</strong> in Mapping set. Select a direction under <strong>Active route</strong>.</li>
+      <li>Open <strong>Report</strong>. Choose <strong>Check plan</strong>, then <strong>Load test inputs</strong> and <strong>Run trial</strong>.</li>
+      <li>Compare the records in <strong>Source &amp; target</strong>. In <strong>Round trip</strong>, choose <strong>Run instance round trip</strong> to
+        check the return route using the first output and the supplied context.</li>
+    </ol>
+    <h3>Register and save routes</h3>
+    <p>To work with your own definitions, choose <strong>Mapping set → Start empty</strong> and add the models.
+      Register one direction or choose <strong>Both</strong> for two separate routes.
+      Each route needs a supported implementation before it can run.</p>
+    <p>Choose <strong>Export → Mapping package</strong> before switching or reloading.
+      Resume with <strong>Mapping set → Open a saved package</strong>. Answers, execution context and trial results
+      stay separate. The browser saves no session.</p>
+    <h3>Inspect a model conversion</h3>
     <p>Choose a model in the library or import a Questionnaire or Web Template. Confirm the FHIR release.
       Native readers are {formats ? "enabled" : "off. Restart with --formats after preparing the additional readers"}.</p>
-    <p>Select a row to compare paths, constraints and findings. A connected line shows structure. Clinical concepts require separate review.</p>
-    <h3>Check the result</h3>
-    <p>Try synthetic answers in Form preview. The Packet request example runs the local SDC expression subset.
-      Use Round trip to compare a fresh return conversion. Independent standards validation runs separately.</p>
-    <h3>Review and save</h3>
-    <p>Mapping set registers routes between existing definitions. Use Measurement notes to check a plan
-      and try both directions with test inputs in Report. Export the mapping package to resume later.
-      Only verified target files are offered separately. Answers are never saved in the mapping package.</p>
-    <p>Semantic review accepts local R4 definitions and a locked catalog with an optional ConceptMap.
-      Save downloads before reloading or switching models. No browser storage is used.</p>
+    <p>Select a row to compare paths, constraints and findings. Try synthetic answers in Form preview.
+      The Packet request example runs the local SDC expression subset. Round trip compares model definitions here.</p>
+    <p>Semantic review accepts local R4 definitions and a locked catalogue with an optional ConceptMap.
+      Clinical review and independent standards validation remain separate.</p>
     <button className="btn" onClick={() => download("third-party-notices.txt", __WORKBENCH_NOTICES__)}>
       <Download size={16} />Third-party notices
     </button>

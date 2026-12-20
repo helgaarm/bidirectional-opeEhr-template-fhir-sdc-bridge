@@ -21,6 +21,8 @@ python3 web/server/serve.py
 
 Open **http://127.0.0.1:4173/** using the exact host shown. Use `--port 4174` for a different port. Stop with Ctrl+C. Restart after rebuilding the UI or changing examples. Rebuild the core after changing Java library sources.
 
+For a guided demonstration, use **Help → Start mapping demo → Measurement notes** and follow the [Norwegian demo](../../docs/tutorials/workbench-demo.md) or [main user guide](../../docs/tutorials/using-the-bridge.md). The included mapping trials work in the base server; `--formats` and external clinical services are not needed. The source must include the mapping implementation from [PR #19](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/19); the older published source preview predates this flow.
+
 The server snapshots the built index, bundled assets and only the synthetic examples named in [examples.json](examples.json). It checks the locked classpath through [core.py](../../scripts/core.py) and compiles [Workbench.java](Workbench.java) and the [Helsenorge module](../../profiles/helsenorge/src/) once into a private temporary directory against the prebuilt core. Each command starts a fresh JVM. The base server needs only Python's standard library.
 
 ## Integrated mapping sets

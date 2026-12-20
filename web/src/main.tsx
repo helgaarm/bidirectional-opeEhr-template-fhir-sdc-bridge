@@ -51,8 +51,15 @@ function App() {
     setModal(value)
   }
   useEffect(() => {
-    if (modal) dialog.current?.showModal()
-    else dialog.current?.close()
+    const box = dialog.current
+    if (!box) return
+    if (!modal) box.close()
+    else if (!box.open) box.showModal()
+    else {
+      // The guide can open the mapping chooser in the same modal.
+      box.scrollTop = 0
+      box.querySelector<HTMLElement>("#dialog-title")?.focus()
+    }
   }, [modal])
 
   const set = workspace && "revision" in workspace ? workspace : undefined
@@ -200,11 +207,11 @@ function App() {
     </main>
     <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={e => { e.preventDefault(); if (!busy) show() }}>
       <div className="dialog-head">
-        <h2 id="dialog-title">{modal === "Help" ? <><BookOpen size={19} /> Workbench guide</> : modal}</h2>
+        <h2 id="dialog-title" tabIndex={-1}>{modal === "Help" ? <><BookOpen size={19} /> Workbench guide</> : modal}</h2>
         <button className="icon" aria-label="Close" disabled={busy} onClick={() => show()}><X size={19} /></button>
       </div>
       {modal && <div className="dialog-body">
-        {modal === "Help" && <Help formats={formats} />}
+        {modal === "Help" && <Help formats={formats} startDemo={() => show("Mapping set")} />}
         {modal === "Mapping set" && <MappingChoice conversion={w} current={set} change={change} busy={busy} failure={alert} />}
         {modal === "Add model" && set && <ModelDialog mapping formatsEnabled={formats} busy={busy}
           submit={doc => change(() => addModel(set, doc))} failure={alert} />}
