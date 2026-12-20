@@ -4,12 +4,12 @@
   "matched": true,
   "scope": "same-toolchain-and-dependencies",
   "classes": {
-    "files": 139,
-    "sha256": "c3ea0cbb53bb54835ddaee1f2b824aada5df09100f0fe8468db58d9341eb50f9"
+    "files": 154,
+    "sha256": "b79ddda6e9518ea9e5cb5314686ddeaf2765b759a727be41b318d5bfd35ccfc2"
   },
   "workbench": {
     "files": 6,
-    "sha256": "885e0573afd093a0efce6e1d572697de4041d775f08f382df1b3fe7e1cac7eb4"
+    "sha256": "be033863f70133bb7a40d834a7b96b96f46cbcc533ecc21a913337164a920964"
   },
   "exampleSha256": "e9aaa8da91928653b7bd858bae4c915b913309c754b5112c95b8718aa04e6f73"
 }

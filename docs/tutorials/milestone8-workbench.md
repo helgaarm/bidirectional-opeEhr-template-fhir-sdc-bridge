@@ -1,8 +1,20 @@
 # Explore a conversion in the local workbench
 
-Use synthetic models and answers on a trusted workstation. [Build and start the server](../../web/server/README.md), then open the exact loopback address it prints. Begin with the built-in vital signs example. Data stays in this browser session and local workers unless you explicitly save a file. **Download what you want to keep before switching models, converting again or refreshing.** The workbench cannot resume a saved editing session.
+Use synthetic models and answers on a trusted workstation. [Build and start the server](../../web/server/README.md), then open the exact loopback address it prints. The opening **Vital signs** example projects one model into a draft. For a guided trial with recorded answers, see the [Norwegian demo](workbench-demo.md) or [run the English walkthrough](using-the-bridge.md#try-a-completed-response).
+
+**Save before switching models, converting again or refreshing.** Single-model edits and preview answers live in the current session. The **Proposals** download is a review file. To resume work on a set of models, use **Export → Mapping package**, then **Mapping set → Open a saved package**. This restores definitions, routes and bindings. Trial inputs, contexts, outputs and receipts stay separate.
 
 ![Local workbench with Systolic pressure selected](images/workbench.png)
+
+## Choose a workflow
+
+| Starting point | Action | What to inspect |
+|---|---|---|
+| One definition | Open **Vital signs** or **Measurement notes** in **Model library**. | The proposed target, unsupported features and the report for this conversion. |
+| Two existing models | Choose **Mapping set → Start empty**. Add each model with **Add model** or **Add from library**. | Select the models, choose **Registration** and click **Register routes**. Original definitions stay intact. |
+| Synthetic records | Choose **Mapping set → Measurement notes**. On **Report**, choose **Check plan → Load test inputs → Run trial**. | **Source & target** shows the record and the verified output. **Round trip** tests the actual instance through both routes. |
+
+The [mapping guide](workbench-mapping.md) covers one-way and paired routes, editing, capability checks and **Batch**. The following steps use the single-model **Vital signs** example.
 
 ## Read a mapping
 
@@ -18,7 +30,7 @@ Try **Configure → Strict → Convert**. This model has unresolved constraints,
 
 Follow [four renderer examples](../mappings/workbench-renderer.md). In **Form preview**, enter synthetic values and save an in-progress QuestionnaireResponse. A missing answer differs from zero or false. Check the [unit and repetition warnings](../clinical/workbench-safety-review.md) before reading the draft. The generated vital signs Questionnaire has no canonical URL. Keep the pair together because a validator cannot check an unlinked response against that form.
 
-**Round trip** runs a second conversion. The demonstration yields 13 aligned model nodes out of 14, one source-only node and 11 additional nodes in the proposed OPT graph. Look for changed `answerOccurrences` on the pressure question. Save differences and both reports. [Read the exact limits](../mappings/workbench-comparison.md) before interpreting any counts.
+In this single-model view, **Round trip** compares definitions. The Vital signs demonstration yields 13 aligned model nodes out of 14, one source-only node and 11 additional nodes in the proposed OPT graph. Look for changed `answerOccurrences` on the pressure question. Save differences and both reports. [Read the exact limits](../mappings/workbench-comparison.md) before interpreting any counts.
 
 ## Import an independent model
 
@@ -28,6 +40,8 @@ Follow [four renderer examples](../mappings/workbench-renderer.md). In **Form pr
 - The **Model library** is an allowlisted local repository. For **Measurement notes** on FHIR R4 4.0.1, **Export** offers a separate completed example with its own subject, date and answers. Changing the release removes that option. **Packet request** runs a synthetic SDC initialization and recalculation. The source Questionnaire can be previewed even if reverse storage conversion is blocked.
 
 ## Choose the right input
+
+These limits apply to single-model conversion and Semantic review. See [mapping set support](workbench-mapping.md#current-support) for instance trials and package limits.
 
 | Input | Selection and limits | Output |
 |---|---|---|
@@ -50,6 +64,7 @@ Open **Semantic review**. Compare the two **History** alternatives before trying
 | Input refused | Check UTF-8, file size, duplicate properties, selected version, dependencies and reader scope. Malformed inputs receive fixed diagnostics without parser text. |
 | Disabled native operation | Prepare the optional caches and restart with `--formats`. A blocked first conversion cannot be sent back. |
 | No draft response | Resolve marked fields or clear disabled answers. Unsupported rules can prevent export. A draft never asserts completion. |
+| Trial button is disabled | Check the active route and report date, then run **Check plan**. Supply the input and context for each leg. See [mapping troubleshooting](workbench-mapping.md#troubleshooting). |
 | Cannot verify a combination | Keep the exact source, templates, map, catalogue, decisions and trusted digest together. Do not hash your own upload to bypass review. |
 
 See [validation results](../research/milestone8-validation.md) and [security guidance](../security/security.md).

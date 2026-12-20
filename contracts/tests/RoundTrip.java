@@ -30,6 +30,13 @@ public final class RoundTrip {
                 case "absence-manifests" -> AbsenceManifest.class;
                 case "absence-contexts" -> AbsenceContext.class;
                 case "absence-execution" -> AbsenceExecution.class;
+                case "mapping-package" -> MappingWorkspacePackage.class;
+                case "mapping-revision" -> MappingSetRevision.class;
+                case "mapping-evidence" -> MappingEvidence.class;
+                case "mapping-request" -> MappingRequest.class;
+                case "mapping-plan" -> MappingPlan.class;
+                case "mapping-result" -> MappingResult.class;
+                case "mapping-target" -> MappingTargetPackage.class;
                 default -> throw new IllegalArgumentException("Unknown fixture family");
             };
             JsonNode input = mapper.readTree(Path.of(arg).toFile());

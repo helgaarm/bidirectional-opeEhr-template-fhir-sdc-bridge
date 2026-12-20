@@ -49,6 +49,19 @@ The [Milestone 11 review](../research/milestone11-review.md) records the enginee
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
 
+## Integrated workbench mapping
+
+The [project specification](../specifications/workbench-mapping.md) and [ADR 0035](../adr/0035-integrated-workbench-mapping.md) are implemented within the existing workspace, library and delivery pipeline. The [walkthrough](../tutorials/workbench-mapping.md) and [checks](../research/workbench-mapping-validation.md) describe the delivered scope. Registering a model relationship does not claim an available execution adapter.
+
+| ID | Deliverable and status | Dependencies and acceptance |
+|---|---|---|
+| WBMAP-1 | Implemented: shared Workspace, model selection, directional routes, qualified bindings and package import/export. | WEB-1/2, SEM-1 and IR-1/2. One session across Mapping and Semantic review; resumed drafts contain no answers. Specification A01–A07, A11–A12, A15–A16 and A21–A23. |
+| WBMAP-2 | Implemented: closed inspect/plan/run/roundtrip operations using the admitted synthetic instance agreements. | WBMAP-1 and DATA-1/2. Core direction enforcement, explicit context, exact exports and separate return evidence. A02, A09–A10, A13–A18 and A20. |
+| WBMAP-3 | Implemented for supported readers: unknown-definition inspection, value-free report observation and existing Questionnaire generation. | WBMAP-1/2, existing format and scoped-model readers. Declarations and target identity preserved; unsupported input refused. A05–A06, A19 and the four-case workflow. |
+| WBMAP-4 | Implemented: grouped atomic N:M batches of admitted pairs and verified multiple-target exports. General clinical split/merge adapters remain open and return unavailable. | WBMAP-2/3. Explicit person/event scope, incomplete/ambiguous groups rejected, every output verified. Other assembly policies require separate tested adapters. A07–A10, A13–A14 and A24. |
+
+Every item follows A25: schemas, generated Java/TypeScript/.NET contracts, Java validation, worker/browser tests and the existing workbench CI pipeline evolve together. Keep PROJECT_STATUS and the support matrix aligned with actual delivered evidence.
+
 ## Test expansion plan
 
 | Layer | Required evidence before claiming completion |

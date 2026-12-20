@@ -98,7 +98,7 @@ if args.command != 'build':
               'FamilyNarrativeTests', 'NarrativeTransferTests', 'FamilyPermutationTests', 'FamilyInterviewTests',
               'ConversionTests', 'FhirR4ImporterTests', 'OptDraftTests',
               'ArchetypeReuseTests', 'ReverseTests', 'VersionedFhirTests', 'ResponseDataTests', 'CompositionDataTests',
-              'ClinicalDataTests', 'SdcAqlTests', 'SdcPopulationTests', 'SdcExpressionTests',
+              'ClinicalDataTests', 'MappingWorkbenchTests', 'SdcAqlTests', 'SdcPopulationTests', 'SdcExpressionTests',
               'SdcObservationTests', 'SdcStatementTests', 'SemanticIndexTests', 'SemanticTerminologyTests',
               'SemanticAdviceTests', 'SemanticBridgeTests']
     mains = ['org.openehr.bridge.' + name for name in (suites if args.command == 'test' else ['Main'])]

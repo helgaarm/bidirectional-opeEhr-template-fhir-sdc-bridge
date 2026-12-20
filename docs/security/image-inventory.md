@@ -2,11 +2,13 @@
 
 **Keep the demonstration local and isolated.** All seven updated Ubuntu packages in the assessed Linux amd64 image meet the reviewed Canonical thresholds. No distribution, production or clinical use is approved.
 
-## Scope on 19 December 2026
+## Scope on 20 December 2026
 
-The [image CycloneDX 1.6 inventory](../../validation/readiness/rights/image/image.cdx.json) has 245 components. The [current inventory](../../validation/readiness/rights/image/evidence.json) binds the conversion warning revision to configuration SHA-256 `72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020`. Use [the verification procedure](../tutorials/runtime-assessment.md#verify-the-image) to check two uncached builds. Keep these archives private. The refreshed SBOM passed the [pinned CycloneDX schema check](dependency-assessment.md#repeat-the-checks).
+The [image CycloneDX 1.6 inventory](../../validation/readiness/rights/image/image.cdx.json) has 245 components. The [current inventory](../../validation/readiness/rights/image/evidence.json) binds the [workbench mapping](../specifications/workbench-mapping.md) revision to configuration SHA-256 `9813528810b2e8e55b3f8f9ffd614b886cfc8b60a631c96cad3e3d6f5baa62f9`. Use [the verification procedure](../tutorials/runtime-assessment.md#verify-the-image) to check two uncached builds. Keep these archives private. The refreshed SBOM passed the [pinned CycloneDX schema check](dependency-assessment.md#repeat-the-checks).
 
-We reproduced the source preview's archive from its exact sources and previously verified layers before comparing the [conversion warning](../specifications/conversion-warning.md) revision. The [reference](../../validation/readiness/rights/image/build-reference.json) now counts 318 application entries. Seven Java sources and seven class files changed, including the new helper. The reverse report schema and synthetic model receipt also changed. The first seven layers match the earlier build. Package inventory and security checks use the private archive. Separate Docker workflow runs test the full build.
+We rebuilt the previous revision (`111e566`) and reproduced its exact archive before comparing the new build. The first seven layers matched. The [application layer](../../validation/readiness/rights/image/build-reference.json) grew from 318 to 337 entries. It adds four mapping sources and 15 compiled classes. Only `Bridge.java`, `SchemaChecks.java` and their two top-level class files changed among existing entries. All 139 compiled core classes matched a separate clean build.
+
+The private Docker saves confirmed the same 245 components and package versions. We repeated the Ubuntu checks against the existing offline projections. The feed and snapshot dates below still apply.
 
 | Included | Evidence | Limits |
 |---|---|---|
@@ -59,7 +61,7 @@ For an actual byte replay first follow the [runtime rehearsal](../tutorials/runt
 set -euo pipefail
 umask 077
 work=$(mktemp -d)
-docker image save sha256:72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020 | gzip -1 > "$work/demo.tar.gz"
+docker image save sha256:9813528810b2e8e55b3f8f9ffd614b886cfc8b60a631c96cad3e3d6f5baa62f9 | gzip -1 > "$work/demo.tar.gz"
 docker image save sha256:171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670 | gzip -1 > "$work/node.tar.gz"
 python3 -IB "$dir/check.py" --archive "$work/demo.tar.gz" --node "$work/node.tar.gz"
 ```

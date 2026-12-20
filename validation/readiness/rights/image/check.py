@@ -15,7 +15,7 @@ NOBLE = runpy.run_path(str(ROOT / "deployment/noble.py"))
 sys.path.insert(0, str(HERE))
 from layers import digest, doc, file, read, require
 
-IMAGE = "72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020"
+IMAGE = "9813528810b2e8e55b3f8f9ffd614b886cfc8b60a631c96cad3e3d6f5baa62f9"
 NODE = "171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670"
 STATUS = "var/lib/dpkg/status"
 OS = "usr/lib/os-release"

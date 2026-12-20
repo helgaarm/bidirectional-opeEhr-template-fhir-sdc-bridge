@@ -1,4 +1,4 @@
-// Clean workbench builds contain only web/src. The Node tests compare this
+// Clean workbench builds exclude JSON fixtures. The Node tests compare this
 // value against contracts/conversion-warning.json from the repository.
 export const conversionWarning = {
   resourceType: "OperationOutcome",

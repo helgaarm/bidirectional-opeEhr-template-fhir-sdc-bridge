@@ -2,13 +2,17 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
+**[Integrated workbench mapping](docs/tutorials/workbench-mapping.md).** Register template–Questionnaire relationships in the existing workbench, choose forward, reverse or two explicit routes, and save or resume a versioned mapping package. The same Workspace connects field editing, semantic review, preview, plans, trial conversion and verified exports. Native trials reuse the two existing synthetic agreements, including atomic batches and actual-target return tests. Other registered mappings report their missing execution capability. See the [specification](docs/specifications/workbench-mapping.md) and [ADR 0035](docs/adr/0035-integrated-workbench-mapping.md).
+
+**[Prøv mappingdemoen · norsk steg-for-steg-guide](docs/tutorials/workbench-demo.md).** Start med **Help → Start mapping demo**. Følg en syntetisk rapport til QuestionnaireResponse og tilbake, registrer bare én retning, og lagre/gjenåpne mappingsettet. Guiden viser også batch og hva som skjer når kjørbar mapping mangler. Demoen følger dagens kildekode; den eldre publiserte kildeversjonen `v0.1.0-preview.1` inneholder ikke denne flyten.
+
 **[På norsk · Slik virker mellommodellen 0.3.0](docs/tutorials/mellommodellen.md)** · Følg familiehistorikk og kroppsvekt fra openEHR til FHIR SDC og tilbake. To UML-diagrammer viser hvordan broen knytter svarene til riktig person og hendelse.
 
 **[Try the independent 0.3.0 pilot](docs/tutorials/independent-pilot.md)** · Follow two family interviews and three measurement events through Blaze R4 and EHRbase. The [redacted results](validation/pilot/independent-evidence.json) distinguish negative, withheld and absent answers, separate two readings at the same clock time and explain why only two Observation previews were produced.
 
 **[Run the connected synthetic pilot](docs/tutorials/connected-pilot.md)** · Capture two readings, store a versioned Composition in EHRbase, restart the application and prefill a new R4 response in Blaze. Compare the [recorded results](validation/pilot/evidence.json) including all eleven validator warnings. The isolated test has no production write path.
 
-**[See how to use the bridge](docs/tutorials/using-the-bridge.md)** · Follow a blood pressure field into a FHIR Questionnaire, convert an independent form to a draft openEHR template and try a completed response.
+**[See how to use the bridge](docs/tutorials/using-the-bridge.md)** · Choose model design or a registered mapping set, try a native data conversion in the workbench, compare the actual return and save the definitions for another session.
 
 **[Source preview 0.1.0-preview.1](docs/releases/v0.1.0-preview.1.md) · synthetic research only.** Read the [clinical and coding decisions](docs/clinical/disposition.md) before interpreting a conversion. Never submit drafts or transaction Bundles, use patient records or deploy this preview for care.
 

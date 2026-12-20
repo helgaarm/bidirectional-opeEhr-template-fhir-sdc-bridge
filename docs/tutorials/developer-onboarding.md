@@ -1,14 +1,14 @@
 # Developer onboarding
 
-Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Approval covers Milestone 9. Later milestones, merges and releases require authorization.
+Read [AGENTS.md](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md) for the implemented scope and project boundaries. Source work does not grant clinical approval or distribution rights. Merges and new releases require explicit authorization.
 
-1. Check out `milestone-9/norwegian-interoperability` or its reviewed successor. This draft builds on Milestone 8.
+1. Use a clean checkout of the source revision under review. The integrated mapping demo is implemented in [PR #19](https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge/pull/19); the older published `v0.1.0-preview.1` does not contain it. Keep the checkout, generated contracts and prepared caches together.
 2. Use Java 21, Python 3, Node 24 and .NET SDK 10.0.405 for the tested toolchain. Core acquisition also needs curl. The old PoC uses Node 22 or later.
 3. Run `python3 scripts/core.py --fetch test` once to acquire seven pinned runtime JARs. Subsequent runs omit `--fetch`. Use `--m2 PATH` for an existing verified cache. The helper invokes the JDK compiler module directly and needs no Maven installation.
 4. Follow the [canonical contract guide](../specifications/canonical-model-v1.md) to validate, assess, regenerate definitions and run independent schema and cross-language checks. Install the hash-locked Python test requirements in a Python 3.12 Linux x86-64 virtual environment; the supplied wheel hashes are platform-specific.
 5. Run `node --test tests/poc.test.mjs`, `python3 scripts/check-docs.py` and `python3 scripts/generate-contracts.py --check` before submitting changes.
 6. Follow the [comparison guide](../comparison/decision.md) and per-language instructions to reproduce parser observations. Keep public model downloads and generated derivatives in a private cache outside source control. The default canonical CI rechecks committed evidence and synthetic cases; it does not silently rerun the public clinical-model experiments.
-7. [Build the workbench and serve it on loopback](../../web/server/README.md). Use [these checks](../research/milestone8-validation.md) for Java worker, TypeScript, Chromium and independent validator changes. Restart the server after rebuilding assets. The Vite development server cannot run the bridge operations.
+7. [Build the workbench and serve it on loopback](../../web/server/README.md). Follow the [guided mapping demo](workbench-demo.md) and [user guide](using-the-bridge.md). Use the [mapping checks](../research/workbench-mapping-validation.md) and [existing workbench checks](../research/milestone8-validation.md) for Java worker, TypeScript, Chromium and independent validator changes. Restart the server after rebuilding assets. The Vite development server cannot run the bridge operations.
 
 8. Reproduce both the [forward](milestone2-conversion.md) and [reverse](milestone3-reverse.md) examples. Run `python3 scripts/check-reverse.py -v` and `bash scripts/check-conversion-integrations.sh` after building the Java classes and installing test tools.
 9. Reproduce the [independent validation workflow](../../.github/workflows/reverse-validation.yml) with a dedicated `COMPARISON_CACHE` outside the checkout. Review [differences](../research/roundtrip-results.md) before changing a golden file or lock.

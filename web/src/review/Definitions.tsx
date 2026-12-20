@@ -4,7 +4,7 @@ import { example, readFile } from '../api'
 import { Failure } from './Shared'
 import type { Definitions } from './model'
 
-export type ActiveFiles = { source?: string; template?: string }
+export type ActiveFiles = { source?: string; template?: string; mapping?: boolean }
 
 export async function preset(which: 'Equipment' | 'History'): Promise<Definitions> {
   if (which === 'Equipment') {
@@ -22,8 +22,8 @@ export async function preset(which: 'Equipment' | 'History'): Promise<Definition
 export function ImportDefinitions({ active, discover }: {
   active: ActiveFiles; discover: (definitions: Definitions) => Promise<void>
 }) {
-  const [useQuestionnaire, setUseQuestionnaire] = useState(false)
-  const [useTemplate, setUseTemplate] = useState(false)
+  const [useQuestionnaire, setUseQuestionnaire] = useState(!!(active.mapping && active.source))
+  const [useTemplate, setUseTemplate] = useState(!!(active.mapping && active.template))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>()
   const [map, setMap] = useState(false)

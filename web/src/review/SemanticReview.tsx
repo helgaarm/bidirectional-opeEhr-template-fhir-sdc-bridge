@@ -137,7 +137,7 @@ function Case({ scenario, active }: { scenario: Scenario; active: ActiveFiles })
 }
 
 export function SemanticReview(active: ActiveFiles) {
-  const [scenario, setScenario] = useState<Scenario>('Equipment')
+  const [scenario, setScenario] = useState<Scenario>(active.mapping ? 'Custom' : 'Equipment')
   return <div className="sr-root">
     <div className="sr-heading">
       <div>

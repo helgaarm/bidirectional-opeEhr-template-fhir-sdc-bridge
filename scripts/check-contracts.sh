@@ -5,14 +5,17 @@ cd "$(dirname "$0")/.."
 python3 scripts/clinical-schemas.py --check
 python3 scripts/scoped-schema.py --check
 python3 scripts/absence-schemas.py --check
+python3 scripts/workbench-mapping-schemas.py --check
 python3 scripts/generate-contracts.py --check
 temp="$(mktemp -d)"
 trap 'rm -rf -- "$temp"' EXIT
 # Each contract needs at least one fixture, even if other families have many.
 shopt -s failglob
+python3 -IB contracts/tests/mapping_fixtures.py "$temp"
 fixtures=(examples/canonical/*.json examples/registry/*.json examples/reports/*.json examples/authoring/*.json
           examples/clinical-models/*.json examples/clinical-samples/*.json examples/scoped-manifests/*.json
-          examples/absence-manifests/*.json examples/absence-contexts/*.json examples/absence-execution/*.json)
+          examples/absence-manifests/*.json examples/absence-contexts/*.json examples/absence-execution/*.json
+          "$temp"/mapping-*/*.json)
 
 BRIDGE_CLASSPATH=$(python3 scripts/core.py --m2 "${BRIDGE_M2:-.cache/m2}" classpath)
 java -m jdk.compiler/com.sun.tools.javac.Main -proc:none -source 21 -target 21 \
@@ -29,7 +32,14 @@ import sys
 types = {"canonical": "ModelPackage", "registry": "MappingRegistry", "reports": "ConversionReport",
          "authoring": "AuthoringModel", "clinical-models": "ClinicalModel", "clinical-samples": "ClinicalSample",
          "scoped-manifests": "ScopedManifest", "absence-manifests": "AbsenceManifest",
-         "absence-contexts": "AbsenceContext", "absence-execution": "AbsenceExecution"}
+         "absence-contexts": "AbsenceContext", "absence-execution": "AbsenceExecution",
+         "mapping-package": "MappingWorkspacePackage",
+         "mapping-revision": "MappingSetRevision",
+         "mapping-evidence": "MappingEvidence",
+         "mapping-request": "MappingRequest",
+         "mapping-plan": "MappingPlan",
+         "mapping-result": "MappingResult",
+         "mapping-target": "MappingTargetPackage"}
 print('import type { ' + ', '.join(types.values()) + ' } from "./contracts";')
 for index, path in enumerate(map(Path, sys.argv[1:])):
     literal = json.dumps(json.loads(path.read_text(encoding="utf8")), allow_nan=False)

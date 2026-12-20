@@ -6,7 +6,7 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,8 +23,14 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - name: Build the Java core with locked dependencies
-        run: python3 scripts/core.py --fetch build
+      - name: Reproduce mapping schemas, generated types and locked examples
+        run: |
+          python3 scripts/workbench-mapping-schemas.py --check
+          python3 scripts/generate-contracts.py --check
+          python3 scripts/workbench-mapping-examples.py --check
+
+      - name: Test the Java core and mapping routes with locked dependencies
+        run: python3 scripts/core.py --fetch test
 
       - name: Install, build and test the workbench
         working-directory: web

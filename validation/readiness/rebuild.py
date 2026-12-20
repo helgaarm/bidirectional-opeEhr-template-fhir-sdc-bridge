@@ -34,11 +34,12 @@ def build(directory, cp):
     classes.mkdir()
     for src in ("core/src/main/java", "profiles/helsenorge/src", "web/src"):
         shutil.copytree(ROOT / src, directory / src)
-    for name in ("server/Workbench.java", "index.html", "package.json", "package-lock.json",
-                 "vite.config.ts", "tsconfig.json"):
-        output = directory / "web" / name
-        output.parent.mkdir(exist_ok=True)
-        shutil.copyfile(ROOT / "web" / name, output)
+    # The mapping editor imports types only. Keep fixtures and client runtimes out of the build.
+    for name in ("contracts/typescript/contracts.ts", "web/server/Workbench.java", "web/index.html",
+                 "web/package.json", "web/package-lock.json", "web/vite.config.ts", "web/tsconfig.json"):
+        output = directory / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, output)
     java = sorted(str(p.relative_to(directory)) for p in directory.rglob("*.java"))
     command(["java", "-Xmx384m", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none",
              "-source", "21", "-target", "21", "-encoding", "UTF-8", "-cp", cp,

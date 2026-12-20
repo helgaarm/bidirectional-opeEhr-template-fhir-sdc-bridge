@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:workbench-mapping-request:1.0.0",
+  "title": "MappingRequest",
+  "description": "Exact package and optional exact plan strings. Only the outer command selects an operation. Check its permitted input fields and independently reproduce supplied plans before running.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "workspace",
+    "routeId",
+    "direction",
+    "date",
+    "mode"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "workspace": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6291456
+    },
+    "routeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "reverse"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$(?![\\s\\S])"
+    },
+    "mode": {
+      "type": "string",
+      "const": "synthetic-only"
+    },
+    "plan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1048576
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1048576
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1048576
+    },
+    "returnPlan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1048576
+    },
+    "returnContext": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1048576
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingInput"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "inputs"
+        ]
+      },
+      "then": {
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "input": false,
+          "context": false,
+          "returnContext": false
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "input"
+        ]
+      },
+      "then": {
+        "required": [
+          "plan",
+          "context"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "context"
+        ]
+      },
+      "then": {
+        "required": [
+          "input"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "returnPlan"
+        ]
+      },
+      "then": {
+        "required": [
+          "plan"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "returnContext"
+        ]
+      },
+      "then": {
+        "required": [
+          "input",
+          "returnPlan"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "MappingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inputId",
+        "eventId",
+        "alias",
+        "input",
+        "context"
+      ],
+      "properties": {
+        "inputId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1048576
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1048576
+        },
+        "returnContext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1048576
+        }
+      }
+    }
+  }
+}

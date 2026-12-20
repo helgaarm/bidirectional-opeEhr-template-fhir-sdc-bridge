@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:workbench-mapping-evidence:1.0.0",
+  "title": "MappingEvidence",
+  "description": "Independent review, retirement or test evidence. Fixture and context locks do not carry answers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "subjectLock",
+    "routeId",
+    "direction"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "review",
+        "retirement",
+        "test"
+      ]
+    },
+    "subjectLock": {
+      "$ref": "#/$defs/MappingLock"
+    },
+    "routeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "reverse"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "decisionDocumentRef": {
+      "$ref": "#/$defs/MappingLock"
+    },
+    "receiptRef": {
+      "$ref": "#/$defs/MappingLock"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "evidenceRef": {
+      "$ref": "#/$defs/MappingLock"
+    },
+    "planLock": {
+      "$ref": "#/$defs/MappingLock"
+    },
+    "caseIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+      },
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingEvidenceCheck"
+      },
+      "minItems": 1,
+      "maxItems": 512
+    },
+    "fixtureLocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingLock"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "contextLocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingLock"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "review"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "scope",
+          "decisionDocumentRef",
+          "receiptRef"
+        ],
+        "properties": {
+          "reason": false,
+          "evidenceRef": false,
+          "planLock": false,
+          "caseIds": false,
+          "checks": false,
+          "fixtureLocks": false,
+          "contextLocks": false
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "retirement"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "scope",
+          "reason",
+          "evidenceRef"
+        ],
+        "properties": {
+          "id": false,
+          "decisionDocumentRef": false,
+          "receiptRef": false,
+          "planLock": false,
+          "caseIds": false,
+          "checks": false,
+          "fixtureLocks": false,
+          "contextLocks": false
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "test"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "planLock",
+          "caseIds",
+          "checks",
+          "fixtureLocks",
+          "contextLocks"
+        ],
+        "properties": {
+          "scope": false,
+          "decisionDocumentRef": false,
+          "receiptRef": false,
+          "reason": false,
+          "evidenceRef": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "MappingLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "MappingEvidenceCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "unavailable",
+            "not-run"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -687,4 +687,317 @@ public final class Contracts {
         String subjectRole,
         String encoding
     ) {}
+
+    public record MappingLock(
+        String id,
+        String sha256,
+        String version
+    ) {}
+
+    public record ArtifactDocument(
+        String id,
+        String mediaType,
+        String content,
+        String sha256
+    ) {}
+
+    public record MappingWorkspacePackage(
+        String schemaVersion,
+        String kind,
+        String editingState,
+        MappingLock revisionRef,
+        List<ArtifactDocument> documents,
+        List<MappingLock> evidenceRefs
+    ) {}
+
+    public record ModelRef(
+        String alias,
+        String kind,
+        MappingLock documentRef,
+        String format,
+        String formatVersion,
+        String derivation,
+        List<MappingLock> dependencyRefs,
+        String identity,
+        String businessVersion,
+        String canonical,
+        String rmVersion,
+        List<MappingLock> profileLocks,
+        MappingLock neutralModelRef
+    ) {}
+
+    public record MappingRoute(
+        String id,
+        String direction,
+        List<String> sourceAliases,
+        List<String> targetAliases,
+        ScopeDeclaration scope,
+        List<BindingUse> bindings,
+        List<MappingContextRequirement> contextRequirements,
+        AssemblySpec assembly,
+        String pairedRouteId,
+        ImplementationRef implementationRef
+    ) {}
+
+    public record ImplementationRef(
+        String id,
+        String version,
+        String policy
+    ) {}
+
+    public record EndpointRef(
+        String modelAlias,
+        String graphKind,
+        String nodeId,
+        String sourceLocator,
+        String linkId,
+        String scopeId
+    ) {}
+
+    public record ScopeDeclaration(
+        List<EndpointRef> sourceEndpointRefs,
+        List<EndpointRef> targetEndpointRefs,
+        List<EndpointRef> excludedEndpointRefs
+    ) {}
+
+    public record BindingUse(
+        String id,
+        List<EndpointRef> sourceEndpoints,
+        List<EndpointRef> targetEndpoints,
+        String property,
+        String disposition,
+        MappingMemberRef existingBindingRef,
+        MappingMemberRef registryRuleRef,
+        ImplementationRef implementationRef,
+        MappingLock parametersRef,
+        String rationale
+    ) {}
+
+    public record MappingMemberRef(
+        MappingLock documentRef,
+        String id
+    ) {}
+
+    public record MappingContextRequirement(
+        String key,
+        String type,
+        String scopeId,
+        String sourceKind,
+        boolean required,
+        EndpointRef sourceEndpointRef,
+        String parameter
+    ) {}
+
+    public record AssemblySpec(
+        String mode,
+        List<String> groupKeys,
+        String orderPolicy,
+        String missingPolicy,
+        String conflictPolicy,
+        String outputCardinality
+    ) {}
+
+    public record MappingSetRevision(
+        String id,
+        String version,
+        String title,
+        String usage,
+        List<String> requestedDirections,
+        List<ModelRef> models,
+        List<MappingRoute> routes,
+        String description,
+        MappingLock previousRevisionLock
+    ) {}
+
+    public record MappingEvidenceCheck(
+        String id,
+        String status
+    ) {}
+
+    public record MappingEvidence(
+        String kind,
+        MappingLock subjectLock,
+        String routeId,
+        String direction,
+        String id,
+        String scope,
+        MappingLock decisionDocumentRef,
+        MappingLock receiptRef,
+        String reason,
+        MappingLock evidenceRef,
+        MappingLock planLock,
+        List<String> caseIds,
+        List<MappingEvidenceCheck> checks,
+        List<MappingLock> fixtureLocks,
+        List<MappingLock> contextLocks
+    ) {}
+
+    public record MappingInput(
+        String inputId,
+        String eventId,
+        String alias,
+        String input,
+        String context,
+        String returnContext
+    ) {}
+
+    public record MappingRequest(
+        String schemaVersion,
+        String workspace,
+        String routeId,
+        String direction,
+        String date,
+        String mode,
+        String plan,
+        String input,
+        String context,
+        String returnPlan,
+        String returnContext,
+        List<MappingInput> inputs
+    ) {}
+
+    public record MappingAssessment(
+        String executionStatus,
+        List<String> blockers,
+        List<String> requiredContextKeys,
+        MappingCoverage coverage
+    ) {}
+
+    public record MappingCoverage(
+        int selected,
+        int excluded,
+        int proposed,
+        int uncovered
+    ) {}
+
+    public record MappingPlan(
+        String schemaVersion,
+        String id,
+        MappingLock mappingRevisionLock,
+        String routeId,
+        String direction,
+        List<MappingLock> modelLocks,
+        List<MappingLock> ruleLocks,
+        ImplementationRef implementationRef,
+        String contextContractRef,
+        List<String> inputConstraints,
+        List<String> outputContracts,
+        String lossPolicy,
+        String date,
+        String mode,
+        MappingAssessment assessment
+    ) {}
+
+    public record MappingTarget(
+        String outputId,
+        String alias,
+        String format,
+        String content,
+        String sha256
+    ) {}
+
+    public record MappingTargetPackage(
+        String schemaVersion,
+        String kind,
+        List<MappingTarget> outputs
+    ) {}
+
+    public record MappingResultReport(
+        String status,
+        List<String> blockers,
+        boolean clinicalApproval,
+        MappingNotice operationOutcome
+    ) {}
+
+    public record MappingModelSummary(
+        String alias,
+        String state,
+        String identity,
+        List<MappingNode> nodes,
+        String derivation
+    ) {}
+
+    public record MappingNode(
+        String nodeId,
+        String graphKind,
+        String label,
+        String type,
+        Boolean required,
+        Boolean repeats,
+        String sourceLocator,
+        String linkId,
+        String unit,
+        String parentId
+    ) {}
+
+    public record MappingRouteSummary(
+        String routeId,
+        String direction,
+        MappingAssessment assessment
+    ) {}
+
+    public record MappingOutputLock(
+        String outputId,
+        String alias,
+        String format,
+        String sha256,
+        String eventId,
+        String inputId
+    ) {}
+
+    public record RunReceipt(
+        String id,
+        MappingLock planLock,
+        String direction,
+        List<MappingLock> inputLocks,
+        MappingLock contextLock,
+        String status,
+        List<MappingOutputLock> outputs,
+        List<String> trace,
+        String report
+    ) {}
+
+    public record MappingComparison(
+        String status,
+        String scope,
+        List<String> checks
+    ) {}
+
+    public record MappingNotice(
+        String resourceType,
+        List<MappingNoticeIssue> issue
+    ) {}
+
+    public record MappingNoticeIssue(
+        String severity,
+        String code,
+        MappingNoticeDetails details
+    ) {}
+
+    public record MappingNoticeDetails(
+        List<MappingNoticeCoding> coding,
+        String text
+    ) {}
+
+    public record MappingNoticeCoding(
+        String system,
+        String version,
+        String code
+    ) {}
+
+    public record MappingResult(
+        String schemaVersion,
+        String operation,
+        MappingResultReport report,
+        MappingLock mappingRevisionLock,
+        List<MappingModelSummary> models,
+        List<MappingRouteSummary> routes,
+        String plan,
+        MappingLock planLock,
+        String targetKind,
+        String targetSha256,
+        List<MappingOutputLock> outputs,
+        List<RunReceipt> receipts,
+        MappingComparison comparison
+    ) {}
 }

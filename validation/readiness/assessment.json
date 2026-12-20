@@ -191,7 +191,7 @@
     "syntheticImage": {
       "componentCount": 245,
       "coverage": "incomplete",
-      "id": "72b1737605cb2a1b18f8e6a91af12b9edc9df076a8bbcdc524a3a3f534699020",
+      "id": "9813528810b2e8e55b3f8f9ffd614b886cfc8b60a631c96cad3e3d6f5baa62f9",
       "noticeSeverity": {},
       "ubuntuPackages": 145,
       "unresolvedUbuntuCoverage": {
@@ -222,13 +222,13 @@
     "workbenchInputs": {
       "base": {
         "coverage": "incomplete",
-        "examples": 37,
+        "examples": 46,
         "externalSchemas": 0,
         "packages": 13
       },
       "formats": {
         "coverage": "incomplete",
-        "examples": 37,
+        "examples": 46,
         "externalSchemas": 6,
         "packages": 96
       }
@@ -246,7 +246,7 @@
     "deployment/install-noble.sh": "0d806881e2a8146783c978808636aed6a962476d492def799d01b4e2f69686a8",
     "deployment/noble.lock.json": "2356266b2dfb4c33fcb15a13611875fa04cffabea37dec8f2e73e26ebc81370a",
     "deployment/noble.py": "944b04c1782cf869899f2462a9beb226f4e70eeaf67ad3ca9381b27aafa1e965",
-    "deployment/reproducible.py": "84675518c22cebb60fd8836fa454ca94ce9dcb2502cc0b442f2960dabf534a45",
+    "deployment/reproducible.py": "b6af30346d4428dfc518dd15b66bc5339f4fc53046c3786ce55db5b7575c09a7",
     "deployment/runtime.mjs": "f1737ed932f61ec12eb4bd1ec8a0271a96e4a62d8a5b95dcfe19003de04f5a0c",
     "deployment/runtime.py": "304e84724d936f79f19f75d11353b86f0493fcddf4bc1bc2dbf8c29b26b76944",
     "docs/research/evidence/model-roundtrips.json": "4b83232a21485b335562ecf36db148fd633d99ea8add021b2f1579af628b7b8a",
@@ -454,21 +454,21 @@
     "validation/readiness/clinical/test_review.py": "ea6f86af408dffdb616162580fb5a7fc9ef2f7168ff73d4fdc363af191b8dd83",
     "validation/readiness/performance/Benchmark.java": "7fcd8f1cd03b492b592fa06641043d1c03a58a9b23fd3c4e4bd7e353e1bc230f",
     "validation/readiness/performance/evidence.json": "bc259c192ffe7c408a1d044c39b7706d0a4592158cc03b67a2fac1b1220d40d8",
-    "validation/readiness/rebuild-evidence.json": "44fae48edb44e86c8167d4c4d2bb3217bb5b65192eb001adc171069d69400f43",
+    "validation/readiness/rebuild-evidence.json": "08c208e399cb972da3279d01d2a7e479ef90108c13d6e50d8117d3deaf8e3ca0",
     "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
     "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
-    "validation/readiness/rights/image/build-reference.json": "0e7267461d3ff0d01f572ecfc79b21e57268d64f2f07fe1fc1bb86fca3ce008c",
+    "validation/readiness/rights/image/build-reference.json": "5d69c87e9905235b058d4eb1613805f91af901e896cc42d035d8d999782bf682",
     "validation/readiness/rights/image/build_probe.py": "9a17c16eedd0ccc8101c845deb71e9a96e0ab12c43bbc077115f864f5693e53d",
     "validation/readiness/rights/image/build_replay.py": "5b7162a6685e3dc852de7090a36635373fc5ffb009b8dffdb618423f1b1e204f",
-    "validation/readiness/rights/image/check.py": "2ce67c1727d2ae2a980a9d18253cd981d4eff1d50628b8a430afdc6ccabe16bc",
-    "validation/readiness/rights/image/evidence.json": "49dc483c5f6cd65ecbd0e8c5e9b700baac75fb4c6f949c71edc3248661477768",
-    "validation/readiness/rights/image/gaps.json": "e2775b1b9a8f45efc117bacb8aca552f901e194a303d24a4b7d7da5d656580e6",
-    "validation/readiness/rights/image/gaps.py": "05d8bfc4dd1f9756f922ac807063854d2e0dfe20a4ed5c6b90633cce66ac4879",
-    "validation/readiness/rights/image/image.cdx.json": "d916020c839ba57738153ada400f78cab1763965a20d4a46aa8e3b0346d8353e",
+    "validation/readiness/rights/image/check.py": "63adf6284add4bcabc8685fb824f7365096b2cdfa6584e0d94b6f33782adbd1b",
+    "validation/readiness/rights/image/evidence.json": "c8240b123f8792d8768ae183358bf380215ec494ab26dcf8a0e440a497e132e3",
+    "validation/readiness/rights/image/gaps.json": "6d88d0e118ff0aadcadce74adf5d7118830d03d9f3c75a9d07fa29ac7e16eba6",
+    "validation/readiness/rights/image/gaps.py": "226fee1c23ba09b38b67a06002ceb1a805f036db4e0202a2a921ce25d0241ec1",
+    "validation/readiness/rights/image/image.cdx.json": "bb141c961c63004bab572ff37a075006f9ce31a47ab1e00b139446a89b6f08d3",
     "validation/readiness/rights/image/layers.py": "4ac46335d13216183240c80f7dafb6c79f2363aa797fb2e7ac58f6817fdd10b5",
     "validation/readiness/rights/image/notices.py": "4ebaebb2f4fc02607c98f184fbc1f62aeb69b28770a1eebc388cb2bad288e0ad",
     "validation/readiness/rights/image/thresholds.json": "bcd877fd876aa69c6c04fd032f73b5e4eb845aa70c23998fad301ad00b87dade",
-    "validation/readiness/rights/image/usn.json": "22da5ca3b478dd530079596233978b59f53d76905d9238acf53e26bc34b4e19c",
+    "validation/readiness/rights/image/usn.json": "a819ccddf9268bd12807cdd26e056c5d06f964ceb6686e6320af06d6b096134a",
     "validation/readiness/rights/java/check.py": "e73d5d4af910c978dc5d3d0749ee38c990581f319c5738be1a231c1e7455c5ce",
     "validation/readiness/rights/java/evidence.json": "2b3c431e47b5ebc2e87ffcad23e02c603b9bb42c684a0ab9b6e394c6c343e557",
     "validation/readiness/rights/models/check.py": "3f0409f1283d2db3f0cbf024db702cd6b817b9a117125a9710ccbb49bd857567",
@@ -477,7 +477,7 @@
     "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
     "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
     "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
-    "validation/readiness/rights/reconcile.py": "25fea97ac061f8b1f68de52bc0e60614b824975e3415f23ace38f12c0ade57b0",
+    "validation/readiness/rights/reconcile.py": "e5628d0bd5cb572e2397ff1211b7171458d90f21d6ee67760dff03333fe31de2",
     "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
     "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
     "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
@@ -489,8 +489,8 @@
     "validation/readiness/supply/inventory.py": "b17522956633670fc0a060215a69ad961fcc050aea341f9e8a156f5f123526b2",
     "validation/readiness/supply/licences.tsv": "fa185a5443e229c72c75860372a3c229659974a786bb5454916c30bf7477801d",
     "validation/readiness/supply/probe_readers.py": "4692fdb6ae986c28215679c0ed323be98ad2c3d93999b11ec1974f44993ca9ac",
-    "validation/readiness/supply/workbench-base.cdx.json": "95650cf6cc62a302a744929b13096b21c3136cdb26820b4c884ddcfabb4e9038",
-    "validation/readiness/supply/workbench-formats.cdx.json": "e242d0b5e02171f0aa065345df3fd94845816ac74b9a51f992c3699fdf55fcad",
+    "validation/readiness/supply/workbench-base.cdx.json": "3848d9706f6c9aca85e58349de0b00adfc72eb6936e67f481295e5111541049b",
+    "validation/readiness/supply/workbench-formats.cdx.json": "85a9c8dcf743c93cb0a5fb2108862207d81f5758bbe932e4c42a6e52d464c6c1",
     "validation/reverse/evidence.json": "a4a6c75c1aa7be94256f8db1375a23990b9c91b85c0f3f33367fde6035174fc6",
     "validation/reverse/test_acquisition.py": "66606e3ba95e23748dcc14b9b6724fd55f986078d7c80168b90241b7e8d2d4cc",
     "validation/reverse/test_xml_cache.py": "454d65a0a46ebf443dbe1c863b576ccb4c8450a7de428024619a6802ec33812e",
@@ -500,9 +500,9 @@
     "validation/semantic/test_model_conversion.py": "31687471ee64d7ad29df07611fd12afec17f85deac288dc150d58fd2619db078",
     "validation/workbench/fhir/evidence.json": "460faa03949f48a4e6416d46c4bb921fb665da6abf5d237ed68179cb80127c25",
     "web/e2e/forms.spec.ts": "cfee2b0696e8e13db0fbc218ad3f87c603a17f81b676f2fc6594b8c486dd7d4e",
-    "web/server/examples.json": "16cb445159cf127cab8ac8b982429a4f0d1df1d9f0b521051078f4da6c7da6d7",
+    "web/server/examples.json": "bf281445bc9d17e33450db7b1cd9d091f1a8cbe45d8865fb7f77777cb464278a",
     "web/server/serve.py": "8677122d3abc87351bea2ecee384d7491c9f081cdf0906de3cbedb0a6ffc547b",
-    "web/server/test_server.py": "6b33619e38e65d509a085345222211732772e71569ae9edfd90ef5beddcca3c8"
+    "web/server/test_server.py": "d2df7d4df6275f9b952f08a0797f8d6bcd29a7125987251630863be9ca8c32e9"
   },
   "expressionChecks": 42,
   "instanceTrips": {
@@ -671,5 +671,5 @@
   "releaseAuthorized": false,
   "schemaVersion": 1,
   "scope": "synthetic-offline-engineering",
-  "selectedSourceSha256": "1881008c6a71664e9708bebd05b1ea4782a9c2c4840390c0712b570a7057fe7e"
+  "selectedSourceSha256": "d74454499a5824e6f6c7e03e42ad759a04ae6eb41c5528879f0a1a8d486b48f1"
 }

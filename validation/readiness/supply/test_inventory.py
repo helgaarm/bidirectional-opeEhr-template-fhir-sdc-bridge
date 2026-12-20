@@ -46,7 +46,7 @@ class InventoryTests(unittest.TestCase):
 
     def test_workbench_modes_require_only_their_own_inputs(self):
         registry = {c["purl"]: c for c in inv.read("validation/readiness/supply/bridge.cdx.json")["components"]}
-        for mode, sizes in (("base", (13, 37)), ("formats", (96, 43))):
+        for mode, sizes in (("base", (13, 46)), ("formats", (96, 52))):
             report = inv.read(f"validation/readiness/supply/workbench-{mode}.cdx.json")
             self.assertEqual(report["compositions"][0]["aggregate"], "incomplete")
             rows = report["components"]
@@ -54,6 +54,9 @@ class InventoryTests(unittest.TestCase):
             self.assertTrue(all(c["scope"] == "required" for c in rows))
             refs = {c["purl"] for c in rows if "purl" in c}
             self.assertEqual((len(refs), len(rows) - len(refs)), sizes)
+            examples = {c["bom-ref"].removeprefix("example:"): c["name"] for c in rows
+                        if c["bom-ref"].startswith("example:")}
+            self.assertEqual(examples, inv.read("web/server/examples.json"))
             scopes = {"required", "optional"} if mode == "formats" else {"required"}
             self.assertEqual(refs, {p for p, c in registry.items() if c["scope"] in scopes})
             self.assertEqual({c["name"] for c in rows if c.get("purl", "").startswith("pkg:pypi/")},

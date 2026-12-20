@@ -35,5 +35,14 @@
   "hn-untouched-response": "examples/helsenorge/authoring/fresh-response.json",
   "hn-nb-response": "examples/helsenorge/nb/response.json",
   "hn-nn-response": "examples/helsenorge/nn/response.json",
-  "hn-en-response": "examples/helsenorge/en/response.json"
+  "hn-en-response": "examples/helsenorge/en/response.json",
+  "mapping-measurements": "examples/workbench-mapping/measurements-package.json",
+  "mapping-medicines": "examples/workbench-mapping/medicines-package.json",
+  "mapping-batch": "examples/workbench-mapping/batch-package.json",
+  "mapping-measurements-composition": "examples/data/measurements/composition.json",
+  "mapping-measurements-response": "examples/data/measurements/response.json",
+  "mapping-measurements-context": "examples/data/measurements/context.json",
+  "mapping-medicines-composition": "examples/data/medicines/composition.json",
+  "mapping-medicines-response": "examples/data/medicines/response.json",
+  "mapping-medicines-context": "examples/data/medicines/context.json"
 }

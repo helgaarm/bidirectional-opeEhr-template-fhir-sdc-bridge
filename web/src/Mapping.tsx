@@ -6,10 +6,10 @@ import {
 } from "lucide-react"
 import { download } from "./api"
 import { CopyButton } from "./panels"
-import { cardinality, formats, releases, type Row, type Workspace } from "./workspace"
+import { cardinality, formats, releases, type Row, type Conversion } from "./workspace"
 import "./mapping.css"
 
-function Mark({ fhir }: { fhir: boolean }) {
+export function Mark({ fhir }: { fhir: boolean }) {
   return fhir ? <svg width="22" height="23" viewBox="0 0 24 26" aria-hidden>
     <path fill="#ee693a" d="M11 0c2 7-8 9-8 16a9 9 0 0 0 18 0c0-4-2-8-4-9 0 3-1 4-2 5 1-6-1-10-4-12Z" />
     <path fill="#ffb447" d="M11 10c-1 5-5 6-5 10a6 6 0 0 0 12-1c0-2-1-3-2-4 0 2-1 3-2 3 0-3 0-6-3-8Z"/>
@@ -23,7 +23,7 @@ function Mark({ fhir }: { fhir: boolean }) {
   </svg>
 }
 
-function Column({ w, fhir }: { w: Workspace; fhir: boolean }) {
+function Column({ w, fhir }: { w: Conversion; fhir: boolean }) {
   const name = fhir ? releases[w.release] : w.format === "fhir" ? "Draft OPT" :
     w.format === "wt" ? "Web Template " + w.report.source.version : formats[w.format]
   return <div className="model-heading">
@@ -43,7 +43,7 @@ function glyph(type: string) {
   return [Box, "blue"] as const
 }
 
-function RowCard({ row, fhir, select, selected }: {
+export function RowCard({ row, fhir, select, selected }: {
   row: Row; fhir: boolean; select: () => void; selected: boolean
 }) {
   const type = fhir ? row.form?.type : row.clinical?.rmClass
@@ -65,7 +65,7 @@ function RowCard({ row, fhir, select, selected }: {
 
 type Change = { from: string; to: string | null; rationale: string }
 function ChangeEditor({ row, w, changes, save, close }: {
-  row: Row; w: Workspace; changes: Change[]; save: (value: Change[]) => void; close: () => void
+  row: Row; w: Conversion; changes: Change[]; save: (value: Change[]) => void; close: () => void
 }) {
   const previous = changes.find(c => c.from === row.id)
   const [to, select] = useState(previous ? previous.to || "" : row.projected ? row.id : "")
@@ -92,7 +92,7 @@ function ChangeEditor({ row, w, changes, save, close }: {
   </form>
 }
 
-function Path({ name, value }: { name: string; value?: string }) {
+export function Path({ name, value }: { name: string; value?: string }) {
   return value === undefined ? null : <div className="path">
     <div>{name}<CopyButton name={name} text={value} /></div>
     <code>{value || "/"}</code>
@@ -104,7 +104,7 @@ function Pair({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Inspector({ row, w, report, changes, edit }: {
-  row: Row; w: Workspace; report: () => void; changes: Change[]; edit: () => void
+  row: Row; w: Conversion; report: () => void; changes: Change[]; edit: () => void
 }) {
   const { clinical: c, form: f, losses } = row
   const units = c?.quantity?.units || []
@@ -176,7 +176,7 @@ function Inspector({ row, w, report, changes, edit }: {
   </>
 }
 
-export function Mapping({ w, report, configure }: { w: Workspace; report: () => void; configure: () => void }) {
+export function Mapping({ w, report, configure }: { w: Conversion; report: () => void; configure: () => void }) {
   const { rows } = w
   const reverse = w.format === "fhir"
   const [selected, select] = useState(rows.find(r => r.clinical?.rmClass === "DV_QUANTITY") || rows[0])

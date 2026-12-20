@@ -55,3 +55,7 @@ sequenceDiagram
 - [Semantic review](../mappings/workbench-review.md) reproduces evidence under the existing rules. An edited structural link, a proposal, a local simulation or a trusted digest in isolation cannot confer clinical approval. There is no service account or provider.
 - [Comparison](../mappings/workbench-comparison.md) verifies the first target and the return conversion. The openEHR side compares a proposed graph. The FHIR side can compare actual returned JSON when the OPT reader is enabled. Neither comparator infers behavioural or clinical equivalence.
 - New command types must declare accepted fields, limits, safe diagnostic codes, refusal cases and byte identity tests. A future public API needs separate authorization, threat modelling and an independent versioned contract.
+
+## Integrated mapping continuation
+
+[ADR 0035](0035-integrated-workbench-mapping.md) and the [integrated mapping specification](../specifications/workbench-mapping.md) extend this same workbench with model-pair selection, independent forward/reverse registration and resumable mapping. The [implemented flow](../tutorials/workbench-mapping.md) shares the existing Workspace, core, transport and test pipeline, and reuses the two admitted synthetic data agreements. This continuation preserves the local synthetic-use boundary of this accepted decision.

@@ -20,6 +20,13 @@ foreach (string arg in args)
         "absence-manifests" => typeof(AbsenceManifest),
         "absence-contexts" => typeof(AbsenceContext),
         "absence-execution" => typeof(AbsenceExecution),
+        "mapping-package" => typeof(MappingWorkspacePackage),
+        "mapping-revision" => typeof(MappingSetRevision),
+        "mapping-evidence" => typeof(MappingEvidence),
+        "mapping-request" => typeof(MappingRequest),
+        "mapping-plan" => typeof(MappingPlan),
+        "mapping-result" => typeof(MappingResult),
+        "mapping-target" => typeof(MappingTargetPackage),
         _ => throw new ArgumentException("Unknown fixture family")
     };
     var input = JsonNode.Parse(File.ReadAllBytes(arg));

@@ -5,6 +5,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import unittest
 
 from jsonschema import Draft202012Validator
@@ -18,7 +19,9 @@ REPORTS = {"temperature-strict": "temperature", "boolean-extended": "boolean",
            "questionnaire-reverse": "questionnaire"}
 CONTRACTS = ("canonical-model", "mapping-registry", "conversion-report", "authoring-model",
              "clinical-model", "clinical-sample", "scoped-manifest", "absence-manifest", "absence-context",
-             "absence-execution")
+             "absence-execution", "workbench-mapping-package", "workbench-mapping-revision",
+             "workbench-mapping-evidence", "workbench-mapping-request", "workbench-mapping-plan",
+             "workbench-mapping-target", "workbench-mapping-result")
 
 
 def load(path):
@@ -64,6 +67,70 @@ class SchemaTests(unittest.TestCase):
             Draft202012Validator.check_schema(schema)
             # An empty registry has no external retrieval callback.
             cls.validators[name] = Draft202012Validator(schema, registry=Registry())
+
+    def test_mapping_packages(self):
+        for name in ("measurements", "medicines", "batch"):
+            with self.subTest(name=name):
+                package = load(EXAMPLES / f"workbench-mapping/{name}-package.json")
+                self.validators["workbench-mapping-package"].validate(package)
+                files = {doc["id"]: doc for doc in package["documents"]}
+                self.assertEqual(len(files), len(package["documents"]))
+                for doc in files.values():
+                    self.assertEqual(doc["sha256"], hashlib.sha256(doc["content"].encode("utf8")).hexdigest())
+                lock = package["revisionRef"]
+                self.assertEqual(lock["sha256"], files[lock["id"]]["sha256"])
+                revision = json.loads(files[lock["id"]]["content"])
+                self.validators["workbench-mapping-revision"].validate(revision)
+                for model in revision["models"]:
+                    ref = model["documentRef"]
+                    self.assertEqual(ref["sha256"], files[ref["id"]]["sha256"])
+                self.assertEqual({r["direction"] for r in revision["routes"]}, {"forward", "reverse"})
+
+    def test_mapping_transport_boundaries(self):
+        fixtures = runpy.run_path(str(ROOT / "contracts/tests/mapping_fixtures.py"))["fixtures"]()
+        for kind, data in fixtures.items():
+            with self.subTest(kind=kind):
+                contract = self.validators["workbench-mapping-" + kind]
+                contract.validate(data)
+                self.assertFalse(contract.is_valid({**data, "approved": True}))
+                for missing in contract.schema["required"]:
+                    self.assertFalse(contract.is_valid({k: v for k, v in data.items() if k != missing}))
+        self.rejects("workbench-mapping-package", fixtures["package"], [
+            ("/schemaVersion", "0.1.0"), ("/revisionRef", {"id": "revision"}),
+            ("/revisionRef/sha256", "A" * 64), ("/documents/0/id", "../file"),
+            ("/documents/0/mediaType", "text/javascript"), ("/evidenceRefs", ["test"]),
+        ])
+        revision = fixtures["revision"]
+        self.rejects("workbench-mapping-revision", revision, [
+            ("/usage", "production"), ("/requestedDirections", ["forward", "forward"]),
+            ("/models/0/documentRef", {"id": "tp"}), ("/models/0/format", "fhir"),
+            ("/routes/0/direction", "both"), ("/routes/0/bindings/0/disposition", "approved"),
+            ("/routes/0/bindings/0/disposition", "excluded"), ("/routes/0/bindings/0/targetEndpoints", []),
+            ("/routes/0/contextRequirements/0/sourceKind", "record"),
+            ("/routes/0/implementationRef/id", "https://example.org"),
+        ])
+        self.validators["workbench-mapping-revision"].validate(
+            {**revision, "models": [], "routes": [], "requestedDirections": []})
+        self.rejects("workbench-mapping-evidence", fixtures["evidence"], [
+            ("/kind", "review"), ("/checks/0/status", "approved"), ("/contextLocks", [{"answers": []}]),
+        ])
+        self.rejects("workbench-mapping-plan", fixtures["plan"], [
+            ("/direction", "both"), ("/mode", "production"), ("/assessment/executionStatus", "approved"),
+        ])
+        self.rejects("workbench-mapping-request", fixtures["request"], [
+            ("/workspace", fixtures["package"]), ("/date", "2024-2-29"), ("/mode", "extended"),
+        ])
+        self.rejects("workbench-mapping-result", fixtures["result"], [
+            ("/report/clinicalApproval", True), ("/report/status", "review"), ("/report/blockers", []),
+            ("/report/operationOutcome/issue/0/details/text", "changed"),
+            ("/report/operationOutcome/issue/0/details/coding/0/code", "changed"),
+        ])
+        report = fixtures["result"]["report"]
+        del report["operationOutcome"]
+        self.assertFalse(self.validators["workbench-mapping-result"].is_valid(fixtures["result"]))
+        self.rejects("workbench-mapping-target", fixtures["target"], [
+            ("/outputs", fixtures["target"]["outputs"][:1]), ("/outputs/0/sha256", "f" * 63),
+        ])
 
     def test_absence_evidence(self):
         shape = self.validators["absence-manifest"]

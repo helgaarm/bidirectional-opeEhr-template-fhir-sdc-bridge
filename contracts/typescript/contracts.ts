@@ -697,3 +697,316 @@ export interface AbsenceExecution {
   subjectRole: "PARTY_SELF";
   encoding: "UTF-8";
 }
+
+export interface MappingLock {
+  id: string;
+  sha256: string;
+  version?: string;
+}
+
+export interface ArtifactDocument {
+  id: string;
+  mediaType: "application/json" | "application/xml";
+  content: string;
+  sha256: string;
+}
+
+export interface MappingWorkspacePackage {
+  schemaVersion: "1.0.0";
+  kind: "workbench-mapping-package";
+  editingState: "draft" | "frozen";
+  revisionRef: MappingLock;
+  documents: Array<ArtifactDocument>;
+  evidenceRefs: Array<MappingLock>;
+}
+
+export interface ModelRef {
+  alias: string;
+  kind: "template" | "questionnaire";
+  documentRef: MappingLock;
+  format: "opt" | "wt" | "fhir";
+  formatVersion: string;
+  derivation: "imported-definition" | "generated-definition" | "instance-observed";
+  dependencyRefs: Array<MappingLock>;
+  identity?: string;
+  businessVersion?: string;
+  canonical?: string;
+  rmVersion?: string;
+  profileLocks?: Array<MappingLock>;
+  neutralModelRef?: MappingLock;
+}
+
+export interface MappingRoute {
+  id: string;
+  direction: "forward" | "reverse";
+  sourceAliases: Array<string>;
+  targetAliases: Array<string>;
+  scope: ScopeDeclaration;
+  bindings: Array<BindingUse>;
+  contextRequirements: Array<MappingContextRequirement>;
+  assembly: AssemblySpec;
+  pairedRouteId?: string;
+  implementationRef?: ImplementationRef;
+}
+
+export interface ImplementationRef {
+  id: string;
+  version: string;
+  policy: string;
+}
+
+export interface EndpointRef {
+  modelAlias: string;
+  graphKind: "clinical" | "form";
+  nodeId: string;
+  sourceLocator?: string;
+  linkId?: string;
+  scopeId?: string;
+}
+
+export interface ScopeDeclaration {
+  sourceEndpointRefs: Array<EndpointRef>;
+  targetEndpointRefs: Array<EndpointRef>;
+  excludedEndpointRefs: Array<EndpointRef>;
+}
+
+export interface BindingUse {
+  id: string;
+  sourceEndpoints: Array<EndpointRef>;
+  targetEndpoints: Array<EndpointRef>;
+  property: string;
+  disposition: "proposed" | "selected" | "excluded";
+  existingBindingRef?: MappingMemberRef;
+  registryRuleRef?: MappingMemberRef;
+  implementationRef?: ImplementationRef;
+  parametersRef?: MappingLock;
+  rationale?: string;
+}
+
+export interface MappingMemberRef {
+  documentRef: MappingLock;
+  id: string;
+}
+
+export interface MappingContextRequirement {
+  key: string;
+  type: string;
+  scopeId: string;
+  sourceKind: "record" | "execution-context";
+  required: boolean;
+  sourceEndpointRef?: EndpointRef;
+  parameter?: string;
+}
+
+export interface AssemblySpec {
+  mode: "one-to-one" | "split" | "merge" | "many-to-many";
+  groupKeys: Array<string>;
+  orderPolicy: string;
+  missingPolicy: string;
+  conflictPolicy: string;
+  outputCardinality: string;
+}
+
+export interface MappingSetRevision {
+  id: string;
+  version: string;
+  title: string;
+  usage: "synthetic-review";
+  requestedDirections: Array<"forward" | "reverse">;
+  models: Array<ModelRef>;
+  routes: Array<MappingRoute>;
+  description?: string;
+  previousRevisionLock?: MappingLock;
+}
+
+export interface MappingEvidenceCheck {
+  id: string;
+  status: "passed" | "failed" | "unavailable" | "not-run";
+}
+
+export interface MappingEvidence {
+  kind: "review" | "retirement" | "test";
+  subjectLock: MappingLock;
+  routeId: string;
+  direction: "forward" | "reverse";
+  id?: string;
+  scope?: string;
+  decisionDocumentRef?: MappingLock;
+  receiptRef?: MappingLock;
+  reason?: string;
+  evidenceRef?: MappingLock;
+  planLock?: MappingLock;
+  caseIds?: Array<string>;
+  checks?: Array<MappingEvidenceCheck>;
+  fixtureLocks?: Array<MappingLock>;
+  contextLocks?: Array<MappingLock>;
+}
+
+export interface MappingInput {
+  inputId: string;
+  eventId: string;
+  alias: string;
+  input: string;
+  context: string;
+  returnContext?: string;
+}
+
+export interface MappingRequest {
+  schemaVersion: "1.0.0";
+  workspace: string;
+  routeId: string;
+  direction: "forward" | "reverse";
+  date: string;
+  mode: "synthetic-only";
+  plan?: string;
+  input?: string;
+  context?: string;
+  returnPlan?: string;
+  returnContext?: string;
+  inputs?: Array<MappingInput>;
+}
+
+export interface MappingAssessment {
+  executionStatus: "ready" | "blocked" | "unavailable";
+  blockers: Array<string>;
+  requiredContextKeys: Array<string>;
+  coverage: MappingCoverage;
+}
+
+export interface MappingCoverage {
+  selected: number;
+  excluded: number;
+  proposed: number;
+  uncovered: number;
+}
+
+export interface MappingPlan {
+  schemaVersion: "1.0.0";
+  id: string;
+  mappingRevisionLock: MappingLock;
+  routeId: string;
+  direction: "forward" | "reverse";
+  modelLocks: Array<MappingLock>;
+  ruleLocks: Array<MappingLock>;
+  implementationRef: ImplementationRef;
+  contextContractRef: string;
+  inputConstraints: Array<string>;
+  outputContracts: Array<string>;
+  lossPolicy: string;
+  date: string;
+  mode: "synthetic-only";
+  assessment: MappingAssessment;
+}
+
+export interface MappingTarget {
+  outputId: string;
+  alias: string;
+  format: string;
+  content: string;
+  sha256: string;
+}
+
+export interface MappingTargetPackage {
+  schemaVersion: "1.0.0";
+  kind: "workbench-mapping-target";
+  outputs: Array<MappingTarget>;
+}
+
+export interface MappingResultReport {
+  status: "review" | "blocked";
+  blockers: Array<string>;
+  clinicalApproval: false;
+  operationOutcome?: MappingNotice;
+}
+
+export interface MappingModelSummary {
+  alias: string;
+  state: "exact-match" | "new-revision" | "unregistered" | "unresolved-model" | "conflict";
+  identity?: string;
+  nodes: Array<MappingNode>;
+  derivation?: "imported-definition" | "generated-definition" | "instance-observed";
+}
+
+export interface MappingNode {
+  nodeId: string;
+  graphKind: "clinical" | "form";
+  label: string;
+  type: string;
+  required?: boolean;
+  repeats?: boolean;
+  sourceLocator?: string;
+  linkId?: string;
+  unit?: string;
+  parentId?: string;
+}
+
+export interface MappingRouteSummary {
+  routeId: string;
+  direction: "forward" | "reverse";
+  assessment: MappingAssessment;
+}
+
+export interface MappingOutputLock {
+  outputId: string;
+  alias: string;
+  format: string;
+  sha256: string;
+  eventId: string;
+  inputId: string;
+}
+
+export interface RunReceipt {
+  id: string;
+  planLock: MappingLock;
+  direction: "forward" | "reverse";
+  inputLocks: Array<MappingLock>;
+  contextLock: MappingLock;
+  status: "review" | "blocked";
+  outputs: Array<MappingOutputLock>;
+  trace: Array<string>;
+  report: string;
+}
+
+export interface MappingComparison {
+  status: "passed" | "failed" | "unavailable" | "not-run";
+  scope: string;
+  checks: Array<string>;
+}
+
+export interface MappingNotice {
+  resourceType: "OperationOutcome";
+  issue: Array<MappingNoticeIssue>;
+}
+
+export interface MappingNoticeIssue {
+  severity: "warning";
+  code: "informational";
+  details: MappingNoticeDetails;
+}
+
+export interface MappingNoticeDetails {
+  coding: Array<MappingNoticeCoding>;
+  text: "The openEHR\u2013FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.";
+}
+
+export interface MappingNoticeCoding {
+  system: "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices";
+  version: "1.0.0";
+  code: "BRIDGE_CONVERSION_REVIEW";
+}
+
+export interface MappingResult {
+  schemaVersion: "1.0.0";
+  operation: "mapping-inspect" | "mapping-observe" | "mapping-plan" | "mapping-run" | "mapping-roundtrip";
+  report: MappingResultReport;
+  mappingRevisionLock?: MappingLock;
+  models?: Array<MappingModelSummary>;
+  routes?: Array<MappingRouteSummary>;
+  plan?: string;
+  planLock?: MappingLock;
+  targetKind?: "native" | "mapping-package";
+  targetSha256?: string;
+  outputs?: Array<MappingOutputLock>;
+  receipts?: Array<RunReceipt>;
+  comparison?: MappingComparison;
+}

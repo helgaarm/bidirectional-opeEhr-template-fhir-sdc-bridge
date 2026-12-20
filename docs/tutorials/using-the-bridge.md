@@ -1,12 +1,30 @@
 # Using the openEHR–FHIR SDC Bridge
 
-![Choose a template or Questionnaire, map its fields via a neutral model, review meaning, units and losses, then save the draft and report. If blocked, resolve the reasons in the report.](images/using-the-bridge.png)
+[Build and start the workbench](../../web/server/README.md#build-and-start). Open the exact loopback address printed by the server. Work locally with synthetic examples only. The examples need no account or connection to a health record.
 
-Start with a **model** to design a form or template. Use the separate **data** workflow when you already have answers and a reviewed mapping to a specific target. Try the synthetic examples locally. Keep real records out of this research preview.
+| I want to… | Start here |
+|---|---|
+| Convert a completed record or response | **Help → Start mapping demo → Measurement notes**. [Run a trial](#try-a-completed-response) or follow the [Norwegian demo](workbench-demo.md). |
+| Connect existing definitions or resume a mapping | **Mapping set → Start empty** or **Open a saved package**. [Register directions and fields](workbench-mapping.md). |
+| Design a form or template from one definition | **Model library → Vital signs** or **Measurement notes**. [Try both directions](#try-both-directions). |
+
+## Try a completed response
+
+1. Choose **Mapping set → Measurement notes**. The two registered routes bind the [Questionnaire](../../examples/data/measurements/questionnaire.json) to one specific openEHR template. The same title in **Model library** opens the form definition on its own.
+2. Set **Active route** to **QR → TP**. Choose **Report → Check plan**. When **Plan ready** appears, choose **Load test inputs → Run trial**. This loads a [completed response](../../examples/data/measurements/response.json) and [explicit context](../../examples/data/measurements/context.json). The context supplies the composer and event time.
+3. In **Source & target**, compare the response with **Trial output · composition**. Look for `171.20` cm and a step count of zero on the first reading. The second reading has no step count. Save the exact output and **Trial receipt** under **Export** before starting another test.
+4. Choose **Round trip → Run instance round trip**. This runs both legs, passing the newly created COMPOSITION into the return conversion. The built-in example supplies context for each leg. A pass covers the tested values, order and context. Clinical approval and independent validation remain separate.
+5. Save the files you need before changing routes. Select **TP → QR** under **Active route**. Repeat **Report → Check plan → Load test inputs → Run trial** to start with a [COMPOSITION](../../examples/data/measurements/composition.json) and produce a QuestionnaireResponse.
+
+**Export → Mapping package** saves definitions, routes and bindings for reopening. Keep inputs, context, trial outputs and receipts separately. **Form preview** produces an in-progress response. The two [supported instance agreements](../mappings/clinical-data.md) require completed answers.
+
+See the [mapping guide](workbench-mapping.md) for one-way revisions, grouped trials and blocked results. For XML and receipt replay, [prepare the local tools](milestone5-data.md#prepare-the-local-tools) and follow the [command-line walkthrough](milestone5-data.md#inspect-a-round-trip).
 
 ## Try both directions
 
-[Build and start the workbench](../../web/server/README.md#build-and-start). Open the loopback address printed by the server. The built-in examples need no account or connection to a health record.
+These steps convert model definitions. Save your mapping package before switching to an example in **Model library**.
+
+![Choose a template or Questionnaire, map its fields via a neutral model, review meaning, units and losses, then save the draft and report. If blocked, resolve the reasons in the report.](images/using-the-bridge.png)
 
 1. **openEHR to FHIR.** Start with **Vital signs** in **Extended** mode. In **Mapping** select **Systolic pressure**. The Web Template describes a quantity in `mm[Hg]`. The R4 Questionnaire offers an optional quantity. The form alone cannot enforce that unit, the range or the precision. A person entering a different unit could still complete that question.
 2. **Look inside the bridge.** In **Source & target** open **Compare with source** and choose **Canonical model**. Follow the link between a clinical node and the form item. Then open **Report**. For example, **Body position** survives as metadata only. A projected field count cannot tell you whether the question retains its meaning.
@@ -33,13 +51,7 @@ flowchart TB
   Review -->|Blocked| Stop["Keep report<br/>Resolve missing or incompatible details"]
 ```
 
-The general workbench uses the [0.1.0 canonical model](../specifications/canonical-model-v1.md). The [0.3.0 clinical model](../specifications/clinical-model.md) has a separate, narrower review path for context, time, absence and measurements. Try **Family history → Load reviewed example → Review answers → Download review**. Check who answered and which relative each answer describes. A negative answer, a withheld answer and absent details have different meanings. [Inspect that example](../mappings/family-interview.md).
-
-## Try a completed response
-
-A form definition has no patient answers. **Form preview** produces an in-progress draft. The unlinked Vital signs draft cannot be sent through the measurements mapping. Use the separate completed [Measurement notes response](../../examples/data/measurements/response.json) and its [execution context](../../examples/data/measurements/context.json).
-
-Follow the [command-line walkthrough](milestone5-data.md#inspect-a-round-trip) after [preparing the local tools](milestone5-data.md#prepare-the-local-tools). It verifies the receipt, exports a Composition and converts it back to a response. Look for `171.20` cm, a step count of zero on the first reading and a missing count on the second. The example compares the returned XML with the expected file. No records are stored in a clinical system.
+Single-model conversion uses the [0.1.0 canonical model](../specifications/canonical-model-v1.md). The [0.3.0 clinical model](../specifications/clinical-model.md) has a separate, narrower review path for context, time, absence and measurements. Try **Family history → Load reviewed example → Review answers → Download review**. Check who answered and which relative each answer describes. A negative answer, a withheld answer and absent details have different meanings. [Inspect that example](../mappings/family-interview.md).
 
 ## If you integrate the bridge
 

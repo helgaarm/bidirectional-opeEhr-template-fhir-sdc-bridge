@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:workbench-mapping-plan:1.0.0",
+  "title": "MappingPlan",
+  "description": "One reproducible directional plan. A matching shape is not execution authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "mappingRevisionLock",
+    "routeId",
+    "direction",
+    "modelLocks",
+    "ruleLocks",
+    "implementationRef",
+    "contextContractRef",
+    "inputConstraints",
+    "outputContracts",
+    "lossPolicy",
+    "date",
+    "mode",
+    "assessment"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "mappingRevisionLock": {
+      "$ref": "#/$defs/MappingLock"
+    },
+    "routeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "reverse"
+      ]
+    },
+    "modelLocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingLock"
+      },
+      "minItems": 2,
+      "maxItems": 16
+    },
+    "ruleLocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingLock"
+      },
+      "minItems": 0,
+      "maxItems": 512
+    },
+    "implementationRef": {
+      "$ref": "#/$defs/ImplementationRef"
+    },
+    "contextContractRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "inputConstraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "minItems": 0,
+      "maxItems": 512
+    },
+    "outputContracts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "minItems": 1,
+      "maxItems": 512
+    },
+    "lossPolicy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "date": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$(?![\\s\\S])"
+    },
+    "mode": {
+      "type": "string",
+      "const": "synthetic-only"
+    },
+    "assessment": {
+      "$ref": "#/$defs/MappingAssessment"
+    }
+  },
+  "$defs": {
+    "MappingLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "ImplementationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "policy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        }
+      }
+    },
+    "MappingAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executionStatus",
+        "blockers",
+        "requiredContextKeys",
+        "coverage"
+      ],
+      "properties": {
+        "executionStatus": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "blocked",
+            "unavailable"
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        },
+        "requiredContextKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+          },
+          "minItems": 0,
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "coverage": {
+          "$ref": "#/$defs/MappingCoverage"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "executionStatus"
+            ],
+            "properties": {
+              "executionStatus": {
+                "const": "ready"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "blockers": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "executionStatus"
+            ],
+            "properties": {
+              "executionStatus": {
+                "const": "blocked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "blockers": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "executionStatus"
+            ],
+            "properties": {
+              "executionStatus": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "blockers": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MappingCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selected",
+        "excluded",
+        "proposed",
+        "uncovered"
+      ],
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "excluded": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "proposed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "uncovered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        }
+      }
+    }
+  }
+}

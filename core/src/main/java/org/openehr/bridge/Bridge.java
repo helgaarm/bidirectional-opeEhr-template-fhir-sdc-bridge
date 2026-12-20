@@ -27,11 +27,44 @@ public final class Bridge {
             case "clinical-sample" -> errors.add(new Diagnostic("CLINICAL_DEFINITION_REQUIRED", ""));
             case "scoped-manifest", "absence-manifest", "absence-context", "absence-execution" ->
                     errors.add(new Diagnostic("NATIVE_ARTIFACT_REQUIRED", ""));
+            case "mapping-package" -> {
+                var docs = indexed(input.path("documents"), "/documents", errors);
+                mappingDigests(input.path("documents"), "/documents", errors);
+                mappingReference(input.path("revisionRef"), docs, "/revisionRef", errors);
+                int i = 0;
+                for (var lock : input.path("evidenceRefs"))
+                    mappingReference(lock, docs, "/evidenceRefs/" + i++, errors);
+            }
+            case "mapping-target" -> mappingDigests(input.path("outputs"), "/outputs", errors);
+            case "mapping-result" -> {
+                if (input.has("plan")) add(errors,
+                        !sha256(s(input, "plan").getBytes(StandardCharsets.UTF_8)).equals(s(input.path("planLock"), "sha256")),
+                        "PLAN_HASH_MISMATCH", "/planLock");
+            }
+            // Standalone transport checks never admit a route. MappingWorkbench resolves
+            // the whole graph and reproduces each plan with its package before execution.
+            case "mapping-revision", "mapping-evidence", "mapping-plan", "mapping-request" -> {}
             case "registry" -> registryChecks(input, errors);
             case "report" -> reportChecks(input, errors);
             default -> throw new IllegalArgumentException("unknown-kind");
         }
         return List.copyOf(errors);
+    }
+
+    private static void mappingDigests(JsonNode documents, String path, List<Diagnostic> errors) {
+        Set<String> outputs = new HashSet<>();
+        int i = 0;
+        for (JsonNode doc : documents) {
+            String location = path + "/" + i++;
+            if (doc.has("outputId")) add(errors, !outputs.add(s(doc, "outputId")), "DUPLICATE_ID", location);
+            add(errors, !sha256(s(doc, "content").getBytes(StandardCharsets.UTF_8)).equals(s(doc, "sha256")),
+                    "PAYLOAD_HASH_MISMATCH", location + "/sha256");
+        }
+    }
+
+    private static void mappingReference(JsonNode lock, Map<String, JsonNode> docs, String path, List<Diagnostic> errors) {
+        var doc = docs.get(s(lock, "id"));
+        add(errors, doc == null || !s(doc, "sha256").equals(s(lock, "sha256")), "DOCUMENT_LOCK_MISMATCH", path);
     }
 
     private static void add(List<Diagnostic> errors, boolean invalid, String code, String path) {
