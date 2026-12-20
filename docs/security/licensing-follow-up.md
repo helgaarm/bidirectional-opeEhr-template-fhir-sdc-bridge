@@ -56,4 +56,4 @@ python3 -m pip --isolated --disable-pip-version-check download --no-cache-dir \
 python3 -IB validation/readiness/rights/wheels/check.py --wheels "$wheels"
 ```
 
-Bjartur coordinates evidence updates. Before any distribution proposal, identify the exact deliverable and jurisdiction. Exclude uncleared packages and data or obtain written, version-specific terms from the rights holders. Prepare a notice and source delivery bundle for that scope, verify the patched image and runtime, and request legal and owner review. No rights holder was contacted. No legal interpretation, licence selection or risk acceptance was made on the owner's behalf.
+Before any distribution proposal, identify the exact deliverable and jurisdiction. Exclude uncleared packages and data or obtain written, version-specific terms from the rights holders. Prepare a notice and source delivery bundle for that scope, verify the patched image and runtime, and request legal and owner review. No rights holder was contacted. No legal interpretation, licence selection or risk acceptance was made on the owner's behalf.

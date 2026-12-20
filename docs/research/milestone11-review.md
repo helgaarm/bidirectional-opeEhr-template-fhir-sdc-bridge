@@ -31,7 +31,7 @@ The [seven exact exports](../../validation/authoring/interview-evidence.json) pa
 
 ## External decisions and handoff
 
-- **Publisher evidence.** Bjartur tracks an authoritative, versioned declaration of the activity Questionnaire canonical URL and comparison algorithm. Keep both SDC errors visible until a supplied revision passes [comparison and independent checks](../mappings/sdc-publication.md#when-a-revision-is-available). The English review copy changes no declaration.
+- **Publisher evidence.** Track an authoritative, versioned declaration of the activity Questionnaire canonical URL and comparison algorithm. Keep both SDC errors visible until a supplied revision passes [comparison and independent checks](../mappings/sdc-publication.md#when-a-revision-is-available). The English review copy changes no declaration.
 - **Clinical review.** Independently confirm the respondent, roles, event assignment, timing and language of each absence state. Verify the intended precision and unit policy before widening any data mapping. Use the [review protocol](../specifications/import-migration-review.md) for any older definition. No automated result supplies this authority.
 - **Operations and rights.** Keep private sources outside Git and allow no clinical record writes. The [readiness assessment](milestone10-readiness.md) still blocks release, distribution and production use. No subsequent milestone or deployment is part of this change.
 

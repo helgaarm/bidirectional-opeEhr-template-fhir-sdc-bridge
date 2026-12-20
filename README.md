@@ -131,6 +131,6 @@ See the [PoC guide](docs/tutorials/proof-of-concept.md) for the public temperatu
 
 Clinical structure and form presentation remain separate. Constraints, units, context, terminology, expressions and provenance must not disappear silently. A source attachment is not semantic equivalence. The deterministic core does not require AI; every AI clinical suggestion requires human approval before entering an approved mapping registry.
 
-The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized synchronization to main and this source prerelease with known issues. Bjartur coordinates routine work. Clinical use, bundled distribution and future releases require separate decisions.
+The local workbench has no production API, general-purpose bidirectional converter or CDR integration. It has no authentication. Never supply real patient data or production credentials. The owner authorized synchronization to main and this source prerelease with known issues. Clinical use, bundled distribution and future releases require separate decisions.
 
 Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](docs/research/licensing-analysis.md). The existing [MIT licence](LICENSE) remains unchanged. Third-party software, clinical models and terminology have separate rights.
