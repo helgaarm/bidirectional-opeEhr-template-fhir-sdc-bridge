@@ -23,6 +23,14 @@ Open **http://127.0.0.1:4173/** using the exact host shown. Use `--port 4174` fo
 
 The server snapshots the built index, bundled assets and only the synthetic examples named in [examples.json](examples.json). It checks the locked classpath through [core.py](../../scripts/core.py) and compiles [Workbench.java](Workbench.java) and the [Helsenorge module](../../profiles/helsenorge/src/) once into a private temporary directory against the prebuilt core. Each command starts a fresh JVM. The base server needs only Python's standard library.
 
+## Integrated mapping sets
+
+Open **Mapping set** to create a versioned template–Questionnaire relationship or load Measurement notes, Medicines or Batch. The [walkthrough](../../docs/tutorials/workbench-mapping.md) covers registration in either direction, existing semantic review, saved packages and exact trial exports. It uses the same Workspace and worker; no extra service or database is needed.
+
+The five `mapping-*` [commands](../../docs/mappings/workbench-operations.md#integrated-mapping-requests) accept only `op` and `source` through the existing endpoint. The source is an exact package, report or versioned request string. The core verifies schemas, document locks, direction, plan and explicit execution context. Only the existing two synthetic instance agreements and grouped batches of those pairs can run. Other registered routes remain inspectable and return explicit capability blockers.
+
+Mapping requests and replies use the existing 6 MiB outer ceiling including string escaping. Individual JSON definitions and records are limited to 256 KiB and contexts to 4 KiB. Package downloads contain definitions and references, never trial answers or context. Multiple native outputs require a verified whole target package and per-output receipts; one failure withholds the entire target.
+
 ## Optional Helsenorge review
 
 The [panel](../../docs/mappings/helsenorge-panel.md) and `op=helsenorge` need no server flag or external package downloads beyond the base build. The worker checks the version-locked local files and runs the [Helsenorge review actions](../../docs/tutorials/milestone9-helsenorge.md). Supply explicit R4 4.0.1. Each Q, QR, Web Template or manifest is limited to 256 KiB. The `authoring` action compares the original `source` and edited `reExport` as exact JSON strings, each limited to 256 KiB even for a searchset Bundle. It returns a report and an empty target. The separate `task` input and complete report each allow 1 MiB. No routing, authentication or submission is available.

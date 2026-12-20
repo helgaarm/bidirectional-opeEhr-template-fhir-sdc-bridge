@@ -1,0 +1,724 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openehr-fhir-bridge:workbench-mapping-revision:1.0.0",
+  "title": "MappingSetRevision",
+  "description": "Exact revision bytes are hashed independently. Drafts may contain unfinished routes. Check model locks, endpoint ancestry, coverage and writer conflicts with the core.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "title",
+    "usage",
+    "requestedDirections",
+    "models",
+    "routes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "usage": {
+      "type": "string",
+      "const": "synthetic-review"
+    },
+    "requestedDirections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "forward",
+          "reverse"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ModelRef"
+      },
+      "minItems": 0,
+      "maxItems": 16
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MappingRoute"
+      },
+      "minItems": 0,
+      "maxItems": 16
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "previousRevisionLock": {
+      "$ref": "#/$defs/MappingLock"
+    }
+  },
+  "$defs": {
+    "MappingLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "ModelRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "kind",
+        "documentRef",
+        "format",
+        "formatVersion",
+        "derivation",
+        "dependencyRefs"
+      ],
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "template",
+            "questionnaire"
+          ]
+        },
+        "documentRef": {
+          "$ref": "#/$defs/MappingLock"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "opt",
+            "wt",
+            "fhir"
+          ]
+        },
+        "formatVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "derivation": {
+          "type": "string",
+          "enum": [
+            "imported-definition",
+            "generated-definition",
+            "instance-observed"
+          ]
+        },
+        "dependencyRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MappingLock"
+          },
+          "minItems": 0,
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "businessVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "rmVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "profileLocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MappingLock"
+          },
+          "minItems": 0,
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "neutralModelRef": {
+          "$ref": "#/$defs/MappingLock"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "questionnaire"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "type": "string",
+                "const": "fhir"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "template"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "opt",
+                  "wt"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MappingRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "direction",
+        "sourceAliases",
+        "targetAliases",
+        "scope",
+        "bindings",
+        "contextRequirements",
+        "assembly"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "forward",
+            "reverse"
+          ]
+        },
+        "sourceAliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "targetAliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/ScopeDeclaration"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BindingUse"
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "contextRequirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MappingContextRequirement"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "assembly": {
+          "$ref": "#/$defs/AssemblySpec"
+        },
+        "pairedRouteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "implementationRef": {
+          "$ref": "#/$defs/ImplementationRef"
+        }
+      }
+    },
+    "ImplementationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "policy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        }
+      }
+    },
+    "EndpointRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modelAlias",
+        "graphKind",
+        "nodeId"
+      ],
+      "properties": {
+        "modelAlias": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "graphKind": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "form"
+          ]
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "linkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scopeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "ScopeDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceEndpointRefs",
+        "targetEndpointRefs",
+        "excludedEndpointRefs"
+      ],
+      "properties": {
+        "sourceEndpointRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EndpointRef"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "targetEndpointRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EndpointRef"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "excludedEndpointRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EndpointRef"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        }
+      }
+    },
+    "BindingUse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceEndpoints",
+        "targetEndpoints",
+        "property",
+        "disposition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "sourceEndpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EndpointRef"
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "targetEndpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EndpointRef"
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "property": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "selected",
+            "excluded"
+          ]
+        },
+        "existingBindingRef": {
+          "$ref": "#/$defs/MappingMemberRef"
+        },
+        "registryRuleRef": {
+          "$ref": "#/$defs/MappingMemberRef"
+        },
+        "implementationRef": {
+          "$ref": "#/$defs/ImplementationRef"
+        },
+        "parametersRef": {
+          "$ref": "#/$defs/MappingLock"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "disposition"
+            ],
+            "properties": {
+              "disposition": {
+                "const": "excluded"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rationale"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "disposition"
+            ],
+            "properties": {
+              "disposition": {
+                "const": "selected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "targetEndpoints": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "disposition"
+            ],
+            "properties": {
+              "disposition": {
+                "const": "proposed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "targetEndpoints": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MappingMemberRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentRef",
+        "id"
+      ],
+      "properties": {
+        "documentRef": {
+          "$ref": "#/$defs/MappingLock"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        }
+      }
+    },
+    "MappingContextRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "type",
+        "scopeId",
+        "sourceKind",
+        "required"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "scopeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sourceKind": {
+          "type": "string",
+          "enum": [
+            "record",
+            "execution-context"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "sourceEndpointRef": {
+          "$ref": "#/$defs/EndpointRef"
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "sourceKind"
+            ],
+            "properties": {
+              "sourceKind": {
+                "const": "record"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sourceEndpointRef"
+            ],
+            "properties": {
+              "parameter": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "sourceKind"
+            ],
+            "properties": {
+              "sourceKind": {
+                "const": "execution-context"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "parameter"
+            ],
+            "properties": {
+              "sourceEndpointRef": false
+            }
+          }
+        }
+      ]
+    },
+    "AssemblySpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "groupKeys",
+        "orderPolicy",
+        "missingPolicy",
+        "conflictPolicy",
+        "outputCardinality"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "one-to-one",
+            "split",
+            "merge",
+            "many-to-many"
+          ]
+        },
+        "groupKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "orderPolicy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "missingPolicy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "conflictPolicy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\\s\\S])"
+        },
+        "outputCardinality": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    }
+  }
+}

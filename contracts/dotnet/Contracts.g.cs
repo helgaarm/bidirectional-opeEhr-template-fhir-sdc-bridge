@@ -1233,3 +1233,561 @@ public sealed record AbsenceExecution
     [JsonPropertyName("encoding")]
     public required string Encoding { get; init; }
 }
+
+public sealed record MappingLock
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("sha256")]
+    public required string Sha256 { get; init; }
+    [JsonPropertyName("version"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Version { get; init; }
+}
+
+public sealed record ArtifactDocument
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("mediaType")]
+    public required string MediaType { get; init; }
+    [JsonPropertyName("content")]
+    public required string Content { get; init; }
+    [JsonPropertyName("sha256")]
+    public required string Sha256 { get; init; }
+}
+
+public sealed record MappingWorkspacePackage
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("editingState")]
+    public required string EditingState { get; init; }
+    [JsonPropertyName("revisionRef")]
+    public required MappingLock RevisionRef { get; init; }
+    [JsonPropertyName("documents")]
+    public required ArtifactDocument[] Documents { get; init; }
+    [JsonPropertyName("evidenceRefs")]
+    public required MappingLock[] EvidenceRefs { get; init; }
+}
+
+public sealed record ModelRef
+{
+    [JsonPropertyName("alias")]
+    public required string Alias { get; init; }
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("documentRef")]
+    public required MappingLock DocumentRef { get; init; }
+    [JsonPropertyName("format")]
+    public required string Format { get; init; }
+    [JsonPropertyName("formatVersion")]
+    public required string FormatVersion { get; init; }
+    [JsonPropertyName("derivation")]
+    public required string Derivation { get; init; }
+    [JsonPropertyName("dependencyRefs")]
+    public required MappingLock[] DependencyRefs { get; init; }
+    [JsonPropertyName("identity"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Identity { get; init; }
+    [JsonPropertyName("businessVersion"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? BusinessVersion { get; init; }
+    [JsonPropertyName("canonical"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Canonical { get; init; }
+    [JsonPropertyName("rmVersion"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RmVersion { get; init; }
+    [JsonPropertyName("profileLocks"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock[]? ProfileLocks { get; init; }
+    [JsonPropertyName("neutralModelRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? NeutralModelRef { get; init; }
+}
+
+public sealed record MappingRoute
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("direction")]
+    public required string Direction { get; init; }
+    [JsonPropertyName("sourceAliases")]
+    public required string[] SourceAliases { get; init; }
+    [JsonPropertyName("targetAliases")]
+    public required string[] TargetAliases { get; init; }
+    [JsonPropertyName("scope")]
+    public required ScopeDeclaration Scope { get; init; }
+    [JsonPropertyName("bindings")]
+    public required BindingUse[] Bindings { get; init; }
+    [JsonPropertyName("contextRequirements")]
+    public required MappingContextRequirement[] ContextRequirements { get; init; }
+    [JsonPropertyName("assembly")]
+    public required AssemblySpec Assembly { get; init; }
+    [JsonPropertyName("pairedRouteId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PairedRouteId { get; init; }
+    [JsonPropertyName("implementationRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImplementationRef? ImplementationRef { get; init; }
+}
+
+public sealed record ImplementationRef
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+    [JsonPropertyName("policy")]
+    public required string Policy { get; init; }
+}
+
+public sealed record EndpointRef
+{
+    [JsonPropertyName("modelAlias")]
+    public required string ModelAlias { get; init; }
+    [JsonPropertyName("graphKind")]
+    public required string GraphKind { get; init; }
+    [JsonPropertyName("nodeId")]
+    public required string NodeId { get; init; }
+    [JsonPropertyName("sourceLocator"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SourceLocator { get; init; }
+    [JsonPropertyName("linkId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LinkId { get; init; }
+    [JsonPropertyName("scopeId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ScopeId { get; init; }
+}
+
+public sealed record ScopeDeclaration
+{
+    [JsonPropertyName("sourceEndpointRefs")]
+    public required EndpointRef[] SourceEndpointRefs { get; init; }
+    [JsonPropertyName("targetEndpointRefs")]
+    public required EndpointRef[] TargetEndpointRefs { get; init; }
+    [JsonPropertyName("excludedEndpointRefs")]
+    public required EndpointRef[] ExcludedEndpointRefs { get; init; }
+}
+
+public sealed record BindingUse
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("sourceEndpoints")]
+    public required EndpointRef[] SourceEndpoints { get; init; }
+    [JsonPropertyName("targetEndpoints")]
+    public required EndpointRef[] TargetEndpoints { get; init; }
+    [JsonPropertyName("property")]
+    public required string Property { get; init; }
+    [JsonPropertyName("disposition")]
+    public required string Disposition { get; init; }
+    [JsonPropertyName("existingBindingRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingMemberRef? ExistingBindingRef { get; init; }
+    [JsonPropertyName("registryRuleRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingMemberRef? RegistryRuleRef { get; init; }
+    [JsonPropertyName("implementationRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImplementationRef? ImplementationRef { get; init; }
+    [JsonPropertyName("parametersRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? ParametersRef { get; init; }
+    [JsonPropertyName("rationale"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Rationale { get; init; }
+}
+
+public sealed record MappingMemberRef
+{
+    [JsonPropertyName("documentRef")]
+    public required MappingLock DocumentRef { get; init; }
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+}
+
+public sealed record MappingContextRequirement
+{
+    [JsonPropertyName("key")]
+    public required string Key { get; init; }
+    [JsonPropertyName("type")]
+    public required string Type { get; init; }
+    [JsonPropertyName("scopeId")]
+    public required string ScopeId { get; init; }
+    [JsonPropertyName("sourceKind")]
+    public required string SourceKind { get; init; }
+    [JsonPropertyName("required")]
+    public required bool Required { get; init; }
+    [JsonPropertyName("sourceEndpointRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EndpointRef? SourceEndpointRef { get; init; }
+    [JsonPropertyName("parameter"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Parameter { get; init; }
+}
+
+public sealed record AssemblySpec
+{
+    [JsonPropertyName("mode")]
+    public required string Mode { get; init; }
+    [JsonPropertyName("groupKeys")]
+    public required string[] GroupKeys { get; init; }
+    [JsonPropertyName("orderPolicy")]
+    public required string OrderPolicy { get; init; }
+    [JsonPropertyName("missingPolicy")]
+    public required string MissingPolicy { get; init; }
+    [JsonPropertyName("conflictPolicy")]
+    public required string ConflictPolicy { get; init; }
+    [JsonPropertyName("outputCardinality")]
+    public required string OutputCardinality { get; init; }
+}
+
+public sealed record MappingSetRevision
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+    [JsonPropertyName("usage")]
+    public required string Usage { get; init; }
+    [JsonPropertyName("requestedDirections")]
+    public required string[] RequestedDirections { get; init; }
+    [JsonPropertyName("models")]
+    public required ModelRef[] Models { get; init; }
+    [JsonPropertyName("routes")]
+    public required MappingRoute[] Routes { get; init; }
+    [JsonPropertyName("description"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Description { get; init; }
+    [JsonPropertyName("previousRevisionLock"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? PreviousRevisionLock { get; init; }
+}
+
+public sealed record MappingEvidenceCheck
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+}
+
+public sealed record MappingEvidence
+{
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("subjectLock")]
+    public required MappingLock SubjectLock { get; init; }
+    [JsonPropertyName("routeId")]
+    public required string RouteId { get; init; }
+    [JsonPropertyName("direction")]
+    public required string Direction { get; init; }
+    [JsonPropertyName("id"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Id { get; init; }
+    [JsonPropertyName("scope"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Scope { get; init; }
+    [JsonPropertyName("decisionDocumentRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? DecisionDocumentRef { get; init; }
+    [JsonPropertyName("receiptRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? ReceiptRef { get; init; }
+    [JsonPropertyName("reason"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Reason { get; init; }
+    [JsonPropertyName("evidenceRef"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? EvidenceRef { get; init; }
+    [JsonPropertyName("planLock"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? PlanLock { get; init; }
+    [JsonPropertyName("caseIds"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? CaseIds { get; init; }
+    [JsonPropertyName("checks"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingEvidenceCheck[]? Checks { get; init; }
+    [JsonPropertyName("fixtureLocks"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock[]? FixtureLocks { get; init; }
+    [JsonPropertyName("contextLocks"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock[]? ContextLocks { get; init; }
+}
+
+public sealed record MappingInput
+{
+    [JsonPropertyName("inputId")]
+    public required string InputId { get; init; }
+    [JsonPropertyName("eventId")]
+    public required string EventId { get; init; }
+    [JsonPropertyName("alias")]
+    public required string Alias { get; init; }
+    [JsonPropertyName("input")]
+    public required string Input { get; init; }
+    [JsonPropertyName("context")]
+    public required string Context { get; init; }
+    [JsonPropertyName("returnContext"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReturnContext { get; init; }
+}
+
+public sealed record MappingRequest
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("workspace")]
+    public required string Workspace { get; init; }
+    [JsonPropertyName("routeId")]
+    public required string RouteId { get; init; }
+    [JsonPropertyName("direction")]
+    public required string Direction { get; init; }
+    [JsonPropertyName("date")]
+    public required string Date { get; init; }
+    [JsonPropertyName("mode")]
+    public required string Mode { get; init; }
+    [JsonPropertyName("plan"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Plan { get; init; }
+    [JsonPropertyName("input"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Input { get; init; }
+    [JsonPropertyName("context"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Context { get; init; }
+    [JsonPropertyName("returnPlan"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReturnPlan { get; init; }
+    [JsonPropertyName("returnContext"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReturnContext { get; init; }
+    [JsonPropertyName("inputs"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingInput[]? Inputs { get; init; }
+}
+
+public sealed record MappingAssessment
+{
+    [JsonPropertyName("executionStatus")]
+    public required string ExecutionStatus { get; init; }
+    [JsonPropertyName("blockers")]
+    public required string[] Blockers { get; init; }
+    [JsonPropertyName("requiredContextKeys")]
+    public required string[] RequiredContextKeys { get; init; }
+    [JsonPropertyName("coverage")]
+    public required MappingCoverage Coverage { get; init; }
+}
+
+public sealed record MappingCoverage
+{
+    [JsonPropertyName("selected")]
+    public required int Selected { get; init; }
+    [JsonPropertyName("excluded")]
+    public required int Excluded { get; init; }
+    [JsonPropertyName("proposed")]
+    public required int Proposed { get; init; }
+    [JsonPropertyName("uncovered")]
+    public required int Uncovered { get; init; }
+}
+
+public sealed record MappingPlan
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("mappingRevisionLock")]
+    public required MappingLock MappingRevisionLock { get; init; }
+    [JsonPropertyName("routeId")]
+    public required string RouteId { get; init; }
+    [JsonPropertyName("direction")]
+    public required string Direction { get; init; }
+    [JsonPropertyName("modelLocks")]
+    public required MappingLock[] ModelLocks { get; init; }
+    [JsonPropertyName("ruleLocks")]
+    public required MappingLock[] RuleLocks { get; init; }
+    [JsonPropertyName("implementationRef")]
+    public required ImplementationRef ImplementationRef { get; init; }
+    [JsonPropertyName("contextContractRef")]
+    public required string ContextContractRef { get; init; }
+    [JsonPropertyName("inputConstraints")]
+    public required string[] InputConstraints { get; init; }
+    [JsonPropertyName("outputContracts")]
+    public required string[] OutputContracts { get; init; }
+    [JsonPropertyName("lossPolicy")]
+    public required string LossPolicy { get; init; }
+    [JsonPropertyName("date")]
+    public required string Date { get; init; }
+    [JsonPropertyName("mode")]
+    public required string Mode { get; init; }
+    [JsonPropertyName("assessment")]
+    public required MappingAssessment Assessment { get; init; }
+}
+
+public sealed record MappingTarget
+{
+    [JsonPropertyName("outputId")]
+    public required string OutputId { get; init; }
+    [JsonPropertyName("alias")]
+    public required string Alias { get; init; }
+    [JsonPropertyName("format")]
+    public required string Format { get; init; }
+    [JsonPropertyName("content")]
+    public required string Content { get; init; }
+    [JsonPropertyName("sha256")]
+    public required string Sha256 { get; init; }
+}
+
+public sealed record MappingTargetPackage
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("kind")]
+    public required string Kind { get; init; }
+    [JsonPropertyName("outputs")]
+    public required MappingTarget[] Outputs { get; init; }
+}
+
+public sealed record MappingResultReport
+{
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+    [JsonPropertyName("blockers")]
+    public required string[] Blockers { get; init; }
+    [JsonPropertyName("clinicalApproval")]
+    public required bool ClinicalApproval { get; init; }
+    [JsonPropertyName("operationOutcome"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingNotice? OperationOutcome { get; init; }
+}
+
+public sealed record MappingModelSummary
+{
+    [JsonPropertyName("alias")]
+    public required string Alias { get; init; }
+    [JsonPropertyName("state")]
+    public required string State { get; init; }
+    [JsonPropertyName("identity"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Identity { get; init; }
+    [JsonPropertyName("nodes")]
+    public required MappingNode[] Nodes { get; init; }
+    [JsonPropertyName("derivation"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Derivation { get; init; }
+}
+
+public sealed record MappingNode
+{
+    [JsonPropertyName("nodeId")]
+    public required string NodeId { get; init; }
+    [JsonPropertyName("graphKind")]
+    public required string GraphKind { get; init; }
+    [JsonPropertyName("label")]
+    public required string Label { get; init; }
+    [JsonPropertyName("type")]
+    public required string Type { get; init; }
+    [JsonPropertyName("required"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Required { get; init; }
+    [JsonPropertyName("repeats"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Repeats { get; init; }
+    [JsonPropertyName("sourceLocator"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SourceLocator { get; init; }
+    [JsonPropertyName("linkId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LinkId { get; init; }
+    [JsonPropertyName("unit"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Unit { get; init; }
+    [JsonPropertyName("parentId"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ParentId { get; init; }
+}
+
+public sealed record MappingRouteSummary
+{
+    [JsonPropertyName("routeId")]
+    public required string RouteId { get; init; }
+    [JsonPropertyName("direction")]
+    public required string Direction { get; init; }
+    [JsonPropertyName("assessment")]
+    public required MappingAssessment Assessment { get; init; }
+}
+
+public sealed record MappingOutputLock
+{
+    [JsonPropertyName("outputId")]
+    public required string OutputId { get; init; }
+    [JsonPropertyName("alias")]
+    public required string Alias { get; init; }
+    [JsonPropertyName("format")]
+    public required string Format { get; init; }
+    [JsonPropertyName("sha256")]
+    public required string Sha256 { get; init; }
+    [JsonPropertyName("eventId")]
+    public required string EventId { get; init; }
+    [JsonPropertyName("inputId")]
+    public required string InputId { get; init; }
+}
+
+public sealed record RunReceipt
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+    [JsonPropertyName("planLock")]
+    public required MappingLock PlanLock { get; init; }
+    [JsonPropertyName("direction")]
+    public required string Direction { get; init; }
+    [JsonPropertyName("inputLocks")]
+    public required MappingLock[] InputLocks { get; init; }
+    [JsonPropertyName("contextLock")]
+    public required MappingLock ContextLock { get; init; }
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+    [JsonPropertyName("outputs")]
+    public required MappingOutputLock[] Outputs { get; init; }
+    [JsonPropertyName("trace")]
+    public required string[] Trace { get; init; }
+    [JsonPropertyName("report")]
+    public required string Report { get; init; }
+}
+
+public sealed record MappingComparison
+{
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+    [JsonPropertyName("scope")]
+    public required string Scope { get; init; }
+    [JsonPropertyName("checks")]
+    public required string[] Checks { get; init; }
+}
+
+public sealed record MappingNotice
+{
+    [JsonPropertyName("resourceType")]
+    public required string ResourceType { get; init; }
+    [JsonPropertyName("issue")]
+    public required MappingNoticeIssue[] Issue { get; init; }
+}
+
+public sealed record MappingNoticeIssue
+{
+    [JsonPropertyName("severity")]
+    public required string Severity { get; init; }
+    [JsonPropertyName("code")]
+    public required string Code { get; init; }
+    [JsonPropertyName("details")]
+    public required MappingNoticeDetails Details { get; init; }
+}
+
+public sealed record MappingNoticeDetails
+{
+    [JsonPropertyName("coding")]
+    public required MappingNoticeCoding[] Coding { get; init; }
+    [JsonPropertyName("text")]
+    public required string Text { get; init; }
+}
+
+public sealed record MappingNoticeCoding
+{
+    [JsonPropertyName("system")]
+    public required string System { get; init; }
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+    [JsonPropertyName("code")]
+    public required string Code { get; init; }
+}
+
+public sealed record MappingResult
+{
+    [JsonPropertyName("schemaVersion")]
+    public required string SchemaVersion { get; init; }
+    [JsonPropertyName("operation")]
+    public required string Operation { get; init; }
+    [JsonPropertyName("report")]
+    public required MappingResultReport Report { get; init; }
+    [JsonPropertyName("mappingRevisionLock"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? MappingRevisionLock { get; init; }
+    [JsonPropertyName("models"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingModelSummary[]? Models { get; init; }
+    [JsonPropertyName("routes"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingRouteSummary[]? Routes { get; init; }
+    [JsonPropertyName("plan"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Plan { get; init; }
+    [JsonPropertyName("planLock"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingLock? PlanLock { get; init; }
+    [JsonPropertyName("targetKind"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? TargetKind { get; init; }
+    [JsonPropertyName("targetSha256"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? TargetSha256 { get; init; }
+    [JsonPropertyName("outputs"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingOutputLock[]? Outputs { get; init; }
+    [JsonPropertyName("receipts"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public RunReceipt[]? Receipts { get; init; }
+    [JsonPropertyName("comparison"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MappingComparison? Comparison { get; init; }
+}

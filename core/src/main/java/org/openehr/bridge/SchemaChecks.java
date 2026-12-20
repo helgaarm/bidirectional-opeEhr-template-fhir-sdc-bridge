@@ -28,7 +28,14 @@ public final class SchemaChecks {
             Map.entry("semantic-discovery", "semantic-discovery"), Map.entry("authoring", "authoring-model"),
             Map.entry("clinical-sample", "clinical-sample"), Map.entry("scoped-manifest", "scoped-manifest"),
             Map.entry("absence-manifest", "absence-manifest"), Map.entry("absence-context", "absence-context"),
-            Map.entry("absence-execution", "absence-execution"));
+            Map.entry("absence-execution", "absence-execution"),
+            Map.entry("mapping-package", "workbench-mapping-package"),
+            Map.entry("mapping-revision", "workbench-mapping-revision"),
+            Map.entry("mapping-evidence", "workbench-mapping-evidence"),
+            Map.entry("mapping-plan", "workbench-mapping-plan"),
+            Map.entry("mapping-request", "workbench-mapping-request"),
+            Map.entry("mapping-result", "workbench-mapping-result"),
+            Map.entry("mapping-target", "workbench-mapping-target"));
     private static final ObjectMapper READER = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
             .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(64).build())
@@ -72,7 +79,7 @@ public final class SchemaChecks {
                 case "authoring-model" -> "0.2.0";
                 case "clinical-model", "clinical-sample" -> ClinicalRules.VERSION;
                 case "scoped-manifest", "absence-manifest", "absence-context", "absence-execution" -> "1.0.0";
-                default -> "0.1.0";
+                default -> name.startsWith("workbench-mapping-") ? "1.0.0" : "0.1.0";
             };
             String id = "urn:openehr-fhir-bridge:" + name + ":" + version;
             if (!id.equals(document.path("$id").textValue())

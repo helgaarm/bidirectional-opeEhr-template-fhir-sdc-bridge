@@ -5,8 +5,8 @@ import {
 } from "lucide-react"
 import { download, example, readFile, run } from "./api"
 import { advanced, detect, diagnostic, formats, releases, samples, today,
-  type Document, type Format, type Release, type Settings, type Workspace } from "./workspace"
-import { assets, display } from "./files"
+  type Document, type Format, type Release, type Settings, type Conversion } from "./workspace"
+import { assets, display, type Asset } from "./files"
 
 export function CopyButton({ text, name }: { text: string; name: string }) {
   const [state, set] = useState("")
@@ -20,15 +20,18 @@ export function CopyButton({ text, name }: { text: string; name: string }) {
   </button>
 }
 
-export function Library({ formats: enabled, open, busy, importFile }: {
-  formats: boolean; open: (key: string) => void; busy: boolean; importFile: () => void
+export function Library({ formats: enabled, open, busy, importFile, useMapping }: {
+  formats: boolean; open: (key: string) => void; busy: boolean; importFile: () => void; useMapping: () => void
 }) {
   const [filter, set] = useState("")
   const matches = samples.filter(s => [s.title, s.note, formats[s.format],
     s.format === "fhir" ? "FHIR" : "openEHR"].join(" ").toLowerCase().includes(filter.trim().toLowerCase()))
   return <div className="library">
     <div className="bar"><h1>Model library</h1>
-      <button className="btn primary" disabled={busy} onClick={importFile}><Upload />Import model</button>
+      <div className="buttons">
+        <button className="btn" disabled={busy} onClick={useMapping}>Use in mapping</button>
+        <button className="btn primary" disabled={busy} onClick={importFile}><Upload />Import model</button>
+      </div>
     </div>
     <p>Local repository of synthetic examples. Opening a model replaces the workspace and its unsaved edits.</p>
     <label className="search"><Search size={16} /><input type="search" aria-label="Search library"
@@ -57,8 +60,9 @@ function versionHint(source: string): Release | undefined {
   } catch { return }
 }
 
-export function ModelDialog({ initial, formatsEnabled, submit, failure, busy }: {
-  initial?: Workspace; formatsEnabled: boolean; busy: boolean; failure: ReactNode; submit: (doc: Document) => void
+export function ModelDialog({ initial, formatsEnabled, submit, failure, busy, mapping }: {
+  initial?: Conversion; formatsEnabled: boolean; busy: boolean; failure: ReactNode; submit: (doc: Document) => void
+  mapping?: boolean
 }) {
   const [settings, set] = useState<Settings>({
     format: initial?.format || "wt", mode: initial?.mode || "extended", release: initial?.release || "4.0.1",
@@ -110,7 +114,7 @@ export function ModelDialog({ initial, formatsEnabled, submit, failure, busy }: 
     } catch (e) { warn(diagnostic(e)) }
     finally { wait(false) }
   }
-  const refused = !source || locked || needsRelease || (native && !formatsEnabled)
+  const refused = !source || locked || needsRelease || (native && (mapping ? format !== "opt14" : !formatsEnabled))
   return <form className="settings" onSubmit={e => {
     e.preventDefault()
     if (source && !refused) submit({ ...settings, source, key: initial?.key,
@@ -136,11 +140,13 @@ export function ModelDialog({ initial, formatsEnabled, submit, failure, busy }: 
         </select>
       </label>
     </div>
-    <p className="destination"><ArrowRight size={16} /> {format === "fhir" ? "Draft OPT XML v1 · Generic storage" : "FHIR Questionnaire · Structural projection"}</p>
-    {native && !formatsEnabled && <p className="error">Native readers are disabled. Start the prepared server with --formats.</p>}
+    {mapping ? <p>Inspect an existing Web Template, supported OPT XML or Questionnaire without generating a new counterpart.
+      {native && format !== "opt14" && " This native format requires the separate Import model reader."}</p>
+      : <p className="destination"><ArrowRight size={16} /> {format === "fhir" ? "Draft OPT XML v1 · Generic storage" : "FHIR Questionnaire · Structural projection"}</p>}
+    {native && !formatsEnabled && !mapping && <p className="error">Native readers are disabled. Start the prepared server with --formats.</p>}
     {format === "oet" && <label>ADL 1.4 dependency {dependency && "(attached)"}
       <input type="file" disabled={locked} onChange={e => load(e.target.files?.[0], true)} /></label>}
-    <div className="pair">
+    {!mapping && <><div className="pair">
       <label>Conversion mode<select disabled={locked} value={mode}
         onChange={e => change({ mode: e.target.value as Settings["mode"] })}>
         <option value="extended">Extended</option><option value="strict">Strict</option>
@@ -153,19 +159,26 @@ export function ModelDialog({ initial, formatsEnabled, submit, failure, busy }: 
     {native && <label>Target language (existing translation)
       <input value={language} disabled={locked} pattern="[A-Za-z0-9\-]{0,64}" placeholder="Source language"
         onChange={e => change({ language: e.target.value })} /></label>}
-    <p>Use synthetic inputs only. Conversion replaces this model’s answers and review session. Save drafts first.</p>
+    <p>Use synthetic inputs only. Conversion replaces this model’s answers and review session. Save drafts first.</p></>}
     {issue && <div className="error" role="alert">{issue}</div>}
     {check && <div className="success" role="status">{check}</div>}
     {failure}
     <div className="buttons">
       {!native && <button type="button" className="btn" onClick={validate} disabled={refused}><ShieldCheck />Check input</button>}
       <button className="btn primary" disabled={refused}>{locked && <LoaderCircle className="spin" />}
-        {busy ? "Converting…" : "Convert"}</button>
+        {mapping ? "Add to mapping" : busy ? "Converting…" : "Convert"}</button>
     </div>
   </form>
 }
 
-export function Files({ w, response, enabled }: { w: Workspace; response: string | null; enabled: boolean }) {
+export function Downloads({ files }: { files: Asset[] }) {
+  return files.map(file => <button key={file.filename} onClick={() => download(file.filename, file.raw)}>
+    {file.filename.endsWith(".json") ? <FileJson /> : <FileCode2 />}
+    <span>{file.title}<small>{file.filename}</small></span><Download size={16} />
+  </button>)
+}
+
+export function Files({ w, response, enabled }: { w: Conversion; response: string | null; enabled: boolean }) {
   const [busy, wait] = useState("")
   const [error, warn] = useState("")
   const [draft, setDraft] = useState("")
@@ -186,10 +199,7 @@ export function Files({ w, response, enabled }: { w: Workspace; response: string
     <p>{w.target ? "Draft output for review only. Keep the complete result with the original source."
       : "Conversion blocked. No converted target is available."}</p>
     {response && <p>The preview response is an in-progress synthetic draft for FHIR {w.release}. It may omit required answers.</p>}
-    {assets(w, response).map(file => <button key={file.filename} onClick={() => download(file.filename, file.raw)}>
-      {file.filename.endsWith(".json") ? <FileJson /> : <FileCode2 />}
-      <span>{file.title}<small>{file.filename}</small></span><Download size={16} />
-    </button>)}
+    <Downloads files={assets(w, response)} />
     {w.key === "measures" && w.release === "4.0.1" && <button disabled={!!busy} onClick={() => create("example")}>
       <FileJson /><span>Synthetic example response<small>Completed R4 fixture with its own subject, date and answers</small></span><Download size={16} />
     </button>}
@@ -205,12 +215,18 @@ export function Files({ w, response, enabled }: { w: Workspace; response: string
   </div>
 }
 
-export function SourceView({ w }: { w: Workspace }) {
+export function SourceView({ w }: { w: Conversion }) {
   const files = useMemo(() => assets(w), [w])
-  const [current, set] = useState(w.target ? 1 : 2)
-  return <div className="sources">{[files[0], files[current]].map((file, i) => <article key={i}>
+  return <CompareFiles files={files} initial={w.target ? 1 : 2} />
+}
+
+export function CompareFiles({ files, initial = 1 }: { files: Asset[]; initial?: number }) {
+  const [current, set] = useState(initial)
+  if (files.length < 2) return <p>Add two models to compare source documents.</p>
+  const index = files[current] ? current : 1
+  return <div className="sources">{[files[0], files[index]].map((file, i) => <article key={i}>
     <div className="bar">
-      {i ? <select aria-label="Compare with source" value={current} onChange={e => set(+e.target.value)}>
+      {i ? <select aria-label="Compare with source" value={index} onChange={e => set(+e.target.value)}>
         {files.slice(1).map((v, n) => <option key={v.filename} value={n+1}>{v.title}</option>)}
       </select> : <strong>{file.title}</strong>}
       <CopyButton text={file.raw} name={file.title} />
@@ -221,7 +237,7 @@ export function SourceView({ w }: { w: Workspace }) {
   </article>)}</div>
 }
 
-export function Report({ w, configure }: { w: Workspace; configure: () => void }) {
+export function Report({ w, configure }: { w: Conversion; configure?: () => void }) {
   const [filter, set] = useState("")
   const { coverage, status, losses, mappingPolicy } = w.report
   const names = new Map(w.rows.map(row => [row.id, row.label]))
@@ -229,7 +245,7 @@ export function Report({ w, configure }: { w: Workspace; configure: () => void }
     .join(" ").toLowerCase().includes(filter.trim().toLowerCase()))
   return <section className="report">
     <div className="bar"><h2>{status === "blocked" ? "Conversion blocked" : "Draft for review"}</h2>
-      <button className="btn" onClick={configure}>Configure</button>
+      {configure && <button className="btn" onClick={configure}>Configure</button>}
       <button className="btn primary" onClick={() => download("report.md", w.explanation)}><Download />Readable report</button>
     </div>
     <p>{w.date} · {w.report.engineVersion} · {w.mode} · {mappingPolicy.id} v{mappingPolicy.version}</p>
@@ -267,6 +283,9 @@ export function Help({ formats }: { formats: boolean }) {
     <p>Try synthetic answers in Form preview. The Packet request example runs the local SDC expression subset.
       Use Round trip to compare a fresh return conversion. Independent standards validation runs separately.</p>
     <h3>Review and save</h3>
+    <p>Mapping set registers routes between existing definitions. Use Measurement notes to check a plan
+      and try both directions with test inputs in Report. Export the mapping package to resume later.
+      Only verified target files are offered separately. Answers are never saved in the mapping package.</p>
     <p>Semantic review accepts local R4 definitions and a locked catalog with an optional ConceptMap.
       Save downloads before reloading or switching models. No browser storage is used.</p>
     <button className="btn" onClick={() => download("third-party-notices.txt", __WORKBENCH_NOTICES__)}>

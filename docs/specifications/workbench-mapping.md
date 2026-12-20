@@ -1,6 +1,6 @@
 # Spesifikasjon: integrert mapping i openEHR–FHIR SDC Bridge
 
-Versjon: 0.2. Status: intern prosjektspesifikasjon, foreslått implementering. Funksjonen inngår i openEHR–FHIR SDC Bridge og den eksisterende workbenchen. Beskrivelsen av dagens kode er kontrollert mot revisjon `111e56617ba7751f8e47a45e054d32699da1f643`. Se [ADR 0035](../adr/0035-integrated-workbench-mapping.md), [prosjektstatus](../../PROJECT_STATUS.md) og [roadmap](../architecture/roadmap.md) for plassering og implementeringsstatus. Nye krav i dette dokumentet beskriver planlagt funksjonalitet.
+Versjon: 0.3. Status: prosjektspesifikasjon med implementering i PR #19. Funksjonen inngår i openEHR–FHIR SDC Bridge og den eksisterende workbenchen. Gjenbrukskartleggingen nedenfor tok utgangspunkt i revisjon `111e56617ba7751f8e47a45e054d32699da1f643`. Se [brukerflyt](../tutorials/workbench-mapping.md), [implementasjonskontroller](../research/workbench-mapping-validation.md), [ADR 0035](../adr/0035-integrated-workbench-mapping.md), [prosjektstatus](../../PROJECT_STATUS.md) og [roadmap](../architecture/roadmap.md) for levert omfang. Registrering, inspeksjon, pakker, planer og prøvekjøring er integrert. Kjøring gjenbruker de to eksisterende syntetiske avtalene og atomiske batcher av disse; generelle split/merge-adaptere og vilkårlige instansmappinger er fortsatt utilgjengelige.
 
 **1. Formål og avgrensning**
 
@@ -77,7 +77,7 @@ Et lokalt artefakt-ID må ikke brukes som oppdiktet publisistkanonisk URL. For e
 
 **5. Logisk datamodell**
 
-De to sentrale kontraktene for registrering og planlegging er `MappingWorkspacePackage` for serialisering og gjenåpning av workbenchens mappingtilstand, og `MappingPlan` for én retningsbestemt kjøreplan i Java-kjernen. De refererer de eksisterende modellene og reglene. Seksjon 10 beskriver i tillegg en eksportkontrakt for flere mål. Ingen av disse er en FHIR-ressurs eller et nytt uttrykksspråk. Nye schemanavn er forslag, ikke eksisterende filer.
+De to sentrale kontraktene for registrering og planlegging er `MappingWorkspacePackage` for serialisering og gjenåpning av workbenchens mappingtilstand, og `MappingPlan` for én retningsbestemt kjøreplan i Java-kjernen. De refererer de eksisterende modellene og reglene. Seksjon 10 beskriver i tillegg en eksportkontrakt for flere mål. Ingen av disse er en FHIR-ressurs eller et nytt uttrykksspråk. Kontraktene finnes som `workbench-mapping-*.schema.json` i prosjektets `schemas/` og som genererte typer i `contracts/`.
 
 ```mermaid
 classDiagram
@@ -191,11 +191,12 @@ Hele ruten valideres før mål tilbys for eksport. Hvis én nødvendig utgang fe
 
 **10. Kjøremotor og interne operasjoner**
 
-Behold `POST /api/v1/run`, dagens kø og `Reply { result, target, explanation }`. Følgende operasjoner foreslås som nye; de finnes ikke i dagens worker:
+Implementeringen beholder `POST /api/v1/run`, dagens kø og `Reply { result, target, explanation }`. Følgende operasjoner er lagt til i den eksisterende workeren:
 
 | Operasjon | Input i `source` | Resultat |
 |---|---|---|
 | `mapping-inspect` | Mappingpakke som eksakt JSON-streng | Struktur-, referanse- og modellkontroll; tilgjengelige ruter og kapabiliteter. Tomt `target`. |
+| `mapping-observe` | Syntetisk COMPOSITION som eksakt JSON-streng | Midlertidig, verdifri forekomststruktur med `instance-observed` og uløst modell. Tomt `target`; ingen automatisk generering fra instansverdier. |
 | `mapping-plan` | Pakke og valgt rute i et versjonert request-dokument | Reproduserbar MappingPlan eller blokkert kontrollresultat uten plan. Ingen native mål. |
 | `mapping-run` | Pakke, plan, valgt rute, eksakte syntetiske instanser og kontekst i request-dokument | RunReceipt med utgangslåser i result. Verifiserte målbyte leveres i target. |
 | `mapping-roundtrip` | Pakke, to planlåser, eksakte testinnganger og kontekst for begge retninger | Separate kjøringskvitteringer og sammenligning av oppgitt scope. |
@@ -289,10 +290,10 @@ Alle fire kombinasjoner av kjent/ukjent kilde og kjent/nytt mål skal være synl
 
 Nye schemas bruker Draft 2020-12, lokale `$defs` og lukkede objekter som de øvrige prosjektkontraktene. Dokumenttypene registreres i `scripts/check-schemas.py`, `scripts/generate-contracts.py`, `SchemaChecks.java` og `Bridge.validate`; Java-, TypeScript- og .NET-kontrakter genereres i eksisterende `contracts/`. Eventuell støtte som generatoren trenger, legges i samme generator. Nye adaptere får versjonerte policyer og positive/negative eksempler. Ikke fjern DataPlan-låser eller endre legacy-schemaenes begrensninger for å få en generell mapping til å passere.
 
-Ved implementering brukes `python3 scripts/generate-contracts.py --check`, `python3 scripts/check-schemas.py -v`, `python3 scripts/core.py test`, kontrakttestene for de tre språkene, worker-testene gjennom `web/server/test_server.py`, web-bygget og de eksisterende nettlesertestene. Review-, round-trip- og nye mappingtilfeller inngår i prosjektets eksisterende workbench-workflow i `.github/workflows/workbench.yml`. Endringer i konverteringsveier følger også warning-testene og relevante native validatorprosedyrer i AGENTS.md. Dette dokumentet er en spesifikasjon; det rapporterer ikke nye implementeringstester som bestått.
+Implementeringen bruker `python3 scripts/generate-contracts.py --check`, `python3 scripts/check-schemas.py -v`, `python3 scripts/core.py test`, kontrakttestene for de tre språkene, worker-testene gjennom `web/server/test_server.py`, web-bygget og de eksisterende nettlesertestene. Review-, round-trip- og nye mappingtilfeller inngår i prosjektets eksisterende workbench-workflow i `.github/workflows/workbench.yml`. Endringer i konverteringsveier følger også warning-testene og relevante native validatorprosedyrer i AGENTS.md. Utførte kontroller og avgrensninger dokumenteres i [implementasjonskontrollene](../research/workbench-mapping-validation.md).
 
 **15. Prosjekttilhørighet og leveranse**
 
-Denne spesifikasjonen inngår i prosjektets `docs/specifications/workbench-mapping.md`. [ADR 0035](../adr/0035-integrated-workbench-mapping.md) beskriver den foreslåtte videreføringen av [ADR 0012](../adr/0012-local-workbench.md). Arbeidet spores som WBMAP-1 til WBMAP-4 i [roadmapen](../architecture/roadmap.md), og [PROJECT_STATUS](../../PROJECT_STATUS.md) skiller spesifikasjonen fra implementert funksjonalitet. Funksjonen følger samme repository, byggeprosess, versjonering, testkrav og leveranseløp som resten av Bridge.
+Denne spesifikasjonen inngår i prosjektets `docs/specifications/workbench-mapping.md`. [ADR 0035](../adr/0035-integrated-workbench-mapping.md) beskriver videreføringen av [ADR 0012](../adr/0012-local-workbench.md). Arbeidet spores som WBMAP-1 til WBMAP-4 i [roadmapen](../architecture/roadmap.md), og [PROJECT_STATUS](../../PROJECT_STATUS.md) skiller implementert funksjonalitet fra fortsatt utilgjengelige adaptere. Funksjonen følger samme repository, byggeprosess, versjonering, testkrav og leveranseløp som resten av Bridge.
 
-Første implementering bør bruke den eksisterende syntetiske Measurement notes-avtalen som ende-til-ende-prøve: registrer enveis, registrer begge retninger, gjenåpne pakken, prøvekjør og vis separat returtest. Dette gir en konkret integrasjonstest av gjenbruken før nye kliniske modeller eller N:M-adaptere introduseres.
+Implementeringen bruker de eksisterende syntetiske Measurement notes- og Medicines-avtalene som ende-til-ende-prøver: registrer enveis, registrer begge retninger, gjenåpne pakken, prøvekjør og vis separat returtest. En eksplisitt batch av disse parene kontrollerer flere innganger og mål. Nye kliniske modeller og generelle split/merge-adaptere krever fortsatt egne implementasjoner og kontroller.

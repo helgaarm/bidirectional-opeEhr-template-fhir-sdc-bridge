@@ -69,7 +69,7 @@ def workbench(report, bom, readers):
     require(len(rows) == len({r["bom-ref"] for r in rows}) and all(r["scope"] == "required" for r in rows))
     require({c["purl"]: c["hashes"] for c in rows if "purl" in c} == wanted)
     files = Counter(c["bom-ref"].split(":", 1)[0] for c in rows if c["type"] == "file")
-    require(files == ({"example": 37, "reader-xsd": 6} if readers else {"example": 37}))
+    require(files == ({"example": 46, "reader-xsd": 6} if readers else {"example": 46}))
     require(len(rows) == len(wanted) + sum(files.values()))
     return {"packages": len(wanted), "examples": files["example"], "externalSchemas": files["reader-xsd"],
             "coverage": "incomplete"}

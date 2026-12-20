@@ -23,11 +23,20 @@ public final class Workbench {
     private static final int DEFINITION = 256 * 1024;
     private static final String INVALID = "WORKBENCH_INVALID_REQUEST";
     // Only the outer command needs long strings. Do not relax the core document reader.
-    private static final ObjectMapper COMMAND = new ObjectMapper(JsonFactory.builder()
+    private static final ObjectMapper COMMAND = commandMapper(JsonIO.MAX_BYTES);
+    private static final ObjectMapper MAPPING_COMMAND = commandMapper(LIMIT);
+
+    private static ObjectMapper commandMapper(int stringLimit) {
+        return new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
             .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(2).maxTokenCount(32)
-                    .maxNameLength(16).maxNumberLength(16).maxStringLength(JsonIO.MAX_BYTES).build())
+                    .maxNameLength(16).maxNumberLength(16).maxStringLength(stringLimit).build())
             .build()).enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+    }
+
+    private static boolean mappingOperation(String op) {
+        return Set.of("mapping-inspect", "mapping-plan", "mapping-run", "mapping-roundtrip", "mapping-observe").contains(op);
+    }
 
     public static void main(String[] args) {
         int status = process(args, System.in, System.out);
@@ -40,9 +49,12 @@ public final class Workbench {
             byte[] bytes = in.readNBytes(LIMIT + 1);
             require(bytes.length <= LIMIT, "INPUT_LIMIT");
             String text = UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-            JsonNode request = COMMAND.readTree(text);
+            JsonNode request = MAPPING_COMMAND.readTree(text);
             String op = option(request, "op");
+            // Keep the existing string and document limits for every legacy operation.
+            if (!mappingOperation(op)) request = COMMAND.readTree(text);
             byte[] response = switch (op) {
+                case "mapping-inspect", "mapping-plan", "mapping-run", "mapping-roundtrip", "mapping-observe" -> mapping(request, op);
                 case "inspect", "convert" -> definition(request, op.equals("inspect"));
                 case "discover", "review", "suggest" -> semantic(request, op);
                 case "expressions" -> expressions(request);
@@ -61,6 +73,14 @@ public final class Workbench {
             out.writeBytes(compact(JsonIO.MAPPER.createObjectNode().put("error", reason(error))));
             return 3;
         }
+    }
+
+    private static byte[] mapping(JsonNode command, String op) {
+        fields(command, "op", "source");
+        var output = MappingWorkbench.run(op, document(command.path("source"), LIMIT));
+        require(output.result().length <= LIMIT, "OUTPUT_LIMIT");
+        return compact(JsonIO.MAPPER.createObjectNode().put("result", new String(output.result(), UTF_8))
+                .put("target", output.target()).put("explanation", output.explanation()));
     }
 
     private static byte[] definition(JsonNode command, boolean inspect) {

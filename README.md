@@ -2,7 +2,7 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**[Planned integrated workbench mapping](docs/specifications/workbench-mapping.md).** The project specification extends the existing workbench with versioned template–Questionnaire relationships, separate forward and reverse routes, and resumable mapping work in the same Workspace. [ADR 0035](docs/adr/0035-integrated-workbench-mapping.md) is proposed; registration, review and executable conversion remain distinct. This is planned functionality, not new runtime support.
+**[Integrated workbench mapping](docs/tutorials/workbench-mapping.md).** Register template–Questionnaire relationships in the existing workbench, choose forward, reverse or two explicit routes, and save or resume a versioned mapping package. The same Workspace connects field editing, semantic review, preview, plans, trial conversion and verified exports. Native trials reuse the two existing synthetic agreements, including atomic batches and actual-target return tests. Other registered mappings report their missing execution capability. See the [specification](docs/specifications/workbench-mapping.md) and [ADR 0035](docs/adr/0035-integrated-workbench-mapping.md).
 
 **[På norsk · Slik virker mellommodellen 0.3.0](docs/tutorials/mellommodellen.md)** · Følg familiehistorikk og kroppsvekt fra openEHR til FHIR SDC og tilbake. To UML-diagrammer viser hvordan broen knytter svarene til riktig person og hendelse.
 

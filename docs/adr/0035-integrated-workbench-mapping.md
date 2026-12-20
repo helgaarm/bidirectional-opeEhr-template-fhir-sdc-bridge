@@ -1,6 +1,6 @@
 # ADR 0035 · Integrated mapping in the existing workbench
 
-Status: proposed. This ADR defines a planned continuation of [ADR 0012](0012-local-workbench.md). It does not claim new executable mappings, schema support or test results.
+Status: implemented for review in PR #19, within the existing synthetic-use boundary. This continues [ADR 0012](0012-local-workbench.md). [Implementation checks](../research/workbench-mapping-validation.md) and the [walkthrough](../tutorials/workbench-mapping.md) record the delivered scope.
 
 ## Context
 
@@ -8,7 +8,7 @@ The workbench already exposes model inspection, mapping proposals, semantic revi
 
 These capabilities belong to the existing Bridge workbench. The [project specification](../specifications/workbench-mapping.md) defines the data model, user flow, direction registration and acceptance criteria.
 
-## Proposed decision
+## Decision
 
 Extend the single Workspace owned by `web/src/main.tsx` and `web/src/workspace.ts`. It carries the selected model revisions, route, direction and mapping revision lock. Existing Mapping, Semantic review, Form preview, Source & target, Round trip, Report and Files views consume that state. Navigation preserves draft work. A model or route change invalidates dependent results and prevents stale exports.
 
@@ -22,6 +22,6 @@ Register added schemas in the existing schema checks, contract generator and Jav
 
 ## Consequences
 
-The work can be delivered incrementally through WBMAP-1 to WBMAP-4 in the [roadmap](../architecture/roadmap.md). Model-pair registration can precede a general execution adapter, but the UI must state the missing capability. N:M relationships alone do not supply data-assembly semantics. Generating a Questionnaire does not establish reverse mapping or SDC conformance.
+WBMAP-1 to WBMAP-3 and the atomic grouped-batch part of WBMAP-4 are implemented in the [roadmap](../architecture/roadmap.md). The runtime admits the existing Measurement notes and Medicines agreements without widening them. Model-pair registration can precede an execution adapter; the UI states the missing capability. General clinical splitting and merging remain unavailable. N:M relationships alone do not supply data-assembly semantics. Generating a Questionnaire does not establish reverse mapping or SDC conformance.
 
-The [acceptance criteria](../specifications/workbench-mapping.md) require continuity across views, independent direction checks, exact exports, preserved repeats and context, and no automatic promotion of review evidence. [Project status](../../PROJECT_STATUS.md) records specification work separately from delivered runtime features. Existing accepted ADRs and the published preview are unchanged.
+The [acceptance criteria](../specifications/workbench-mapping.md) require continuity across views, independent direction checks, exact exports, preserved repeats and context, and no automatic promotion of review evidence. [Project status](../../PROJECT_STATUS.md) distinguishes the implemented scope from unavailable adapters. Existing accepted ADRs and the published preview are unchanged.

@@ -1,4 +1,4 @@
-import { formats, type Workspace } from "./workspace.ts"
+import { formats, type Conversion } from "./workspace.ts"
 
 export type Asset = { title: string; filename: string; raw: string }
 
@@ -36,7 +36,7 @@ export function display(raw: string) {
   })
 }
 
-export function assets(w: Workspace, response?: string | null): Asset[] {
+export function assets(w: Conversion, response?: string | null): Asset[] {
   const ext = { wt: "json", fhir: "json", adl14: "adl", adl2: "adls", opt14: "xml", opt2: "opt", oet: "oet" }
   const files = [{ title: "Source " + formats[w.format], filename: "source." + ext[w.format], raw: w.source }]
   if (w.target) files.push(w.format === "fhir"

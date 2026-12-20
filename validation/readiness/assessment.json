@@ -222,13 +222,13 @@
     "workbenchInputs": {
       "base": {
         "coverage": "incomplete",
-        "examples": 37,
+        "examples": 46,
         "externalSchemas": 0,
         "packages": 13
       },
       "formats": {
         "coverage": "incomplete",
-        "examples": 37,
+        "examples": 46,
         "externalSchemas": 6,
         "packages": 96
       }
@@ -454,7 +454,7 @@
     "validation/readiness/clinical/test_review.py": "ea6f86af408dffdb616162580fb5a7fc9ef2f7168ff73d4fdc363af191b8dd83",
     "validation/readiness/performance/Benchmark.java": "7fcd8f1cd03b492b592fa06641043d1c03a58a9b23fd3c4e4bd7e353e1bc230f",
     "validation/readiness/performance/evidence.json": "bc259c192ffe7c408a1d044c39b7706d0a4592158cc03b67a2fac1b1220d40d8",
-    "validation/readiness/rebuild-evidence.json": "44fae48edb44e86c8167d4c4d2bb3217bb5b65192eb001adc171069d69400f43",
+    "validation/readiness/rebuild-evidence.json": "0a4b44e3fcdfafc40182fc83b1e9889e48332bfd4018fb375a5f201e84022061",
     "validation/readiness/rights/helsenorge/check.py": "982b87e3521ef240bf2c98cbb3f55ca8df2eda6a8af1b5ff0344fc338898ef2d",
     "validation/readiness/rights/helsenorge/evidence.json": "797b464e8412140fb79f45e85018f4f63e1d227a6f798ceb8fc7fcb312c8fa36",
     "validation/readiness/rights/image/build-reference.json": "0e7267461d3ff0d01f572ecfc79b21e57268d64f2f07fe1fc1bb86fca3ce008c",
@@ -477,7 +477,7 @@
     "validation/readiness/rights/npm/evidence.json": "57ee5cb19fc2ccf35984300f71371b1ab8e391a1f585786f7f9338d5e108f32c",
     "validation/readiness/rights/nuget/check.py": "4f5b446de40077d431d2abd88eec71631f001b14710d41e9745fdba44c4fdfd5",
     "validation/readiness/rights/nuget/evidence.json": "adb4b8541bb8e259e47cea501b8a462316401fd4ef6e882b4ce839f5b1db81cf",
-    "validation/readiness/rights/reconcile.py": "25fea97ac061f8b1f68de52bc0e60614b824975e3415f23ace38f12c0ade57b0",
+    "validation/readiness/rights/reconcile.py": "e5628d0bd5cb572e2397ff1211b7171458d90f21d6ee67760dff03333fe31de2",
     "validation/readiness/rights/validator/check.py": "6f1996fa870a7fcc17581eeb73b751ec610da9f853d471585e3d3d5194864d0e",
     "validation/readiness/rights/validator/evidence.json": "58cb9503656a6157c36844192b0ec1ae1b9f68f111b427a694b31870fdead983",
     "validation/readiness/rights/validator/members.tsv": "adae43d21f372757ea0ed990d7df76232d028ef709a8e8471f9873fd154ba12c",
@@ -489,8 +489,8 @@
     "validation/readiness/supply/inventory.py": "b17522956633670fc0a060215a69ad961fcc050aea341f9e8a156f5f123526b2",
     "validation/readiness/supply/licences.tsv": "fa185a5443e229c72c75860372a3c229659974a786bb5454916c30bf7477801d",
     "validation/readiness/supply/probe_readers.py": "4692fdb6ae986c28215679c0ed323be98ad2c3d93999b11ec1974f44993ca9ac",
-    "validation/readiness/supply/workbench-base.cdx.json": "95650cf6cc62a302a744929b13096b21c3136cdb26820b4c884ddcfabb4e9038",
-    "validation/readiness/supply/workbench-formats.cdx.json": "e242d0b5e02171f0aa065345df3fd94845816ac74b9a51f992c3699fdf55fcad",
+    "validation/readiness/supply/workbench-base.cdx.json": "3848d9706f6c9aca85e58349de0b00adfc72eb6936e67f481295e5111541049b",
+    "validation/readiness/supply/workbench-formats.cdx.json": "85a9c8dcf743c93cb0a5fb2108862207d81f5758bbe932e4c42a6e52d464c6c1",
     "validation/reverse/evidence.json": "a4a6c75c1aa7be94256f8db1375a23990b9c91b85c0f3f33367fde6035174fc6",
     "validation/reverse/test_acquisition.py": "66606e3ba95e23748dcc14b9b6724fd55f986078d7c80168b90241b7e8d2d4cc",
     "validation/reverse/test_xml_cache.py": "454d65a0a46ebf443dbe1c863b576ccb4c8450a7de428024619a6802ec33812e",
@@ -500,9 +500,9 @@
     "validation/semantic/test_model_conversion.py": "31687471ee64d7ad29df07611fd12afec17f85deac288dc150d58fd2619db078",
     "validation/workbench/fhir/evidence.json": "460faa03949f48a4e6416d46c4bb921fb665da6abf5d237ed68179cb80127c25",
     "web/e2e/forms.spec.ts": "cfee2b0696e8e13db0fbc218ad3f87c603a17f81b676f2fc6594b8c486dd7d4e",
-    "web/server/examples.json": "16cb445159cf127cab8ac8b982429a4f0d1df1d9f0b521051078f4da6c7da6d7",
+    "web/server/examples.json": "bf281445bc9d17e33450db7b1cd9d091f1a8cbe45d8865fb7f77777cb464278a",
     "web/server/serve.py": "8677122d3abc87351bea2ecee384d7491c9f081cdf0906de3cbedb0a6ffc547b",
-    "web/server/test_server.py": "6b33619e38e65d509a085345222211732772e71569ae9edfd90ef5beddcca3c8"
+    "web/server/test_server.py": "d2df7d4df6275f9b952f08a0797f8d6bcd29a7125987251630863be9ca8c32e9"
   },
   "expressionChecks": 42,
   "instanceTrips": {
@@ -671,5 +671,5 @@
   "releaseAuthorized": false,
   "schemaVersion": 1,
   "scope": "synthetic-offline-engineering",
-  "selectedSourceSha256": "1881008c6a71664e9708bebd05b1ea4782a9c2c4840390c0712b570a7057fe7e"
+  "selectedSourceSha256": "9946bd1b99a36e1d6d4dff367fb65c3661830543384767d6cea6eae0aee67077"
 }

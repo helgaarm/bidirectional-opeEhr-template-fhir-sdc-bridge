@@ -1,5 +1,6 @@
 import { example, run, type Reply } from "./api.ts"
 import { requireConversionWarning } from "./results.ts"
+import type { MappingSet } from "./mapping/model.ts"
 
 export const formats = {
   wt: "Web Template", fhir: "Questionnaire", opt14: "OPT 1.4 XML", adl14: "ADL 1.4",
@@ -58,7 +59,10 @@ export type Row = {
   binding: Binding; losses: Loss[]; projected: boolean; archetype?: string
   owner?: Clinical; clinicalLabel?: string
 }
-export type Workspace = Document & Reply & {
+// A conversion and a registered model set share one application workspace.
+// Two independent definitions can be inspected without first creating a draft.
+export type Workspace = Conversion | MappingSet
+export type Conversion = Document & Reply & {
   title: string; rows: Row[]; report: Envelope["report"]; questionnaire?: Resource
   targetHash?: string; lang?: string
 }
@@ -105,7 +109,7 @@ export function detect(source: string): Format | undefined {
   if (/<(?:\w+:)?template\b/.test(header) && header.includes("schemas.openehr.org/v1")) return "opt14"
 }
 
-export async function convert(doc: Document): Promise<Workspace> {
+export async function convert(doc: Document): Promise<Conversion> {
   const { format, release, source, mode, date, language, dependency } = doc
   const reply = await run({
     op: "convert", format, release, source, mode, date,
@@ -115,7 +119,7 @@ export async function convert(doc: Document): Promise<Workspace> {
   return workspace(doc, reply)
 }
 
-export function workspace(doc: Document, reply: Reply): Workspace {
+export function workspace(doc: Document, reply: Reply): Conversion {
   const { canonical, manifest, report, opt }: Envelope = JSON.parse(reply.result)
   requireConversionWarning(report.operationOutcome)
   const reverse = doc.format === "fhir"
@@ -175,6 +179,20 @@ export function diagnostic(error: unknown) {
   const code = error instanceof Error && /^[A-Z0-9_]{3,70}$/.test(error.message) ? error.message : "LOCAL_ERROR"
   const hints: Record<string, string> = {
     INVALID_REPLY: "The local conversion report could not be verified.",
+    MODEL_REVISION_MISMATCH: "The model bytes differ from the registered revision. Check its version before replacing it.",
+    MODEL_ALREADY_REGISTERED: "This definition is already in the set. Select it below to register another route.",
+    DIRECTION_NOT_REGISTERED: "Register this direction before running the route.",
+    MAPPING_IMPLEMENTATION_UNAVAILABLE: "No admitted implementation matches this route.",
+    MAPPING_FORMAT_UNSUPPORTED: "Choose a Web Template 2.3, supported OPT XML or Questionnaire.",
+    MODEL_READER_UNAVAILABLE: "This model does not match a supported reader. Check the scoped OPT XML subset, Web Template or Questionnaire release.",
+    ROUTE_ALREADY_REGISTERED: "This direction is already registered for the selected models.",
+    MAPPING_VERSION_LIMIT: "The next revision would exceed the version length limit.",
+    INSTANCE_READER_UNAVAILABLE: "Use a supported synthetic COMPOSITION with EVALUATION content.",
+    INVALID_MAPPING_PACKAGE: "Check the package format and schema version.",
+    CONTEXT_REQUIRED: "Supply the synthetic input and its explicit execution context.",
+    STALE_MAPPING_PLAN: "The workspace has changed. Check the plan again.",
+    MAPPING_PACKAGE_INVALID: "Check the package version, references and exact document bytes.",
+    MAPPING_INPUT_LIMIT: "The mapping file or its encoded request exceeds the local size limit.",
     LOCAL_CONNECTION_FAILED: "Check that the loopback server is running.",
     INPUT_LIMIT: "Choose a non-empty file up to 256 KiB for JSON or 1 MiB for native formats.",
     BUSY: "The local worker is occupied. Wait for the other operation to finish and try again.",

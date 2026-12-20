@@ -33,6 +33,7 @@ public final class ContractTests {
         valid("registry", parse(registry));
 
         inputBoundary();
+        mappingTransport();
         localSafety(parse(bool));
         references(parse(temp), parse(form));
         constraints(parse(temp));
@@ -93,6 +94,34 @@ public final class ContractTests {
         for (JsonNode pointer : model.findValues("pointer"))
             check(!source.at(pointer.textValue()).isMissingNode(), name + " source pointer");
         return bytes;
+    }
+
+    private static void mappingTransport() throws Exception {
+        var packet = parse(JsonIO.read(Path.of("examples/workbench-mapping/measurements-package.json")));
+        valid("mapping-package", packet);
+        invalid("mapping-package", packet, "SCHEMA", p -> p.put("answer", SENTINEL));
+        invalid("mapping-package", packet, "PAYLOAD_HASH_MISMATCH", p ->
+                obj(p, "/documents/0").put("content", p.at("/documents/0/content").asText() + "\n"));
+        invalid("mapping-package", packet, "DOCUMENT_LOCK_MISMATCH", p ->
+                obj(p, "/revisionRef").put("sha256", "0".repeat(64)));
+        invalid("mapping-package", packet, "DUPLICATE_ID", p -> array(p, "/documents").add(p.at("/documents/0")));
+        var revisionDocument = array(packet, "/documents").valueStream()
+                .filter(doc -> doc.get("id").equals(packet.at("/revisionRef/id"))).findFirst().orElseThrow();
+        var revision = parse(revisionDocument.get("content").textValue().getBytes(UTF_8));
+        valid("mapping-revision", revision);
+        invalid("mapping-revision", revision, "SCHEMA", r -> obj(r, "/routes/0").put("direction", "both"));
+        invalid("mapping-revision", revision, "SCHEMA", r -> obj(r, "/routes/0").put("testEvidenceRefs", SENTINEL));
+
+        // Identical output bytes can belong to distinct event groups, identified by outputId.
+        var target = JsonIO.MAPPER.createObjectNode().put("schemaVersion", "1.0.0").put("kind", "workbench-mapping-target");
+        var outputs = target.putArray("outputs");
+        String content = Files.readString(Path.of("examples/data/measurements/response.json"), UTF_8);
+        for (String id : List.of("first", "second"))
+            outputs.addObject().put("outputId", id).put("alias", "q").put("format", "response")
+                    .put("content", content).put("sha256", hash(content.getBytes(UTF_8)));
+        valid("mapping-target", target);
+        invalid("mapping-target", target, "DUPLICATE_ID", t -> obj(t, "/outputs/1").put("outputId", "first"));
+        invalid("mapping-target", target, "PAYLOAD_HASH_MISMATCH", t -> obj(t, "/outputs/0").put("content", SENTINEL));
     }
 
     private static void inputBoundary() {

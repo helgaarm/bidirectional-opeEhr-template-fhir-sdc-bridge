@@ -89,6 +89,117 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(mime, serve.JSON)
         return json.loads(data)
 
+    def mapping(self, operation, source):
+        reply = self.post(dict(op=operation, source=source if isinstance(source, str) else serve.encode(source).decode()))
+        result = json.loads(reply["result"])
+        self.assertEqual(result["report"]["operationOutcome"], NOTICE)
+        self.assertIs(result["report"]["clinicalApproval"], False)
+        return reply, result
+
+    @staticmethod
+    def mapping_request(direction="forward", name="measurements"):
+        return dict(schemaVersion="1.0.0", workspace=example(f"examples/workbench-mapping/{name}-package.json"),
+                    routeId=direction, direction=direction, date="2026-12-18", mode="synthetic-only")
+
+    def test_mapping_routes_and_native_execution(self):
+        request = self.mapping_request()
+        reply, inspected = self.mapping("mapping-inspect", request["workspace"])
+        self.assertEqual(inspected["report"]["status"], "review")
+        self.assertEqual({row["direction"] for row in inspected["routes"]}, {"forward", "reverse"})
+        self.assertEqual(reply["target"], "")
+        context = example("examples/data/measurements/context.json")
+        for direction, native in (("forward", "composition"), ("reverse", "response")):
+            with self.subTest(direction=direction):
+                request = self.mapping_request(direction)
+                _, planned = self.mapping("mapping-plan", request)
+                self.assertEqual(planned["report"]["status"], "review")
+                raw = example(f"examples/data/measurements/{native}.json")
+                reply, result = self.mapping("mapping-run", dict(request, plan=planned["plan"], input=raw, context=context))
+                self.assertEqual(result["report"]["status"], "review")
+                self.assertEqual(result["targetSha256"], sha256(reply["target"].encode()).hexdigest())
+                target = json.loads(reply["target"])
+                self.assertEqual(target.get("resourceType") if direction == "forward" else target.get("_type"),
+                                 "QuestionnaireResponse" if direction == "forward" else "COMPOSITION")
+                self.assertEqual(result["targetKind"], "native")
+
+    def test_mapping_direction_plan_and_context_are_enforced(self):
+        request = self.mapping_request()
+        _, planned = self.mapping("mapping-plan", request)
+        invocation = dict(request, plan=planned["plan"], input=example("examples/data/measurements/composition.json"),
+                          context=example("examples/data/measurements/context.json"))
+        for change in ({"plan": planned["plan"] + " "}, {"context": "{}"},
+                       {"direction": "reverse"}, {"date": "2026-12-19"}):
+            with self.subTest(fields=list(change)):
+                reply, refused = self.mapping("mapping-run", invocation | change)
+                self.assertEqual(refused["report"]["status"], "blocked")
+                self.assertEqual(reply["target"], "")
+                self.assertNotIn("outputs", refused)
+
+        workspace = json.loads(request["workspace"])
+        document = next(doc for doc in workspace["documents"] if doc["id"] == workspace["revisionRef"]["id"])
+        revision = json.loads(document["content"])
+        revision["requestedDirections"] = ["forward"]
+        revision["routes"] = [route for route in revision["routes"] if route["direction"] == "forward"]
+        revision["routes"][0].pop("pairedRouteId", None)
+        document["content"] = serve.encode(revision).decode()
+        document["sha256"] = sha256(document["content"].encode()).hexdigest()
+        workspace["revisionRef"]["sha256"] = document["sha256"]
+        reply, refused = self.mapping("mapping-plan", self.mapping_request("reverse") | {"workspace": serve.encode(workspace).decode()})
+        self.assertEqual(refused["report"]["status"], "blocked")
+        self.assertEqual(reply["target"], "")
+        self.assertNotIn("plan", refused)
+
+    def test_mapping_actual_target_roundtrip_and_batch_export(self):
+        request = self.mapping_request()
+        _, forward = self.mapping("mapping-plan", request)
+        _, reverse = self.mapping("mapping-plan", self.mapping_request("reverse"))
+        context = example("examples/data/measurements/context.json")
+        _, result = self.mapping("mapping-roundtrip", dict(request, plan=forward["plan"], returnPlan=reverse["plan"],
+                                input=example("examples/data/measurements/composition.json"),
+                                context=context, returnContext=context))
+        self.assertEqual(result["report"]["status"], "review")
+        self.assertEqual(result["comparison"]["status"], "passed")
+
+        request = self.mapping_request(name="batch")
+        _, planned = self.mapping("mapping-plan", request)
+        inputs = [dict(inputId=name, eventId="event-1", alias=alias,
+                       input=example(f"examples/data/{name}/composition.json"),
+                       context=example(f"examples/data/{name}/context.json"))
+                  for name, alias in (("measurements", "tp"), ("medicines", "tp2"))]
+        reply, result = self.mapping("mapping-run", dict(request, plan=planned["plan"], inputs=inputs))
+        self.assertEqual(result["report"]["status"], "review")
+        self.assertEqual(result["targetKind"], "mapping-package")
+        self.assertEqual(result["targetSha256"], sha256(reply["target"].encode()).hexdigest())
+        outputs = json.loads(reply["target"])["outputs"]
+        self.assertEqual(len(outputs), 2)
+        self.assertEqual(len({output["outputId"] for output in outputs}), 2)
+        locks = {output["outputId"]: output for output in result["outputs"]}
+        for output in outputs:
+            self.assertEqual(output["sha256"], sha256(output["content"].encode()).hexdigest())
+            self.assertEqual(output["sha256"], locks[output["outputId"]]["sha256"])
+            self.assertEqual(json.loads(output["content"])["resourceType"], "QuestionnaireResponse")
+        for incomplete in (inputs[:1], [inputs[0], inputs[1] | {"eventId": "other-event"}]):
+            reply, refused = self.mapping("mapping-run", dict(request, plan=planned["plan"], inputs=incomplete))
+            self.assertEqual(refused["report"]["status"], "blocked")
+            self.assertEqual(reply["target"], "")
+            self.assertNotIn("outputs", refused)
+        inputs[1]["context"] = inputs[1]["context"].replace("Patient/synthetic-1", "Patient/synthetic-other")
+        reply, refused = self.mapping("mapping-run", dict(request, plan=planned["plan"], inputs=inputs))
+        self.assertEqual(refused["report"]["status"], "blocked")
+        self.assertEqual(reply["target"], "")
+        self.assertNotIn("outputs", refused)
+        for receipt in refused.get("receipts", []):
+            self.assertNotIn("resource", json.loads(receipt["report"]))
+
+    def test_mapping_closed_transport_and_redacted_refusal(self):
+        self.assertEqual(self.post(dict(op="mapping-inspect", source="{}", endpoint="NO-ECHO"), 422),
+                         {"error": "WORKBENCH_INVALID_REQUEST"})
+        for op in ("mapping-inspect", "mapping-plan", "mapping-run", "mapping-roundtrip", "mapping-observe"):
+            reply, result = self.mapping(op, '{"NO-ECHO":}')
+            self.assertEqual(result["report"]["status"], "blocked")
+            self.assertEqual(reply["target"], "")
+            self.assertNotIn("NO-ECHO", reply["result"] + reply["explanation"])
+
     def test_family_choices_only(self):
         source = example("examples/family-interview/choices.json")
         with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:

@@ -24,12 +24,14 @@ The inventory describes locked inputs for the Java library and local workbench, 
 
 | Locked inputs | Required packages | Files |
 |---|---|---|
-| [Base workbench](../../validation/readiness/supply/workbench-base.cdx.json) | 13 | 37 examples served on loopback |
-| [Workbench with `--formats`](../../validation/readiness/supply/workbench-formats.cdx.json) | 96 including the 13 base packages | The same 37 examples and six [external XML schemas](model-rights.md) used on demand |
+| [Base workbench](../../validation/readiness/supply/workbench-base.cdx.json) | 13 | 46 example routes serving 45 files on loopback |
+| [Workbench with `--formats`](../../validation/readiness/supply/workbench-formats.cdx.json) | 96 including the 13 base packages | The same 46 routes and six [external XML schemas](model-rights.md) used on demand |
 
 The [server](../../web/server/serve.py) uses the Python standard library in its base loader. The [optional loader](../../scripts/formats.py) imports jsonschema, referencing and lxml. In an isolated CPython 3.12 environment we observed all seven locked distributions at module load. The earlier inventory counted six of them only as test dependencies. All seven were already included in the OSV queries under `schema-checks`. Enabling the readers also brings in 76 additional Java archives. Jackson Annotations is shared and counted once. Core and reader classpaths stay separate.
 
-These inventories cover locked runtime inputs. Each includes the hashes of the [37 static examples](../../web/server/examples.json) and excludes test-only packages, including the Helsenorge renderer and mapper. The presence of Helsenorge examples confers no service access or national requirement. Neither inventory describes an entire deployed host. Check the actual binaries, generated [build outputs](../../validation/readiness/rebuild-evidence.json), browser, compiled dependencies and Python environment before distribution. A shared Python installation loaded two extra optional packages, idna and webcolors, during the local check. Use the dedicated environment below to avoid relying on additional packages.
+Each inventory records a hash for every [static example route](../../web/server/examples.json). The mapping editor adds three synthetic packages and six separate composition, response and context routes. The `mapping-measurements-response` and `measures-data` routes serve the same bytes.
+
+These inventories cover locked runtime inputs and exclude test-only packages, including the Helsenorge renderer and mapper. The presence of Helsenorge examples confers no service access or national requirement. Neither inventory describes an entire deployed host. Check the actual binaries, generated [build outputs](../../validation/readiness/rebuild-evidence.json), browser, compiled dependencies and Python environment before distribution. A shared Python installation loaded two extra optional packages, idna and webcolors, during the local check. Use the dedicated environment below to avoid relying on additional packages.
 
 The [import probe](../../validation/readiness/supply/probe_readers.py) checks the loader boundaries in a fresh environment. It does not open a server, convert data or enumerate every possible dynamic import. Prepare `wheels` as in the [wheel audit](licensing-follow-up.md#verification-and-handoff) and run offline with a recent pip supporting `--python`.
 
