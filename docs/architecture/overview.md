@@ -4,6 +4,8 @@ This Milestone 0 proposal describes the long-term target. See [current status](.
 
 The [Milestone 11 authoring layer](../adr/0018-independent-authoring.md) accepts independently authored clinical definitions, an optional view and explicit bindings. The [implementation guide](../specifications/authoring-model.md) distinguishes this entry point from existing source adapters and lists the paired projection limits.
 
+The [integrated workbench mapping specification](../specifications/workbench-mapping.md) defines a planned extension within the same workbench and Java core. [Proposed ADR 0035](../adr/0035-integrated-workbench-mapping.md) keeps one Workspace across model selection, Mapping, Semantic review, preview, trial conversion and export. Directional route registration references the existing model and rule contracts; it does not activate an unsupported converter. New schemas, generated types and checks belong to the existing project pipeline. See WBMAP-1 through WBMAP-4 in the [roadmap](roadmap.md).
+
 [Scoped clinical definitions](../adr/0019-scoped-clinical-model.md) add a second, target-independent validation path. The [0.3.0 checker](../specifications/clinical-model.md) follows explicit clinical parent occurrences and event scopes. The 0.2.0 draft adapters refuse these contracts.
 
 [ADR 0020](../adr/0020-scoped-mappings.md) adds opt-in [bidirectional review](../mappings/scoped-review.md). Native readers consume a draft independently. A pinned manifest supplies the extra clinical declarations. Transfers traverse the validated 0.3.0 definition and re-read the output before returning it. [Independent validation](../research/scoped-validation.md) runs outside the conversion engine.

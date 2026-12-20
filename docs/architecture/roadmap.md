@@ -49,6 +49,19 @@ The [Milestone 11 review](../research/milestone11-review.md) records the enginee
 
 Priority is relative within a milestone; it does not authorize skipping prerequisites or implementing future milestones now.
 
+## Planned integrated workbench mapping
+
+The [internal project specification](../specifications/workbench-mapping.md) and [proposed ADR 0035](../adr/0035-integrated-workbench-mapping.md) define the next workbench capability within Bridge. All items below are planned, not completed. They extend the existing workspace, library and delivery pipeline. Registering a model relationship does not claim an available execution adapter.
+
+| ID | Planned deliverable | Dependencies and acceptance |
+|---|---|---|
+| WBMAP-1 | Extend the existing Workspace and views with versioned model selection, routes, direction registration and mapping package import/export. | WEB-1/2, SEM-1 and IR-1/2. Preserve one session across Mapping and Semantic review; resume drafts without saving answers. Specification A01–A07, A11–A12, A15–A16 and A21–A23. |
+| WBMAP-2 | Add closed plan/run operations to the current Java worker and adapters for the admitted synthetic instance agreements. | WBMAP-1 and DATA-1/2. Enforce directions in the core, explicit context, exact exports and separate instance round-trip evidence. A02, A09–A10, A13–A18 and A20. |
+| WBMAP-3 | Integrate unknown-model inspection and supported Questionnaire generation into the same model-selection flow. | WBMAP-1/2, existing format and scoped-model readers. Preserve declarations, target identity and explicit refusal of unsupported input. A05–A06, A19 and the four-case workflow. |
+| WBMAP-4 | Add explicit split/merge/N:M execution policies and the versioned multiple-target export contract. | WBMAP-2/3 and separately implemented, tested adapters. Preserve person/event scope, reject ambiguous joins and conflicting writers, and verify every output before export. A07–A10, A13–A14 and A24. |
+
+Every item must satisfy A25: schemas, generated Java/TypeScript/.NET contracts, Java validation, worker/browser tests and the existing workbench CI pipeline evolve together. Keep PROJECT_STATUS and the support matrix aligned with actual delivered evidence rather than these planned capabilities.
+
 ## Test expansion plan
 
 | Layer | Required evidence before claiming completion |
