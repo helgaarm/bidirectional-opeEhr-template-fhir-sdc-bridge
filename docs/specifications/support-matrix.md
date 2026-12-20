@@ -49,6 +49,7 @@ Use synthetic examples only. Follow the [Web Template](../tutorials/milestone2-c
 | REST/OpenAPI | [Private loopback transport](../../web/server/README.md) for the built UI only | Public service contracts, authentication and operational security |
 | Java/Node/.NET | Executed native comparison, canonical DTOs, Java embedded conversion and Node/.NET process examples | Production SDK packaging and application integration |
 | Docker/CDR integration | [Connected Measurement notes test](../tutorials/connected-pilot.md) with one fixed R4 pair, Blaze 1.14.0, EHRbase 2.40.0, PostgreSQL 16, version checks, restart and prefill | Other models and vendors, production identity, authorization and persistence, independent clinical acceptance |
+| Connected ClinicalModel 0.3.0 | [Two family histories and three point events](../tutorials/independent-pilot.md) with companion-assisted return, two Observation previews and the same temporary servers | Generic OBSERVATION import, standalone equivalence, clinical absence coding, production prefill or operational deployment |
 
 ## Version distinctions
 
@@ -58,4 +59,4 @@ openEHR RM, ADL/AM, ITS-REST, ITS-XML and Web Template versions are separate ide
 
 ## Deployment boundary
 
-The [Milestone 10 assessment](../research/milestone10-readiness.md) permits local synthetic evaluation only. The [connected test](../tutorials/connected-pilot.md) adds temporary servers around one reviewed pair. The [loopback API](../../web/server/README.md), [limited preview](../mappings/workbench-renderer.md) and [offline SDK exercise](../tutorials/runtime-assessment.md) retain their original boundaries. Production authentication, operational CDR exchange, deployment, independent clinical validation and general semantic equivalence remain open. Follow the [operations guide](../tutorials/operations.md) and inspect the [clinical counterexamples](../clinical/review.md).
+The [Milestone 10 assessment](../research/milestone10-readiness.md) permits local synthetic evaluation only. The [original](../tutorials/connected-pilot.md) and [0.3.0](../tutorials/independent-pilot.md) tests use temporary servers and fixed agreements. The [loopback API](../../web/server/README.md), [limited preview](../mappings/workbench-renderer.md) and [offline SDK exercise](../tutorials/runtime-assessment.md) retain their original boundaries. Production authentication, operational CDR exchange, deployment, independent clinical validation and general semantic equivalence remain open. Follow the [operations guide](../tutorials/operations.md) and inspect the [clinical counterexamples](../clinical/review.md).

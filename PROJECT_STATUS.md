@@ -1,5 +1,7 @@
 # Project status
 
+**Independent model pilot · 20 December 2026.** The [0.3.0 exchange](docs/tutorials/independent-pilot.md) covers family history and repeated measurements. [ADR 0034](docs/adr/0034-connected-clinical-models.md) records the closed test agreement and its limits. The [redacted results](validation/pilot/independent-evidence.json) preserve the distinction between complete sample returns and two limited Observation previews.
+
 **Connected pilot · 20 December 2026.** The [one-pair pilot](docs/tutorials/connected-pilot.md) exercised real local Blaze R4, EHRbase and PostgreSQL with fixed synthetic data. [ADR 0033](docs/adr/0033-connected-measurements.md) limits all writes to ephemeral test services. The released preview, clinical review requirements and distribution limits remain unchanged.
 
 **After preview 1 · 19 December 2026.** [Conversion notice 1.0.0](docs/specifications/conversion-warning.md) is in the current source. Both directions emit a FHIR `OperationOutcome` for the host to use. [ADR 0029](docs/adr/0029-conversion-warning.md) keeps the notice separate from clinical content and from loss, validation and approval decisions. The published preview remains unchanged.
@@ -24,6 +26,12 @@
 | 11 | [Independent authoring](schemas/authoring-model.schema.json), [two sibling projections](docs/adr/0018-independent-authoring.md), [direct revision comparison](core/src/main/java/org/openehr/bridge/AuthoringDiff.java), [four initial cases](examples/authoring/), [scoped clinical constraints](validation/authoring/constraints.json), [bidirectional mapping evidence](validation/authoring/scoped-evidence.json), [family-history return checks](validation/authoring/absence-evidence.json), [full COMPOSITION validation](docs/research/composition-validation.md), [optional English narrative review](docs/adr/0023-family-validation-diagnostics.md), [independent family and R4 copy review](docs/adr/0024-independent-family-review.md), [SDC publication evidence](docs/adr/0025-sdc-publication-evidence.md), [exclusive choice review](docs/adr/0026-family-interview.md) and [migration review protocol](docs/specifications/import-migration-review.md) |
 
 ## Test results
+
+### Connected ClinicalModel and ClinicalSample 0.3.0 pilot on 20 December 2026
+
+The independently written family pair and the original absence sample used the same definitions with different subject assignments. The third exchange used a separately written R4 measurement response. All three preserved the ordered 0.3.0 sample and both native payloads after checked normalization. EHRbase returned all three after an application restart and rejected six cross-EHR reads. The patient, relative, event identities and time precision require the linked context.
+
+All 13 new test groups passed. The offline SDK reported zero RM and template violations. Seven distinct linked R4 resources produced zero errors and 16 warnings. The separate minimum-count control reproduced three errors and five warnings. The two measured events joined correctly in reverse order. No third preview was generated for the unmapped local absence code. The original pilot evidence still matches.
 
 ### Connected Measurement notes pilot on 20 December 2026
 
@@ -302,7 +310,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 ## Current tasks and next steps
 
-Keep the [isolated exchange](docs/tutorials/connected-pilot.md) reproducible. Investigate the EHRbase HTTP modification date anomaly and the PostgreSQL dialect warning before expanding the target stack. Independent clinical review of timing and interpretation remains necessary. Bjartur coordinates follow-up.
+Keep [both synthetic pilots](docs/tutorials/independent-pilot.md) reproducible. Review the validator's minimum-count behavior, the unresolved clinical absence binding and minute-level timing before any broader use. Investigate the EHRbase HTTP modification date anomaly and the PostgreSQL dialect warning before expanding the target stack. Independent clinical review of timing and interpretation remains necessary. Bjartur coordinates follow-up.
 
 Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. Retain the R4B profile and host checks until an appropriate terminology deployment verifies the original dictionary. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
 

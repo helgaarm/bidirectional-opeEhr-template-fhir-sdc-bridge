@@ -2,6 +2,8 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
+**[Try the independent 0.3.0 pilot](docs/tutorials/independent-pilot.md)** · Follow two family interviews and three measurement events through Blaze R4 and EHRbase. The [redacted results](validation/pilot/independent-evidence.json) distinguish negative, withheld and absent answers, separate two readings at the same clock time and explain why only two Observation previews were produced.
+
 **[Run the connected synthetic pilot](docs/tutorials/connected-pilot.md)** · Capture two readings, store a versioned Composition in EHRbase, restart the application and prefill a new R4 response in Blaze. Compare the [recorded results](validation/pilot/evidence.json) including all eleven validator warnings. The isolated test has no production write path.
 
 **[See how to use the bridge](docs/tutorials/using-the-bridge.md)** · Follow a blood pressure field into a FHIR Questionnaire, convert an independent form to a draft openEHR template and try a completed response.

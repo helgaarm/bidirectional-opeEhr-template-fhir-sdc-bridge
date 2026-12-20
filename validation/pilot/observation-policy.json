@@ -1,0 +1,49 @@
+{
+  "id": "synthetic-point-measurements/1.0.0",
+  "date": "2026-12-20",
+  "clinicalApproval": false,
+  "model": "paired-measurements",
+  "modelVersion": "2.0.0",
+  "sourceSha256": "147ee8304a4a10fd8fa9df35c07b8843e4085a7a2d2db20eb5189009e5707fff",
+  "instanceSha256": "c910b431e9b6e12f6babd595bb7b5ca7507086a75c380c05f30b898e0c5a0630",
+  "definitionSha256": "9bb2285e4660f8c9c95e87764505091d805453741a948d4af04f4ea5c0f0918e",
+  "sampleSha256": "ecf951150b442f927a662f398dc5d55353c781cbe149c0ecea5b10257be929c9",
+  "contextSha256": "2e1becd0643cfbf1030c67d9671d3887e66204939723264ad7b9b6f47789fbcf",
+  "scopedDrafts": {
+    "sdc": {
+      "native": "514fecbe0c4b84a2302526c581cc195bc10d969b406e6814c5aed9d6196bab4a",
+      "manifest": "c53bc98358fe711499bd51c40f7613a43972eb8078aae80234fd38dc22965ddc"
+    },
+    "opt": {
+      "native": "75cff2151e7b7d653082a79feeb892a7f5bc6de2d901fac29988d3c6b7bab588",
+      "manifest": "90ee853457495e2e22410017feca28d837b0c7db65558b8b5095623a8779ce52"
+    }
+  },
+  "pilotDrafts": {
+    "sdc": "69f8462d27623c99a087cc0a8e24fc767b485571c61cdba3be73872e66f538c2",
+    "opt": "0f4cff7517601a226af9d24e355005b9ed66c866254f2d7119a2c77019b8185a"
+  },
+  "execution": {
+    "composerName": "Synthetic recorder",
+    "language": "nn",
+    "territory": "NO",
+    "categoryCode": "433",
+    "category": "event",
+    "settingCode": "238",
+    "setting": "other care",
+    "startTime": "2024-10-27T02:30:00+02:00",
+    "rmVersion": "1.1.0",
+    "subjectRole": "PARTY_SELF",
+    "encoding": "UTF-8",
+    "historyOrigin": "2024-10-27T02:30+02:00",
+    "subject": "Patient/synthetic-one",
+    "performer": "Practitioner/observer",
+    "observationStatus": "unknown"
+  },
+  "group": {"source": "reading", "linkId": "occasion", "event": "at0002", "min": 2, "max": 4},
+  "field": {"source": "mass", "linkId": "weight", "element": "at0003"},
+  "markers": [
+    {"code": "unknown", "linkId": "bridge-reason-1", "element": "at0004"},
+    {"code": "withheld", "linkId": "bridge-reason-2", "element": "at0005"}
+  ]
+}

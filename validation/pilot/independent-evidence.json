@@ -1,0 +1,527 @@
+{
+  "scope": "isolated-synthetic-clinical-model/0.3.0",
+  "productionReady": false,
+  "clinicalApproval": false,
+  "images": {
+    "client": "python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "postgres": "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+    "ehrbase": "ehrbase/ehrbase@sha256:d2c1452b3456a3f3c8bb99db5b6b2c203388246a9b6667376033b9ed365ca732",
+    "blaze": "samply/blaze@sha256:a63809007496d26664e875e20baa1cc2f438b1370feb66542e732babc92c747a"
+  },
+  "storedOptSha256": {
+    "bridge-draft-df64fd6271b88a7d.v0": "bcf963937ebbb8a6ffe34565797fc95543a4ab8d16e089d9580c489ea076bbab",
+    "bridge-point-measurements.v0": "35d069a7c74063bf540a0450734e71339de4a6e0bbfe2281b7e043033693d24f"
+  },
+  "applicationRestart": true,
+  "canonicalXmlMatched": true,
+  "fhirVersion": "4.0.1",
+  "responseStatus": "in-progress",
+  "hl7Inputs": "verified-content-without-server-id-or-meta",
+  "sdkIncludesRawReceipt": true,
+  "latestAndVersionMatched": true,
+  "staleResponseUpdate": 412,
+  "clinicalEventsCreatedFromReturnedDraft": 0,
+  "hl7": {
+    "linkedR4": {
+      "distinctResources": 7,
+      "errors": 0,
+      "warnings": 16
+    },
+    "separateMinimumControl": {
+      "error": 3,
+      "warning": 5
+    }
+  },
+  "cases": {
+    "family-history": {
+      "start": "clinical-sample",
+      "mapping": {
+        "policy": "absence-record/1.0.0",
+        "date": "2026-12-18",
+        "schemaVersion": "0.3.0",
+        "clinicalApproval": false,
+        "standaloneEquivalent": false,
+        "attributionVerified": false,
+        "semanticEquivalence": "not-assessed",
+        "behaviouralEquivalence": "not-assessed",
+        "definitionSha256": "36527a723da9915493cce8ca75354da162368cb0249094f70544833db7a2ae0e",
+        "sampleSha256": "af3b4e05854893ac0f9181aad7da36a18f9453ff74918df745e1d91ba6116998",
+        "occurrences": 5,
+        "executionSha256": "bc98367f6d128f9b66b2216f800a67227bcf5cb57357be6877d38ea5c040736f",
+        "sameOrderedSample": true,
+        "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+        "transfers": {
+          "sdc": {
+            "sourceSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+            "manifestSha256": "d34856b1482b191934d9cfeb8bd8637ec24aee4905f91d85060dbe5916be9da2",
+            "contextSha256": "8b4eaa42514d976188934d9ff7dba3756257439c6c8f86e9a164a6e2fcc0a2a2",
+            "dataSha256": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+            "receiptSha256": "af91918834838fb6853a09eee7b9b29dfbcc7525fe358b33edbeedf0ce46382f"
+          },
+          "opt": {
+            "sourceSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+            "manifestSha256": "de9d4aa16445985e2fd5f5319e1316b72b245c76d7027a22fce00c0645c03d56",
+            "contextSha256": "a8ddeaa30cb5d9b317b1e3c5546dabc19a2b1eea24efaad146b2dd33d18e5824",
+            "dataSha256": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+            "receiptSha256": "7eb1460244d61444eb069f71930d56cff75533d95c5ea019d71583d10fa23161"
+          }
+        }
+      },
+      "questionnaireSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+      "optSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+      "compositionSha256": "8a3459fcc5ccbff145747eacecf7559dbf0c1fe2ded0027a96171831c009f9db",
+      "responseSha256": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+      "returnedSha256": "766ed8b07441a36aed614f544d76ed650abbc578a7b1abca0dfdcc3a5aa5cb8c",
+      "rawEqualsSubmitted": false,
+      "omittedTypeMarkers": 5,
+      "otherEhrLatest": 404,
+      "otherEhrVersion": 404,
+      "validation": {
+        "opt": {
+          "xsd": "valid",
+          "xmlbeans": "valid",
+          "webTemplate": "2.3"
+        },
+        "compositions": {
+          "original": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          },
+          "stored": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          },
+          "normalized": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          }
+        },
+        "fhir": {
+          "questionnaire": [
+            {
+              "severity": "warning",
+              "id": "TERMINOLOGY_TX_WARNING",
+              "expression": "Questionnaire.language"
+            }
+          ],
+          "response": [
+            {
+              "severity": "warning",
+              "id": "TERMINOLOGY_TX_WARNING",
+              "expression": "QuestionnaireResponse.language"
+            },
+            {
+              "severity": "warning",
+              "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "expression": "QuestionnaireResponse"
+            }
+          ]
+        }
+      }
+    },
+    "family-independent": {
+      "start": "independent-native-pair",
+      "mapping": {
+        "policy": "absence-record/1.0.0",
+        "date": "2026-12-19",
+        "schemaVersion": "0.3.0",
+        "clinicalApproval": false,
+        "standaloneEquivalent": false,
+        "attributionVerified": false,
+        "semanticEquivalence": "not-assessed",
+        "behaviouralEquivalence": "not-assessed",
+        "definitionSha256": "36527a723da9915493cce8ca75354da162368cb0249094f70544833db7a2ae0e",
+        "sampleSha256": "b6ccde377547000367036f1daf5b8ae3320564b2c8c685b45f30c1376b70c7f6",
+        "occurrences": 6,
+        "executionSha256": "dbfb7fb5f6bfec8f5198456b422f301fceeaff526d1261c8c1d673e35c5b8684",
+        "sameOrderedSample": true,
+        "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+        "transfers": {
+          "sdc": {
+            "sourceSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+            "manifestSha256": "d34856b1482b191934d9cfeb8bd8637ec24aee4905f91d85060dbe5916be9da2",
+            "contextSha256": "4973ecb7d68516a23d17945df388a0343bd1f7632b5f3691417d35633d2b7908",
+            "dataSha256": "e848fcd066cfccc5f40fd6ceb3683350ae1ae518653d75f3e9250803c065b94d",
+            "receiptSha256": "cc6f61abc43f480b05b75a149b865ee57ce107f597305e394a603c3d3512acb4"
+          },
+          "opt": {
+            "sourceSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+            "manifestSha256": "de9d4aa16445985e2fd5f5319e1316b72b245c76d7027a22fce00c0645c03d56",
+            "contextSha256": "cb9a229d09ba5204d8fc1f557adece782835f0350d51868a4f6f0b800ddb5f32",
+            "dataSha256": "0a865d61b53073c590131f416e43eb5da7a9f429ba205cbc624ec230cdbc1dfa",
+            "receiptSha256": "fa266304e046ccc94c2d428a9976ec94b5eb05fab78029880c78731f994a53b4"
+          }
+        }
+      },
+      "questionnaireSha256": "bd9ebb376ff99b6335a22df07c83b2e4fad24447a78df6846e4aa5bebda432c7",
+      "optSha256": "009eefb403fa18bd3c33aa978ad05f4eb0fe7abe7dbf47ffc3eac50241a1534e",
+      "compositionSha256": "0a865d61b53073c590131f416e43eb5da7a9f429ba205cbc624ec230cdbc1dfa",
+      "responseSha256": "e848fcd066cfccc5f40fd6ceb3683350ae1ae518653d75f3e9250803c065b94d",
+      "returnedSha256": "e848fcd066cfccc5f40fd6ceb3683350ae1ae518653d75f3e9250803c065b94d",
+      "rawEqualsSubmitted": false,
+      "omittedTypeMarkers": 5,
+      "otherEhrLatest": 404,
+      "otherEhrVersion": 404,
+      "validation": {
+        "opt": {
+          "xsd": "valid",
+          "xmlbeans": "valid",
+          "webTemplate": "2.3"
+        },
+        "compositions": {
+          "original": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          },
+          "stored": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          },
+          "normalized": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          }
+        },
+        "fhir": {
+          "questionnaire": [
+            {
+              "severity": "warning",
+              "id": "TERMINOLOGY_TX_WARNING",
+              "expression": "Questionnaire.language"
+            }
+          ],
+          "response": [
+            {
+              "severity": "warning",
+              "id": "TERMINOLOGY_TX_WARNING",
+              "expression": "QuestionnaireResponse.language"
+            },
+            {
+              "severity": "warning",
+              "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "expression": "QuestionnaireResponse"
+            }
+          ]
+        }
+      }
+    },
+    "paired-measurements": {
+      "start": "independent-response",
+      "mapping": {
+        "policy": "synthetic-point-measurements/1.0.0",
+        "date": "2026-12-20",
+        "schemaVersion": "0.3.0",
+        "policySha256": "c5d5be3a74004d4f99be9b3925c17e824b9293524aed90f94c84b58b3431f2df",
+        "clinicalApproval": false,
+        "standaloneEquivalent": false,
+        "semanticEquivalence": "not-assessed",
+        "behaviouralEquivalence": "not-assessed",
+        "definitionSha256": "9bb2285e4660f8c9c95e87764505091d805453741a948d4af04f4ea5c0f0918e",
+        "sampleSha256": "ecf951150b442f927a662f398dc5d55353c781cbe149c0ecea5b10257be929c9",
+        "occurrences": 6,
+        "sameOrderedSample": true,
+        "scopedDrafts": {
+          "sdc": {
+            "native": "514fecbe0c4b84a2302526c581cc195bc10d969b406e6814c5aed9d6196bab4a",
+            "manifest": "c53bc98358fe711499bd51c40f7613a43972eb8078aae80234fd38dc22965ddc"
+          },
+          "opt": {
+            "native": "75cff2151e7b7d653082a79feeb892a7f5bc6de2d901fac29988d3c6b7bab588",
+            "manifest": "90ee853457495e2e22410017feca28d837b0c7db65558b8b5095623a8779ce52"
+          }
+        },
+        "contextSha256": "2e1becd0643cfbf1030c67d9671d3887e66204939723264ad7b9b6f47789fbcf",
+        "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+        "transfers": {
+          "sdc": {
+            "status": "review",
+            "operationOutcome": {
+              "resourceType": "OperationOutcome",
+              "issue": [
+                {
+                  "severity": "warning",
+                  "code": "informational",
+                  "details": {
+                    "coding": [
+                      {
+                        "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+                        "version": "1.0.0",
+                        "code": "BRIDGE_CONVERSION_REVIEW"
+                      }
+                    ],
+                    "text": "The openEHR\u2013FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use."
+                  }
+                }
+              ]
+            },
+            "clinicalApproval": false,
+            "sourceSha256": "d9492cafd80ab6f4048431831edd397e79d22ccf8f07c7b310b3881dfbe0dc72",
+            "targetSha256": "cfc22142dac322942f674ba37d4cba36a1e67aa7de85fb43daa648c3f75285a3",
+            "sampleSha256": "ecf951150b442f927a662f398dc5d55353c781cbe149c0ecea5b10257be929c9"
+          },
+          "opt": {
+            "status": "review",
+            "operationOutcome": {
+              "resourceType": "OperationOutcome",
+              "issue": [
+                {
+                  "severity": "warning",
+                  "code": "informational",
+                  "details": {
+                    "coding": [
+                      {
+                        "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+                        "version": "1.0.0",
+                        "code": "BRIDGE_CONVERSION_REVIEW"
+                      }
+                    ],
+                    "text": "The openEHR\u2013FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use."
+                  }
+                }
+              ]
+            },
+            "clinicalApproval": false,
+            "sourceSha256": "cfc22142dac322942f674ba37d4cba36a1e67aa7de85fb43daa648c3f75285a3",
+            "targetSha256": "d9492cafd80ab6f4048431831edd397e79d22ccf8f07c7b310b3881dfbe0dc72",
+            "sampleSha256": "ecf951150b442f927a662f398dc5d55353c781cbe149c0ecea5b10257be929c9"
+          },
+          "preview": {
+            "status": "review",
+            "operationOutcome": {
+              "resourceType": "OperationOutcome",
+              "issue": [
+                {
+                  "severity": "warning",
+                  "code": "informational",
+                  "details": {
+                    "coding": [
+                      {
+                        "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+                        "version": "1.0.0",
+                        "code": "BRIDGE_CONVERSION_REVIEW"
+                      }
+                    ],
+                    "text": "The openEHR\u2013FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use."
+                  }
+                }
+              ]
+            },
+            "clinicalApproval": false,
+            "sourceSha256": "cfc22142dac322942f674ba37d4cba36a1e67aa7de85fb43daa648c3f75285a3",
+            "targetSha256": [
+              "bf446394d56730cf051df0468a618d688eeabcf6bb59689414514905663ab277",
+              "7209333bde5cbd9b48243de329f3cf5f7c2d55f63fee820a8a61258d18e9231b"
+            ],
+            "withheld": "LOCAL_REASON_NO_APPROVED_BINDING",
+            "sampleSha256": "ecf951150b442f927a662f398dc5d55353c781cbe149c0ecea5b10257be929c9"
+          },
+          "observations": {
+            "status": "review",
+            "operationOutcome": {
+              "resourceType": "OperationOutcome",
+              "issue": [
+                {
+                  "severity": "warning",
+                  "code": "informational",
+                  "details": {
+                    "coding": [
+                      {
+                        "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+                        "version": "1.0.0",
+                        "code": "BRIDGE_CONVERSION_REVIEW"
+                      }
+                    ],
+                    "text": "The openEHR\u2013FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use."
+                  }
+                }
+              ]
+            },
+            "clinicalApproval": false,
+            "sourceSha256": [
+              "7209333bde5cbd9b48243de329f3cf5f7c2d55f63fee820a8a61258d18e9231b",
+              "bf446394d56730cf051df0468a618d688eeabcf6bb59689414514905663ab277"
+            ],
+            "targetSha256": "cfc22142dac322942f674ba37d4cba36a1e67aa7de85fb43daa648c3f75285a3",
+            "companionResponseSha256": "d9492cafd80ab6f4048431831edd397e79d22ccf8f07c7b310b3881dfbe0dc72",
+            "sampleSha256": "ecf951150b442f927a662f398dc5d55353c781cbe149c0ecea5b10257be929c9"
+          }
+        },
+        "preview": {
+          "measured": 2,
+          "blockedLocalAbsence": 1,
+          "effectiveTime": "companion-minute-offset",
+          "recordedTime": "companion-only",
+          "clinicalCoding": "unmapped"
+        }
+      },
+      "questionnaireSha256": "69f8462d27623c99a087cc0a8e24fc767b485571c61cdba3be73872e66f538c2",
+      "optSha256": "0f4cff7517601a226af9d24e355005b9ed66c866254f2d7119a2c77019b8185a",
+      "compositionSha256": "cfc22142dac322942f674ba37d4cba36a1e67aa7de85fb43daa648c3f75285a3",
+      "responseSha256": "d9492cafd80ab6f4048431831edd397e79d22ccf8f07c7b310b3881dfbe0dc72",
+      "returnedSha256": "d9492cafd80ab6f4048431831edd397e79d22ccf8f07c7b310b3881dfbe0dc72",
+      "rawEqualsSubmitted": false,
+      "omittedTypeMarkers": 6,
+      "otherEhrLatest": 404,
+      "otherEhrVersion": 404,
+      "validation": {
+        "opt": {
+          "xsd": "valid",
+          "xmlbeans": "valid",
+          "webTemplate": "2.3"
+        },
+        "compositions": {
+          "original": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 2
+          },
+          "stored": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched-with-history-type",
+            "readback": "matched",
+            "decimalScaleChanges": 0
+          },
+          "normalized": {
+            "rmViolations": 0,
+            "templateViolations": 0,
+            "directOpt": "matched",
+            "readback": "matched",
+            "decimalScaleChanges": 2
+          }
+        },
+        "fhir": {
+          "questionnaire": [
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding)"
+            }
+          ],
+          "response": [
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "QuestionnaireResponse.item[0].item[0].answer[0].value.ofType(Quantity)"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "QuestionnaireResponse.item[1].item[0].answer[0].value.ofType(Quantity)"
+            },
+            {
+              "severity": "warning",
+              "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "expression": "QuestionnaireResponse"
+            }
+          ],
+          "observation1": [
+            {
+              "severity": "warning",
+              "id": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+              "expression": "Observation"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "Observation.value.ofType(Quantity)"
+            },
+            {
+              "severity": "warning",
+              "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "expression": "Observation"
+            }
+          ],
+          "observation2": [
+            {
+              "severity": "warning",
+              "id": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+              "expression": "Observation"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "Observation.value.ofType(Quantity)"
+            },
+            {
+              "severity": "warning",
+              "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "expression": "Observation"
+            }
+          ]
+        },
+        "minimumControl": {
+          "questionnaire": [
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "Questionnaire.item[0].item[0].extension[0].value.ofType(Coding)"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "Questionnaire.item[0].item[0].extension[1].value.ofType(Coding)"
+            }
+          ],
+          "response": [
+            {
+              "severity": "error",
+              "id": "QUESTIONNAIRE_QR_ITEM_MIN_OCCURS",
+              "expression": "QuestionnaireResponse.item[0]"
+            },
+            {
+              "severity": "error",
+              "id": "QUESTIONNAIRE_QR_ITEM_MIN_OCCURS",
+              "expression": "QuestionnaireResponse.item[1]"
+            },
+            {
+              "severity": "error",
+              "id": "QUESTIONNAIRE_QR_ITEM_MIN_OCCURS",
+              "expression": "QuestionnaireResponse.item[2]"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "QuestionnaireResponse.item[0].item[0].answer[0].value.ofType(Quantity)"
+            },
+            {
+              "severity": "warning",
+              "id": "Error_validating_code_running_without_terminology_services",
+              "expression": "QuestionnaireResponse.item[1].item[0].answer[0].value.ofType(Quantity)"
+            },
+            {
+              "severity": "warning",
+              "id": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "expression": "QuestionnaireResponse"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

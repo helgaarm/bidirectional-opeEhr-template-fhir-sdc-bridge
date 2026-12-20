@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extended the [isolated pilot](docs/tutorials/independent-pilot.md) to two independently authored 0.3.0 models. Added two family interviews, a three-event OBSERVATION, two partial R4 Observation previews, explicit absence and timing checks and a separate HL7 group-minimum control. The generic converters and released preview are unchanged.
+
 - Connected one [synthetic Measurement notes pair](docs/tutorials/connected-pilot.md) across the bridge API, Blaze R4 and EHRbase with temporary PostgreSQL storage. Added an isolated restart, version and wrong-EHR checks, explicit precision recovery, prefill checks and an automated comparison of [redacted evidence](validation/pilot/evidence.json).
 
 - Recorded the [HAPI R4B trial](profiles/conversion-warning/terminology.md#hapi-r4b-trial). The server could not verify the unchanged vocabulary. Added offline checks for unknown dictionaries and processing failures.

@@ -34,7 +34,11 @@ jobs:
           python3 -IB scripts/prepare-xml-cache.py opt
           python3 scripts/core.py --fetch build
           python3 validation/instances/openehr/validate.py --fetch-only
-          python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --fetch-only
+          python3 scripts/validate-questionnaires.py --cache "$POC_CACHE" --sdc-extensions --fetch-only
+          ballot="$POC_CACHE/hl7.fhir.uv.extensions.r4-5.3.0-ballot-tc1.tgz"
+          curl -qfsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 2097152 --retry 3 \
+            https://packages.fhir.org/hl7.fhir.uv.extensions.r4/5.3.0-ballot-tc1 -o "$ballot"
+          echo "5f5d1e88052d615453e6b7a1eb4f885df36590f14b52974e5860485d16819bd9  $ballot" | sha256sum -c -
           curl -qfsS --proto '=https' --retry 3 --max-time 45 \
             https://raw.githubusercontent.com/ehrbase/ehrbase/v2.40.0/createdb.sql -o "$COMPARISON_CACHE/pilot-createdb.sql"
           python3 -IB validation/pilot/sandbox.py --pull
@@ -43,6 +47,12 @@ jobs:
           python3 -IB validation/pilot/test_pilot.py -v
           python3 -IB validation/pilot/run.py > "$RUNNER_TEMP/pilot.json"
           cmp validation/pilot/evidence.json "$RUNNER_TEMP/pilot.json"
+      - name: Check both independent 0.3.0 models across three synthetic exchanges
+        run: |
+          python3 -IB validation/pilot/test_clinical_validation.py -v
+          python3 -IB validation/pilot/test_independent.py -v
+          python3 -IB validation/pilot/independent.py > "$RUNNER_TEMP/independent.json"
+          cmp validation/pilot/independent-evidence.json "$RUNNER_TEMP/independent.json"
 
   models:
     runs-on: ubuntu-24.04

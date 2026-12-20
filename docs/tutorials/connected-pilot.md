@@ -1,5 +1,7 @@
 # Connected pilot · Measurement notes
 
+For the separately authored 0.3.0 family-history and measurement cases see the [independent pilot](independent-pilot.md). The two tests share infrastructure and have separate agreements and evidence.
+
 **One synthetic pair passed a local storage and retrieval test on 20 December 2026.** Two readings went from a FHIR R4 QuestionnaireResponse through an openEHR Composition and back. The [recorded evidence](../../validation/pilot/evidence.json) includes exact input digests, version pins, comparisons, rejected operations and validator warnings. Anyone rerunning this test should expect the same report, even though each database generates new identifiers.
 
 > The openEHR–FHIR SDC Bridge is not intended for use as a medical device. Conversion may change or omit information. Check the result against the source before use.
