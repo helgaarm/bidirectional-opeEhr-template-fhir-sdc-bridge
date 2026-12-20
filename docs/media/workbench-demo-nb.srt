@@ -1,0 +1,155 @@
+1
+00:00:00,000 --> 00:00:10,658
+Hva er forskjellen på null skritt og et ubesvart spørsmål? Vi følger syntetiske data gjennom Bridge,
+fra openEHR til FHIR og tilbake.
+
+2
+00:00:10,658 --> 00:00:21,311
+Malen Vital signs gir et utkast til et FHIR-skjema. I forhåndsvisningen kan vi prøve et systolisk
+blodtrykk med verdi og enhet.
+
+3
+00:00:21,311 --> 00:00:36,499
+Vi åpner Mapping set og velger Use generated pair. Da får vi både den opprinnelige malen og skjemaet
+vi nettopp så.
+
+4
+00:00:36,499 --> 00:00:47,055
+Both oppretter to separate ruter. TP → QR går fra rapport til skjemasvar. QR → TP går motsatt vei.
+
+5
+00:00:47,055 --> 00:00:58,727
+Kan vi konvertere utfylte svar nå? Check plan stopper forsøket. Rutene finnes, men dette modellparet
+mangler en implementasjon for svar.
+
+6
+00:00:58,727 --> 00:01:08,384
+I Help velger vi Start mapping demo. Measurement notes inneholder to ruter vi kan prøve med ferdige
+testdata.
+
+7
+00:01:08,384 --> 00:01:20,956
+Vi åpner Measurement notes og følger TP → QR. Under Inspect binding velger vi forward-q-height for å
+se hvilke felt som hører sammen.
+
+8
+00:01:20,956 --> 00:01:29,612
+DV_QUANTITY i openEHR-malen er koblet til høyde i centimeter i FHIR-skjemaet. Selve måleverdien
+henter vi fra rapporten.
+
+9
+00:01:29,612 --> 00:01:44,487
+I Report velger vi dato for kjøringsrapporten og sjekker planen. Fire felt er valgt. Konteksten
+angir når hendelsen startet.
+
+10
+00:01:44,487 --> 00:01:53,960
+Load test inputs henter en syntetisk rapport og konteksten som hører til. Begge er merket «loaded».
+
+11
+00:01:53,960 --> 00:02:03,616
+Run trial lager et utfylt skjemasvar. Vi kan nå sammenligne svaret med den opprinnelige rapporten.
+
+12
+00:02:03,616 --> 00:02:13,276
+I Source & target ser vi rapporten til venstre og Trial output · response til høyre. Skjemasvaret
+inneholder to målinger.
+
+13
+00:02:13,276 --> 00:02:21,934
+Den første høyden er 171,20 cm. Begge desimalene følger med fra rapporten til skjemasvaret.
+
+14
+00:02:21,934 --> 00:02:30,594
+I samme måling finner vi feltet steps. Det inneholder tallet 0. Her har vi altså et registrert svar.
+
+15
+00:02:30,594 --> 00:02:41,245
+Den andre høyden er 172,5 cm. Her går vi rett fra height til remark. Hele feltet for skritt mangler.
+
+16
+00:02:41,245 --> 00:02:51,906
+Vi laster ned Mapping package. Pakken inneholder modellene, koblingene og retningene. Skjemasvaret
+og kvitteringen har egne filer.
+
+17
+00:02:51,906 --> 00:03:05,910
+Round trip kjører begge rutene. Returruten bruker det nye skjemasvaret fra første del av testen og
+får sin egen kontekst.
+
+18
+00:03:05,910 --> 00:03:20,006
+Vi får tilbake de samme målingene. Hver retning har en egen kvittering. Testen gjelder disse dataene
+og gir ingen klinisk godkjenning.
+
+19
+00:03:20,006 --> 00:03:31,140
+I Mapping set åpner vi filen mapping-package.json som vi nettopp lagret. Begge rutene følger med.
+
+20
+00:03:31,140 --> 00:03:39,802
+Svar, kontekst og tidligere prøveresultater ligger utenfor pakken. For å gjenta testen må vi laste
+inn data på nytt.
+
+21
+00:03:39,802 --> 00:03:55,091
+Denne gangen velger vi QR → TP. Vi sjekker planen for å gå fra et ferdig utfylt FHIR-skjema til en
+openEHR-rapport.
+
+22
+00:03:55,091 --> 00:04:06,384
+Testdataene inneholder nå et ferdig skjemasvar. Vi laster inn svaret og konteksten og lager en ny
+rapport.
+
+23
+00:04:06,384 --> 00:04:20,356
+Skjemasvaret er datert klokken 10.30. Konteksten oppgir hendelsesstart klokken 10.00 og hvem som
+står som rapportforfatter.
+
+24
+00:04:20,356 --> 00:04:37,368
+Hvis vi bare trenger veien fra rapport til skjemasvar, lager vi en ny revisjon. Vi velger returruten
+QR → TP og fjerner den.
+
+25
+00:04:37,368 --> 00:04:47,033
+Freeze revision låser revisjonen med én rute. Round trip viser at returruten mangler. Vi har
+fortsatt originalpakken med begge retningene.
+
+26
+00:04:47,033 --> 00:05:00,097
+I Batch bruker vi to rapporter fra samme hendelse. Den ene gjelder målinger, den andre legemidler.
+
+27
+00:05:00,097 --> 00:05:14,097
+Etter plankontrollen laster vi inn begge rapportene, hver med sin kontekst. Én prøvekjøring lager to
+separate skjemasvar.
+
+28
+00:05:14,097 --> 00:05:27,810
+Alle nødvendige svar må bestå kontrollene før eksport. Hvis ett av dem feiler, holdes hele pakken
+tilbake.
+
+29
+00:05:27,810 --> 00:05:37,960
+Under Export finner vi to svar med hver sin identifikator. Trial output package samler dem i én fil.
+
+30
+00:05:37,960 --> 00:05:50,568
+Til høyre ser vi legemiddelsvaret fra rapport nummer to. Verdien false på follow-up er et registrert
+nei, akkurat som null skritt er et svar.
+
+31
+00:05:50,568 --> 00:06:02,257
+Du kan også undersøke en rapport uten å ha malen. I Mapping set velger vi Start empty og åpner Only
+have a report?
+
+32
+00:06:02,257 --> 00:06:11,923
+Vi åpner eksempelrapporten. Her ser vi strukturen uten svarverdiene. Vi trenger selve malen for å
+vite hvilke felt som er obligatoriske.
+
+33
+00:06:11,923 --> 00:06:21,572
+Velg Help og Start mapping demo for å prøve selv. Bruk syntetiske data og kontroller koblinger,
+kontekst og svar før du vurderer videre bruk.

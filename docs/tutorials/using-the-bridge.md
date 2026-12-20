@@ -1,5 +1,9 @@
 # Using the openEHR–FHIR SDC Bridge
 
+**[Watch the workbench demo (MP4, 6:22)](../media/workbench-demo-nb.mp4?raw=true)** · [Chapter guide and subtitles](../media/README.md)
+
+The video has Norwegian narration and captions. Start at 00:58 for **Measurement notes** or 03:20 to reopen a mapping package and convert a completed response.
+
 [Build and start the workbench](../../web/server/README.md#build-and-start). Open the exact loopback address printed by the server. Work locally with synthetic examples only. The examples need no account or connection to a health record.
 
 | I want to… | Start here |

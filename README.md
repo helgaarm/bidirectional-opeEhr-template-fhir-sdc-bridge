@@ -2,9 +2,11 @@
 
 A vendor-neutral project for explicit, traceable conversion between openEHR clinical models and FHIR Structured Data Capture forms and data.
 
-**[Integrated workbench mapping](docs/tutorials/workbench-mapping.md).** Register template–Questionnaire relationships in the existing workbench, choose forward, reverse or two explicit routes, and save or resume a versioned mapping package. The same Workspace connects field editing, semantic review, preview, plans, trial conversion and verified exports. Native trials reuse the two existing synthetic agreements, including atomic batches and actual-target return tests. Other registered mappings report their missing execution capability. See the [specification](docs/specifications/workbench-mapping.md) and [ADR 0035](docs/adr/0035-integrated-workbench-mapping.md).
+**[Se demoen med norsk tale og tekst (MP4, 6:22)](docs/media/workbench-demo-nb.mp4?raw=true)** · [Kapitler og undertekster](docs/media/README.md) · [Prøv selv steg for steg](docs/tutorials/workbench-demo.md)
 
-**[Prøv mappingdemoen · norsk steg-for-steg-guide](docs/tutorials/workbench-demo.md).** Start med **Help → Start mapping demo**. Følg en syntetisk rapport til QuestionnaireResponse og tilbake, registrer bare én retning, og lagre/gjenåpne mappingsettet. Guiden viser også batch og hva som skjer når kjørbar mapping mangler. Demoen følger dagens kildekode; den eldre publiserte kildeversjonen `v0.1.0-preview.1` inneholder ikke denne flyten.
+Følg to målinger fra en openEHR-rapport til et utfylt FHIR-skjema og tilbake. Se hvordan null skritt skiller seg fra et manglende svar. Prøv med syntetiske data i **Help → Start mapping demo → Measurement notes**. Bruk koden fra `main`. Den eldre versjonen `v0.1.0-preview.1` mangler denne flyten.
+
+**[Integrated workbench mapping](docs/tutorials/workbench-mapping.md).** Register template–Questionnaire relationships in the existing workbench, choose forward, reverse or two explicit routes, and save or resume a versioned mapping package. The same Workspace connects field editing, semantic review, preview, plans, trial conversion and verified exports. Native trials reuse the two existing synthetic agreements, including atomic batches and actual-target return tests. Other registered mappings report their missing execution capability. See the [specification](docs/specifications/workbench-mapping.md) and [ADR 0035](docs/adr/0035-integrated-workbench-mapping.md).
 
 **[På norsk · Slik virker mellommodellen 0.3.0](docs/tutorials/mellommodellen.md)** · Følg familiehistorikk og kroppsvekt fra openEHR til FHIR SDC og tilbake. To UML-diagrammer viser hvordan broen knytter svarene til riktig person og hendelse.
 
