@@ -63,11 +63,11 @@ A mismatch or missing dependency fails the replay. Keep the original [offline HL
 | Candidate | Public evidence checked 19 December 2026 | Limitation |
 |---|---|---|
 | HL7 [R4](https://tx.fhir.org/r4/metadata) and [R5](https://tx.fhir.org/r5/metadata) | Both ran FHIRsmith 1.2.1 and verified the supplied vocabulary. | [HL7 usage guidance](https://github.com/FHIR/ig-registry/blob/master/tx-registry-doco.md#locations) reserves this public ecosystem for design and publication. The [R4B metadata request](https://tx.fhir.org/r4b/metadata) returned 404. |
-| [HAPI public test server](https://hapi.fhir.org/) | [R4](https://hapi.fhir.org/baseR4/metadata), [R4B](https://hapi.fhir.org/baseR4B/metadata) and [R5](https://hapi.fhir.org/baseR5/metadata) advertise terminology operations. | Test system only. Inline vocabulary support was not verified. |
+| [HAPI public test server](https://hapi.fhir.org/) | [R4](https://hapi.fhir.org/baseR4/metadata), [R4B](https://hapi.fhir.org/baseR4B/metadata) and [R5](https://hapi.fhir.org/baseR5/metadata) advertise terminology operations. | Test system only. The [R4B trial on 20 December](#hapi-r4b-trial) could not verify the vocabulary. |
 | [HL7 Nordics R4](https://tx-nordics.fhir.org/fhir/r4/metadata) | The [Nordic registry](https://fhir.github.io/ig-registry/hl7-nordics-tx-servers.json) lists an R4 service. Its metadata identified Ontoserver 6.32.3. | Its [CodeSystem documentation](https://ontoserver.csiro.au/docs/6.32.3/api-fhir-codesystem.html) describes type-level validation against a known CodeSystem and rejects inline `codeSystem`. Arrange vocabulary management with the operator before relying on it. |
 | Private FHIRsmith or licensed [Ontoserver](https://ontoserver.csiro.au/docs/6.32.4/api-fhir-codesystem.html) | An operator can control the terminology content. | Test the complete URI, exact versions, stored expansion, failure cases and retention policy on that particular deployment. |
 
-Only HL7’s `tx.fhir.org` received the bridge vocabulary. The other options were assessed from documentation and public metadata. Do not send reports, forms or patient data. A public server may retain requests. Its content and behavior can change.
+Only HL7’s `tx.fhir.org` and HAPI’s `baseR4B` received the bridge vocabulary in the two approved trials. The other options were assessed from documentation and public metadata. Do not send reports, forms or patient data. A public server may retain requests. Its content and behavior can change.
 
 ## Public trial
 
@@ -102,3 +102,24 @@ For an explicitly authorized repeat, inspect these files first. Check each endpo
 The offline capture check expects the four request files and metadata in the same private folder. For each release and body, save the raw response in e.g. `r4-dictionary.result`, the UTC start time in `r4-dictionary.time` (format `%Y-%m-%dT%H:%M:%SZ`) and curl’s `%{http_code} %{content_type} %{size_download}` in `r4-dictionary.status`. Run `python3 -IB validation/notice/public_terminology.py --capture "$trial"`. The checker expects the observed media type, FHIRsmith version and diagnostic pattern. Investigate any difference before accepting a new baseline. Hashes identify captured bytes and do not authenticate the remote service. Keep raw captures private.
 
 See [ADR 0032](../../docs/adr/0032-warning-terminology.md) for source versions, interoperability limits and the second server comparison.
+
+## HAPI R4B trial
+
+**The warning remains unverified by this server.** On 20 December 2026 HAPI’s [public R4B endpoint](https://hapi.fhir.org/baseR4B/metadata) identified itself as FHIR 4.3.0, HAPI FHIR Server `8.13.10-SNAPSHOT/6bd250944e/2026-09-25`. The [seven observations](../../validation/notice/hapi-r4b-evidence.json) cover the same four request bodies used with HL7 R4 and R5 and three additional controls. The system, fragment, version, code and definition were unchanged. Only the bridge vocabulary was supplied. No resource was created or updated and no clinical data was sent.
+
+| Requests | Response | Interpretation |
+|---|---|---|
+| `reference` and `setref` | HTTP 200, `Parameters.result=false`, unknown CodeSystem | Neither the CodeSystem URL with code and version nor the ValueSet URL with valueSetVersion and Coding established validity. The named vocabulary was unavailable. |
+| `dictionary` | HTTP 400, `HAPI-0908` | The server required a CodeSystem ID or identifier despite receiving the inline CodeSystem and Coding. |
+| `lookup` and `barelookup` | HTTP 404, `HAPI-1738` | Lookup with and without `tx-resource` returned identical bytes. No definition was retrieved. |
+| `membership` and `baremembership` | HTTP 400, `HAPI-0901` | The inline ValueSet and Coding with and without `tx-resource` returned identical processing errors. Neither established membership. |
+
+The advertised [validation operation](https://hapi.fhir.org/baseR4B/OperationDefinition/CodeSystemValueSet-it-validate-code) and [lookup operation](https://hapi.fhir.org/baseR4B/OperationDefinition/CodeSystem-t-lookup) omit `codeSystem`, `valueSet` and `tx-resource` as inputs. R4B makes acceptance of inline resources optional for [CodeSystem validation](https://hl7.org/fhir/R4B/codesystem-operation-validate-code.html) and [ValueSet validation](https://hl7.org/fhir/R4B/valueset-operation-validate-code.html). [Lookup](https://hl7.org/fhir/R4B/codesystem-operation-lookup.html) accepts a Coding. HAPI describes [R4B support](https://hapifhir.io/hapi-fhir/docs/getting_started/r4b.html) as experimental. This snapshot’s [CodeSystem handler](https://github.com/hapifhir/hapi-fhir/blob/6bd250944eae2fcb9c8de4048bfb4799d91d0132/hapi-fhir-jpaserver-base/src/main/java/ca/uhn/fhir/jpa/dao/JpaResourceDaoCodeSystem.java#L317-L378) and [ValueSet handler](https://github.com/hapifhir/hapi-fhir/blob/6bd250944eae2fcb9c8de4048bfb4799d91d0132/hapi-fhir-jpaserver-base/src/main/java/ca/uhn/fhir/jpa/dao/JpaResourceDaoValueSet.java#L219-L255) check for identifiers.
+
+These findings do not establish an invalid code, a fragment handling defect, or the behavior of other deployments. Keep [local R4B profile validation](review.md) and exact host comparison. The public test service is unsuitable for this inline verification workflow.
+
+### Check the HAPI evidence offline
+
+Run `python3 -IB validation/notice/test_hapi_r4b.py -v` from the repository root. The [offline helper](../../validation/notice/hapi_r4b.py) accepts `--request NAME` to emit any of the seven reviewed bodies without sending it. It accepts `--capture DIRECTORY` to check saved responses against this snapshot. It has no network client.
+
+For a separately authorized repeat, use the same HTTPS POST and capture rules as the [HL7 request guide](#reproduce-the-request-bytes-offline) with the HAPI R4B base, the operations in the evidence and the seven names above. Save the decompressed capability statement as `metadata.json` and each referenced OperationDefinition as its final path component plus `.json`. The capability statement alone needs a larger local read limit of 3 MiB. Use filenames such as `dictionary.json`, `dictionary.result`, `dictionary.status` and `dictionary.time` without a release prefix. Keep captures private. Reassess any change in server, operation definitions or response classification.

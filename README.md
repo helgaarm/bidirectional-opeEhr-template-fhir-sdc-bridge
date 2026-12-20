@@ -71,7 +71,7 @@ For hosts that need terminology verification or a readable FHIR copy, [use the o
 
 [Verify the code with a local terminology server](profiles/conversion-warning/terminology.md) or review [external service options](profiles/conversion-warning/terminology.md#can-i-use-an-external-service). In a [public design-time test](profiles/conversion-warning/terminology.md#public-trial), HL7’s R4 and R5 endpoints accepted the unchanged code when supplied with the bridge dictionary. The code alone was unresolved. Keep the host version check, since a server can accept an omitted version.
 
-See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
+The [HAPI R4B trial](profiles/conversion-warning/terminology.md#hapi-r4b-trial) left the code unverified. Keep the local profile and host checks. See [how to handle the warning](docs/specifications/conversion-warning.md) for the standalone Helsenorge report, code examples and replay of older results. The notice was added after the first source preview.
 
 ## Start here
 

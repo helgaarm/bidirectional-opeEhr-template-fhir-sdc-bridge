@@ -23,6 +23,10 @@
 
 ## Test results
 
+### HAPI R4B public terminology trial on 20 December 2026
+
+[Seven vocabulary-only operations](validation/notice/hapi-r4b-evidence.json) on HAPI’s FHIR 4.3.0 test server left the unchanged warning **unverified**. Two reference requests reported an unknown CodeSystem. The inline dictionary and membership probes returned processing errors and both lookups failed. This does not establish an invalid code. [The trial](profiles/conversion-warning/terminology.md#hapi-r4b-trial) preserves the separate R4 and R5 findings and the R4B offline checks. Four new offline tests passed. No clinical data was sent or resource stored by the bridge.
+
 ### Public terminology trial on 19 December 2026
 
 HL7’s public `tx.fhir.org` endpoints for R4 4.0.1 and R5 5.0.0 could not resolve the reference alone. With the bridge vocabulary supplied inline, both confirmed the original coding and ValueSet membership and returned the exact warning definition. [Eight observed operations](validation/notice/public-terminology-evidence.json) cover four requests per endpoint. The only data submitted was the public bridge vocabulary. The service flagged the experimental dictionary at information level. [The trial guide](profiles/conversion-warning/terminology.md#public-trial) distinguishes testing from operational use.
@@ -290,7 +294,7 @@ The [support matrix](docs/specifications/support-matrix.md) excludes arbitrary t
 
 ## Current tasks and next steps
 
-Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. HAPI advertises a public R4B test endpoint. Compatibility with the inline vocabulary remains untested there. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
+Keep the [server and profile checks](profiles/conversion-warning/terminology.md) separate on upgrades. Retain the R4B profile and host checks until an appropriate terminology deployment verifies the original dictionary. Any operational service needs its own vocabulary, access, licensing and privacy review. No external service is configured.
 
 Hosts can choose how to display [the advisory](docs/specifications/conversion-warning.md#detect-the-notice). Use the [integration checks](examples/notice/) when adopting a new bridge revision. Keep translations outside the replayed result and have the intended audience review them. Do not assume the issuer or the absence of clinical risk from a matching notice.
 

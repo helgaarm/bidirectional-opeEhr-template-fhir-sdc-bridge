@@ -282,6 +282,8 @@ def assessment():
                  "validation/notice/test_terminology.py", "validation/notice/terminology-evidence.json",
                  "validation/notice/public_terminology.py", "validation/notice/public-terminology-evidence.json",
                  "validation/notice/test_public_terminology.py",
+                 "validation/notice/hapi_r4b.py", "validation/notice/test_hapi_r4b.py",
+                 "validation/notice/hapi-r4b-evidence.json",
                  "examples/notice/BridgeNotice.java", "examples/notice/BridgeNotice.cs", "examples/notice/bridge-notice.mjs",
                  "validation/readiness/clinical/decisions.json", "validation/readiness/clinical/test_coding.py",
                  "validation/authoring/test_model_safety.py", "validation/semantic/test_model_conversion.py",

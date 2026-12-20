@@ -102,7 +102,9 @@ jobs:
           python3 -IB validation/notice/validate_review.py > "$RUNNER_TEMP/notice-review.json"
           cmp validation/notice/review-evidence.json "$RUNNER_TEMP/notice-review.json"
       - name: Check the public trial request bytes and recorded findings offline
-        run: python3 -IB validation/notice/test_public_terminology.py -v
+        run: |
+          python3 -IB validation/notice/test_public_terminology.py -v
+          python3 -IB validation/notice/test_hapi_r4b.py -v
       - name: Check the original coding with installed and inline terminology on isolated R4 and R5 servers
         run: |
           docker pull --platform linux/amd64 ghcr.io/healthintersections/fhirsmith@sha256:f16cca652f100d7732f3e12910627c8086d27ca9dc1f97e7d3ee0a3b3d67a4de

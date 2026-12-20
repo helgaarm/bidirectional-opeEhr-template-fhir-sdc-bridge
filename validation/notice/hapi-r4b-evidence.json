@@ -1,0 +1,115 @@
+{
+  "base": "https://hapi.fhir.org/baseR4B",
+  "fhirVersion": "4.3.0",
+  "software": {
+    "name": "HAPI FHIR Server",
+    "version": "8.13.10-SNAPSHOT/6bd250944e/2026-09-25"
+  },
+  "metadataSha256": "3d139a33ca9842a36942c01248b3869c7313b924e14004a9ee54d4d2187c33f5",
+  "operations": {
+    "validate-code": {
+      "definition": "https://hapi.fhir.org/baseR4B/OperationDefinition/CodeSystemValueSet-it-validate-code",
+      "inputs": [
+        "url",
+        "version",
+        "code",
+        "display",
+        "coding",
+        "codeableConcept",
+        "valueSetVersion",
+        "system",
+        "systemVersion"
+      ],
+      "sha256": "c8215093d645c0827865fba427c3db3e4849f32adfe1801863c49762545d18e7"
+    },
+    "lookup": {
+      "definition": "https://hapi.fhir.org/baseR4B/OperationDefinition/CodeSystem-t-lookup",
+      "inputs": [
+        "code",
+        "system",
+        "coding",
+        "version",
+        "displayLanguage",
+        "property"
+      ],
+      "sha256": "a7b7228424fc1ec8245af550474bdc2de805d86473425d6d369f39726eb1112f"
+    }
+  },
+  "warningSha256": "a420b34f7c46b969771263ea2a8973b14038f0752816a183f862b0ccbc477ca0",
+  "coding": {
+    "system": "https://github.com/helgaarm/bidirectional-opeEhr-template-fhir-sdc-bridge#conversion-notices",
+    "version": "1.0.0",
+    "code": "BRIDGE_CONVERSION_REVIEW"
+  },
+  "checks": {
+    "reference": {
+      "operation": "CodeSystem/$validate-code",
+      "startedUtc": "2026-12-20T00:04:04Z",
+      "requestSha256": "05bd62f2aff43ecfce2811714f8260714379b87b63bf8a90cf6a24a1f1785463",
+      "http": 200,
+      "responseSha256": "5981ef3a40697abcfd7af77aa6b35681557dc582b321dea38e7b514f767fe561",
+      "result": false,
+      "reason": "unknown-code-system"
+    },
+    "dictionary": {
+      "operation": "CodeSystem/$validate-code",
+      "startedUtc": "2026-12-20T00:04:19Z",
+      "requestSha256": "5547ff2463804b8b8b6e44ff6f4fc8b3ebd4cc88d2f7223f2d505500ebb462da",
+      "http": 400,
+      "responseSha256": "993c291b97b1c9dae3bbdd1ca027410d93cb659422d4e8b358bd4e247f0595ed",
+      "issue": "processing",
+      "severity": "error",
+      "diagnosticId": "HAPI-0908"
+    },
+    "lookup": {
+      "operation": "CodeSystem/$lookup",
+      "startedUtc": "2026-12-20T00:04:20Z",
+      "requestSha256": "6417081646dad08860516a919af715a3c8f1f626c3d333b2477ae8e7b2b7e553",
+      "http": 404,
+      "responseSha256": "1890c48ef5cd19507a8b30db6081de7e5863de48406144d30d91ee7aec6dfe88",
+      "issue": "processing",
+      "severity": "error",
+      "diagnosticId": "HAPI-1738"
+    },
+    "membership": {
+      "operation": "ValueSet/$validate-code",
+      "startedUtc": "2026-12-20T00:04:21Z",
+      "requestSha256": "4acc34003756cc9f7413a024f58c69a66734ddff763aa6a9daa8ec5762ccf4d6",
+      "http": 400,
+      "responseSha256": "b3a9d7c883da3a12f36148bfb263028d35aefece79c14c7fc5030da21ee9ba47",
+      "issue": "processing",
+      "severity": "error",
+      "diagnosticId": "HAPI-0901"
+    },
+    "barelookup": {
+      "operation": "CodeSystem/$lookup",
+      "startedUtc": "2026-12-20T00:04:47Z",
+      "requestSha256": "4669f9c3d0d0e93a28567c37052eb4aa07ba6e205a22d000a567d4045bc7e539",
+      "http": 404,
+      "responseSha256": "1890c48ef5cd19507a8b30db6081de7e5863de48406144d30d91ee7aec6dfe88",
+      "issue": "processing",
+      "severity": "error",
+      "diagnosticId": "HAPI-1738"
+    },
+    "baremembership": {
+      "operation": "ValueSet/$validate-code",
+      "startedUtc": "2026-12-20T00:04:48Z",
+      "requestSha256": "c135e66bfa08328ff394262cad9464c4084deb04ff4a0555f84f088168a39ab6",
+      "http": 400,
+      "responseSha256": "b3a9d7c883da3a12f36148bfb263028d35aefece79c14c7fc5030da21ee9ba47",
+      "issue": "processing",
+      "severity": "error",
+      "diagnosticId": "HAPI-0901"
+    },
+    "setref": {
+      "operation": "ValueSet/$validate-code",
+      "startedUtc": "2026-12-20T00:04:48Z",
+      "requestSha256": "43f7abf52395b0831d1fc954d3afdace3b9185226166e006b7965c4b5c32b775",
+      "http": 200,
+      "responseSha256": "5981ef3a40697abcfd7af77aa6b35681557dc582b321dea38e7b514f767fe561",
+      "result": false,
+      "reason": "unknown-code-system"
+    }
+  },
+  "terminologyVerified": false
+}
